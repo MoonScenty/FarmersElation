@@ -5,6 +5,8 @@ import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -13,6 +15,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -114,6 +118,24 @@ public final class MillstoneGameTests {
             helper.assertTrue(ratio >= 0.05F && ratio <= 0.15F, "10틱 뒤 진행률이 10% 근처여야 한다: " + ratio);
             helper.succeed();
         });
+    }
+
+    /** 작업대에 막대기 1개 + 돌 반 블록 6개를 놓으면 맷돌 1개가 나온다. */
+    @GameTest(template = EMPTY)
+    public static void millstoneIsCraftable(GameTestHelper helper) {
+        ItemStack stick = new ItemStack(Items.STICK);
+        ItemStack slab = new ItemStack(Items.STONE_SLAB);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                ItemStack.EMPTY, stick, ItemStack.EMPTY,
+                slab, slab, slab,
+                slab, slab, slab));
+        var level = helper.getLevel();
+        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level);
+        helper.assertTrue(recipe.isPresent(), "맷돌 제작법이 있어야 한다");
+        ItemStack result = recipe.get().value().assemble(grid, level.registryAccess());
+        helper.assertTrue(result.is(ModItems.MILLSTONE.get()) && result.getCount() == 1,
+                "맷돌 1개가 나와야 한다: " + result);
+        helper.succeed();
     }
 
     /** 부수면 넣어 둔 곡물과 가루가 떨어진다. */
