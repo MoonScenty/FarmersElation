@@ -10,108 +10,6 @@
   },
   "elements": [
     {
-      "name": "아랫돌",
-      "from": [
-        3,
-        0,
-        1
-      ],
-      "to": [
-        13,
-        5,
-        3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#bottom",
-          "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "아랫돌",
-      "from": [
-        1,
-        0,
-        3
-      ],
-      "to": [
-        15,
-        5,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#bottom",
-          "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "아랫돌",
-      "from": [
-        3,
-        0,
-        13
-      ],
-      "to": [
-        13,
-        5,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        },
-        "down": {
-          "texture": "#bottom",
-          "cullface": "down"
-        }
-      }
-    },
-    {
       "name": "윗돌",
       "from": [
         4,
@@ -138,6 +36,9 @@
         },
         "up": {
           "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom"
         }
       }
     },
@@ -168,6 +69,9 @@
         },
         "up": {
           "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom"
         }
       }
     },
@@ -189,34 +93,6 @@
         },
         "south": {
           "texture": "#side"
-        },
-        "east": {
-          "texture": "#side"
-        },
-        "west": {
-          "texture": "#side"
-        },
-        "up": {
-          "texture": "#top"
-        }
-      }
-    },
-    {
-      "name": "주둥이",
-      "from": [
-        7,
-        3,
-        0
-      ],
-      "to": [
-        9,
-        5,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side",
-          "cullface": "north"
         },
         "east": {
           "texture": "#side"

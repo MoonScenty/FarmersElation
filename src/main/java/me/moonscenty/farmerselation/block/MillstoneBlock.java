@@ -45,7 +45,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *       더 갈 것이 없으면 대신 다 된 가루를 꺼낸다.</li>
  *   <li>웅크리고 빈손 우클릭: 가루를, 가루가 없으면 넣어 둔 곡물을 꺼낸다.</li>
  * </ul>
- * 모델(models/block/millstone.json)은 주둥이가 북쪽, 어처구니가 동쪽을 보는 것이 기준이다.
+ * 모델(models/block/millstone_base.json, millstone_upper.json)은 주둥이가 북쪽,
+ * 어처구니가 동쪽을 보는 것이 기준이다. 윗돌은 {@code MillstoneRenderer}가 그린다.
  * FACING은 주둥이(앞)가 보는 방향으로, 놓을 때 플레이어 쪽을 본다.
  */
 public class MillstoneBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -169,6 +170,13 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
+    /** 블록 이벤트를 블록 엔티티로 넘긴다 (BaseEntityBlock과 같다). */
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        return blockEntity != null && blockEntity.triggerEvent(id, param);
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MillstoneBlockEntity(pos, state);
@@ -178,10 +186,13 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
     @Nullable
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || type != ModBlockEntities.MILLSTONE.get()) {
+        if (type != ModBlockEntities.MILLSTONE.get()) {
             return null;
         }
-        return (BlockEntityTicker<T>) (BlockEntityTicker<MillstoneBlockEntity>) MillstoneBlockEntity::serverTick;
+        BlockEntityTicker<MillstoneBlockEntity> ticker = level.isClientSide
+                ? MillstoneBlockEntity::clientTick
+                : MillstoneBlockEntity::serverTick;
+        return (BlockEntityTicker<T>) ticker;
     }
 
     @Override

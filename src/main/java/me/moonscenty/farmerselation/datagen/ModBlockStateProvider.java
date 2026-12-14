@@ -11,13 +11,14 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
  * 작물: age마다 {블록이름}_stage{age} 텍스처를 쓰는 crop(# 모양) 모델.
  * 옥수수: 아랫칸 corn_crop_lower_stage{age}, 윗칸 corn_crop_upper_stage{age}.
  * 야생 작물: 텍스처 하나를 쓰는 cross(X 모양) 모델.
- * 맷돌: 손으로 만든 모델을 방향(FACING)대로 돌려 쓴다.
+ * 맷돌: 손으로 만든 아랫돌 모델을 방향(FACING)대로 돌려 쓴다. 윗돌은 렌더러 몫.
  */
 final class ModBlockStateProvider extends BlockStateProvider {
     ModBlockStateProvider(PackOutput output, ExistingFileHelper fileHelper) {
@@ -36,11 +37,26 @@ final class ModBlockStateProvider extends BlockStateProvider {
             wildCrop(set.wild().get());
         }
 
-        // 모델은 src/main/resources의 손으로 만든 파일(Blockbench로 열 수 있다). 기준 방향은 북쪽.
+        millstone();
+    }
+
+    /**
+     * 모델은 src/main/resources의 손으로 만든 두 파일(Blockbench로 열 수 있다). 기준 방향은 북쪽.
+     * 블록 상태는 아랫돌만 그리고, 윗돌(+어처구니)은 블록 엔티티 렌더러가 돌리며 그린다.
+     * 아이템은 둘을 합친 composite 모델이다.
+     */
+    private void millstone() {
         Block millstone = ModBlocks.MILLSTONE.get();
-        ModelFile millstoneModel = models().getExistingFile(modLoc("block/millstone"));
-        horizontalBlock(millstone, millstoneModel);
-        simpleBlockItem(millstone, millstoneModel);
+        ModelFile base = models().getExistingFile(modLoc("block/millstone_base"));
+        ModelFile upper = models().getExistingFile(modLoc("block/millstone_upper"));
+        horizontalBlock(millstone, base);
+        itemModels().getBuilder(name(millstone))
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/millstone_side"))
+                .customLoader(CompositeModelBuilder::begin)
+                .child("base", itemModels().nested().parent(base))
+                .child("upper", itemModels().nested().parent(upper))
+                .end();
     }
 
     private void fourStageCrop(Block block) {

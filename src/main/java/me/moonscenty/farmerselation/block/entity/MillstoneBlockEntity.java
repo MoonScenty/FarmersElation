@@ -33,12 +33,18 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  *   <li>출력 칸에 자리가 없으면 진행도를 그대로 둔 채 기다린다. 결과가 사라지지 않는다.</li>
  *   <li>돌아가지 않을 때는 아무 일도 하지 않는다.</li>
  * </ul>
+ * 클라이언트에는 도는 시간만 블록 이벤트로 알린다 (내용물은 보내지 않는다).
+ * 클라이언트는 그 시간 동안 윗돌 각도를 스스로 늘리고, 렌더러가 그 각도로 윗돌을 그린다.
  */
 public class MillstoneBlockEntity extends BlockEntity {
     public static final int INPUT = 0;
     public static final int OUTPUT = 1;
     /** 한 번 돌릴 때 맷돌이 도는 시간(틱). 우클릭 반복 간격(4틱)보다 길어서 누르고 있으면 끊기지 않는다. */
     public static final int SPIN_PER_CRANK = 20;
+    /** 윗돌이 한 틱에 도는 각도. 2초(40틱)에 한 바퀴. */
+    public static final float DEGREES_PER_TICK = 9.0F;
+    /** 블록 이벤트 번호: 도는 시간(틱)을 알린다. 0이면 멈춤. */
+    private static final int EVENT_SPIN = 1;
 
     private final ItemStackHandler inventory = new ItemStackHandler(2) {
         @Override
@@ -59,6 +65,9 @@ public class MillstoneBlockEntity extends BlockEntity {
 
     private int progress;
     private int spinTicks;
+    // 클라이언트 전용: 윗돌 각도(도). 저장하지 않는다.
+    private float angle;
+    private float previousAngle;
 
     public MillstoneBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MILLSTONE.get(), pos, state);
@@ -68,23 +77,58 @@ public class MillstoneBlockEntity extends BlockEntity {
         if (millstone.spinTicks <= 0) {
             return;
         }
-        millstone.spinTicks--;
-        millstone.setChanged();
-
         Optional<RecipeHolder<MillingRecipe>> recipe = millstone.currentRecipe();
         if (recipe.isEmpty()) {
             millstone.progress = 0;
-            millstone.spinTicks = 0;
+            millstone.setSpin(0);
             return;
         }
         if (!millstone.outputHasRoomFor(recipe.get().value())) {
-            return; // 출력 칸이 빌 때까지 진행도를 유지한 채 기다린다
+            millstone.setSpin(0); // 출력 칸이 빌 때까지 진행도를 유지한 채 멈춰 기다린다
+            return;
         }
 
+        millstone.spinTicks--;
         millstone.effects((ServerLevel) level, pos);
         if (++millstone.progress >= recipe.get().value().processingTime()) {
             millstone.finish(recipe.get().value());
         }
+        millstone.setChanged();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, MillstoneBlockEntity millstone) {
+        millstone.previousAngle = millstone.angle;
+        if (millstone.spinTicks > 0) {
+            millstone.spinTicks--;
+            millstone.angle += DEGREES_PER_TICK;
+            if (millstone.angle >= 360.0F) {
+                millstone.angle -= 360.0F;
+                millstone.previousAngle -= 360.0F;
+            }
+        }
+    }
+
+    /** 렌더러용: 이번 프레임의 윗돌 각도(도). */
+    public float getAngle(float partialTick) {
+        return previousAngle + (angle - previousAngle) * partialTick;
+    }
+
+    /** 도는 시간을 정하고 클라이언트에 알린다. 블록 이벤트는 서버에서도 triggerEvent를 거쳐 같은 값을 넣는다. */
+    private void setSpin(int ticks) {
+        spinTicks = ticks;
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_SPIN, ticks);
+        }
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (id == EVENT_SPIN) {
+            spinTicks = param;
+            return true;
+        }
+        return super.triggerEvent(id, param);
     }
 
     /** 재료 소비와 결과 출력. */
@@ -117,8 +161,7 @@ public class MillstoneBlockEntity extends BlockEntity {
         if (!canMillNow()) {
             return false;
         }
-        spinTicks = SPIN_PER_CRANK;
-        setChanged();
+        setSpin(SPIN_PER_CRANK);
         return true;
     }
 
@@ -199,10 +242,20 @@ public class MillstoneBlockEntity extends BlockEntity {
         tag.putInt("spin_ticks", spinTicks);
     }
 
+    /** 청크를 처음 받는 플레이어에게도 돌고 있는지만 알린다. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("spin_ticks", spinTicks);
+        return tag;
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        inventory.deserializeNBT(registries, tag.getCompound("inventory"));
+        if (tag.contains("inventory")) { // 클라이언트로 가는 갱신 태그에는 내용물이 없다
+            inventory.deserializeNBT(registries, tag.getCompound("inventory"));
+        }
         progress = tag.getInt("progress");
         spinTicks = tag.getInt("spin_ticks");
     }

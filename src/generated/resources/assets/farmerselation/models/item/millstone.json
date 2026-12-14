@@ -1,3 +1,19 @@
 {
-  "parent": "farmerselation:block/millstone"
+  "parent": "minecraft:block/block",
+  "children": {
+    "base": {
+      "parent": "farmerselation:block/millstone_base"
+    },
+    "upper": {
+      "parent": "farmerselation:block/millstone_upper"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "upper"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "farmerselation:block/millstone_side"
+  }
 }

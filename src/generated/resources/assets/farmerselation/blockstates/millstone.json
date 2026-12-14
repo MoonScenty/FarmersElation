@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "farmerselation:block/millstone",
+      "model": "farmerselation:block/millstone_base",
       "y": 90
     },
     "facing=north": {
-      "model": "farmerselation:block/millstone"
+      "model": "farmerselation:block/millstone_base"
     },
     "facing=south": {
-      "model": "farmerselation:block/millstone",
+      "model": "farmerselation:block/millstone_base",
       "y": 180
     },
     "facing=west": {
-      "model": "farmerselation:block/millstone",
+      "model": "farmerselation:block/millstone_base",
       "y": 270
     }
   }
