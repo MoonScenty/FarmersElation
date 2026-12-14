@@ -1,0 +1,40 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BiomeTagsProvider;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/**
+ * 야생 작물이 나는 바이옴. 설계 문서 12.1절(평원: 보리·옥수수)을 따르고, 문서에 없는 작물은 원산지에 가깝게 정했다.
+ * 공용 태그(c:)로 묶어서 다른 모드가 추가한 바이옴에도 생성된다. 데이터팩으로 태그를 고쳐 바이옴을 바꿀 수 있다.
+ */
+final class ModBiomeTagsProvider extends BiomeTagsProvider {
+    ModBiomeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper fileHelper) {
+        super(output, lookup, FarmersElation.MOD_ID, fileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        tag(patch("garlic")).addTag(BiomeTags.IS_FOREST);
+        tag(patch("chili_pepper")).addTag(Tags.Biomes.IS_SAVANNA).addTag(BiomeTags.IS_JUNGLE);
+        tag(patch("corn")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("barley")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("soybean")).addTag(BiomeTags.IS_RIVER).addTag(Tags.Biomes.IS_SWAMP);
+        tag(patch("strawberry")).addTag(Tags.Biomes.IS_FLORAL);
+    }
+
+    private static TagKey<Biome> patch(String name) {
+        return ModWorldgenProvider.PATCHES.stream()
+                .filter(p -> p.name().equals(name))
+                .findFirst().orElseThrow()
+                .biomeTag();
+    }
+}

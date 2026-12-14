@@ -43,5 +43,10 @@ public final class DataGenerators {
         generator.addProvider(event.includeServer(),
                 new ModItemTagsProvider(output, lookup, blockTags.contentsGetter(), fileHelper));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
+
+        // 월드 생성: 기능·배치·바이옴 수정자를 등록하고, 그 결과가 담긴 lookup으로 바이옴 태그를 만든다.
+        ModWorldgenProvider worldgen = generator.addProvider(event.includeServer(), new ModWorldgenProvider(output, lookup));
+        generator.addProvider(event.includeServer(),
+                new ModBiomeTagsProvider(output, worldgen.getRegistryProvider(), fileHelper));
     }
 }

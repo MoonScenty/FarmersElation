@@ -1,0 +1,88 @@
+package me.moonscenty.farmerselation.gametest;
+
+import java.util.Map;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** 야생 작물 월드 생성 테스트. */
+@GameTestHolder(FarmersElation.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class WorldgenGameTests {
+    private static final String FIELD = "empty_13x3x13";
+    private static final int SIZE = 13;
+
+    private WorldgenGameTests() {
+    }
+
+    /** 덤불 기능을 잔디밭 가운데에 직접 돌리면 야생 마늘이 심긴다. */
+    @GameTest(template = FIELD)
+    public static void wildGarlicPatchPlantsOnGrass(GameTestHelper helper) {
+        for (int x = 0; x < SIZE; x++) {
+            for (int z = 0; z < SIZE; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), Blocks.GRASS_BLOCK);
+            }
+        }
+        ServerLevel level = helper.getLevel();
+        ConfiguredFeature<?, ?> patch = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+                .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, FarmersElation.id("patch_wild_garlic")));
+        boolean placed = patch.place(level, level.getChunkSource().getGenerator(), level.random,
+                helper.absolutePos(new BlockPos(SIZE / 2, 1, SIZE / 2)));
+        helper.assertTrue(placed, "덤불 기능이 아무것도 놓지 않았다");
+
+        int wild = count(helper, ModBlocks.WILD_GARLIC.get());
+        helper.assertTrue(wild > 0, "야생 마늘이 하나도 심기지 않았다");
+        helper.succeed();
+    }
+
+    /** 바이옴 수정자가 서버 시작 때 각 작물의 대표 바이옴에 생성 규칙을 넣었는지. */
+    @GameTest(template = FIELD)
+    public static void wildCropsAreAddedToTheirBiomes(GameTestHelper helper) {
+        Map<ResourceKey<Biome>, String> expected = Map.of(
+                Biomes.FOREST, "patch_wild_garlic",
+                Biomes.SAVANNA, "patch_wild_chili_pepper",
+                Biomes.PLAINS, "patch_wild_corn",
+                Biomes.SUNFLOWER_PLAINS, "patch_wild_barley",
+                Biomes.RIVER, "patch_wild_soybean",
+                Biomes.FLOWER_FOREST, "patch_wild_strawberry");
+        expected.forEach((biome, feature) -> helper.assertTrue(hasFeature(helper, biome, feature),
+                biome.location() + " 바이옴에 " + feature + "가 없다"));
+        helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_corn"), "사막에 옥수수가 들어가면 안 된다");
+        helper.succeed();
+    }
+
+    private static boolean hasFeature(GameTestHelper helper, ResourceKey<Biome> biome, String feature) {
+        ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE, FarmersElation.id(feature));
+        Biome value = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(biome);
+        return value.getGenerationSettings().features().stream()
+                .flatMap(step -> step.stream())
+                .anyMatch((Holder<PlacedFeature> holder) -> holder.is(key));
+    }
+
+    private static int count(GameTestHelper helper, Block block) {
+        int count = 0;
+        for (int x = 0; x < SIZE; x++) {
+            for (int z = 0; z < SIZE; z++) {
+                if (helper.getBlockState(new BlockPos(x, 1, z)).is(block)) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+}

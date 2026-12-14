@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_barley",
+  "features": "farmerselation:patch_wild_barley",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_garlic",
+  "features": "farmerselation:patch_wild_garlic",
+  "step": "vegetal_decoration"
+}

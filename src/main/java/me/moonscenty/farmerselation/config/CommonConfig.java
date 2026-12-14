@@ -9,6 +9,23 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CommonConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    // [worldgen]
+    static {
+        BUILDER.push("worldgen");
+    }
+
+    public static final ModConfigSpec.BooleanValue ENABLE_WILD_CROPS = BUILDER
+            .comment("Generate wild crops in newly generated chunks.")
+            .define("enableWildCrops", true);
+
+    public static final ModConfigSpec.DoubleValue WILD_CROP_FREQUENCY_MULTIPLIER = BUILDER
+            .comment("Multiplier for how often wild crop patches generate. 2.0 = twice as often, 0.5 = half as often.")
+            .defineInRange("wildCropFrequencyMultiplier", 1.0, 0.0, 10.0);
+
+    static {
+        BUILDER.pop();
+    }
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private CommonConfig() {

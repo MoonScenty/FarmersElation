@@ -5,6 +5,7 @@ import me.moonscenty.farmerselation.config.CommonConfig;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModCreativeTabs;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModPlacementModifiers;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -21,6 +22,7 @@ public final class FarmersElation {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
+        ModPlacementModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
     }

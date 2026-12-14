@@ -14,6 +14,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
         super(output, FarmersElation.MOD_ID, locale);
     }
 
+    /** 설정 화면의 [worldgen] 항목. */
+    protected void worldgenConfig(String section, String enableWildCrops, String frequency) {
+        add(CONFIG + ".worldgen", section);
+        add(CONFIG + ".enableWildCrops", enableWildCrops);
+        add(CONFIG + ".wildCropFrequencyMultiplier", frequency);
+    }
+
     /** 크리에이티브 탭과 설정 화면 제목. */
     protected void general(String modName, String configTitle) {
         add("itemGroup." + FarmersElation.MOD_ID, modName);
@@ -30,6 +37,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
+            worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
 
             add(ModItems.GARLIC.get(), "Garlic");
             add(ModItems.GARLIC_CLOVE.get(), "Garlic Clove");
@@ -70,6 +78,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
+            worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
 
             add(ModItems.GARLIC.get(), "마늘");
             add(ModItems.GARLIC_CLOVE.get(), "마늘쪽");
