@@ -149,6 +149,14 @@ publishing {
     }
 }
 
+// 배포 jar에 라이선스 전문을 넣는다 (MIT 조건: 저작권·허가 고지 포함).
+tasks.named('jar', Jar).configure {
+    var licenseName = "LICENSE_${mod_id}"
+    from('LICENSE') {
+        rename { licenseName }
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }

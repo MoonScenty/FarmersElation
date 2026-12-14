@@ -35,4 +35,4 @@ me.moonscenty.farmerselation
 
 ## 라이선스
 
-All Rights Reserved. Minecraft 매핑 이름은 [Mojang 매핑 라이선스](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md)를 따른다.
+[MIT](LICENSE). Minecraft 매핑 이름은 [Mojang 매핑 라이선스](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md)를 따른다.
