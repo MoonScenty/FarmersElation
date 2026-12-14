@@ -46,3 +46,11 @@ description='''${mod_description}'''
     versionRange="${jei_version_range}"
     ordering="AFTER"
     side="BOTH"
+
+# 없어도 실행된다. 있으면 블록을 바라볼 때 정보 창을 보여 준다.
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="${jade_version_range}"
+    ordering="AFTER"
+    side="BOTH"

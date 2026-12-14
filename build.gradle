@@ -110,6 +110,10 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+
+    // Jade도 선택 의존성. API가 따로 배포되지 않아 본체 jar로 컴파일하되, 모드에 묶지는 않는다.
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    localRuntime "maven.modrinth:jade:${jade_version}"
 }
 
 // src/main/templates의 ${} 값을 gradle.properties로 채운다.
@@ -127,6 +131,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_description        : mod_description,
             farmers_delight_version_range: farmers_delight_version_range,
             jei_version_range      : jei_version_range,
+            jade_version_range     : jade_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
