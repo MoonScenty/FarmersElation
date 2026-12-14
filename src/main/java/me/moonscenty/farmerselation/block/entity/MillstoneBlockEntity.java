@@ -225,6 +225,13 @@ public class MillstoneBlockEntity extends BlockEntity {
         return progress;
     }
 
+    /** 지금 가는 레시피 기준 진행률 (0~1). 갈 것이 없으면 0. */
+    public float getProgressRatio() {
+        return currentRecipe()
+                .map(recipe -> Math.min(1.0F, progress / (float) recipe.value().processingTime()))
+                .orElse(0.0F);
+    }
+
     public boolean isSpinning() {
         return spinTicks > 0;
     }

@@ -1,0 +1,24 @@
+package me.moonscenty.farmerselation.compat.jade;
+
+import me.moonscenty.farmerselation.block.MillstoneBlock;
+import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
+import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaCommonRegistration;
+import snownee.jade.api.IWailaPlugin;
+import snownee.jade.api.WailaPlugin;
+
+/**
+ * Jade 연동. Jade가 @WailaPlugin을 찾아 불러 주므로, Jade가 없으면 이 패키지의 클래스는 아예 로드되지 않는다.
+ */
+@WailaPlugin
+public class JadePlugin implements IWailaPlugin {
+    @Override
+    public void register(IWailaCommonRegistration registration) {
+        registration.registerBlockDataProvider(MillstoneProvider.INSTANCE, MillstoneBlockEntity.class);
+    }
+
+    @Override
+    public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(MillstoneProvider.INSTANCE, MillstoneBlock.class);
+    }
+}

@@ -12,6 +12,7 @@
   "block.farmerselation.wild_garlic": "Wild Garlic",
   "block.farmerselation.wild_soybean": "Wild Soybean",
   "block.farmerselation.wild_strawberry": "Wild Strawberry",
+  "config.jade.plugin_farmerselation.millstone": "Millstone",
   "farmerselation.configuration.enableWildCrops": "Generate Wild Crops",
   "farmerselation.configuration.section.farmerselation.common.toml": "Farmer's Elation Configs",
   "farmerselation.configuration.section.farmerselation.common.toml.title": "Farmer's Elation Configs",
@@ -30,5 +31,6 @@
   "item.farmerselation.strawberry": "Strawberry",
   "item.farmerselation.strawberry_seeds": "Strawberry Seeds",
   "item.farmerselation.wheat_flour": "Wheat Flour",
-  "itemGroup.farmerselation": "Farmer's Elation"
+  "itemGroup.farmerselation": "Farmer's Elation",
+  "jade.farmerselation.millstone.progress": "Progress: %s%%"
 }

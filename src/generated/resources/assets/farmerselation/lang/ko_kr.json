@@ -12,6 +12,7 @@
   "block.farmerselation.wild_garlic": "야생 마늘",
   "block.farmerselation.wild_soybean": "야생 대두",
   "block.farmerselation.wild_strawberry": "야생 딸기",
+  "config.jade.plugin_farmerselation.millstone": "맷돌",
   "farmerselation.configuration.enableWildCrops": "야생 작물 생성",
   "farmerselation.configuration.section.farmerselation.common.toml": "파머스 일레이션 설정",
   "farmerselation.configuration.section.farmerselation.common.toml.title": "파머스 일레이션 설정",
@@ -30,5 +31,6 @@
   "item.farmerselation.strawberry": "딸기",
   "item.farmerselation.strawberry_seeds": "딸기 씨앗",
   "item.farmerselation.wheat_flour": "밀가루",
-  "itemGroup.farmerselation": "파머스 일레이션"
+  "itemGroup.farmerselation": "파머스 일레이션",
+  "jade.farmerselation.millstone.progress": "진행률: %s%%"
 }

@@ -21,6 +21,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add(CONFIG + ".wildCropFrequencyMultiplier", frequency);
     }
 
+    /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
+    protected void jade(String millstoneConfig, String progress) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".millstone", millstoneConfig);
+        add("jade." + FarmersElation.MOD_ID + ".millstone.progress", progress);
+    }
+
     /** 크리에이티브 탭과 설정 화면 제목. */
     protected void general(String modName, String configTitle) {
         add("itemGroup." + FarmersElation.MOD_ID, modName);
@@ -70,6 +76,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.WHEAT_FLOUR.get(), "Wheat Flour");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
+            jade("Millstone", "Progress: %s%%");
         }
     }
 
@@ -114,6 +121,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.WHEAT_FLOUR.get(), "밀가루");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
+            jade("맷돌", "진행률: %s%%");
         }
     }
 }

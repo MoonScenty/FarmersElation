@@ -101,6 +101,21 @@ public final class MillstoneGameTests {
                 .thenSucceed();
     }
 
+    /** 진행률은 지금 레시피의 처리 시간 기준이다. 한 번 돌린 뒤 10틱이면 100틱 중 10% 남짓. Jade 정보 창이 이 값을 쓴다. */
+    @GameTest(template = EMPTY)
+    public static void progressRatioFollowsProcessingTime(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.MILLSTONE.get());
+        MillstoneBlockEntity millstone = helper.getBlockEntity(POS);
+        helper.assertTrue(millstone.getProgressRatio() == 0.0F, "빈 맷돌의 진행률은 0이어야 한다");
+        millstone.insert(new ItemStack(Items.WHEAT, 2));
+        helper.assertTrue(millstone.crank(), "밀 2개면 돌아가야 한다");
+        helper.runAfterDelay(10, () -> {
+            float ratio = millstone.getProgressRatio();
+            helper.assertTrue(ratio >= 0.05F && ratio <= 0.15F, "10틱 뒤 진행률이 10% 근처여야 한다: " + ratio);
+            helper.succeed();
+        });
+    }
+
     /** 부수면 넣어 둔 곡물과 가루가 떨어진다. */
     @GameTest(template = EMPTY)
     public static void breakingDropsContents(GameTestHelper helper) {
