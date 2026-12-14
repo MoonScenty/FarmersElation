@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
+import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  * 작물: age마다 {블록이름}_stage{age} 텍스처를 쓰는 crop(# 모양) 모델.
  * 옥수수: 아랫칸 corn_crop_lower_stage{age}, 윗칸 corn_crop_upper_stage{age}.
  * 야생 작물: 텍스처 하나를 쓰는 cross(X 모양) 모델.
+ * 맷돌: 손으로 만든 모델을 방향(FACING)대로 돌려 쓴다.
  */
 final class ModBlockStateProvider extends BlockStateProvider {
     ModBlockStateProvider(PackOutput output, ExistingFileHelper fileHelper) {
@@ -33,6 +35,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
             }
             wildCrop(set.wild().get());
         }
+
+        // 모델은 src/main/resources의 손으로 만든 파일(Blockbench로 열 수 있다). 기준 방향은 북쪽.
+        Block millstone = ModBlocks.MILLSTONE.get();
+        ModelFile millstoneModel = models().getExistingFile(modLoc("block/millstone"));
+        horizontalBlock(millstone, millstoneModel);
+        simpleBlockItem(millstone, millstoneModel);
     }
 
     private void fourStageCrop(Block block) {

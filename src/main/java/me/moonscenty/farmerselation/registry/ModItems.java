@@ -43,6 +43,9 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> STRAWBERRY_SEEDS = seed("strawberry_seeds", () -> ModBlocks.STRAWBERRY_CROP.get());
     public static final DeferredItem<BlockItem> WILD_STRAWBERRY = blockItem("wild_strawberry", () -> ModBlocks.WILD_STRAWBERRY.get());
 
+    // 조리 도구
+    public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
+
     private ModItems() {
     }
 

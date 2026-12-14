@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -11,6 +12,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -37,6 +42,17 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_BARLEY = wildCrop("wild_barley", MobEffects.JUMP, 6);
     public static final DeferredBlock<WildCropBlock> WILD_SOYBEAN = wildCrop("wild_soybean", MobEffects.ABSORPTION, 6);
     public static final DeferredBlock<WildCropBlock> WILD_STRAWBERRY = wildCrop("wild_strawberry", MobEffects.MOVEMENT_SPEED, 6);
+
+    // 조리 도구
+    public static final DeferredBlock<MillstoneBlock> MILLSTONE = BLOCKS.register("millstone",
+            () -> new MillstoneBlock(Block.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
 
     private ModBlocks() {
     }

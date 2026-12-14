@@ -52,6 +52,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
 
             add(set.wild().get(), wildCropDrops(set.wild().get(), set.seed().get()));
         }
+
+        dropSelf(ModBlocks.MILLSTONE.get());
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

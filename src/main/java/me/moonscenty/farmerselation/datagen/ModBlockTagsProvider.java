@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -27,5 +28,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(ModTags.Blocks.WILD_CROPS).add(set.wild().get());
             tag(BlockTags.SMALL_FLOWERS).add(set.wild().get());
         }
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get());
     }
 }

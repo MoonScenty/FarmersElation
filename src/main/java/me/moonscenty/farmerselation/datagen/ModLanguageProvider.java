@@ -67,6 +67,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STRAWBERRY_SEEDS.get(), "Strawberry Seeds");
             add(ModBlocks.STRAWBERRY_CROP.get(), "Strawberry Crop");
             add(ModBlocks.WILD_STRAWBERRY.get(), "Wild Strawberry");
+
+            add(ModBlocks.MILLSTONE.get(), "Millstone");
         }
     }
 
@@ -108,6 +110,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STRAWBERRY_SEEDS.get(), "딸기 씨앗");
             add(ModBlocks.STRAWBERRY_CROP.get(), "딸기 작물");
             add(ModBlocks.WILD_STRAWBERRY.get(), "야생 딸기");
+
+            add(ModBlocks.MILLSTONE.get(), "맷돌");
         }
     }
 }
