@@ -32,5 +32,7 @@
   "item.farmerselation.strawberry_seeds": "딸기 씨앗",
   "item.farmerselation.wheat_flour": "밀가루",
   "itemGroup.farmerselation": "파머스 일레이션",
-  "jade.farmerselation.millstone.progress": "진행률: %s%%"
+  "jade.farmerselation.millstone.progress": "진행률: %s%%",
+  "jei.farmerselation.milling": "맷돌 제분",
+  "jei.farmerselation.milling.time": "%s초"
 }

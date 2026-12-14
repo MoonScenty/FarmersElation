@@ -1,0 +1,47 @@
+package me.moonscenty.farmerselation.compat.jei;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * JEI 연동. JEI가 @JeiPlugin을 찾아 불러 주므로, JEI가 없으면 이 패키지의 클래스는 아예 로드되지 않는다.
+ * 레시피는 서버가 보내 준 레시피 목록(클라이언트 월드의 RecipeManager)에서 읽는다.
+ */
+@JeiPlugin
+public class JeiCompat implements IModPlugin {
+    private static final ResourceLocation UID = FarmersElation.id("jei_plugin");
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return UID;
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        registration.addRecipeCategories(new MillingCategory(registration.getJeiHelpers().getGuiHelper()));
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        registration.addRecipes(MillingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.MILLING.get()));
+    }
+
+    /** 맷돌을 U(용도)로 보면 제분 레시피가 나온다. */
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(ModItems.MILLSTONE.get(), MillingCategory.TYPE);
+    }
+}

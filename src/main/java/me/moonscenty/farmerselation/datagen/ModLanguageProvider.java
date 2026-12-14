@@ -27,6 +27,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jade." + FarmersElation.MOD_ID + ".millstone.progress", progress);
     }
 
+    /** JEI 레시피 화면. 맷돌 제분 분류 제목 + 처리 시간(초). */
+    protected void jei(String millingTitle, String seconds) {
+        add("jei." + FarmersElation.MOD_ID + ".milling", millingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".milling.time", seconds);
+    }
+
     /** 크리에이티브 탭과 설정 화면 제목. */
     protected void general(String modName, String configTitle) {
         add("itemGroup." + FarmersElation.MOD_ID, modName);
@@ -77,6 +83,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WHEAT_FLOUR.get(), "Wheat Flour");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             jade("Millstone", "Progress: %s%%");
+            jei("Milling", "%s s");
         }
     }
 
@@ -122,6 +129,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WHEAT_FLOUR.get(), "밀가루");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             jade("맷돌", "진행률: %s%%");
+            jei("맷돌 제분", "%s초");
         }
     }
 }

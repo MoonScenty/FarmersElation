@@ -32,5 +32,7 @@
   "item.farmerselation.strawberry_seeds": "Strawberry Seeds",
   "item.farmerselation.wheat_flour": "Wheat Flour",
   "itemGroup.farmerselation": "Farmer's Elation",
-  "jade.farmerselation.millstone.progress": "Progress: %s%%"
+  "jade.farmerselation.millstone.progress": "Progress: %s%%",
+  "jei.farmerselation.milling": "Milling",
+  "jei.farmerselation.milling.time": "%s s"
 }
