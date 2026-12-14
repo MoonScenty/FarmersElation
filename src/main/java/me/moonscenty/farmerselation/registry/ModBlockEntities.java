@@ -1,0 +1,26 @@
+package me.moonscenty.farmerselation.registry;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FarmersElation.MOD_ID);
+
+    @SuppressWarnings("DataFlowIssue") // 데이터 픽서 타입은 쓰지 않는다 (null)
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MillstoneBlockEntity>> MILLSTONE =
+            BLOCK_ENTITY_TYPES.register("millstone",
+                    () -> BlockEntityType.Builder.of(MillstoneBlockEntity::new, ModBlocks.MILLSTONE.get()).build(null));
+
+    private ModBlockEntities() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        BLOCK_ENTITY_TYPES.register(modEventBus);
+    }
+}

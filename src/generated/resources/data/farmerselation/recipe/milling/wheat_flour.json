@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "minecraft:wheat"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:wheat_flour"
+  }
+}

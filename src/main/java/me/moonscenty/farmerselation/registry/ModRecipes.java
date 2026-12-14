@@ -1,0 +1,31 @@
+package me.moonscenty.farmerselation.registry;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.recipe.MillingRecipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModRecipes {
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(Registries.RECIPE_TYPE, FarmersElation.MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, FarmersElation.MOD_ID);
+
+    /** 맷돌 제분. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<MillingRecipe>> MILLING =
+            RECIPE_TYPES.register("milling", () -> RecipeType.simple(FarmersElation.id("milling")));
+    public static final DeferredHolder<RecipeSerializer<?>, MillingRecipe.Serializer> MILLING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("milling", MillingRecipe.Serializer::new);
+
+    private ModRecipes() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        RECIPE_TYPES.register(modEventBus);
+        RECIPE_SERIALIZERS.register(modEventBus);
+    }
+}

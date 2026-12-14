@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -24,5 +25,7 @@ final class ModItemModelProvider extends ItemModelProvider {
             String name = BuiltInRegistries.ITEM.getKey(wild).getPath();
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
         }
+
+        basicItem(ModItems.WHEAT_FLOUR.get());
     }
 }

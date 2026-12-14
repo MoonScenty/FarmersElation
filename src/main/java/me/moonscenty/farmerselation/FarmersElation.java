@@ -2,10 +2,12 @@ package me.moonscenty.farmerselation;
 
 import com.mojang.logging.LogUtils;
 import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModCreativeTabs;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModPlacementModifiers;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -21,6 +23,8 @@ public final class FarmersElation {
     public FarmersElation(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModRecipes.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModPlacementModifiers.register(modEventBus);
 
