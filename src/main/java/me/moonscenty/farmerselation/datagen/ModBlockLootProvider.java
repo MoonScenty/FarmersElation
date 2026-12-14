@@ -1,0 +1,92 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.Set;
+
+import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.TallCropBlock;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.loot.CanItemPerformAbility;
+
+/**
+ * 작물: 다 자라면 수확물 1개 + 씨앗(행운 적용), 덜 자라면 씨앗 1개. 바닐라 밀·사탕무와 같다.
+ * 옥수수: 같은 드롭을 아랫칸에서만 굴린다. 한 칸이 부서지면 남은 칸도 드롭과 함께 부서지므로,
+ * 조건이 없으면 두 번 떨어진다 (바닐라 키 큰 풀·해바라기도 같은 이유로 half=lower 조건을 건다).
+ * 야생 작물: 가위로 캐면 블록 그대로, 아니면 씨앗(행운 적용). Farmer's Delight 야생 작물과 같다.
+ */
+final class ModBlockLootProvider extends BlockLootSubProvider {
+    ModBlockLootProvider(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+    }
+
+    @Override
+    protected void generate() {
+        for (CropSet set : CropSet.OVERWORLD) {
+            Block crop = set.crop().get();
+            if (crop instanceof TallCropBlock) {
+                add(crop, tallCropDrops(crop, set.product().get(), set.seed().get()));
+            } else {
+                add(crop, createCropDrops(crop, set.product().get(), set.seed().get(),
+                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(FourStageCropBlock.AGE, FourStageCropBlock.MAX_AGE))));
+            }
+
+            add(set.wild().get(), wildCropDrops(set.wild().get(), set.seed().get()));
+        }
+    }
+
+    /** createCropDrops와 같은 드롭을 아랫칸에서만. */
+    private LootTable.Builder tallCropDrops(Block crop, Item product, Item seed) {
+        Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        LootItemCondition.Builder lower = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .hasProperty(TallCropBlock.HALF, DoubleBlockHalf.LOWER));
+        LootItemCondition.Builder matureLower = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .hasProperty(TallCropBlock.HALF, DoubleBlockHalf.LOWER)
+                        .hasProperty(TallCropBlock.AGE, TallCropBlock.MAX_AGE));
+        return applyExplosionDecay(crop, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .when(lower)
+                        .add(LootItem.lootTableItem(product).when(matureLower).otherwise(LootItem.lootTableItem(seed))))
+                .withPool(LootPool.lootPool()
+                        .when(matureLower)
+                        .add(LootItem.lootTableItem(seed)
+                                .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3)))));
+    }
+
+    private LootTable.Builder wildCropDrops(Block wild, Item seed) {
+        Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        // 바닐라 가위만 보는 HAS_SHEARS 대신, FD처럼 가위 기능(shears_harvest)이 있는 도구를 모두 인정한다.
+        return LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(wild)
+                        .when(CanItemPerformAbility.canItemPerformAbility(ItemAbilities.SHEARS_HARVEST))
+                        .otherwise(applyExplosionDecay(wild, LootItem.lootTableItem(seed)
+                                .apply(ApplyBonusCount.addUniformBonusCount(fortune, 2))))));
+    }
+
+    @Override
+    protected Iterable<Block> getKnownBlocks() {
+        return ModBlocks.BLOCKS.getEntries().stream().<Block>map(Holder::value).toList();
+    }
+}

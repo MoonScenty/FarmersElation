@@ -1,0 +1,28 @@
+package me.moonscenty.farmerselation.datagen;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+/** 수확물·씨앗은 item/ 텍스처, 야생 작물 아이템은 block/ 텍스처를 그대로 쓴다. */
+final class ModItemModelProvider extends ItemModelProvider {
+    ModItemModelProvider(PackOutput output, ExistingFileHelper fileHelper) {
+        super(output, FarmersElation.MOD_ID, fileHelper);
+    }
+
+    @Override
+    protected void registerModels() {
+        for (CropSet set : CropSet.OVERWORLD) {
+            basicItem(set.product().get());
+            if (!set.seedIsProduct()) {
+                basicItem(set.seed().get());
+            }
+            Item wild = set.wild().get().asItem();
+            String name = BuiltInRegistries.ITEM.getKey(wild).getPath();
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+        }
+    }
+}

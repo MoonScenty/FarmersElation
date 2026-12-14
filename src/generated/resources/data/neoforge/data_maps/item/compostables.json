@@ -1,0 +1,55 @@
+{
+  "values": {
+    "farmerselation:barley": {
+      "chance": 0.65
+    },
+    "farmerselation:barley_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:chili_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:chili_pepper_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:corn": {
+      "chance": 0.65
+    },
+    "farmerselation:corn_kernels": {
+      "chance": 0.3
+    },
+    "farmerselation:garlic": {
+      "chance": 0.65
+    },
+    "farmerselation:garlic_clove": {
+      "chance": 0.3
+    },
+    "farmerselation:soybean": {
+      "chance": 0.65
+    },
+    "farmerselation:strawberry": {
+      "chance": 0.65
+    },
+    "farmerselation:strawberry_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:wild_barley": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_chili_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_corn": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_garlic": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_soybean": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_strawberry": {
+      "chance": 0.65
+    }
+  }
+}

@@ -1,0 +1,32 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * 데이터 생성용 작물 묶음: 작물 블록, 수확물, 씨앗, 야생 작물.
+ *
+ * @param name 태그 이름에 쓰는 작물 이름 (예: c:crops/garlic)
+ */
+record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends Item> product,
+               Supplier<? extends Item> seed, Supplier<? extends Block> wild) {
+
+    static final List<CropSet> OVERWORLD = List.of(
+            new CropSet("garlic", ModBlocks.GARLIC_CROP, ModItems.GARLIC, ModItems.GARLIC_CLOVE, ModBlocks.WILD_GARLIC),
+            new CropSet("chili_pepper", ModBlocks.CHILI_PEPPER_CROP, ModItems.CHILI_PEPPER, ModItems.CHILI_PEPPER_SEEDS, ModBlocks.WILD_CHILI_PEPPER),
+            new CropSet("corn", ModBlocks.CORN_CROP, ModItems.CORN, ModItems.CORN_KERNELS, ModBlocks.WILD_CORN),
+            new CropSet("barley", ModBlocks.BARLEY_CROP, ModItems.BARLEY, ModItems.BARLEY_SEEDS, ModBlocks.WILD_BARLEY),
+            new CropSet("soybean", ModBlocks.SOYBEAN_CROP, ModItems.SOYBEAN, ModItems.SOYBEAN, ModBlocks.WILD_SOYBEAN),
+            new CropSet("strawberry", ModBlocks.STRAWBERRY_CROP, ModItems.STRAWBERRY, ModItems.STRAWBERRY_SEEDS, ModBlocks.WILD_STRAWBERRY)
+    );
+
+    /** 수확물을 그대로 심는 작물인지 (대두). */
+    boolean seedIsProduct() {
+        return seed.get() == product.get();
+    }
+}

@@ -1,0 +1,31 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import vectorwing.farmersdelight.common.tag.ModTags;
+
+final class ModBlockTagsProvider extends BlockTagsProvider {
+    ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper fileHelper) {
+        super(output, lookup, FarmersElation.MOD_ID, fileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        for (CropSet set : CropSet.OVERWORLD) {
+            // crops: 벌이 키워 주고, 주민·여우 등 바닐라 AI가 작물로 인식한다.
+            tag(BlockTags.CROPS).add(set.crop().get());
+            // 위에 작물이 있으면 경작지가 마르지 않는다.
+            tag(BlockTags.MAINTAINS_FARMLAND).add(set.crop().get());
+
+            // FD와 같이: 야생 작물 태그(비옥한 흙이 키우지 않음) + 작은 꽃(벌, 수상한 스튜).
+            tag(ModTags.Blocks.WILD_CROPS).add(set.wild().get());
+            tag(BlockTags.SMALL_FLOWERS).add(set.wild().get());
+        }
+    }
+}

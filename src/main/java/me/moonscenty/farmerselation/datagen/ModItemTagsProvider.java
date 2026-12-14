@@ -1,0 +1,58 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import vectorwing.farmersdelight.common.tag.ModTags;
+
+final class ModItemTagsProvider extends ItemTagsProvider {
+    ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
+                        CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper fileHelper) {
+        super(output, lookup, blockTags, FarmersElation.MOD_ID, fileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        for (CropSet set : CropSet.OVERWORLD) {
+            Item product = set.product().get();
+            Item seed = set.seed().get();
+
+            // 공용 태그 c:crops/<작물>, c:seeds/<작물>. 다른 모드 레시피가 이 태그로 우리 작물을 받는다.
+            TagKey<Item> cropTag = common("crops/" + set.name());
+            tag(cropTag).add(product);
+            tag(Tags.Items.CROPS).addTag(cropTag);
+            if (!set.seedIsProduct()) {
+                TagKey<Item> seedTag = common("seeds/" + set.name());
+                tag(seedTag).add(seed);
+                tag(Tags.Items.SEEDS).addTag(seedTag);
+            }
+
+            // 주민이 심고, 닭·앵무새가 먹는다.
+            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seed);
+            tag(ItemTags.CHICKEN_FOOD).add(seed);
+            tag(ItemTags.PARROT_FOOD).add(seed);
+
+            Item wild = set.wild().get().asItem();
+            tag(ModTags.Items.WILD_CROPS).add(wild);
+            tag(ItemTags.SMALL_FLOWERS).add(wild);
+        }
+
+        // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
+        tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
+    }
+
+    private static TagKey<Item> common(String path) {
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+}

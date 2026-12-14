@@ -39,7 +39,7 @@ repositories {
             includeGroup 'maven.modrinth'
         }
     }
-    // JEI
+    // JEI와 JEI가 쓰는 설정 라이브러리(mezz_config)
     exclusiveContent {
         forRepository {
             maven {
@@ -49,6 +49,7 @@ repositories {
         }
         filter {
             includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
         }
     }
 }

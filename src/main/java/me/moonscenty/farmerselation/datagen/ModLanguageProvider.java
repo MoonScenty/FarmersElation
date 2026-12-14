@@ -1,0 +1,104 @@
+package me.moonscenty.farmerselation.datagen;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+
+/** en_us, ko_kr 언어 파일. 같은 키를 두 언어가 빠짐없이 채우도록 한 파일에 나란히 둔다. */
+abstract class ModLanguageProvider extends LanguageProvider {
+    private static final String CONFIG = FarmersElation.MOD_ID + ".configuration";
+
+    ModLanguageProvider(PackOutput output, String locale) {
+        super(output, FarmersElation.MOD_ID, locale);
+    }
+
+    /** 크리에이티브 탭과 설정 화면 제목. */
+    protected void general(String modName, String configTitle) {
+        add("itemGroup." + FarmersElation.MOD_ID, modName);
+        add(CONFIG + ".title", configTitle);
+        add(CONFIG + ".section." + FarmersElation.MOD_ID + ".common.toml", configTitle);
+        add(CONFIG + ".section." + FarmersElation.MOD_ID + ".common.toml.title", configTitle);
+    }
+
+    static final class English extends ModLanguageProvider {
+        English(PackOutput output) {
+            super(output, "en_us");
+        }
+
+        @Override
+        protected void addTranslations() {
+            general("Farmer's Elation", "Farmer's Elation Configs");
+
+            add(ModItems.GARLIC.get(), "Garlic");
+            add(ModItems.GARLIC_CLOVE.get(), "Garlic Clove");
+            add(ModBlocks.GARLIC_CROP.get(), "Garlic Crop");
+            add(ModBlocks.WILD_GARLIC.get(), "Wild Garlic");
+
+            add(ModItems.CHILI_PEPPER.get(), "Chili Pepper");
+            add(ModItems.CHILI_PEPPER_SEEDS.get(), "Chili Pepper Seeds");
+            add(ModBlocks.CHILI_PEPPER_CROP.get(), "Chili Pepper Crop");
+            add(ModBlocks.WILD_CHILI_PEPPER.get(), "Wild Chili Pepper");
+
+            add(ModItems.CORN.get(), "Corn");
+            add(ModItems.CORN_KERNELS.get(), "Corn Kernels");
+            add(ModBlocks.CORN_CROP.get(), "Corn Crop");
+            add(ModBlocks.WILD_CORN.get(), "Wild Corn");
+
+            add(ModItems.BARLEY.get(), "Barley");
+            add(ModItems.BARLEY_SEEDS.get(), "Barley Seeds");
+            add(ModBlocks.BARLEY_CROP.get(), "Barley Crop");
+            add(ModBlocks.WILD_BARLEY.get(), "Wild Barley");
+
+            add(ModItems.SOYBEAN.get(), "Soybean");
+            add(ModBlocks.SOYBEAN_CROP.get(), "Soybean Crop");
+            add(ModBlocks.WILD_SOYBEAN.get(), "Wild Soybean");
+
+            add(ModItems.STRAWBERRY.get(), "Strawberry");
+            add(ModItems.STRAWBERRY_SEEDS.get(), "Strawberry Seeds");
+            add(ModBlocks.STRAWBERRY_CROP.get(), "Strawberry Crop");
+            add(ModBlocks.WILD_STRAWBERRY.get(), "Wild Strawberry");
+        }
+    }
+
+    static final class Korean extends ModLanguageProvider {
+        Korean(PackOutput output) {
+            super(output, "ko_kr");
+        }
+
+        @Override
+        protected void addTranslations() {
+            general("파머스 일레이션", "파머스 일레이션 설정");
+
+            add(ModItems.GARLIC.get(), "마늘");
+            add(ModItems.GARLIC_CLOVE.get(), "마늘쪽");
+            add(ModBlocks.GARLIC_CROP.get(), "마늘 작물");
+            add(ModBlocks.WILD_GARLIC.get(), "야생 마늘");
+
+            add(ModItems.CHILI_PEPPER.get(), "고추");
+            add(ModItems.CHILI_PEPPER_SEEDS.get(), "고추씨");
+            add(ModBlocks.CHILI_PEPPER_CROP.get(), "고추 작물");
+            add(ModBlocks.WILD_CHILI_PEPPER.get(), "야생 고추");
+
+            add(ModItems.CORN.get(), "옥수수");
+            add(ModItems.CORN_KERNELS.get(), "옥수수 알");
+            add(ModBlocks.CORN_CROP.get(), "옥수수 작물");
+            add(ModBlocks.WILD_CORN.get(), "야생 옥수수");
+
+            add(ModItems.BARLEY.get(), "보리");
+            add(ModItems.BARLEY_SEEDS.get(), "보리 씨앗");
+            add(ModBlocks.BARLEY_CROP.get(), "보리 작물");
+            add(ModBlocks.WILD_BARLEY.get(), "야생 보리");
+
+            add(ModItems.SOYBEAN.get(), "대두");
+            add(ModBlocks.SOYBEAN_CROP.get(), "대두 작물");
+            add(ModBlocks.WILD_SOYBEAN.get(), "야생 대두");
+
+            add(ModItems.STRAWBERRY.get(), "딸기");
+            add(ModItems.STRAWBERRY_SEEDS.get(), "딸기 씨앗");
+            add(ModBlocks.STRAWBERRY_CROP.get(), "딸기 작물");
+            add(ModBlocks.WILD_STRAWBERRY.get(), "야생 딸기");
+        }
+    }
+}

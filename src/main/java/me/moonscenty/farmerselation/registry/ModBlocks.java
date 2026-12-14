@@ -1,13 +1,53 @@
 package me.moonscenty.farmerselation.registry;
 
+import java.util.function.Supplier;
+
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.TallCropBlock;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import vectorwing.farmersdelight.common.block.WildCropBlock;
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(FarmersElation.MOD_ID);
 
+    // 오버월드 작물. 블록 아이템은 없고, 씨앗 아이템으로 심는다.
+    // ModItems와 서로 참조하므로 씨앗은 람다로 늦게 읽는다 (클래스 초기화 순서 문제 방지).
+    public static final DeferredBlock<FourStageCropBlock> GARLIC_CROP = crop("garlic_crop", () -> ModItems.GARLIC_CLOVE.get());
+    public static final DeferredBlock<FourStageCropBlock> CHILI_PEPPER_CROP = crop("chili_pepper_crop", () -> ModItems.CHILI_PEPPER_SEEDS.get());
+    public static final DeferredBlock<TallCropBlock> CORN_CROP = BLOCKS.register("corn_crop",
+            () -> new TallCropBlock(() -> ModItems.CORN_KERNELS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
+    public static final DeferredBlock<FourStageCropBlock> BARLEY_CROP = crop("barley_crop", () -> ModItems.BARLEY_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> SOYBEAN_CROP = crop("soybean_crop", () -> ModItems.SOYBEAN.get());
+    public static final DeferredBlock<FourStageCropBlock> STRAWBERRY_CROP = crop("strawberry_crop", () -> ModItems.STRAWBERRY_SEEDS.get());
+
+    // 야생 작물. Farmer's Delight의 야생 작물과 같은 블록 클래스를 쓴다.
+    // 효과는 수상한 스튜에 넣었을 때 붙는 효과다.
+    public static final DeferredBlock<WildCropBlock> WILD_GARLIC = wildCrop("wild_garlic", MobEffects.REGENERATION, 8);
+    public static final DeferredBlock<WildCropBlock> WILD_CHILI_PEPPER = wildCrop("wild_chili_pepper", MobEffects.FIRE_RESISTANCE, 4);
+    public static final DeferredBlock<WildCropBlock> WILD_CORN = wildCrop("wild_corn", MobEffects.SATURATION, 1);
+    public static final DeferredBlock<WildCropBlock> WILD_BARLEY = wildCrop("wild_barley", MobEffects.JUMP, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_SOYBEAN = wildCrop("wild_soybean", MobEffects.ABSORPTION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_STRAWBERRY = wildCrop("wild_strawberry", MobEffects.MOVEMENT_SPEED, 6);
+
     private ModBlocks() {
+    }
+
+    private static DeferredBlock<FourStageCropBlock> crop(String name, Supplier<? extends ItemLike> seed) {
+        return BLOCKS.register(name, () -> new FourStageCropBlock(seed, Block.Properties.ofFullCopy(Blocks.WHEAT)));
+    }
+
+    private static DeferredBlock<WildCropBlock> wildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
+        return BLOCKS.register(name,
+                () -> new WildCropBlock(stewEffect, stewSeconds, Block.Properties.ofFullCopy(Blocks.TALL_GRASS)));
     }
 
     public static void register(IEventBus modEventBus) {

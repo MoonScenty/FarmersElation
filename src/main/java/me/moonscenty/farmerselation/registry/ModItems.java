@@ -1,13 +1,58 @@
 package me.moonscenty.farmerselation.registry;
 
+import java.util.function.Supplier;
+
 import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FarmersElation.MOD_ID);
 
+    // 작물별로 수확물 → 씨앗 → 야생 작물 순서. 크리에이티브 탭도 이 순서로 보인다.
+    // 블록은 람다 안에서만 읽는다 (ModBlocks와 서로 참조하므로 클래스 초기화 순서 문제 방지).
+    public static final DeferredItem<Item> GARLIC = ITEMS.registerSimpleItem("garlic");
+    public static final DeferredItem<ItemNameBlockItem> GARLIC_CLOVE = seed("garlic_clove", () -> ModBlocks.GARLIC_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_GARLIC = blockItem("wild_garlic", () -> ModBlocks.WILD_GARLIC.get());
+
+    public static final DeferredItem<Item> CHILI_PEPPER = ITEMS.registerSimpleItem("chili_pepper");
+    public static final DeferredItem<ItemNameBlockItem> CHILI_PEPPER_SEEDS = seed("chili_pepper_seeds", () -> ModBlocks.CHILI_PEPPER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CHILI_PEPPER = blockItem("wild_chili_pepper", () -> ModBlocks.WILD_CHILI_PEPPER.get());
+
+    public static final DeferredItem<Item> CORN = ITEMS.registerSimpleItem("corn");
+    public static final DeferredItem<ItemNameBlockItem> CORN_KERNELS = seed("corn_kernels", () -> ModBlocks.CORN_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CORN = blockItem("wild_corn", () -> ModBlocks.WILD_CORN.get());
+
+    public static final DeferredItem<Item> BARLEY = ITEMS.registerSimpleItem("barley");
+    public static final DeferredItem<ItemNameBlockItem> BARLEY_SEEDS = seed("barley_seeds", () -> ModBlocks.BARLEY_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_BARLEY = blockItem("wild_barley", () -> ModBlocks.WILD_BARLEY.get());
+
+    /** 대두는 수확물이면서 그대로 심는 씨앗이다. */
+    public static final DeferredItem<ItemNameBlockItem> SOYBEAN = seed("soybean", () -> ModBlocks.SOYBEAN_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_SOYBEAN = blockItem("wild_soybean", () -> ModBlocks.WILD_SOYBEAN.get());
+
+    /** 딸기는 바로 먹을 수 있다. 수치는 달콤한 열매와 같다. */
+    public static final DeferredItem<Item> STRAWBERRY = ITEMS.registerSimpleItem("strawberry",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
+    public static final DeferredItem<ItemNameBlockItem> STRAWBERRY_SEEDS = seed("strawberry_seeds", () -> ModBlocks.STRAWBERRY_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_STRAWBERRY = blockItem("wild_strawberry", () -> ModBlocks.WILD_STRAWBERRY.get());
+
     private ModItems() {
+    }
+
+    /** 작물 블록을 심는 씨앗. 이름은 블록이 아닌 아이템 이름을 쓴다. */
+    private static DeferredItem<ItemNameBlockItem> seed(String name, Supplier<? extends Block> crop) {
+        return ITEMS.register(name, () -> new ItemNameBlockItem(crop.get(), new Item.Properties()));
+    }
+
+    private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {
+        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
     public static void register(IEventBus modEventBus) {
