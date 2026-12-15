@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/yeast_cultivator",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/yeast_cultivator"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/yeast_cultivator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/yeast_cultivator",
+      "y": 270
+    }
+  }
+}

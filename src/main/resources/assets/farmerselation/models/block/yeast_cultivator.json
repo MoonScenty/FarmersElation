@@ -1,0 +1,408 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/yeast_cultivator_side",
+    "side": "farmerselation:block/yeast_cultivator_side",
+    "glaze_top": "farmerselation:block/yeast_cultivator_top",
+    "bottom": "farmerselation:block/yeast_cultivator_bottom",
+    "rim": "farmerselation:block/yeast_cultivator_rim",
+    "inside": "farmerselation:block/yeast_cultivator_inside",
+    "lid": "farmerselation:block/yeast_cultivator_lid_side",
+    "lid_top": "farmerselation:block/yeast_cultivator_lid",
+    "knob": "farmerselation:block/yeast_cultivator_knob"
+  },
+  "elements": [
+    {
+      "name": "굽 남북",
+      "from": [
+        4,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "굽 동서",
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        1,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "몸통 남북",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        13,
+        9,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "몸통 동서",
+      "from": [
+        2,
+        1,
+        3
+      ],
+      "to": [
+        14,
+        9,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "어깨 남북",
+      "from": [
+        4,
+        9,
+        3
+      ],
+      "to": [
+        12,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "어깨 동서",
+      "from": [
+        3,
+        9,
+        4
+      ],
+      "to": [
+        13,
+        10,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#glaze_top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "테 서쪽",
+      "from": [
+        4,
+        10,
+        4
+      ],
+      "to": [
+        5,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "테 동쪽",
+      "from": [
+        11,
+        10,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "테 북쪽",
+      "from": [
+        5,
+        10,
+        4
+      ],
+      "to": [
+        11,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "테 남쪽",
+      "from": [
+        5,
+        10,
+        11
+      ],
+      "to": [
+        11,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inside"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "아가리 바닥",
+      "from": [
+        5,
+        10,
+        5
+      ],
+      "to": [
+        11,
+        10.01,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inside"
+        }
+      }
+    },
+    {
+      "name": "뚜껑",
+      "from": [
+        3.5,
+        12,
+        3
+      ],
+      "to": [
+        12.5,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "east": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid_top"
+        },
+        "down": {
+          "texture": "#lid_top"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "name": "뚜껑 손잡이",
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#knob"
+        },
+        "south": {
+          "texture": "#knob"
+        },
+        "east": {
+          "texture": "#knob"
+        },
+        "west": {
+          "texture": "#knob"
+        },
+        "up": {
+          "texture": "#knob"
+        },
+        "down": {
+          "texture": "#knob"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          12,
+          12
+        ]
+      }
+    }
+  ]
+}

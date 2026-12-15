@@ -91,6 +91,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("message." + FarmersElation.MOD_ID + ".bottling_station.need_cork", needCork);
     }
 
+    /** 효모 배양통: Jade, 빈손 우클릭 안내. */
+    protected void yeastCultivator(String config, String yeast, String sugar, String needStarter, String needSugar,
+                                   String growing) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".yeast_cultivator", config);
+        add("jade." + FarmersElation.MOD_ID + ".yeast_cultivator.yeast", yeast);
+        add("jade." + FarmersElation.MOD_ID + ".yeast_cultivator.sugar", sugar);
+        add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.need_starter", needStarter);
+        add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.need_sugar", needSugar);
+        add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.growing", growing);
+    }
+
     /** 와인 보관대 Jade 항목. */
     protected void wineRack(String config, String count) {
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_rack", config);
@@ -276,6 +287,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
+            add(ModBlocks.YEAST_CULTIVATOR.get(), "Yeast Cultivator");
+            yeastCultivator("Yeast Cultivator", "Yeast: %s/%s", "Sugar: %s/%s",
+                    "Add a starter (brown mushroom or yeast)", "Feed it sugar", "Growing... (%s sugar left)");
             wineRack("Wine Rack", "Wine: %s/%s");
             bottling("Bottling Station", "Wine: %s/%s · %s", "Corks: %s/%s", "Place an empty wine bottle",
                     "Pour aged wine (%s/%s)", "Needs a cork");
@@ -414,6 +428,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
+            add(ModBlocks.YEAST_CULTIVATOR.get(), "효모 배양통");
+            yeastCultivator("효모 배양통", "효모: %s/%s", "설탕: %s/%s",
+                    "씨 효모를 넣어 주세요 (갈색 버섯이나 효모)", "설탕을 먹여 주세요", "효모가 자라는 중 (설탕 %s개 남음)");
             wineRack("와인 보관대", "와인: %s/%s병");
             bottling("병입기", "와인: %s/%s · %s", "코르크: %s/%s", "빈 와인병을 세워 주세요",
                     "숙성 와인을 부어 주세요 (%s/%s)", "코르크가 필요해요");

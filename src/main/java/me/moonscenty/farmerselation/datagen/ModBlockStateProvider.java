@@ -102,6 +102,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
         bottlingStation();
 
+        // 효모 배양통: 단지와 뚜껑만 돌린다 (거품은 렌더러가 그린다).
+        ModelFile yeastModel = models().getExistingFile(modLoc("block/yeast_cultivator"));
+        horizontalBlock(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
+        simpleBlockItem(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
+
         // 와인 보관대: 선반만 돌린다 (병은 렌더러가 그린다).
         ModelFile rackModel = models().getExistingFile(modLoc("block/wine_rack"));
         horizontalBlock(ModBlocks.WINE_RACK.get(), rackModel);

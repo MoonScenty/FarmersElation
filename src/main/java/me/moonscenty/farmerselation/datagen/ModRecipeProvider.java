@@ -182,6 +182,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_aged_wine", has(ModItems.AGED_WINE.get()))
                 .save(output);
+        // 효모 배양통: 테라코타로 빚은 단지(U자) 위에 나무 반 블록 뚜껑. 모델 모양 그대로다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.YEAST_CULTIVATOR.get())
+                .pattern(" S ")
+                .pattern("T T")
+                .pattern("TTT")
+                .define('S', ItemTags.WOODEN_SLABS)
+                .define('T', Items.TERRACOTTA)
+                .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
         // 와인 보관대: 네 귀퉁이 판자, 가운데 열십자로 막대 넷 (칸막이). 가운데는 비운다.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_RACK.get())
                 .pattern("PSP")

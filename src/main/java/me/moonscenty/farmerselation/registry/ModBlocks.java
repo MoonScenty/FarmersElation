@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.BottlingStationBlock;
 import me.moonscenty.farmerselation.block.WineRackBlock;
+import me.moonscenty.farmerselation.block.YeastCultivatorBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
@@ -154,6 +155,14 @@ public final class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.0F)
                     .sound(SoundType.WOOD)
+                    .noOcclusion()));
+    /** 효모 배양통: 유약 바른 옹기 단지. 곡괭이로 캔다. */
+    public static final DeferredBlock<YeastCultivatorBlock> YEAST_CULTIVATOR = BLOCKS.register("yeast_cultivator",
+            () -> new YeastCultivatorBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(1.25F)
+                    .sound(SoundType.DECORATED_POT)
                     .noOcclusion()));
     /** 와인 보관대: 3x3 칸 오크 선반. 도끼로 캔다. */
     public static final DeferredBlock<WineRackBlock> WINE_RACK = BLOCKS.register("wine_rack",

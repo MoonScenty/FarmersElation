@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    " S ",
+    "T T",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:yeast_cultivator"
+  }
+}

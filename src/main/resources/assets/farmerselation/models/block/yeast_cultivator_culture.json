@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/yeast_cultivator_side",
+    "culture": "farmerselation:block/yeast_cultivator_culture"
+  },
+  "elements": [
+    {
+      "name": "효모 거품",
+      "from": [
+        5,
+        10,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#culture"
+        }
+      }
+    }
+  ]
+}
