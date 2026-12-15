@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -15,6 +16,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -124,6 +127,22 @@ public final class KneadingBoardGameTests {
         helper.getLevel().destroyBlock(helper.absolutePos(BOARD), true);
         helper.assertItemEntityCountIs(ModItems.WHEAT_FLOUR.get(), BOARD, 1.5, 5);
         helper.assertItemEntityPresent(ModItems.KNEADING_BOARD.get(), BOARD, 1.5);
+        helper.succeed();
+    }
+
+    /** 막대기 하나를 나무 반 블록 세 개 위에 놓으면 반죽대가 나온다. 반 블록 나무 종류는 섞여도 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void kneadingBoardIsCraftable(GameTestHelper helper) {
+        ItemStack stick = new ItemStack(Items.STICK);
+        CraftingInput grid = CraftingInput.of(3, 2, List.of(
+                ItemStack.EMPTY, stick, ItemStack.EMPTY,
+                new ItemStack(Items.OAK_SLAB), new ItemStack(Items.BIRCH_SLAB), new ItemStack(Items.SPRUCE_SLAB)));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.KNEADING_BOARD.get()) && result.getCount() == 1,
+                "반죽대 1개가 나와야 한다: " + result);
         helper.succeed();
     }
 

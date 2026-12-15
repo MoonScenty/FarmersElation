@@ -15,6 +15,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -41,6 +42,17 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.STONE_SLAB)
                 .unlockedBy("has_wheat", has(Items.WHEAT))
                 .unlockedBy("has_stone_slab", has(Items.STONE_SLAB))
+                .save(output);
+
+        // 반죽대: 막대기(밀대) 아래로 나무 반 블록 한 줄(얇은 판). 맷돌과 같은 모양이라 외우기 쉽다.
+        // 밀가루를 처음 얻으면 레시피 책에 열린다. FD 도마(막대기 + 판자 2x2)와 겹치지 않는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.KNEADING_BOARD.get())
+                .pattern(" | ")
+                .pattern("SSS")
+                .define('|', Items.STICK)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
+                .unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
                 .save(output);
 
         // 설계 문서 3.4: 반죽대 - 밀가루 2개 + 물 -> 빵 반죽 2개.
