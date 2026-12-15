@@ -28,9 +28,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
     }
 
     /** JEI 레시피 화면. 맷돌 제분 분류 제목 + 처리 시간(초). */
-    protected void jei(String millingTitle, String seconds) {
+    protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads) {
         add("jei." + FarmersElation.MOD_ID + ".milling", millingTitle);
         add("jei." + FarmersElation.MOD_ID + ".milling.time", seconds);
+        add("jei." + FarmersElation.MOD_ID + ".kneading", kneadingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".kneading.kneads", kneads);
     }
 
     /** 크리에이티브 탭과 설정 화면 제목. */
@@ -84,7 +86,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             jade("Millstone", "Progress: %s%%");
-            jei("Milling", "%s s");
+            jei("Milling", "%s s", "Kneading", "Knead %s times");
         }
     }
 
@@ -131,7 +133,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             jade("맷돌", "진행률: %s%%");
-            jei("맷돌 제분", "%s초");
+            jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번");
         }
     }
 }

@@ -34,6 +34,8 @@
   "item.farmerselation.wheat_flour": "Wheat Flour",
   "itemGroup.farmerselation": "Farmer's Elation",
   "jade.farmerselation.millstone.progress": "Progress: %s%%",
+  "jei.farmerselation.kneading": "Kneading",
+  "jei.farmerselation.kneading.kneads": "Knead %s times",
   "jei.farmerselation.milling": "Milling",
   "jei.farmerselation.milling.time": "%s s"
 }
