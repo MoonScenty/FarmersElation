@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -57,6 +58,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get());
+
+        // 튀김솥에 부을 수 있는 식용유.
+        tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get());
 
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());

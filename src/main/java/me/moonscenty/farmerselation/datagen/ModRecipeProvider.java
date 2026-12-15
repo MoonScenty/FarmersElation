@@ -6,6 +6,7 @@ import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
+import me.moonscenty.farmerselation.recipe.FryingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.PressingRecipe;
@@ -30,6 +31,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 
 final class ModRecipeProvider extends RecipeProvider {
     ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -154,6 +156,16 @@ final class ModRecipeProvider extends RecipeProvider {
                         new ItemStack(ModItems.OLIVE_OIL.get()), PressingRecipe.DEFAULT_TURNS),
                 null);
 
+        // 설계 문서 3.4: 튀김솥 - 감자 조각 + 식용유 -> 감자튀김. 감자는 FD 도마에서 칼로 썰어 두 조각을 낸다.
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.POTATO), Ingredient.of(KNIVES),
+                        ModItems.POTATO_SLICES.get(), 2)
+                .build(output, FarmersElation.id("cutting/potato_slices"));
+        output.accept(FarmersElation.id("frying/french_fries"),
+                new FryingRecipe(SizedIngredient.of(ModItems.POTATO_SLICES.get(), 2),
+                        new ItemStack(ModItems.FRENCH_FRIES.get()), FryingRecipe.DEFAULT_PROCESSING_TIME,
+                        FryingRecipe.DEFAULT_OIL),
+                null);
+
         seeds(output);
     }
 
@@ -165,6 +177,8 @@ final class ModRecipeProvider extends RecipeProvider {
     }
 
     /** FD가 만드는 공통 태그: 밀 반죽. */
+    /** FD 칼 (c:tools/knife). FD 도마 레시피가 쓰는 것과 같다. */
+    private static final TagKey<Item> KNIVES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));
     private static final TagKey<Item> WHEAT_DOUGH =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/dough/wheat"));
 

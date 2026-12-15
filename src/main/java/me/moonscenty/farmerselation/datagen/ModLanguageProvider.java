@@ -123,6 +123,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OLIVE_LEAVES.get(), "Olive Leaves");
             add(ModBlocks.OLIVE_SAPLING.get(), "Olive Sapling");
             add(ModItems.OLIVE_OIL.get(), "Olive Oil");
+            add(ModItems.POTATO_SLICES.get(), "Potato Slices");
+            add(ModItems.FRENCH_FRIES.get(), "French Fries");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
@@ -191,6 +193,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OLIVE_LEAVES.get(), "올리브나무 잎");
             add(ModBlocks.OLIVE_SAPLING.get(), "올리브나무 묘목");
             add(ModItems.OLIVE_OIL.get(), "올리브유");
+            add(ModItems.POTATO_SLICES.get(), "감자 조각");
+            add(ModItems.FRENCH_FRIES.get(), "감자튀김");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");

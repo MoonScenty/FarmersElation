@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "farmerselation:block/deep_fryer",
+    "facing=east,frying=false": {
+      "model": "farmerselation:block/deep_fryer_pot",
       "y": 90
     },
-    "facing=north": {
-      "model": "farmerselation:block/deep_fryer"
+    "facing=east,frying=true": {
+      "model": "farmerselation:block/deep_fryer_pot",
+      "y": 90
     },
-    "facing=south": {
-      "model": "farmerselation:block/deep_fryer",
+    "facing=north,frying=false": {
+      "model": "farmerselation:block/deep_fryer_pot"
+    },
+    "facing=north,frying=true": {
+      "model": "farmerselation:block/deep_fryer_pot"
+    },
+    "facing=south,frying=false": {
+      "model": "farmerselation:block/deep_fryer_pot",
       "y": 180
     },
-    "facing=west": {
-      "model": "farmerselation:block/deep_fryer",
+    "facing=south,frying=true": {
+      "model": "farmerselation:block/deep_fryer_pot",
+      "y": 180
+    },
+    "facing=west,frying=false": {
+      "model": "farmerselation:block/deep_fryer_pot",
+      "y": 270
+    },
+    "facing=west,frying=true": {
+      "model": "farmerselation:block/deep_fryer_pot",
       "y": 270
     }
   }

@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:potato_slices"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:french_fries"
+  }
+}

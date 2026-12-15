@@ -64,6 +64,13 @@ public final class ModItems {
     /** 식용유. 압착기로 짜서 유리병에 받는다. 요리에 쓰면 빈 병이 남는다. 튀김솥이 쓸 기름이다. */
     public static final DeferredItem<Item> OLIVE_OIL = ITEMS.registerSimpleItem("olive_oil",
             new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 감자를 FD 도마에서 칼로 썬 막대. 튀김솥에 넣어 감자튀김을 만든다. */
+    public static final DeferredItem<Item> POTATO_SLICES = ITEMS.registerSimpleItem("potato_slices");
+
+    // 튀김. 튀김솥에서 튀긴다.
+    /** 감자 하나(조각 둘)와 기름을 써서 구운 감자보다 조금 더 든든하다. */
+    public static final DeferredItem<Item> FRENCH_FRIES = ITEMS.registerSimpleItem("french_fries",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).build()));
 
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");
