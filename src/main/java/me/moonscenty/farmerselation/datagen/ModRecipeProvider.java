@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.datagen;
 
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -11,6 +12,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -37,6 +39,34 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wheat", has(Items.WHEAT))
                 .unlockedBy("has_stone_slab", has(Items.STONE_SLAB))
                 .save(output);
+
+        seeds(output);
+    }
+
+    /**
+     * 수확물 1개 -> 씨앗 (바닐라 호박 -> 호박씨와 같은 무형 제작). 대두는 수확물을 그대로 심으므로 없다.
+     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수는 2, 보리·딸기는 1.
+     */
+    private static void seeds(RecipeOutput output) {
+        Map<String, Integer> counts = Map.of(
+                "garlic", 4,
+                "chili_pepper", 2,
+                "corn", 2,
+                "barley", 1,
+                "strawberry", 1);
+        for (CropSet set : CropSet.OVERWORLD) {
+            if (set.seedIsProduct()) {
+                continue;
+            }
+            Integer count = counts.get(set.name());
+            if (count == null) {
+                throw new IllegalStateException("씨앗 개수가 정해지지 않은 작물: " + set.name());
+            }
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, set.seed().get(), count)
+                    .requires(set.product().get())
+                    .unlockedBy("has_" + set.name(), has(set.product().get()))
+                    .save(output);
+        }
     }
 
     private static void milling(RecipeOutput output, String name, SizedIngredient input, ItemLike result, int count) {

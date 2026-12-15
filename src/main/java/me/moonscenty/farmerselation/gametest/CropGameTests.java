@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.gametest;
 
 import java.util.List;
+import java.util.Map;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
@@ -11,6 +12,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -116,6 +121,27 @@ public final class CropGameTests {
     }
 
     /** 뼛가루 아이템을 쓰는 것과 같은 경로(BonemealableBlock)로 한 번 키운다. */
+    /** 수확물 1개를 작업대에 놓으면 씨앗이 정해진 개수만큼 나온다. 대두는 수확물이 곧 씨앗이라 없다. */
+    @GameTest(template = EMPTY)
+    public static void productsCraftIntoSeeds(GameTestHelper helper) {
+        Map<Item, ItemStack> expected = Map.of(
+                ModItems.GARLIC.get(), new ItemStack(ModItems.GARLIC_CLOVE.get(), 4),
+                ModItems.CHILI_PEPPER.get(), new ItemStack(ModItems.CHILI_PEPPER_SEEDS.get(), 2),
+                ModItems.CORN.get(), new ItemStack(ModItems.CORN_KERNELS.get(), 2),
+                ModItems.BARLEY.get(), new ItemStack(ModItems.BARLEY_SEEDS.get(), 1),
+                ModItems.STRAWBERRY.get(), new ItemStack(ModItems.STRAWBERRY_SEEDS.get(), 1));
+        ServerLevel level = helper.getLevel();
+        expected.forEach((product, seeds) -> {
+            CraftingInput grid = CraftingInput.of(1, 1, List.of(new ItemStack(product)));
+            ItemStack result = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
+                    .map(recipe -> recipe.value().assemble(grid, level.registryAccess()))
+                    .orElse(ItemStack.EMPTY);
+            helper.assertTrue(ItemStack.isSameItemSameComponents(result, seeds) && result.getCount() == seeds.getCount(),
+                    product + " -> " + seeds + " 이어야 하는데 " + result);
+        });
+        helper.succeed();
+    }
+
     private static void bonemeal(GameTestHelper helper, BlockPos relative) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = helper.absolutePos(relative);
