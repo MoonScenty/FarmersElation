@@ -48,7 +48,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** JEI 레시피 화면. 분류마다 제목과 덧붙이는 글 (처리 시간, 반죽 횟수, 경험치, 물, 빻는 횟수). */
     protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads,
                        String bakingTitle, String experience, String steamingTitle, String water,
-                       String grindingTitle, String pounds, String pressingTitle, String turns) {
+                       String grindingTitle, String pounds, String pressingTitle, String turns,
+                       String fryingTitle, String batchesPerBottle) {
+        add("jei." + FarmersElation.MOD_ID + ".frying", fryingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".frying.oil", batchesPerBottle);
         add("jei." + FarmersElation.MOD_ID + ".pressing", pressingTitle);
         add("jei." + FarmersElation.MOD_ID + ".pressing.turns", turns);
         add("jei." + FarmersElation.MOD_ID + ".grinding", grindingTitle);
@@ -137,7 +140,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)", "Food Press",
                     "Progress: %s%% (%s/%s turns)", "Needs a container in front of the spout");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s",
-                    "Grinding", "Pound %s times", "Pressing", "Turn the handle %s times");
+                    "Grinding", "Pound %s times", "Pressing", "Turn the handle %s times",
+                    "Frying", "%s per oil bottle");
         }
     }
 
@@ -207,7 +211,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "절구", "진행률: %s%% (%s/%s번)", "압착기", "진행률: %s%% (%s/%s번)",
                     "주둥이 앞에 병이 필요해요");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s",
-                    "절구 빻기", "빻기 %s번", "압착기 압착", "손잡이 %s번 돌리기");
+                    "절구 빻기", "빻기 %s번", "압착기 압착", "손잡이 %s번 돌리기",
+                    "튀김솥 튀기기", "기름 한 병에 %s번");
         }
     }
 }

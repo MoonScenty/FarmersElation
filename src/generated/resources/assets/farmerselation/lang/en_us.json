@@ -70,6 +70,8 @@
   "jade.farmerselation.steamer.water": "Water: %s/%s",
   "jei.farmerselation.baking": "Baking",
   "jei.farmerselation.baking.experience": "%s XP",
+  "jei.farmerselation.frying": "Frying",
+  "jei.farmerselation.frying.oil": "%s per oil bottle",
   "jei.farmerselation.grinding": "Grinding",
   "jei.farmerselation.grinding.pounds": "Pound %s times",
   "jei.farmerselation.kneading": "Kneading",

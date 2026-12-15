@@ -30,7 +30,8 @@ public class JeiCompat implements IModPlugin {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
                 new BakingCategory(guiHelper), new SteamingCategory(guiHelper),
-                new GrindingCategory(guiHelper), new PressingCategory(guiHelper));
+                new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
+                new FryingCategory(guiHelper));
     }
 
     @Override
@@ -45,9 +46,10 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(SteamingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()));
         registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));
         registration.addRecipes(PressingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get()));
+        registration.addRecipes(FryingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FRYING.get()));
     }
 
-    /** 맷돌·반죽대·화덕·찜기·절구·압착기를 U(용도)로 보면 각자의 레시피가 나온다. */
+    /** 맷돌·반죽대·화덕·찜기·절구·압착기·튀김솥을 U(용도)로 보면 각자의 레시피가 나온다. */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.MILLSTONE.get(), MillingCategory.TYPE);
@@ -56,5 +58,6 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.STEAMER.get(), SteamingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FOOD_PRESS.get(), PressingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.DEEP_FRYER.get(), FryingCategory.TYPE);
     }
 }

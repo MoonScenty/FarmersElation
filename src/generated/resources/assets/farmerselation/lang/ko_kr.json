@@ -70,6 +70,8 @@
   "jade.farmerselation.steamer.water": "물: %s/%s",
   "jei.farmerselation.baking": "화덕 굽기",
   "jei.farmerselation.baking.experience": "경험치 %s",
+  "jei.farmerselation.frying": "튀김솥 튀기기",
+  "jei.farmerselation.frying.oil": "기름 한 병에 %s번",
   "jei.farmerselation.grinding": "절구 빻기",
   "jei.farmerselation.grinding.pounds": "빻기 %s번",
   "jei.farmerselation.kneading": "반죽대 반죽",
