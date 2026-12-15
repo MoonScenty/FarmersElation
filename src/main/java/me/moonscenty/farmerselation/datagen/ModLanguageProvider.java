@@ -24,7 +24,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
     protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
                         String ovenConfig, String fuel, String steamerConfig, String water, String noHeat,
-                        String noWater) {
+                        String noWater, String mortarConfig, String mortarProgress) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".mortar", mortarConfig);
+        add("jade." + FarmersElation.MOD_ID + ".mortar.progress", mortarProgress);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".steamer", steamerConfig);
         add("jade." + FarmersElation.MOD_ID + ".steamer.progress", progress);
         add("jade." + FarmersElation.MOD_ID + ".steamer.water", water);
@@ -111,7 +113,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
                     "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
-                    "Needs water");
+                    "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s",
                     "Grinding", "Pound %s times");
         }
@@ -164,7 +166,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STEAMER.get(), "찜기");
             add(ModBlocks.MORTAR.get(), "절구");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
-                    "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요");
+                    "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
+                    "절구", "진행률: %s%% (%s/%s번)");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s",
                     "절구 빻기", "빻기 %s번");
         }
