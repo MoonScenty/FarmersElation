@@ -47,6 +47,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(oven, state -> state.getValue(BakingOvenBlock.LIT) ? ovenLitModel : ovenModel);
         simpleBlockItem(oven, ovenModel);
 
+        // 찜기: 손으로 만든 모델 하나. 대칭이라 돌리지 않는다.
+        Block steamer = ModBlocks.STEAMER.get();
+        ModelFile steamerModel = models().getExistingFile(modLoc("block/steamer"));
+        simpleBlock(steamer, steamerModel);
+        simpleBlockItem(steamer, steamerModel);
+
         // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
         Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();
         ModelFile kneadingModel = models().getExistingFile(modLoc("block/kneading_board"));

@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
+import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -65,6 +66,14 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(BakingOvenBlock.LIT) ? BakingOvenBlock.LIT_LIGHT : 0)
                     .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<SteamerBlock> STEAMER = BLOCKS.register("steamer",
+            () -> new SteamerBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.0F)
+                    .sound(SoundType.BAMBOO_WOOD)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<KneadingBoardBlock> KNEADING_BOARD = BLOCKS.register("kneading_board",
             () -> new KneadingBoardBlock(Block.Properties.of()
                     .mapColor(MapColor.SAND)
