@@ -239,6 +239,11 @@ public class KneadingBoardBlockEntity extends BlockEntity {
         return progress;
     }
 
+    /** 지금 판 위 재료로 맞는 레시피의 반죽 횟수. 맞는 레시피가 없으면 0. */
+    public int getRequiredKneads() {
+        return currentRecipe().map(recipe -> recipe.value().kneads()).orElse(0);
+    }
+
     /** 지금 반죽하는 레시피 기준 진행률 (0~1). 반죽할 것이 없으면 0. */
     public float getProgressRatio() {
         return currentRecipe()

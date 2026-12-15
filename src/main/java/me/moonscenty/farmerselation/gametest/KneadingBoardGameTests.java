@@ -61,6 +61,8 @@ public final class KneadingBoardGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
         helper.useBlock(BOARD, player);
         helper.assertTrue(player.getMainHandItem().isEmpty(), "든 재료를 모두 올려야 한다");
+        helper.assertTrue(board.getRequiredKneads() == KneadingRecipe.DEFAULT_KNEADS,
+                "맞는 레시피의 반죽 횟수가 보여야 한다: " + board.getRequiredKneads());
 
         for (int i = 1; i < KneadingRecipe.DEFAULT_KNEADS; i++) {
             helper.useBlock(BOARD, player);
@@ -75,6 +77,8 @@ public final class KneadingBoardGameTests {
                 "밀가루 1개는 남아야 한다: " + board.getIngredient(0));
         helper.assertTrue(board.getIngredient(1).isEmpty(), "물 양동이는 쓰여야 한다: " + board.getIngredient(1));
         helper.assertTrue(player.getInventory().countItem(Items.BUCKET) == 1, "빈 양동이를 돌려받아야 한다");
+        helper.assertTrue(board.getRequiredKneads() == 0 && board.getProgressRatio() == 0.0F,
+                "밀가루 1개로는 맞는 레시피가 없어야 한다");
 
         helper.useBlock(BOARD, player);
         helper.assertTrue(player.getInventory().countItem(DOUGH_ITEM.get()) == 2, "빈손 우클릭으로 반죽을 꺼내야 한다");
