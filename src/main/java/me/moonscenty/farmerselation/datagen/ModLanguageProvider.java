@@ -44,7 +44,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** JEI 레시피 화면. 분류마다 제목과 덧붙이는 글 (처리 시간, 반죽 횟수, 경험치, 물, 빻는 횟수). */
     protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads,
                        String bakingTitle, String experience, String steamingTitle, String water,
-                       String grindingTitle, String pounds) {
+                       String grindingTitle, String pounds, String pressingTitle, String turns) {
+        add("jei." + FarmersElation.MOD_ID + ".pressing", pressingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".pressing.turns", turns);
         add("jei." + FarmersElation.MOD_ID + ".grinding", grindingTitle);
         add("jei." + FarmersElation.MOD_ID + ".grinding.pounds", pounds);
         add("jei." + FarmersElation.MOD_ID + ".steaming", steamingTitle);
@@ -123,7 +125,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
                     "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s",
-                    "Grinding", "Pound %s times");
+                    "Grinding", "Pound %s times", "Pressing", "Turn the handle %s times");
         }
     }
 
@@ -185,7 +187,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
                     "절구", "진행률: %s%% (%s/%s번)");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s",
-                    "절구 빻기", "빻기 %s번");
+                    "절구 빻기", "빻기 %s번", "압착기 압착", "손잡이 %s번 돌리기");
         }
     }
 }

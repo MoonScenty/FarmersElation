@@ -66,6 +66,8 @@
   "jei.farmerselation.kneading.kneads": "Knead %s times",
   "jei.farmerselation.milling": "Milling",
   "jei.farmerselation.milling.time": "%s s",
+  "jei.farmerselation.pressing": "Pressing",
+  "jei.farmerselation.pressing.turns": "Turn the handle %s times",
   "jei.farmerselation.steaming": "Steaming",
   "jei.farmerselation.steaming.water": "Water: %s"
 }

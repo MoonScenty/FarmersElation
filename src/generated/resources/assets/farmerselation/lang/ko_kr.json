@@ -66,6 +66,8 @@
   "jei.farmerselation.kneading.kneads": "반죽 %s번",
   "jei.farmerselation.milling": "맷돌 제분",
   "jei.farmerselation.milling.time": "%s초",
+  "jei.farmerselation.pressing": "압착기 압착",
+  "jei.farmerselation.pressing.turns": "손잡이 %s번 돌리기",
   "jei.farmerselation.steaming": "찜기 찌기",
   "jei.farmerselation.steaming.water": "물 %s"
 }
