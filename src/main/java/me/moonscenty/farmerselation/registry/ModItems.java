@@ -50,6 +50,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
     public static final DeferredItem<BlockItem> BAKING_OVEN = blockItem("baking_oven", () -> ModBlocks.BAKING_OVEN.get());
     public static final DeferredItem<BlockItem> STEAMER = blockItem("steamer", () -> ModBlocks.STEAMER.get());
+    public static final DeferredItem<BlockItem> MORTAR = blockItem("mortar", () -> ModBlocks.MORTAR.get());
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
 
     private ModItems() {

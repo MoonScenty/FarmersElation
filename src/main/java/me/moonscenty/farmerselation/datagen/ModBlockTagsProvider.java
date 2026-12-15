@@ -29,7 +29,8 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SMALL_FLOWERS).add(set.wild().get());
         }
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
+                ModBlocks.MORTAR.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get());
     }
 }

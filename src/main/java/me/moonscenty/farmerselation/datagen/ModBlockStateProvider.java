@@ -53,6 +53,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(steamer, steamerModel);
         simpleBlockItem(steamer, steamerModel);
 
+        // 절구: 손으로 만든 모델(공이가 비스듬히 꽂힌 돌 그릇)을 FACING대로 돌린다.
+        Block mortar = ModBlocks.MORTAR.get();
+        ModelFile mortarModel = models().getExistingFile(modLoc("block/mortar"));
+        horizontalBlock(mortar, mortarModel);
+        simpleBlockItem(mortar, mortarModel);
+
         // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
         Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();
         ModelFile kneadingModel = models().getExistingFile(modLoc("block/kneading_board"));

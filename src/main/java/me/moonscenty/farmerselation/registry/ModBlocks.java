@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
+import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import net.minecraft.core.Holder;
@@ -72,6 +73,14 @@ public final class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(1.0F)
                     .sound(SoundType.BAMBOO_WOOD)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<MortarBlock> MORTAR = BLOCKS.register("mortar",
+            () -> new MortarBlock(Block.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(1.5F, 6.0F)
+                    .sound(SoundType.STONE)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<KneadingBoardBlock> KNEADING_BOARD = BLOCKS.register("kneading_board",
