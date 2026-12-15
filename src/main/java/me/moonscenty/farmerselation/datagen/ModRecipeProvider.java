@@ -1,9 +1,11 @@
 package me.moonscenty.farmerselation.datagen;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +18,7 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 final class ModRecipeProvider extends RecipeProvider {
@@ -39,6 +42,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wheat", has(Items.WHEAT))
                 .unlockedBy("has_stone_slab", has(Items.STONE_SLAB))
                 .save(output);
+
+        // 설계 문서 3.4: 반죽대 - 밀가루 2개 + 물 -> 빵 반죽 2개.
+        // 반죽은 FD의 밀가루 반죽을 쓴다 (10장: 이미 있는 재료는 새로 만들지 않는다). 빈 양동이는 돌려준다.
+        output.accept(FarmersElation.id("kneading/wheat_dough"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.WHEAT_FLOUR.get(), 2),
+                                SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
+                        new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get(), 2),
+                        KneadingRecipe.DEFAULT_KNEADS),
+                null);
 
         seeds(output);
     }

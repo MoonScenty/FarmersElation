@@ -17,6 +17,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MILLSTONE.get(), MillstoneRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.KNEADING_BOARD.get(), KneadingBoardRenderer::new);
     }
 
     /** 블록 상태가 쓰지 않는 윗돌 모델도 굽게 한다. */

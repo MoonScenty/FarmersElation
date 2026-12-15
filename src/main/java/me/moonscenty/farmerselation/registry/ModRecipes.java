@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -20,6 +21,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("milling", () -> RecipeType.simple(FarmersElation.id("milling")));
     public static final DeferredHolder<RecipeSerializer<?>, MillingRecipe.Serializer> MILLING_SERIALIZER =
             RECIPE_SERIALIZERS.register("milling", MillingRecipe.Serializer::new);
+
+    /** 반죽대 반죽. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<KneadingRecipe>> KNEADING =
+            RECIPE_TYPES.register("kneading", () -> RecipeType.simple(FarmersElation.id("kneading")));
+    public static final DeferredHolder<RecipeSerializer<?>, KneadingRecipe.Serializer> KNEADING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("kneading", KneadingRecipe.Serializer::new);
 
     private ModRecipes() {
     }
