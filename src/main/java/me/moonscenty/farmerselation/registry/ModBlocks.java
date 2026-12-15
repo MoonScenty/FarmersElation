@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import net.minecraft.core.Holder;
@@ -53,6 +54,15 @@ public final class ModBlocks {
                     .sound(SoundType.STONE)
                     .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<KneadingBoardBlock> KNEADING_BOARD = BLOCKS.register("kneading_board",
+            () -> new KneadingBoardBlock(Block.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)));
 
     private ModBlocks() {
     }

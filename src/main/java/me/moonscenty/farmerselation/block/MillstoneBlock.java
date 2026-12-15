@@ -1,6 +1,5 @@
 package me.moonscenty.farmerselation.block;
 
-import java.util.EnumMap;
 import java.util.Map;
 
 import javax.annotation.Nullable;
@@ -33,7 +32,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -53,42 +51,14 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
     public static final MapCodec<MillstoneBlock> CODEC = simpleCodec(MillstoneBlock::new);
 
     /** 북쪽 기준 모양을 FACING마다 돌려 둔다. 돌은 모서리 깎기를 무시한 사각기둥으로 잡는다. */
-    private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
-
-    static {
-        double[][] north = {
-                {1, 0, 1, 15, 5, 15},   // 아랫돌
-                {2, 5, 2, 14, 10, 14},  // 윗돌
-                {14, 7, 7, 16, 15, 9},  // 어처구니
-        };
-        for (Direction facing : Direction.Plane.HORIZONTAL) {
-            VoxelShape shape = Shapes.empty();
-            for (double[] b : north) {
-                shape = Shapes.or(shape, rotatedBox(b, facing));
-            }
-            SHAPES.put(facing, shape.optimize());
-        }
-    }
+    private static final Map<Direction, VoxelShape> SHAPES = HorizontalShapes.of(
+            new double[] {1, 0, 1, 15, 5, 15},   // 아랫돌
+            new double[] {2, 5, 2, 14, 10, 14},  // 윗돌
+            new double[] {14, 7, 7, 16, 15, 9}); // 어처구니
 
     public MillstoneBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    /** 북쪽 기준 상자를 위에서 봤을 때 시계 방향으로 facing까지 돌린다 (블록 상태 모델의 y 회전과 같다). */
-    private static VoxelShape rotatedBox(double[] b, Direction facing) {
-        double x0 = b[0], z0 = b[2], x1 = b[3], z1 = b[5];
-        // get2DDataValue: 남 0, 서 1, 북 2, 동 3 -> 북에서 시계 방향으로 몇 번 돌리는지
-        int quarterTurns = (facing.get2DDataValue() - Direction.NORTH.get2DDataValue() + 4) % 4;
-        for (int i = 0; i < quarterTurns; i++) {
-            // (x, z) -> (16 - z, x): 90도 시계 방향
-            double nx0 = 16 - z1, nx1 = 16 - z0;
-            z0 = x0;
-            z1 = x1;
-            x0 = nx0;
-            x1 = nx1;
-        }
-        return Block.box(x0, b[1], z0, x1, b[4], z1);
     }
 
     @Override

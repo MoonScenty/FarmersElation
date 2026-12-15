@@ -48,6 +48,7 @@ public final class ModItems {
 
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
+    public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
 
     private ModItems() {
     }

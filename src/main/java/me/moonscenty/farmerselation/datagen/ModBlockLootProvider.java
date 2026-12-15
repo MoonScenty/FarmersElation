@@ -54,6 +54,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         }
 
         dropSelf(ModBlocks.MILLSTONE.get());
+        dropSelf(ModBlocks.KNEADING_BOARD.get());
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

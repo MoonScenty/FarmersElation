@@ -38,6 +38,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         }
 
         millstone();
+
+        // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
+        Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();
+        ModelFile kneadingModel = models().getExistingFile(modLoc("block/kneading_board"));
+        horizontalBlock(kneadingBoard, kneadingModel);
+        simpleBlockItem(kneadingBoard, kneadingModel);
     }
 
     /**

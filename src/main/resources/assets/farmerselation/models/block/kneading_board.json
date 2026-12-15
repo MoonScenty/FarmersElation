@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/kneading_board_side",
+    "top": "farmerselation:block/kneading_board_top",
+    "side": "farmerselation:block/kneading_board_side",
+    "bottom": "farmerselation:block/kneading_board_bottom",
+    "pin": "farmerselation:block/rolling_pin"
+  },
+  "elements": [
+    {
+      "name": "판",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "밀대 몸통",
+      "from": [
+        3,
+        2,
+        7
+      ],
+      "to": [
+        13,
+        5,
+        10
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          3.5,
+          8.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#pin"
+        },
+        "south": {
+          "texture": "#pin"
+        },
+        "east": {
+          "texture": "#pin"
+        },
+        "west": {
+          "texture": "#pin"
+        },
+        "up": {
+          "texture": "#pin"
+        }
+      }
+    },
+    {
+      "name": "밀대 손잡이 서쪽",
+      "from": [
+        1,
+        3,
+        8
+      ],
+      "to": [
+        3,
+        4,
+        9
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          3.5,
+          8.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#pin"
+        },
+        "south": {
+          "texture": "#pin"
+        },
+        "west": {
+          "texture": "#pin"
+        },
+        "up": {
+          "texture": "#pin"
+        },
+        "down": {
+          "texture": "#pin"
+        }
+      }
+    },
+    {
+      "name": "밀대 손잡이 동쪽",
+      "from": [
+        13,
+        3,
+        8
+      ],
+      "to": [
+        15,
+        4,
+        9
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          3.5,
+          8.5
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#pin"
+        },
+        "south": {
+          "texture": "#pin"
+        },
+        "east": {
+          "texture": "#pin"
+        },
+        "up": {
+          "texture": "#pin"
+        },
+        "down": {
+          "texture": "#pin"
+        }
+      }
+    }
+  ]
+}
