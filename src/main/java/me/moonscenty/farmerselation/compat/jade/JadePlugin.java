@@ -3,9 +3,11 @@ package me.moonscenty.farmerselation.compat.jade;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
+import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
+import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -21,6 +23,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MillstoneProvider.INSTANCE, MillstoneBlockEntity.class);
         registration.registerBlockDataProvider(KneadingBoardProvider.INSTANCE, KneadingBoardBlockEntity.class);
         registration.registerBlockDataProvider(BakingOvenProvider.INSTANCE, BakingOvenBlockEntity.class);
+        registration.registerBlockDataProvider(SteamerProvider.INSTANCE, SteamerBlockEntity.class);
     }
 
     @Override
@@ -28,5 +31,6 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MillstoneProvider.INSTANCE, MillstoneBlock.class);
         registration.registerBlockComponent(KneadingBoardProvider.INSTANCE, KneadingBoardBlock.class);
         registration.registerBlockComponent(BakingOvenProvider.INSTANCE, BakingOvenBlock.class);
+        registration.registerBlockComponent(SteamerProvider.INSTANCE, SteamerBlock.class);
     }
 }

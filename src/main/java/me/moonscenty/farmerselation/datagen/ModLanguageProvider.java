@@ -23,7 +23,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
     protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
-                        String ovenConfig, String fuel) {
+                        String ovenConfig, String fuel, String steamerConfig, String water, String noHeat,
+                        String noWater) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".steamer", steamerConfig);
+        add("jade." + FarmersElation.MOD_ID + ".steamer.progress", progress);
+        add("jade." + FarmersElation.MOD_ID + ".steamer.water", water);
+        add("jade." + FarmersElation.MOD_ID + ".steamer.no_heat", noHeat);
+        add("jade." + FarmersElation.MOD_ID + ".steamer.no_water", noWater);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".baking_oven", ovenConfig);
         add("jade." + FarmersElation.MOD_ID + ".baking_oven.progress", progress);
         add("jade." + FarmersElation.MOD_ID + ".baking_oven.fuel", fuel);
@@ -99,7 +105,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
-                    "Baking Oven", "Fire: %s s left");
+                    "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
+                    "Needs water");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s");
         }
     }
@@ -149,7 +156,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
-                    "화덕", "불: %s초 남음");
+                    "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s");
         }
     }
