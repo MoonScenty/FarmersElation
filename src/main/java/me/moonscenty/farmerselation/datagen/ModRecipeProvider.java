@@ -85,6 +85,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wheat_dough", has(WHEAT_DOUGH))
                 .save(output);
 
+        // 찜기: 대나무로 두른 통(ㄷ자) 위에 대나무 반 블록 뚜껑. 모델 모양 그대로다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.STEAMER.get())
+                .pattern(" S ")
+                .pattern("B B")
+                .pattern("BBB")
+                .define('S', Items.BAMBOO_SLAB)
+                .define('B', Items.BAMBOO)
+                .unlockedBy("has_bamboo", has(Items.BAMBOO))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

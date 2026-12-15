@@ -1,10 +1,13 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
+
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -13,6 +16,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -98,6 +103,23 @@ public final class SteamerGameTests {
                             "꺼진 모닥불 위에서는 진행도를 둔 채 멈춰야 한다: " + paused);
                 })
                 .thenSucceed();
+    }
+
+    /** 대나무 6개와 대나무 반 블록 하나로 찜기 하나를 만든다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void steamerIsCraftable(GameTestHelper helper) {
+        ItemStack b = new ItemStack(Items.BAMBOO);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                ItemStack.EMPTY, new ItemStack(Items.BAMBOO_SLAB), ItemStack.EMPTY,
+                b, ItemStack.EMPTY, b,
+                b, b, b));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.STEAMER.get()) && result.getCount() == 1,
+                "찜기 1개가 나와야 한다: " + result);
+        helper.succeed();
     }
 
     /** 물이 없으면 열원 위여도 찌지 않는다. */

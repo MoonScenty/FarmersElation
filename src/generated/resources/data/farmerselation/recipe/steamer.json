@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "S": {
+      "item": "minecraft:bamboo_slab"
+    }
+  },
+  "pattern": [
+    " S ",
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:steamer"
+  }
+}
