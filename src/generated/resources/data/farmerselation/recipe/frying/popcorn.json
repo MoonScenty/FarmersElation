@@ -1,0 +1,14 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:corn_kernels"
+    }
+  ],
+  "processing_time": 100,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:popcorn"
+  }
+}

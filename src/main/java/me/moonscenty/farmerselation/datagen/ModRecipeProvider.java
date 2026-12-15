@@ -177,6 +177,19 @@ final class ModRecipeProvider extends RecipeProvider {
                         FryingRecipe.DEFAULT_OIL),
                 null);
 
+        // 설계 문서 11.1 튀김: 프라이드치킨, 양파링. 튀김솥은 재료 한 가지만 받으므로 튀김옷은 제작대에서 먼저 입힌다.
+        // 날닭고기는 FD 태그라 FD 닭고기 조각도 된다.
+        battered(output, ModItems.BATTERED_CHICKEN.get(), RAW_CHICKEN, "raw_chicken");
+        battered(output, ModItems.BATTERED_ONION.get(), ONIONS, "onion");
+        frying(output, "fried_chicken", SizedIngredient.of(ModItems.BATTERED_CHICKEN.get(), 1),
+                ModItems.FRIED_CHICKEN.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
+        frying(output, "onion_rings", SizedIngredient.of(ModItems.BATTERED_ONION.get(), 1),
+                ModItems.ONION_RINGS.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
+        // 밀가루 반죽은 화덕에 구우면 빵, 튀기면 도넛. 옥수수 하나(알 둘)로 팝콘 한 봉지, 금방 튀겨진다.
+        frying(output, "donut", SizedIngredient.of(WHEAT_DOUGH, 1), ModItems.DONUT.get(),
+                FryingRecipe.DEFAULT_PROCESSING_TIME);
+        frying(output, "popcorn", SizedIngredient.of(ModItems.CORN_KERNELS.get(), 2), ModItems.POPCORN.get(), 100);
+
         seeds(output);
     }
 
@@ -187,6 +200,27 @@ final class ModRecipeProvider extends RecipeProvider {
                 null);
     }
 
+    /** 재료 + 밀가루 -> 튀김옷 입힌 재료 (무형 제작). */
+    private static void battered(RecipeOutput output, ItemLike result, TagKey<Item> base, String baseName) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, result)
+                .requires(base)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
+                .unlockedBy("has_" + baseName, has(base))
+                .save(output);
+    }
+
+    private static void frying(RecipeOutput output, String name, SizedIngredient ingredient, ItemLike result,
+                               int time) {
+        output.accept(FarmersElation.id("frying/" + name),
+                new FryingRecipe(ingredient, new ItemStack(result), time, FryingRecipe.DEFAULT_OIL), null);
+    }
+
+    /** FD가 만드는 공통 태그: 날닭고기(닭고기, FD 닭고기 조각), 양파. */
+    private static final TagKey<Item> RAW_CHICKEN =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_chicken"));
+    private static final TagKey<Item> ONIONS =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/onion"));
     /** FD가 만드는 공통 태그: 밀 반죽. */
     /** FD 칼 (c:tools/knife). FD 도마 레시피가 쓰는 것과 같다. */
     private static final TagKey<Item> KNIVES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));

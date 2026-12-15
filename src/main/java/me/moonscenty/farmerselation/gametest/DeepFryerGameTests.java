@@ -5,6 +5,7 @@ import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -16,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -198,5 +201,49 @@ public final class DeepFryerGameTests {
         helper.assertTrue(result.is(ModItems.DEEP_FRYER.get()) && result.getCount() == 1,
                 "튀김솥 1개가 나와야 한다: " + result);
         helper.succeed();
+    }
+
+    /** 날닭고기(FD 닭고기 조각 포함)나 양파에 밀가루를 더하면 튀김옷을 입힌 재료가 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void batterNeedsFlour(GameTestHelper helper) {
+        ItemStack flour = new ItemStack(ModItems.WHEAT_FLOUR.get());
+        assertCrafts(helper, new ItemStack(Items.CHICKEN), flour, ModItems.BATTERED_CHICKEN.get());
+        assertCrafts(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CHICKEN_CUTS.get()),
+                flour, ModItems.BATTERED_CHICKEN.get());
+        assertCrafts(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.ONION.get()),
+                flour, ModItems.BATTERED_ONION.get());
+        helper.succeed();
+    }
+
+    /** 튀김옷 입힌 닭고기 -> 프라이드치킨, 양파 -> 양파링, FD 밀가루 반죽 -> 도넛, 옥수수 알 둘 -> 팝콘. 모두 먹을 수 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void friedFoodsHaveFryingRecipes(GameTestHelper helper) {
+        assertFries(helper, new ItemStack(ModItems.BATTERED_CHICKEN.get()), ModItems.FRIED_CHICKEN.get());
+        assertFries(helper, new ItemStack(ModItems.BATTERED_ONION.get()), ModItems.ONION_RINGS.get());
+        assertFries(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get()),
+                ModItems.DONUT.get());
+        assertFries(helper, new ItemStack(ModItems.CORN_KERNELS.get(), 2), ModItems.POPCORN.get());
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(ModRecipes.FRYING.get(),
+                new SingleRecipeInput(new ItemStack(ModItems.CORN_KERNELS.get(), 1)), helper.getLevel()).isEmpty(),
+                "옥수수 알 하나로는 팝콘이 안 된다");
+        helper.succeed();
+    }
+
+    private static void assertCrafts(GameTestHelper helper, ItemStack base, ItemStack flour, Item expected) {
+        CraftingInput grid = CraftingInput.of(2, 1, List.of(base, flour.copy()));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(expected), base + " + 밀가루 -> " + expected + " 이어야 한다: " + result);
+    }
+
+    private static void assertFries(GameTestHelper helper, ItemStack input, Item expected) {
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(ModRecipes.FRYING.get(), new SingleRecipeInput(input), helper.getLevel())
+                .map(recipe -> recipe.value().assemble(new SingleRecipeInput(input), helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(expected), input + " 을 튀기면 " + expected + " 이어야 한다: " + result);
+        helper.assertTrue(result.has(DataComponents.FOOD), expected + " 은 음식이다");
     }
 }

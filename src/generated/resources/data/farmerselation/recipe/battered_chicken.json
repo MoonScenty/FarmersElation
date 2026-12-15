@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "item": "farmerselation:wheat_flour"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:battered_chicken"
+  }
+}

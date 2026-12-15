@@ -134,6 +134,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.OLIVE_OIL.get(), "Olive Oil");
             add(ModItems.POTATO_SLICES.get(), "Potato Slices");
             add(ModItems.FRENCH_FRIES.get(), "French Fries");
+            add(ModItems.BATTERED_CHICKEN.get(), "Battered Chicken");
+            add(ModItems.BATTERED_ONION.get(), "Battered Onion");
+            add(ModItems.FRIED_CHICKEN.get(), "Fried Chicken");
+            add(ModItems.ONION_RINGS.get(), "Onion Rings");
+            add(ModItems.DONUT.get(), "Donut");
+            add(ModItems.POPCORN.get(), "Popcorn");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
@@ -206,6 +212,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.OLIVE_OIL.get(), "올리브유");
             add(ModItems.POTATO_SLICES.get(), "감자 조각");
             add(ModItems.FRENCH_FRIES.get(), "감자튀김");
+            add(ModItems.BATTERED_CHICKEN.get(), "튀김옷 입힌 닭고기");
+            add(ModItems.BATTERED_ONION.get(), "튀김옷 입힌 양파");
+            add(ModItems.FRIED_CHICKEN.get(), "프라이드치킨");
+            add(ModItems.ONION_RINGS.get(), "양파링");
+            add(ModItems.DONUT.get(), "도넛");
+            add(ModItems.POPCORN.get(), "팝콘");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");

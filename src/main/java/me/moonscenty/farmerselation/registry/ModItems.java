@@ -66,11 +66,26 @@ public final class ModItems {
             new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
     /** 감자를 FD 도마에서 칼로 썬 막대. 튀김솥에 넣어 감자튀김을 만든다. */
     public static final DeferredItem<Item> POTATO_SLICES = ITEMS.registerSimpleItem("potato_slices");
+    /** 날닭고기에 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 프라이드치킨을 만든다. */
+    public static final DeferredItem<Item> BATTERED_CHICKEN = ITEMS.registerSimpleItem("battered_chicken");
+    /** 양파를 둥글게 썰어 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 양파링을 만든다. */
+    public static final DeferredItem<Item> BATTERED_ONION = ITEMS.registerSimpleItem("battered_onion");
 
     // 튀김. 튀김솥에서 튀긴다.
     /** 감자 하나(조각 둘)와 기름을 써서 구운 감자보다 조금 더 든든하다. */
     public static final DeferredItem<Item> FRENCH_FRIES = ITEMS.registerSimpleItem("french_fries",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).build()));
+    /** 익힌 닭고기(6)보다 튀김옷만큼 더 든든하다. */
+    public static final DeferredItem<Item> FRIED_CHICKEN = ITEMS.registerSimpleItem("fried_chicken",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
+    public static final DeferredItem<Item> ONION_RINGS = ITEMS.registerSimpleItem("onion_rings",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).build()));
+    /** FD 밀가루 반죽을 그대로 튀겼다. 화덕에 구우면 빵, 튀기면 도넛. */
+    public static final DeferredItem<Item> DONUT = ITEMS.registerSimpleItem("donut",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).build()));
+    /** 옥수수 알을 튀겨 터뜨렸다. 주전부리라 배는 덜 차지만 빨리 먹는다. */
+    public static final DeferredItem<Item> POPCORN = ITEMS.registerSimpleItem("popcorn",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));
 
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");

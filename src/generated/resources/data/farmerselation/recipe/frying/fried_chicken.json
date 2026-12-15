@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:battered_chicken"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:fried_chicken"
+  }
+}

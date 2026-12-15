@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "c:foods/dough/wheat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:donut"
+  }
+}
