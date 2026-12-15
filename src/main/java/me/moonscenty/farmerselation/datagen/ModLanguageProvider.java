@@ -111,6 +111,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
+            add(ModBlocks.FOOD_PRESS.get(), "Food Press");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
                     "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
                     "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)");
@@ -165,6 +166,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             add(ModBlocks.MORTAR.get(), "절구");
+            add(ModBlocks.FOOD_PRESS.get(), "압착기");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
                     "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
                     "절구", "진행률: %s%% (%s/%s번)");

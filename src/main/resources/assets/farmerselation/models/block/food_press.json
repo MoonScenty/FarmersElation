@@ -1,0 +1,363 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "tray": "minecraft:block/spruce_planks",
+    "tray_top": "farmerselation:block/food_press_tray",
+    "spout": "farmerselation:block/food_press_tray",
+    "basket": "farmerselation:block/food_press_basket",
+    "plate": "farmerselation:block/food_press_plate",
+    "plate_side": "minecraft:block/stripped_spruce_log",
+    "frame": "minecraft:block/stripped_spruce_log",
+    "frame_end": "minecraft:block/stripped_spruce_log_top",
+    "screw": "minecraft:block/anvil"
+  },
+  "elements": [
+    {
+      "name": "쟁반",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tray"
+        },
+        "south": {
+          "texture": "#tray"
+        },
+        "east": {
+          "texture": "#tray"
+        },
+        "west": {
+          "texture": "#tray"
+        },
+        "up": {
+          "texture": "#tray_top"
+        },
+        "down": {
+          "texture": "#tray",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "주둥이",
+      "from": [
+        7,
+        0.5,
+        0
+      ],
+      "to": [
+        9,
+        1.5,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tray"
+        },
+        "east": {
+          "texture": "#tray"
+        },
+        "west": {
+          "texture": "#tray"
+        },
+        "up": {
+          "texture": "#spout"
+        },
+        "down": {
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "통 가운데",
+      "from": [
+        3,
+        2,
+        4
+      ],
+      "to": [
+        13,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#basket"
+        },
+        "south": {
+          "texture": "#basket"
+        },
+        "east": {
+          "texture": "#basket"
+        },
+        "west": {
+          "texture": "#basket"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "통 앞뒤",
+      "from": [
+        4,
+        2,
+        3
+      ],
+      "to": [
+        12,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#basket"
+        },
+        "south": {
+          "texture": "#basket"
+        },
+        "east": {
+          "texture": "#basket"
+        },
+        "west": {
+          "texture": "#basket"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "누름판",
+      "from": [
+        4,
+        8,
+        4
+      ],
+      "to": [
+        12,
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate_side"
+        },
+        "south": {
+          "texture": "#plate_side"
+        },
+        "east": {
+          "texture": "#plate_side"
+        },
+        "west": {
+          "texture": "#plate_side"
+        },
+        "up": {
+          "texture": "#plate"
+        },
+        "down": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "서쪽 기둥",
+      "from": [
+        1,
+        2,
+        7
+      ],
+      "to": [
+        3,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame_end"
+        }
+      }
+    },
+    {
+      "name": "동쪽 기둥",
+      "from": [
+        13,
+        2,
+        7
+      ],
+      "to": [
+        15,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#frame_end"
+        }
+      }
+    },
+    {
+      "name": "가로대",
+      "from": [
+        1,
+        12,
+        6.5
+      ],
+      "to": [
+        15,
+        14,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame_end"
+        },
+        "west": {
+          "texture": "#frame_end"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "down": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "나사",
+      "from": [
+        7,
+        9,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        }
+      }
+    },
+    {
+      "name": "손잡이",
+      "from": [
+        3,
+        14.5,
+        7.5
+      ],
+      "to": [
+        13,
+        15.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame_end"
+        },
+        "west": {
+          "texture": "#frame_end"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "down": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "손잡이 머리",
+      "from": [
+        6.5,
+        14,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "down": {
+          "texture": "#screw"
+        }
+      }
+    }
+  ]
+}
