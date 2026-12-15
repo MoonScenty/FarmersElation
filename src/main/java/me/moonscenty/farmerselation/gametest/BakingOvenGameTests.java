@@ -85,6 +85,11 @@ public final class BakingOvenGameTests {
 
         helper.startSequence()
                 .thenExecuteAfter(2, () -> helper.assertBlockProperty(POS, BakingOvenBlock.LIT, true))
+                .thenExecuteAfter(40, () -> {
+                    float ratio = oven.getCookingRatio();
+                    helper.assertTrue(ratio > 0.3F && ratio < 0.6F, "40틱쯤이면 절반 가까이 구워져야 한다: " + ratio);
+                    helper.assertTrue(oven.getRemainingBurnTicks() > 0, "불이 남아 있어야 한다");
+                })
                 .thenWaitUntil(() -> helper.assertTrue(oven.getItem(BakingOvenBlockEntity.RESULT).is(Items.BREAD),
                         "빵이 나와야 한다"))
                 .thenExecute(() -> helper.assertBlockProperty(POS, BakingOvenBlock.LIT, true))

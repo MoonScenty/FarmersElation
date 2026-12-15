@@ -112,6 +112,17 @@ public class BakingOvenBlockEntity extends AbstractFurnaceBlockEntity {
         return taken;
     }
 
+    /** 굽는 진행률 (0~1). 바닐라 화로 데이터(2: 굽은 틱, 3: 다 굽는 데 드는 틱)에서 읽는다. */
+    public float getCookingRatio() {
+        int total = dataAccess.get(DATA_COOKING_TOTAL_TIME);
+        return total <= 0 ? 0.0F : Math.min(1.0F, dataAccess.get(DATA_COOKING_PROGRESS) / (float) total);
+    }
+
+    /** 지금 타는 연료가 꺼지기까지 남은 틱. 꺼져 있으면 0. */
+    public int getRemainingBurnTicks() {
+        return dataAccess.get(DATA_LIT_TIME);
+    }
+
     private int contentsHash() {
         int hash = 1;
         for (ItemStack stack : items) {

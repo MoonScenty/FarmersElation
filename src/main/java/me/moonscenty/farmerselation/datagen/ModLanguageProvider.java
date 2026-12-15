@@ -22,7 +22,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
     }
 
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
-    protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress) {
+    protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
+                        String ovenConfig, String fuel) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".baking_oven", ovenConfig);
+        add("jade." + FarmersElation.MOD_ID + ".baking_oven.progress", progress);
+        add("jade." + FarmersElation.MOD_ID + ".baking_oven.fuel", fuel);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".millstone", millstoneConfig);
         add("jade." + FarmersElation.MOD_ID + ".millstone.progress", progress);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".kneading_board", boardConfig);
@@ -91,7 +95,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
-            jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)");
+            jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
+                    "Baking Oven", "Fire: %s s left");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP");
         }
     }
@@ -139,7 +144,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
-            jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)");
+            jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
+                    "화덕", "불: %s초 남음");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s");
         }
     }
