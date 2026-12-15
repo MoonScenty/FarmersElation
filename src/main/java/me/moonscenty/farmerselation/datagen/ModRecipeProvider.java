@@ -127,6 +127,17 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_barrel", has(Items.BARREL))
                 .save(output);
 
+        // 튀김솥: 모델 모양 그대로 위에 튀김 바구니(철창), 아래에 쇠솥(철 주괴 ㄷ자). 감자나 식용유를 처음 얻으면 알려 준다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DEEP_FRYER.get())
+                .pattern(" B ")
+                .pattern("I I")
+                .pattern("III")
+                .define('B', Items.IRON_BARS)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_potato", has(Items.POTATO))
+                .unlockedBy("has_olive_oil", has(ModItems.OLIVE_OIL.get()))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

@@ -14,6 +14,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -21,6 +23,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
 
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -177,5 +181,22 @@ public final class DeepFryerGameTests {
     private static boolean contains(VoxelShape shape, double x, double y, double z) {
         Vec3 point = new Vec3(x / 16, y / 16, z / 16);
         return shape.toAabbs().stream().anyMatch(box -> box.contains(point));
+    }
+
+    /** 철창 1, 철 주괴 7로 튀김솥 하나. 철창이 바구니, 철 주괴가 솥이다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void deepFryerIsCraftable(GameTestHelper helper) {
+        ItemStack iron = new ItemStack(Items.IRON_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                ItemStack.EMPTY, new ItemStack(Items.IRON_BARS), ItemStack.EMPTY,
+                iron, ItemStack.EMPTY, iron,
+                iron, iron, iron));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.DEEP_FRYER.get()) && result.getCount() == 1,
+                "튀김솥 1개가 나와야 한다: " + result);
+        helper.succeed();
     }
 }
