@@ -75,6 +75,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEAMER = blockItem("steamer", () -> ModBlocks.STEAMER.get());
     public static final DeferredItem<BlockItem> MORTAR = blockItem("mortar", () -> ModBlocks.MORTAR.get());
     public static final DeferredItem<BlockItem> FOOD_PRESS = blockItem("food_press", () -> ModBlocks.FOOD_PRESS.get());
+    public static final DeferredItem<BlockItem> DEEP_FRYER = blockItem("deep_fryer", () -> ModBlocks.DEEP_FRYER.get());
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
 
     private ModItems() {

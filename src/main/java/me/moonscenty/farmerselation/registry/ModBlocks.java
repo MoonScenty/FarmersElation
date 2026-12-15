@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
+import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
@@ -105,6 +106,14 @@ public final class ModBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
+    /** 무쇠 솥. FD 냄비처럼 쇠 소리가 나고 곡괭이로 캔다. */
+    public static final DeferredBlock<DeepFryerBlock> DEEP_FRYER = BLOCKS.register("deep_fryer",
+            () -> new DeepFryerBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.LANTERN)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<KneadingBoardBlock> KNEADING_BOARD = BLOCKS.register("kneading_board",
             () -> new KneadingBoardBlock(Block.Properties.of()
                     .mapColor(MapColor.SAND)

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "basket": {
+      "parent": "farmerselation:block/deep_fryer_basket",
+      "render_type": "minecraft:cutout"
+    },
+    "oil": {
+      "parent": "farmerselation:block/deep_fryer_oil",
+      "render_type": "minecraft:translucent"
+    },
+    "pot": {
+      "parent": "farmerselation:block/deep_fryer_pot",
+      "render_type": "minecraft:solid"
+    }
+  },
+  "item_render_order": [
+    "pot",
+    "oil",
+    "basket"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "farmerselation:block/deep_fryer_side"
+  }
+}

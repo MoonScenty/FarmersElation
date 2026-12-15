@@ -71,6 +71,10 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(foodPress, models().getExistingFile(modLoc("block/food_press_frame")));
         simpleBlockItem(foodPress, models().getExistingFile(modLoc("block/food_press")));
 
+        // 튀김솥: 솥(불투명)·기름(반투명)·바구니(철망)를 composite으로 묶고 FACING대로 돌린다.
+        // 그리는 방식이 서로 달라 한 모델로는 기름이 비치거나 철망 구멍이 뚫리지 않는다.
+        deepFryer();
+
         // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
         Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();
         ModelFile kneadingModel = models().getExistingFile(modLoc("block/kneading_board"));
@@ -95,6 +99,23 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .child("base", itemModels().nested().parent(base))
                 .child("upper", itemModels().nested().parent(upper))
                 .end();
+    }
+
+    private void deepFryer() {
+        Block fryer = ModBlocks.DEEP_FRYER.get();
+        ModelFile model = models().getBuilder(name(fryer))
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/deep_fryer_side"))
+                .customLoader(CompositeModelBuilder::begin)
+                .child("pot", models().nested().parent(models().getExistingFile(modLoc("block/deep_fryer_pot")))
+                        .renderType("solid"))
+                .child("oil", models().nested().parent(models().getExistingFile(modLoc("block/deep_fryer_oil")))
+                        .renderType("translucent"))
+                .child("basket", models().nested().parent(models().getExistingFile(modLoc("block/deep_fryer_basket")))
+                        .renderType("cutout"))
+                .end();
+        horizontalBlock(fryer, model);
+        simpleBlockItem(fryer, model);
     }
 
     private void fourStageCrop(Block block) {

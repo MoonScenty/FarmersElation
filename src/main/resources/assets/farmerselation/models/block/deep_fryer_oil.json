@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "farmerselation:block/deep_fryer_side",
+    "oil": "farmerselation:block/deep_fryer_oil"
+  },
+  "elements": [
+    {
+      "name": "기름",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#oil"
+        }
+      }
+    }
+  ]
+}

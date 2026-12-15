@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/deep_fryer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/deep_fryer"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/deep_fryer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/deep_fryer",
+      "y": 270
+    }
+  }
+}
