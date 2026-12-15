@@ -29,7 +29,8 @@ public class JeiCompat implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
-                new BakingCategory(guiHelper), new SteamingCategory(guiHelper));
+                new BakingCategory(guiHelper), new SteamingCategory(guiHelper),
+                new GrindingCategory(guiHelper));
     }
 
     @Override
@@ -42,14 +43,16 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(KneadingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.KNEADING.get()));
         registration.addRecipes(BakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.BAKING.get()));
         registration.addRecipes(SteamingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()));
+        registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));
     }
 
-    /** 맷돌·반죽대·화덕·찜기를 U(용도)로 보면 각자의 레시피가 나온다. */
+    /** 맷돌·반죽대·화덕·찜기·절구를 U(용도)로 보면 각자의 레시피가 나온다. */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.MILLSTONE.get(), MillingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.KNEADING_BOARD.get(), KneadingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.BAKING_OVEN.get(), BakingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.STEAMER.get(), SteamingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);
     }
 }

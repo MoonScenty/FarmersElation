@@ -50,6 +50,8 @@
   "jade.farmerselation.steamer.water": "물: %s/%s",
   "jei.farmerselation.baking": "화덕 굽기",
   "jei.farmerselation.baking.experience": "경험치 %s",
+  "jei.farmerselation.grinding": "절구 빻기",
+  "jei.farmerselation.grinding.pounds": "빻기 %s번",
   "jei.farmerselation.kneading": "반죽대 반죽",
   "jei.farmerselation.kneading.kneads": "반죽 %s번",
   "jei.farmerselation.milling": "맷돌 제분",
