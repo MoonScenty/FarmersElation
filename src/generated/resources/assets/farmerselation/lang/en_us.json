@@ -1,4 +1,6 @@
 {
+  "block.farmerselation.apple_leaves": "Apple Leaves",
+  "block.farmerselation.apple_sapling": "Apple Sapling",
   "block.farmerselation.baking_oven": "Baking Oven",
   "block.farmerselation.barley_crop": "Barley Crop",
   "block.farmerselation.chili_pepper_crop": "Chili Pepper Crop",
@@ -8,6 +10,8 @@
   "block.farmerselation.kneading_board": "Kneading Board",
   "block.farmerselation.millstone": "Millstone",
   "block.farmerselation.mortar": "Mortar and Pestle",
+  "block.farmerselation.orange_leaves": "Orange Leaves",
+  "block.farmerselation.orange_sapling": "Orange Sapling",
   "block.farmerselation.soybean_crop": "Soybean Crop",
   "block.farmerselation.steamer": "Steamer",
   "block.farmerselation.strawberry_crop": "Strawberry Crop",
@@ -37,6 +41,7 @@
   "item.farmerselation.corn_kernels": "Corn Kernels",
   "item.farmerselation.garlic": "Garlic",
   "item.farmerselation.garlic_clove": "Garlic Clove",
+  "item.farmerselation.orange": "Orange",
   "item.farmerselation.soybean": "Soybean",
   "item.farmerselation.strawberry": "Strawberry",
   "item.farmerselation.strawberry_seeds": "Strawberry Seeds",

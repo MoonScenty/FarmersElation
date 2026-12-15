@@ -2,11 +2,17 @@ package me.moonscenty.farmerselation.client;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.level.FoliageColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 /** 클라이언트 전용 등록. 전용 서버에서는 불리지 않는다. */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID, value = Dist.CLIENT)
@@ -26,5 +32,26 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
+    }
+
+    /**
+     * 열매 잎: 바닥 잎(tintindex 0)만 바닐라 참나무 잎처럼 바이옴 잎 색을 입히고, 꽃과 열매(색 없음)는 그대로 둔다.
+     */
+    @SubscribeEvent
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tintIndex) -> {
+            if (tintIndex != 0) {
+                return -1;
+            }
+            return level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos)
+                    : FoliageColor.getDefaultColor();
+        }, ModBlocks.APPLE_LEAVES.get(), ModBlocks.ORANGE_LEAVES.get());
+    }
+
+    /** 손에 든 열매 잎은 기본 잎 색. 아이템 색은 알파까지 있어야 한다. */
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
+                ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get());
     }
 }

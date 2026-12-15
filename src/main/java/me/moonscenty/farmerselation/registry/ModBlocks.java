@@ -7,16 +7,20 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
+import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
+import me.moonscenty.farmerselation.world.ModTreeFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -47,6 +51,12 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_BARLEY = wildCrop("wild_barley", MobEffects.JUMP, 6);
     public static final DeferredBlock<WildCropBlock> WILD_SOYBEAN = wildCrop("wild_soybean", MobEffects.ABSORPTION, 6);
     public static final DeferredBlock<WildCropBlock> WILD_STRAWBERRY = wildCrop("wild_strawberry", MobEffects.MOVEMENT_SPEED, 6);
+
+    // 과일나무: 바닐라 참나무 원목·잎 사이에 열매 잎이 섞여 자란다. 묘목은 열매 잎에서 떨어진다.
+    public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES = fruitLeaves("apple_leaves");
+    public static final DeferredBlock<SaplingBlock> APPLE_SAPLING = sapling("apple_sapling", ModTreeFeatures.APPLE);
+    public static final DeferredBlock<FruitLeavesBlock> ORANGE_LEAVES = fruitLeaves("orange_leaves");
+    public static final DeferredBlock<SaplingBlock> ORANGE_SAPLING = sapling("orange_sapling", ModTreeFeatures.ORANGE);
 
     // 조리 도구
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = BLOCKS.register("millstone",
@@ -112,6 +122,14 @@ public final class ModBlocks {
     private static DeferredBlock<WildCropBlock> wildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
         return BLOCKS.register(name,
                 () -> new WildCropBlock(stewEffect, stewSeconds, Block.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+    }
+
+    private static DeferredBlock<FruitLeavesBlock> fruitLeaves(String name) {
+        return BLOCKS.register(name, () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    }
+
+    private static DeferredBlock<SaplingBlock> sapling(String name, TreeGrower grower) {
+        return BLOCKS.register(name, () -> new SaplingBlock(grower, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     }
 
     public static void register(IEventBus modEventBus) {

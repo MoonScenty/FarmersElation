@@ -1,4 +1,6 @@
 {
+  "block.farmerselation.apple_leaves": "사과나무 잎",
+  "block.farmerselation.apple_sapling": "사과나무 묘목",
   "block.farmerselation.baking_oven": "화덕",
   "block.farmerselation.barley_crop": "보리 작물",
   "block.farmerselation.chili_pepper_crop": "고추 작물",
@@ -8,6 +10,8 @@
   "block.farmerselation.kneading_board": "반죽대",
   "block.farmerselation.millstone": "맷돌",
   "block.farmerselation.mortar": "절구",
+  "block.farmerselation.orange_leaves": "오렌지나무 잎",
+  "block.farmerselation.orange_sapling": "오렌지나무 묘목",
   "block.farmerselation.soybean_crop": "대두 작물",
   "block.farmerselation.steamer": "찜기",
   "block.farmerselation.strawberry_crop": "딸기 작물",
@@ -37,6 +41,7 @@
   "item.farmerselation.corn_kernels": "옥수수 알",
   "item.farmerselation.garlic": "마늘",
   "item.farmerselation.garlic_clove": "마늘쪽",
+  "item.farmerselation.orange": "오렌지",
   "item.farmerselation.soybean": "대두",
   "item.farmerselation.strawberry": "딸기",
   "item.farmerselation.strawberry_seeds": "딸기 씨앗",

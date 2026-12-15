@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.Set;
 
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -53,6 +54,11 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
             add(set.wild().get(), wildCropDrops(set.wild().get(), set.seed().get()));
         }
 
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            add(tree.leaves().get(), fruitLeavesDrops(tree));
+            dropSelf(tree.sapling().get());
+        }
+
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.KNEADING_BOARD.get());
         dropSelf(ModBlocks.BAKING_OVEN.get());
@@ -79,6 +85,22 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
                         .when(matureLower)
                         .add(LootItem.lootTableItem(seed)
                                 .apply(ApplyBonusCount.addBonusBinomialDistributionCount(fortune, 0.5714286F, 3)))));
+    }
+
+    /**
+     * 바닐라 참나무 잎과 같은 드롭(가위·섬세한 손길이면 잎 그대로, 아니면 묘목 1/20과 막대기)에,
+     * 익은 잎을 그냥 부수면 열매 1개가 더 떨어진다. 수확(우클릭)보다 적게 주어 수확을 쓰게 한다.
+     */
+    private LootTable.Builder fruitLeavesDrops(FruitTreeSet tree) {
+        FruitLeavesBlock leaves = tree.leaves().get();
+        return createLeavesDrops(leaves, tree.sapling().get(), NORMAL_LEAVES_SAPLING_CHANCES)
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .when(HAS_SHEARS.or(hasSilkTouch()).invert())
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(leaves)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(FruitLeavesBlock.AGE, FruitLeavesBlock.MAX_AGE)))
+                        .add(applyExplosionCondition(leaves, LootItem.lootTableItem(tree.fruit().get()))));
     }
 
     private LootTable.Builder wildCropDrops(Block wild, Item seed) {

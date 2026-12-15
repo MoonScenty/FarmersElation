@@ -29,6 +29,13 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SMALL_FLOWERS).add(set.wild().get());
         }
 
+        // 과일나무: 열매 잎은 잎(괭이로 빨리 캐고, 나무가 자랄 때 덮어쓴다), 묘목은 묘목.
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            tag(BlockTags.LEAVES).add(tree.leaves().get());
+            tag(BlockTags.MINEABLE_WITH_HOE).add(tree.leaves().get());
+            tag(BlockTags.SAPLINGS).add(tree.sapling().get());
+        }
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),

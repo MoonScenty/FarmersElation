@@ -43,6 +43,14 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> STRAWBERRY_SEEDS = seed("strawberry_seeds", () -> ModBlocks.STRAWBERRY_CROP.get());
     public static final DeferredItem<BlockItem> WILD_STRAWBERRY = blockItem("wild_strawberry", () -> ModBlocks.WILD_STRAWBERRY.get());
 
+    // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
+    public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
+    public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());
+    public static final DeferredItem<Item> ORANGE = ITEMS.registerSimpleItem("orange",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()));
+    public static final DeferredItem<BlockItem> ORANGE_SAPLING = blockItem("orange_sapling", () -> ModBlocks.ORANGE_SAPLING.get());
+    public static final DeferredItem<BlockItem> ORANGE_LEAVES = blockItem("orange_leaves", () -> ModBlocks.ORANGE_LEAVES.get());
+
     // 중간 식재료
     public static final DeferredItem<Item> WHEAT_FLOUR = ITEMS.registerSimpleItem("wheat_flour");
     public static final DeferredItem<Item> CHILI_POWDER = ITEMS.registerSimpleItem("chili_powder");

@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -29,6 +30,12 @@ final class ModDataMapProvider extends DataMapProvider {
             }
             add(compostables, set.wild().get(), CROP_CHANCE);
         }
+        // 바닐라 잎·묘목·사과와 같은 값.
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            add(compostables, tree.leaves().get(), SEED_CHANCE);
+            add(compostables, tree.sapling().get(), SEED_CHANCE);
+        }
+        add(compostables, ModItems.ORANGE.get(), CROP_CHANCE);
     }
 
     private static void add(Builder<Compostable, Item> builder, ItemLike item, float chance) {

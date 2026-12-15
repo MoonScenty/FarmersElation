@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +37,10 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 fourStageCrop(crop);
             }
             wildCrop(set.wild().get());
+        }
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            fruitLeaves(tree.leaves().get());
+            sapling(tree.sapling().get());
         }
 
         millstone();
@@ -109,6 +114,29 @@ final class ModBlockStateProvider extends BlockStateProvider {
                     : name + "_upper_stage" + Math.max(age, TallCropBlock.DOUBLE_FROM_AGE);
             return ConfiguredModel.builder().modelFile(cropModel(model)).build();
         });
+    }
+
+    /**
+     * 열매 잎: 0단계는 바닐라 참나무 잎 모양 그대로, 1~3단계는 그 위에 꽃·덜 익은 열매·익은 열매를 겹친 모델.
+     */
+    private void fruitLeaves(FruitLeavesBlock block) {
+        String name = name(block);
+        ModelFile[] stages = new ModelFile[FruitLeavesBlock.MAX_AGE + 1];
+        stages[0] = models().withExistingParent(name + "_stage0", mcLoc("block/leaves"))
+                .texture("all", mcLoc("block/oak_leaves"));
+        for (int age = 1; age <= FruitLeavesBlock.MAX_AGE; age++) {
+            stages[age] = models().withExistingParent(name + "_stage" + age, modLoc("block/template_fruit_leaves"))
+                    .texture("leaves", mcLoc("block/oak_leaves"))
+                    .texture("fruit", modLoc("block/" + name + "_stage" + age));
+        }
+        getVariantBuilder(block).forAllStatesExcept(
+                state -> ConfiguredModel.builder().modelFile(stages[state.getValue(FruitLeavesBlock.AGE)]).build(),
+                FruitLeavesBlock.DISTANCE, FruitLeavesBlock.PERSISTENT, FruitLeavesBlock.WATERLOGGED);
+    }
+
+    private void sapling(Block block) {
+        String name = name(block);
+        simpleBlock(block, models().cross(name, modLoc("block/" + name)).renderType("cutout"));
     }
 
     private void wildCrop(Block block) {

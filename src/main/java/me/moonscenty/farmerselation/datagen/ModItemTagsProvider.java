@@ -48,6 +48,13 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.SMALL_FLOWERS).add(wild);
         }
 
+        // 과일나무: 열매 잎·묘목 아이템 태그, 오렌지는 과일 음식(c:foods/fruit).
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            tag(ItemTags.LEAVES).add(tree.leaves().get().asItem());
+            tag(ItemTags.SAPLINGS).add(tree.sapling().get().asItem());
+        }
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get());
+
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
     }

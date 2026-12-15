@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_orange_tree",
+  "features": "farmerselation:orange_tree",
+  "step": "vegetal_decoration"
+}

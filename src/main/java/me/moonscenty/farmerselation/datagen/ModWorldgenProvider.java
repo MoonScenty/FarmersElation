@@ -6,6 +6,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.world.WildCropRarityFilter;
 import net.minecraft.core.Holder;
@@ -18,21 +19,31 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.data.worldgen.placement.VegetationPlacements;
+import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
@@ -48,10 +59,19 @@ import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguratio
  *   <li>neoforge/biome_modifier/wild_*: 바이옴 태그 farmerselation:spawns_wild_* 에 든 바이옴에만 넣는다.
  *       태그는 {@link ModBiomeTagsProvider}가 만들고, 데이터팩으로 바이옴을 바꿀 수 있다.</li>
  * </ul>
+ * 과일나무 (설계 문서 4.3, 12.1):
+ * <ul>
+ *   <li>configured_feature/{apple,orange}_tree: 바닐라 참나무 모양. 잎의 약 35%가 열매 잎이고, 단계는 섞여 있다.
+ *       묘목이 자랄 때도 이 모양을 쓴다.</li>
+ *   <li>placed_feature/*_tree: 청크당 1/{@value #TREE_RARITY} 확률로 한 그루. 묘목이 살 수 있는 땅에만.</li>
+ *   <li>neoforge/biome_modifier/*_tree: 바이옴 태그 farmerselation:spawns_*_tree (사과는 숲, 오렌지는 사바나).</li>
+ * </ul>
  */
 final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     /** FD 야생 양파·당근과 같은 희귀도. */
     static final int RARITY = 120;
+    /** 과일나무 희귀도. 숲·사바나를 조금 걸으면 한 그루쯤 보인다. */
+    static final int TREE_RARITY = 6;
 
     /**
      * @param name      patch_wild_{name}, spawns_wild_{name} 이름에 쓴다
@@ -94,6 +114,9 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            context.register(tree.tree(), new ConfiguredFeature<>(Feature.TREE, fruitTree(tree.leaves().get())));
+        }
         for (WildPatch patch : PATCHES) {
             // FD 야생 작물과 같은 값: 64번 시도, 가로 6칸·세로 3칸 범위.
             context.register(patch.configuredFeature(), new ConfiguredFeature<>(ModBiomeFeatures.WILD_CROP.get(),
@@ -104,6 +127,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
 
     private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            context.register(tree.placedFeature(), new PlacedFeature(configured.getOrThrow(tree.tree()),
+                    VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(TREE_RARITY),
+                            tree.sapling().get())));
+        }
         for (WildPatch patch : PATCHES) {
             context.register(patch.placedFeature(), new PlacedFeature(configured.getOrThrow(patch.configuredFeature()),
                     List.of(new WildCropRarityFilter(RARITY), InSquarePlacement.spread(),
@@ -114,12 +142,39 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     private static void biomeModifiers(BootstrapContext<BiomeModifier> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
+        for (FruitTreeSet tree : FruitTreeSet.ALL) {
+            context.register(tree.biomeModifier(), new BiomeModifiers.AddFeaturesBiomeModifier(
+                    biomes.getOrThrow(tree.biomeTag()),
+                    HolderSet.direct(placed.getOrThrow(tree.placedFeature())),
+                    GenerationStep.Decoration.VEGETAL_DECORATION));
+        }
         for (WildPatch patch : PATCHES) {
             context.register(patch.biomeModifier(), new BiomeModifiers.AddFeaturesBiomeModifier(
                     biomes.getOrThrow(patch.biomeTag()),
                     HolderSet.direct(placed.getOrThrow(patch.placedFeature())),
                     GenerationStep.Decoration.VEGETAL_DECORATION));
         }
+    }
+
+    /**
+     * 바닐라 참나무(줄기 4~6칸, 반지름 2 둥근 잎)와 같은 모양. 잎은 참나무 잎 13 : 열매 잎 7
+     * (빈 잎 3, 꽃 1, 덜 익음 1, 익음 2)로 섞는다.
+     */
+    private static TreeConfiguration fruitTree(FruitLeavesBlock leaves) {
+        BlockState fruit = leaves.defaultBlockState();
+        return new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new StraightTrunkPlacer(4, 2, 0),
+                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(Blocks.OAK_LEAVES.defaultBlockState(), 13)
+                        .add(fruit.setValue(FruitLeavesBlock.AGE, 0), 3)
+                        .add(fruit.setValue(FruitLeavesBlock.AGE, 1), 1)
+                        .add(fruit.setValue(FruitLeavesBlock.AGE, 2), 1)
+                        .add(fruit.setValue(FruitLeavesBlock.AGE, 3), 2)),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines()
+                .build();
     }
 
     /** 빈 칸이고 바로 아래가 흙(minecraft:dirt 태그, 잔디 포함)일 때만 블록 하나를 놓는다. */

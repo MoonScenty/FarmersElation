@@ -1,0 +1,33 @@
+package me.moonscenty.farmerselation.world;
+
+import java.util.Optional;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+
+/**
+ * 과일나무 모양(configured_feature)의 키와, 묘목이 그 모양으로 자라게 하는 TreeGrower.
+ * 모양 자체는 데이터 생성(ModWorldgenProvider)이 만든다. 월드에 자연 생성되는 나무와 묘목이 자란 나무가 같다.
+ */
+public final class ModTreeFeatures {
+    public static final ResourceKey<ConfiguredFeature<?, ?>> APPLE_TREE = key("apple_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = key("orange_tree");
+
+    public static final TreeGrower APPLE = grower("apple", APPLE_TREE);
+    public static final TreeGrower ORANGE = grower("orange", ORANGE_TREE);
+
+    private ModTreeFeatures() {
+    }
+
+    private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE, FarmersElation.id(name));
+    }
+
+    /** 큰 나무(2x2)나 벌집 변형 없이 한 가지 모양으로만 자란다. */
+    private static TreeGrower grower(String name, ResourceKey<ConfiguredFeature<?, ?>> tree) {
+        return new TreeGrower(FarmersElation.id(name).toString(), Optional.empty(), Optional.of(tree), Optional.empty());
+    }
+}
