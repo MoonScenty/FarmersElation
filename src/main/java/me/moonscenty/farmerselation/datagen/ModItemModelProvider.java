@@ -29,6 +29,8 @@ final class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.WHEAT_FLOUR.get());
         basicItem(ModItems.CHILI_POWDER.get());
+        basicItem(ModItems.ORANGE_JUICE.get());
+        basicItem(ModItems.APPLE_JUICE.get());
 
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());

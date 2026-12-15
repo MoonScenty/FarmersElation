@@ -2,11 +2,18 @@ package me.moonscenty.farmerselation.gametest;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
+import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -34,6 +41,109 @@ public final class FoodPressGameTests {
         VoxelShape east = shape(helper);
         helper.assertTrue(contains(east, 15.5, 1, 8) && !contains(east, 0.5, 1, 8), "동쪽: 주둥이는 동쪽");
         helper.assertTrue(contains(east, 8, 8, 2) && contains(east, 8, 8, 14), "동쪽: 기둥은 남북");
+        helper.succeed();
+    }
+
+    /**
+     * 오렌지 2개를 통에 넣고 유리병을 주둥이 앞에 놓은 뒤 빈손으로 4번 돌리면 오렌지 주스 1병.
+     * 다 짜면 빈손 우클릭으로 꺼낸다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void playerPressesOrangeJuice(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ORANGE.get(), 2));
+        helper.useBlock(POS, player);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE, 2));
+        helper.useBlock(POS, player);
+        helper.assertTrue(press.getInput().getCount() == 2 && press.getContainer().getCount() == 2,
+                "오렌지 2개는 통에, 병 2개는 주둥이 앞에 들어가야 한다");
+        helper.assertTrue(press.getRequiredTurns() == 4, "4번 돌려야 한다");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        for (int i = 0; i < 3; i++) {
+            helper.useBlock(POS, player);
+        }
+        helper.assertTrue(press.getProgress() == 3 && press.getOutput().isEmpty(), "3번으로는 아직이다");
+        helper.useBlock(POS, player);
+        helper.assertTrue(press.getOutput().is(ModItems.ORANGE_JUICE.get()) && press.getOutput().getCount() == 1,
+                "4번째에 오렌지 주스 1병이 나와야 한다");
+        helper.assertTrue(press.getInput().isEmpty() && press.getContainer().getCount() == 1,
+                "오렌지 2개와 병 1개를 써야 한다");
+
+        helper.useBlock(POS, player); // 짤 것이 없으니 꺼낸다
+        helper.assertTrue(player.getInventory().countItem(ModItems.ORANGE_JUICE.get()) == 1, "빈손으로 꺼내야 한다");
+        helper.succeed();
+    }
+
+    /** 병이 없으면 손잡이가 돌지 않는다. 과일이 아닌 것은 들어가지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void needsBottleToPress(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT));
+        helper.useBlock(POS, player);
+        helper.assertTrue(press.getInput().isEmpty() && press.getContainer().isEmpty(), "흙은 안 들어가야 한다");
+
+        press.insertIngredient(new ItemStack(Items.APPLE, 2));
+        helper.assertFalse(press.turn(), "병 없이는 돌지 않아야 한다");
+        helper.assertTrue(press.getProgress() == 0, "진행도는 그대로");
+
+        press.insertContainer(new ItemStack(Items.GLASS_BOTTLE));
+        helper.assertTrue(press.turn(), "병을 놓으면 돌아야 한다");
+        helper.succeed();
+    }
+
+    /** 웅크리고 빈손 우클릭하면 용기, 그다음 재료 순으로 돌려받고, 재료를 빼면 진행도가 처음으로. */
+    @GameTest(template = "empty_5x4x5")
+    public static void sneakTakesContentsBack(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        press.insertIngredient(new ItemStack(Items.APPLE, 2));
+        press.insertContainer(new ItemStack(Items.GLASS_BOTTLE));
+        press.turn();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setShiftKeyDown(true);
+
+        helper.useBlock(POS, player);
+        helper.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 1 && press.getInput().getCount() == 2,
+                "먼저 병을 돌려받는다");
+        player.getInventory().clearContent(); // 돌려받은 병이 손에 들리면 다음 우클릭에 도로 들어간다
+        helper.useBlock(POS, player);
+        helper.assertTrue(player.getInventory().countItem(Items.APPLE) == 2 && press.getProgress() == 0,
+                "그다음 사과를 돌려받고 진행도는 0");
+        helper.succeed();
+    }
+
+    /** 부수면 통과 주둥이 앞의 것도 떨어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void breakingDropsContents(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        press.insertIngredient(new ItemStack(ModItems.ORANGE.get(), 3));
+        press.insertContainer(new ItemStack(Items.GLASS_BOTTLE, 2));
+        helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+        helper.assertItemEntityCountIs(ModItems.ORANGE.get(), POS, 2.0, 3);
+        helper.assertItemEntityCountIs(Items.GLASS_BOTTLE, POS, 2.0, 2);
+        helper.assertItemEntityCountIs(ModItems.FOOD_PRESS.get(), POS, 2.0, 1);
+        helper.succeed();
+    }
+
+    /** 주스를 마시면 배고픔이 차고 빈 병이 남는다. 배가 불러도 마실 수 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void drinkingJuiceLeavesBottle(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getFoodData().setFoodLevel(10);
+        ItemStack juice = new ItemStack(ModItems.APPLE_JUICE.get());
+        helper.assertTrue(juice.getFoodProperties(player).canAlwaysEat(), "배가 불러도 마실 수 있어야 한다");
+        player.setItemInHand(InteractionHand.MAIN_HAND, juice);
+        ItemStack left = juice.finishUsingItem(helper.getLevel(), player);
+        helper.assertTrue(player.getFoodData().getFoodLevel() == 16, "배고픔 6칸이 차야 한다: " + player.getFoodData().getFoodLevel());
+        helper.assertTrue(left.is(Items.GLASS_BOTTLE), "빈 병이 남아야 한다: " + left);
         helper.succeed();
     }
 

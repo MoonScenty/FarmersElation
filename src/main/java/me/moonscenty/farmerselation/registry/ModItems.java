@@ -7,10 +7,12 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import vectorwing.farmersdelight.common.item.DrinkableItem;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FarmersElation.MOD_ID);
@@ -55,6 +57,10 @@ public final class ModItems {
     public static final DeferredItem<Item> WHEAT_FLOUR = ITEMS.registerSimpleItem("wheat_flour");
     public static final DeferredItem<Item> CHILI_POWDER = ITEMS.registerSimpleItem("chili_powder");
 
+    // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
+    public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");
+    public static final DeferredItem<DrinkableItem> APPLE_JUICE = juice("apple_juice");
+
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
     public static final DeferredItem<BlockItem> BAKING_OVEN = blockItem("baking_oven", () -> ModBlocks.BAKING_OVEN.get());
@@ -69,6 +75,14 @@ public final class ModItems {
     /** 작물 블록을 심는 씨앗. 이름은 블록이 아닌 아이템 이름을 쓴다. */
     private static DeferredItem<ItemNameBlockItem> seed(String name, Supplier<? extends Block> crop) {
         return ITEMS.register(name, () -> new ItemNameBlockItem(crop.get(), new Item.Properties()));
+    }
+
+    /** 과일 둘을 짠 주스: 사과 하나보다 조금 더 배부르다. */
+    private static DeferredItem<DrinkableItem> juice(String name) {
+        return ITEMS.register(name, () -> new DrinkableItem(new Item.Properties()
+                .craftRemainder(Items.GLASS_BOTTLE)
+                .stacksTo(16)
+                .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible().build())));
     }
 
     private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {

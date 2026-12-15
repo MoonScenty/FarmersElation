@@ -64,11 +64,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(mortar, mortarModel);
         simpleBlockItem(mortar, mortarModel);
 
-        // 압착기: 손으로 만든 모델(주둥이가 앞쪽)을 FACING대로 돌린다.
+        // 압착기: 손으로 만든 모델(주둥이가 앞쪽)을 FACING대로 돌린다. 블록은 틀만 그리고
+        // 나사·손잡이는 블록 엔티티 렌더러가 돌리며 그린다. 아이템은 전체 모델.
         Block foodPress = ModBlocks.FOOD_PRESS.get();
-        ModelFile foodPressModel = models().getExistingFile(modLoc("block/food_press"));
-        horizontalBlock(foodPress, foodPressModel);
-        simpleBlockItem(foodPress, foodPressModel);
+        horizontalBlock(foodPress, models().getExistingFile(modLoc("block/food_press_frame")));
+        simpleBlockItem(foodPress, models().getExistingFile(modLoc("block/food_press")));
 
         // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
         Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();

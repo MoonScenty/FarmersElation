@@ -106,6 +106,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.WHEAT_FLOUR.get(), "Wheat Flour");
             add(ModItems.CHILI_POWDER.get(), "Chili Powder");
+            add(ModItems.ORANGE_JUICE.get(), "Orange Juice");
+            add(ModItems.APPLE_JUICE.get(), "Apple Juice");
             add(ModBlocks.APPLE_LEAVES.get(), "Apple Leaves");
             add(ModBlocks.APPLE_SAPLING.get(), "Apple Sapling");
             add(ModItems.ORANGE.get(), "Orange");
@@ -166,6 +168,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.WHEAT_FLOUR.get(), "밀가루");
             add(ModItems.CHILI_POWDER.get(), "고춧가루");
+            add(ModItems.ORANGE_JUICE.get(), "오렌지 주스");
+            add(ModItems.APPLE_JUICE.get(), "사과 주스");
             add(ModBlocks.APPLE_LEAVES.get(), "사과나무 잎");
             add(ModBlocks.APPLE_SAPLING.get(), "사과나무 묘목");
             add(ModItems.ORANGE.get(), "오렌지");

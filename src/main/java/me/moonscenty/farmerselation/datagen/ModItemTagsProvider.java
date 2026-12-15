@@ -55,6 +55,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         }
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get());
 
+        // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
+        tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get());
+
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
     }

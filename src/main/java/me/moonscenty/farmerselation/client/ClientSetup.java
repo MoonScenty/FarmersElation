@@ -26,12 +26,14 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.KNEADING_BOARD.get(), KneadingBoardRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_OVEN.get(), BakingOvenRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MORTAR.get(), MortarRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FOOD_PRESS.get(), FoodPressRenderer::new);
     }
 
-    /** 블록 상태가 쓰지 않는 윗돌 모델도 굽게 한다. */
+    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사 모델도 굽게 한다. */
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
+        event.register(FoodPressRenderer.SCREW_MODEL);
     }
 
     /**

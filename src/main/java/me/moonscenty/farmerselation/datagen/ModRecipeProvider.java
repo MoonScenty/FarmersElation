@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
+import me.moonscenty.farmerselation.recipe.PressingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -128,7 +129,18 @@ final class ModRecipeProvider extends RecipeProvider {
                         new ItemStack(ModItems.CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
                 null);
 
+        // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
+        pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
+        pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
+
         seeds(output);
+    }
+
+    private static void pressing(RecipeOutput output, String name, Item fruit, Item juice) {
+        output.accept(FarmersElation.id("pressing/" + name),
+                new PressingRecipe(SizedIngredient.of(fruit, 2), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(juice), PressingRecipe.DEFAULT_TURNS),
+                null);
     }
 
     /** FD가 만드는 공통 태그: 밀 반죽. */
