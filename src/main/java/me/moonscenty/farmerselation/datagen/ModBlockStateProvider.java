@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -39,7 +40,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
             wildCrop(set.wild().get());
         }
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
-            fruitLeaves(tree.leaves().get());
+            fruitLeaves(tree);
             sapling(tree.sapling().get());
         }
 
@@ -117,16 +118,19 @@ final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
-     * 열매 잎: 0단계는 바닐라 참나무 잎 모양 그대로, 1~3단계는 그 위에 꽃·덜 익은 열매·익은 열매를 겹친 모델.
+     * 열매 잎: 0단계는 바탕 나무 잎(참나무·아카시아) 모양 그대로, 1~3단계는 그 위에
+     * 꽃·덜 익은 열매·익은 열매를 겹친 모델.
      */
-    private void fruitLeaves(FruitLeavesBlock block) {
+    private void fruitLeaves(FruitTreeSet tree) {
+        FruitLeavesBlock block = tree.leaves().get();
         String name = name(block);
+        ResourceLocation base = mcLoc("block/" + name(tree.shape().baseLeaves));
         ModelFile[] stages = new ModelFile[FruitLeavesBlock.MAX_AGE + 1];
         stages[0] = models().withExistingParent(name + "_stage0", mcLoc("block/leaves"))
-                .texture("all", mcLoc("block/oak_leaves"));
+                .texture("all", base);
         for (int age = 1; age <= FruitLeavesBlock.MAX_AGE; age++) {
             stages[age] = models().withExistingParent(name + "_stage" + age, modLoc("block/template_fruit_leaves"))
-                    .texture("leaves", mcLoc("block/oak_leaves"))
+                    .texture("leaves", base)
                     .texture("fruit", modLoc("block/" + name + "_stage" + age));
         }
         getVariantBuilder(block).forAllStatesExcept(

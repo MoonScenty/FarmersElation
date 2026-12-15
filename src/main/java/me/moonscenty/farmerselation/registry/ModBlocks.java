@@ -52,11 +52,14 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_SOYBEAN = wildCrop("wild_soybean", MobEffects.ABSORPTION, 6);
     public static final DeferredBlock<WildCropBlock> WILD_STRAWBERRY = wildCrop("wild_strawberry", MobEffects.MOVEMENT_SPEED, 6);
 
-    // 과일나무: 바닐라 참나무 원목·잎 사이에 열매 잎이 섞여 자란다. 묘목은 열매 잎에서 떨어진다.
+    // 과일나무: 바닐라 나무 원목·잎 사이에 열매 잎이 섞여 자란다. 묘목은 열매 잎에서 떨어진다.
     public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES = fruitLeaves("apple_leaves");
     public static final DeferredBlock<SaplingBlock> APPLE_SAPLING = sapling("apple_sapling", ModTreeFeatures.APPLE);
     public static final DeferredBlock<FruitLeavesBlock> ORANGE_LEAVES = fruitLeaves("orange_leaves");
     public static final DeferredBlock<SaplingBlock> ORANGE_SAPLING = sapling("orange_sapling", ModTreeFeatures.ORANGE);
+    // 올리브나무는 아카시아 원목·잎 사이에 열매 잎이 섞인다.
+    public static final DeferredBlock<FruitLeavesBlock> OLIVE_LEAVES = fruitLeaves("olive_leaves");
+    public static final DeferredBlock<SaplingBlock> OLIVE_SAPLING = sapling("olive_sapling", ModTreeFeatures.OLIVE);
 
     // 조리 도구
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = BLOCKS.register("millstone",

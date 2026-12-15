@@ -36,8 +36,10 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.AcaciaFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -61,10 +63,11 @@ import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguratio
  * </ul>
  * 과일나무 (설계 문서 4.3, 12.1):
  * <ul>
- *   <li>configured_feature/{apple,orange}_tree: 바닐라 참나무 모양. 잎의 약 35%가 열매 잎이고, 단계는 섞여 있다.
+ *   <li>configured_feature/{apple,orange,olive}_tree: 사과·오렌지는 바닐라 참나무, 올리브는 작은 아카시아 모양.
+ *       잎의 약 35%가 열매 잎이고, 단계는 섞여 있다.
  *       묘목이 자랄 때도 이 모양을 쓴다.</li>
  *   <li>placed_feature/*_tree: 청크당 1/{@value #TREE_RARITY} 확률로 한 그루. 묘목이 살 수 있는 땅에만.</li>
- *   <li>neoforge/biome_modifier/*_tree: 바이옴 태그 farmerselation:spawns_*_tree (사과는 숲, 오렌지는 사바나).</li>
+ *   <li>neoforge/biome_modifier/*_tree: 바이옴 태그 farmerselation:spawns_*_tree (사과는 숲, 오렌지·올리브는 사바나).</li>
  * </ul>
  */
 final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
@@ -115,7 +118,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
-            context.register(tree.tree(), new ConfiguredFeature<>(Feature.TREE, fruitTree(tree.leaves().get())));
+            context.register(tree.tree(), new ConfiguredFeature<>(Feature.TREE, fruitTree(tree)));
         }
         for (WildPatch patch : PATCHES) {
             // FD 야생 작물과 같은 값: 64번 시도, 가로 6칸·세로 3칸 범위.
@@ -157,24 +160,37 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     /**
-     * 바닐라 참나무(줄기 4~6칸, 반지름 2 둥근 잎)와 같은 모양. 잎은 참나무 잎 13 : 열매 잎 7
-     * (빈 잎 3, 꽃 1, 덜 익음 1, 익음 2)로 섞는다.
+     * 과일나무 모양. 잎은 바탕 나무 잎 13 : 열매 잎 7 (빈 잎 3, 꽃 1, 덜 익음 1, 익음 2)로 섞는다.
+     * <ul>
+     *   <li>OAK: 바닐라 참나무와 같다 (줄기 4~6칸, 반지름 2 둥근 잎).</li>
+     *   <li>ACACIA: 바닐라 아카시아(줄기 5~9칸, 수관 반지름 2)를 줄기 4~6칸, 수관 반지름 1로 낮고 작게 줄였다.
+     *       줄기가 비스듬히 휘거나 두 갈래로 갈라지고, 끝마다 납작한 수관이 얹힌다.</li>
+     * </ul>
      */
-    private static TreeConfiguration fruitTree(FruitLeavesBlock leaves) {
-        BlockState fruit = leaves.defaultBlockState();
-        return new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.OAK_LOG),
-                new StraightTrunkPlacer(4, 2, 0),
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                        .add(Blocks.OAK_LEAVES.defaultBlockState(), 13)
-                        .add(fruit.setValue(FruitLeavesBlock.AGE, 0), 3)
-                        .add(fruit.setValue(FruitLeavesBlock.AGE, 1), 1)
-                        .add(fruit.setValue(FruitLeavesBlock.AGE, 2), 1)
-                        .add(fruit.setValue(FruitLeavesBlock.AGE, 3), 2)),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .ignoreVines()
-                .build();
+    private static TreeConfiguration fruitTree(FruitTreeSet tree) {
+        FruitTreeSet.Shape shape = tree.shape();
+        BlockState fruit = tree.leaves().get().defaultBlockState();
+        WeightedStateProvider foliage = new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                .add(shape.baseLeaves.defaultBlockState(), 13)
+                .add(fruit.setValue(FruitLeavesBlock.AGE, 0), 3)
+                .add(fruit.setValue(FruitLeavesBlock.AGE, 1), 1)
+                .add(fruit.setValue(FruitLeavesBlock.AGE, 2), 1)
+                .add(fruit.setValue(FruitLeavesBlock.AGE, 3), 2));
+        TreeConfiguration.TreeConfigurationBuilder builder = switch (shape) {
+            case OAK -> new TreeConfiguration.TreeConfigurationBuilder(
+                    BlockStateProvider.simple(shape.log),
+                    new StraightTrunkPlacer(4, 2, 0),
+                    foliage,
+                    new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                    new TwoLayersFeatureSize(1, 0, 1));
+            case ACACIA -> new TreeConfiguration.TreeConfigurationBuilder(
+                    BlockStateProvider.simple(shape.log),
+                    new ForkingTrunkPlacer(4, 1, 1),
+                    foliage,
+                    new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                    new TwoLayersFeatureSize(1, 0, 2));
+        };
+        return builder.ignoreVines().build();
     }
 
     /** 빈 칸이고 바로 아래가 흙(minecraft:dirt 태그, 잔디 포함)일 때만 블록 하나를 놓는다. */

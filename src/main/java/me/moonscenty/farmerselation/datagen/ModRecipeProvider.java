@@ -148,6 +148,11 @@ final class ModRecipeProvider extends RecipeProvider {
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
         pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
+        // 설계 문서 3.4: 압착기 - 올리브 4개 -> 올리브유 1병.
+        output.accept(FarmersElation.id("pressing/olive_oil"),
+                new PressingRecipe(SizedIngredient.of(ModItems.OLIVE.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.OLIVE_OIL.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
 
         seeds(output);
     }

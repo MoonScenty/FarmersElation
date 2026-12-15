@@ -52,10 +52,18 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()));
     public static final DeferredItem<BlockItem> ORANGE_SAPLING = blockItem("orange_sapling", () -> ModBlocks.ORANGE_SAPLING.get());
     public static final DeferredItem<BlockItem> ORANGE_LEAVES = blockItem("orange_leaves", () -> ModBlocks.ORANGE_LEAVES.get());
+    /** 올리브는 날로 먹으면 쓰고 작아서 배가 조금만 찬다. 주로 압착기로 올리브유를 짠다. */
+    public static final DeferredItem<Item> OLIVE = ITEMS.registerSimpleItem("olive",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build()));
+    public static final DeferredItem<BlockItem> OLIVE_SAPLING = blockItem("olive_sapling", () -> ModBlocks.OLIVE_SAPLING.get());
+    public static final DeferredItem<BlockItem> OLIVE_LEAVES = blockItem("olive_leaves", () -> ModBlocks.OLIVE_LEAVES.get());
 
     // 중간 식재료
     public static final DeferredItem<Item> WHEAT_FLOUR = ITEMS.registerSimpleItem("wheat_flour");
     public static final DeferredItem<Item> CHILI_POWDER = ITEMS.registerSimpleItem("chili_powder");
+    /** 식용유. 압착기로 짜서 유리병에 받는다. 요리에 쓰면 빈 병이 남는다. 튀김솥이 쓸 기름이다. */
+    public static final DeferredItem<Item> OLIVE_OIL = ITEMS.registerSimpleItem("olive_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");

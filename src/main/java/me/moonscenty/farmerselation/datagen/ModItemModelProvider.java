@@ -34,6 +34,8 @@ final class ModItemModelProvider extends ItemModelProvider {
 
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());
+        basicItem(ModItems.OLIVE.get());
+        basicItem(ModItems.OLIVE_OIL.get());
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             String sapling = BuiltInRegistries.BLOCK.getKey(tree.sapling().get()).getPath();
             withExistingParent(sapling, mcLoc("item/generated")).texture("layer0", modLoc("block/" + sapling));

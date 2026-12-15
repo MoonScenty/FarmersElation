@@ -15,9 +15,11 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 public final class ModTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> APPLE_TREE = key("apple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = key("orange_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_TREE = key("olive_tree");
 
     public static final TreeGrower APPLE = grower("apple", APPLE_TREE);
     public static final TreeGrower ORANGE = grower("orange", ORANGE_TREE);
+    public static final TreeGrower OLIVE = grower("olive", OLIVE_TREE);
 
     private ModTreeFeatures() {
     }

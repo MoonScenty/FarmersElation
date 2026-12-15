@@ -48,12 +48,12 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.SMALL_FLOWERS).add(wild);
         }
 
-        // 과일나무: 열매 잎·묘목 아이템 태그, 오렌지는 과일 음식(c:foods/fruit).
+        // 과일나무: 열매 잎·묘목 아이템 태그, 오렌지·올리브는 과일 음식(c:foods/fruit).
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             tag(ItemTags.LEAVES).add(tree.leaves().get().asItem());
             tag(ItemTags.SAPLINGS).add(tree.sapling().get().asItem());
         }
-        tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get());
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get());
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get());

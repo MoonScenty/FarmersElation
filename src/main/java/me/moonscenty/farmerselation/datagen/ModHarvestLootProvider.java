@@ -19,7 +19,8 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 /**
  * 익은 열매 잎을 우클릭해 딸 때의 루트 테이블 (farmerselation:harvest/&lt;잎 이름&gt;).
- * 열매 1~2개, 손에 든 도구의 행운 레벨마다 최대 1개 더. 데이터팩으로 바꿀 수 있다.
+ * 열매 수는 나무마다 다르고 (사과·오렌지 1~2개, 올리브 2~3개), 손에 든 도구의 행운 레벨마다 최대 1개 더.
+ * 데이터팩으로 바꿀 수 있다.
  */
 record ModHarvestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     @Override
@@ -29,7 +30,8 @@ record ModHarvestLootProvider(HolderLookup.Provider registries) implements LootT
             output.accept(tree.leaves().get().harvestLootTable(), LootTable.lootTable().withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1.0F))
                     .add(LootItem.lootTableItem(tree.fruit().get())
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(
+                                    UniformGenerator.between(tree.minHarvest(), tree.maxHarvest())))
                             .apply(ApplyBonusCount.addUniformBonusCount(fortune, 1)))));
         }
     }

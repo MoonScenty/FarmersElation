@@ -82,6 +82,24 @@ public final class FoodPressGameTests {
         helper.succeed();
     }
 
+    /** 올리브 4개와 유리병 하나로 올리브유 1병 (설계 문서 3.4). 올리브 3개로는 돌지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void pressesOliveOil(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        press.insertIngredient(new ItemStack(ModItems.OLIVE.get(), 3));
+        press.insertContainer(new ItemStack(Items.GLASS_BOTTLE));
+        helper.assertFalse(press.turn(), "올리브 3개로는 돌지 않아야 한다");
+
+        press.insertIngredient(new ItemStack(ModItems.OLIVE.get()));
+        for (int i = 0; i < 4; i++) {
+            press.turn();
+        }
+        helper.assertTrue(press.getOutput().is(ModItems.OLIVE_OIL.get()) && press.getInput().isEmpty()
+                && press.getContainer().isEmpty(), "올리브유 1병이 나오고 올리브 4개와 병을 써야 한다");
+        helper.succeed();
+    }
+
     /** 병이 없으면 손잡이가 돌지 않는다. 과일이 아닌 것은 들어가지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void needsBottleToPress(GameTestHelper helper) {

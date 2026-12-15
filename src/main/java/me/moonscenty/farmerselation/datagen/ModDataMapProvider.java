@@ -36,6 +36,7 @@ final class ModDataMapProvider extends DataMapProvider {
             add(compostables, tree.sapling().get(), SEED_CHANCE);
         }
         add(compostables, ModItems.ORANGE.get(), CROP_CHANCE);
+        add(compostables, ModItems.OLIVE.get(), CROP_CHANCE);
     }
 
     private static void add(Builder<Compostable, Item> builder, ItemLike item, float chance) {

@@ -47,13 +47,13 @@ public final class ClientSetup {
             }
             return level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos)
                     : FoliageColor.getDefaultColor();
-        }, ModBlocks.APPLE_LEAVES.get(), ModBlocks.ORANGE_LEAVES.get());
+        }, ModBlocks.APPLE_LEAVES.get(), ModBlocks.ORANGE_LEAVES.get(), ModBlocks.OLIVE_LEAVES.get());
     }
 
     /** 손에 든 열매 잎은 기본 잎 색. 아이템 색은 알파까지 있어야 한다. */
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
-                ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get());
+                ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get(), ModItems.OLIVE_LEAVES.get());
     }
 }

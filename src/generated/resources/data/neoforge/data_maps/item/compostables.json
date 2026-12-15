@@ -30,6 +30,15 @@
     "farmerselation:garlic_clove": {
       "chance": 0.3
     },
+    "farmerselation:olive": {
+      "chance": 0.65
+    },
+    "farmerselation:olive_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:olive_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:orange": {
       "chance": 0.65
     },

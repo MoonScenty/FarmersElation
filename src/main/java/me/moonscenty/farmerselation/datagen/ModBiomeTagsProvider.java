@@ -30,9 +30,10 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("soybean")).addTag(BiomeTags.IS_RIVER).addTag(Tags.Biomes.IS_SWAMP);
         tag(patch("strawberry")).addTag(Tags.Biomes.IS_FLORAL);
 
-        // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지).
+        // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);
         tag(tree("orange")).addTag(Tags.Biomes.IS_SAVANNA);
+        tag(tree("olive")).addTag(Tags.Biomes.IS_SAVANNA);
     }
 
     private static TagKey<Biome> tree(String name) {
