@@ -5,6 +5,14 @@
     "farmerselation:wild_corn",
     "farmerselation:wild_barley",
     "farmerselation:wild_soybean",
-    "farmerselation:wild_strawberry"
+    "farmerselation:wild_strawberry",
+    "farmerselation:red_grape_bush",
+    "farmerselation:white_grape_bush",
+    "farmerselation:black_grape_bush",
+    "farmerselation:pink_grape_bush",
+    "farmerselation:muscat_grape_bush",
+    "farmerselation:golden_grape_bush",
+    "farmerselation:frost_grape_bush",
+    "farmerselation:wild_grape_bush"
   ]
 }

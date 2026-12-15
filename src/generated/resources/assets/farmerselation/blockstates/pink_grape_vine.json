@@ -1,0 +1,146 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_trellis_post"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_stem_sprout"
+      },
+      "when": {
+        "age": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_stem"
+      },
+      "when": {
+        "age": "1|2|3"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/pink_grape_vine_cluster_post"
+      },
+      "when": {
+        "age": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_trellis_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_canopy"
+      },
+      "when": {
+        "age": "2|3",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/pink_grape_vine_cluster_side"
+      },
+      "when": {
+        "age": "3",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_trellis_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_canopy",
+        "y": 90
+      },
+      "when": {
+        "age": "2|3",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/pink_grape_vine_cluster_side",
+        "y": 90
+      },
+      "when": {
+        "age": "3",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_trellis_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_canopy",
+        "y": 180
+      },
+      "when": {
+        "age": "2|3",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/pink_grape_vine_cluster_side",
+        "y": 180
+      },
+      "when": {
+        "age": "3",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_trellis_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/grape_vine_canopy",
+        "y": 270
+      },
+      "when": {
+        "age": "2|3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/pink_grape_vine_cluster_side",
+        "y": 270
+      },
+      "when": {
+        "age": "3",
+        "west": "true"
+      }
+    }
+  ]
+}

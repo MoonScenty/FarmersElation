@@ -5,6 +5,7 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -84,6 +85,9 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(kneadingBoard, kneadingModel);
         simpleBlockItem(kneadingBoard, kneadingModel);
 
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            wildCrop(set.bush().get());
+        }
         grapeTrellis();
     }
 
@@ -104,6 +108,44 @@ final class ModBlockStateProvider extends BlockStateProvider {
             rotation += 90;
         }
         simpleBlockItem(trellis, models().getExistingFile(modLoc("block/grape_trellis_inventory")));
+
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            grapeVine(vine.get(), post, side);
+        }
+    }
+
+    private static final BooleanProperty[] SIDES = {
+            GrapeTrellisBlock.NORTH, GrapeTrellisBlock.EAST, GrapeTrellisBlock.SOUTH, GrapeTrellisBlock.WEST};
+
+    /**
+     * 포도 덩굴: 지지대 멀티파트(기둥 + 이어진 방향 가로대) 위에 단계별 덩굴 조각을 덧붙인다.
+     * 0단계 새순(아래 절반), 1단계부터 기둥 전체, 2단계부터 이어진 가로대마다 잎, 3단계에 품종 송이
+     * (기둥 옆과 이어진 가로대 아래).
+     */
+    private void grapeVine(GrapeVineBlock vine, ModelFile post, ModelFile side) {
+        String variety = name(vine).replace("_vine", "");
+        ModelFile sprout = models().getExistingFile(modLoc("block/grape_vine_stem_sprout"));
+        ModelFile stem = models().getExistingFile(modLoc("block/grape_vine_stem"));
+        ModelFile canopy = models().getExistingFile(modLoc("block/grape_vine_canopy"));
+        ResourceLocation cluster = modLoc("block/" + variety + "_vine_cluster");
+        ModelFile clusterPost = models().withExistingParent(variety + "_vine_cluster_post",
+                modLoc("block/template_grape_vine_cluster_post")).texture("cluster", cluster).renderType("cutout");
+        ModelFile clusterSide = models().withExistingParent(variety + "_vine_cluster_side",
+                modLoc("block/template_grape_vine_cluster_side")).texture("cluster", cluster).renderType("cutout");
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(vine);
+        builder.part().modelFile(post).addModel().end();
+        builder.part().modelFile(sprout).addModel().condition(GrapeVineBlock.AGE, 0).end();
+        builder.part().modelFile(stem).addModel().condition(GrapeVineBlock.AGE, 1, 2, 3).end();
+        builder.part().modelFile(clusterPost).addModel().condition(GrapeVineBlock.AGE, GrapeVineBlock.MAX_AGE).end();
+        for (int i = 0; i < SIDES.length; i++) {
+            int rotation = i * 90;
+            builder.part().modelFile(side).rotationY(rotation).addModel().condition(SIDES[i], true).end();
+            builder.part().modelFile(canopy).rotationY(rotation).addModel()
+                    .condition(SIDES[i], true).condition(GrapeVineBlock.AGE, 2, 3).end();
+            builder.part().modelFile(clusterSide).rotationY(rotation).addModel()
+                    .condition(SIDES[i], true).condition(GrapeVineBlock.AGE, GrapeVineBlock.MAX_AGE).end();
+        }
     }
 
     /**

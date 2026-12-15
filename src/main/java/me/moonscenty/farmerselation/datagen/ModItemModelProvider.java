@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
+import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -44,6 +45,14 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ONION_RINGS.get());
         basicItem(ModItems.DONUT.get());
         basicItem(ModItems.POPCORN.get());
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            basicItem(vine.get().getGrape().asItem());
+        }
+        // 야생 포도 덤불: 야생 작물처럼 블록 텍스처를 그대로 아이템 그림으로.
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            String name = BuiltInRegistries.ITEM.getKey(set.bush().get().asItem()).getPath();
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+        }
         basicItem(ModItems.RAW_DUMPLING.get());
         basicItem(ModItems.STEAMED_DUMPLING.get());
         basicItem(ModItems.STEAMED_BUN.get());

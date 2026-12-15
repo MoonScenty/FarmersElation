@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_pink_grape",
+  "features": "farmerselation:patch_wild_pink_grape",
+  "step": "vegetal_decoration"
+}

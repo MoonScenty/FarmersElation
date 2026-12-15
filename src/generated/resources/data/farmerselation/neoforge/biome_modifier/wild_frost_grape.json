@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_frost_grape",
+  "features": "farmerselation:patch_wild_frost_grape",
+  "step": "vegetal_decoration"
+}

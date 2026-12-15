@@ -1,0 +1,7 @@
+{
+  "parent": "farmerselation:block/template_grape_vine_cluster_post",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cluster": "farmerselation:block/frost_grape_vine_cluster"
+  }
+}

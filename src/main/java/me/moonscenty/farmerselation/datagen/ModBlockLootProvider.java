@@ -4,6 +4,7 @@ import java.util.Set;
 
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
@@ -62,6 +63,12 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.KNEADING_BOARD.get());
         dropSelf(ModBlocks.GRAPE_TRELLIS.get());
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            add(vine.get(), grapeVineDrops(vine.get()));
+        }
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            add(set.bush().get(), wildCropDrops(set.bush().get(), set.grape().get()));
+        }
         dropSelf(ModBlocks.BAKING_OVEN.get());
         dropSelf(ModBlocks.STEAMER.get());
         dropSelf(ModBlocks.MORTAR.get());
@@ -103,6 +110,20 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
                                 .setProperties(StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(FruitLeavesBlock.AGE, FruitLeavesBlock.MAX_AGE)))
                         .add(applyExplosionCondition(leaves, LootItem.lootTableItem(tree.fruit().get()))));
+    }
+
+    /** 포도 덩굴: 감겨 있던 지지대는 늘 돌려주고, 익었으면 포도 1개. 송이는 우클릭으로 따는 편이 더 많다. */
+    private LootTable.Builder grapeVineDrops(GrapeVineBlock vine) {
+        return LootTable.lootTable()
+                .withPool(applyExplosionCondition(vine, LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModBlocks.GRAPE_TRELLIS.get()))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(vine)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(GrapeVineBlock.AGE, GrapeVineBlock.MAX_AGE)))
+                        .add(applyExplosionCondition(vine, LootItem.lootTableItem(vine.getGrape()))));
     }
 
     private LootTable.Builder wildCropDrops(Block wild, Item seed) {

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
@@ -57,7 +58,8 @@ import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguratio
  * 야생 작물 월드 생성. Farmer's Delight 야생 작물과 같은 방식이다.
  * <ul>
  *   <li>configured_feature/patch_wild_*: FD의 wild_crop 기능으로 야생 작물과 어울리는 바닐라 식물을 흙 위에 섞어 심는다.</li>
- *   <li>placed_feature/patch_wild_*: 청크당 1/{@value #RARITY} 확률 (설정으로 끄거나 빈도 조절).</li>
+ *   <li>placed_feature/patch_wild_*: 청크당 1/{@value #RARITY} 확률 (설정으로 끄거나 빈도 조절).
+ *       야생 포도 덤불({@link GrapeBushSet})도 같은 방식이고, 황금포도만 네 배로 드물다.</li>
  *   <li>neoforge/biome_modifier/wild_*: 바이옴 태그 farmerselation:spawns_wild_* 에 든 바이옴에만 넣는다.
  *       태그는 {@link ModBiomeTagsProvider}가 만들고, 데이터팩으로 바이옴을 바꿀 수 있다.</li>
  * </ul>
@@ -80,7 +82,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
      * @param name      patch_wild_{name}, spawns_wild_{name} 이름에 쓴다
      * @param companion 야생 작물 사이에 섞여 나는 바닐라 식물
      */
-    record WildPatch(String name, Supplier<? extends Block> wild, Block companion) {
+    record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity) {
+        WildPatch(String name, Supplier<? extends Block> wild, Block companion) {
+            this(name, wild, companion, RARITY);
+        }
+
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeature() {
             return ResourceKey.create(Registries.CONFIGURED_FEATURE, FarmersElation.id("patch_wild_" + name));
         }
@@ -98,14 +104,16 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         }
     }
 
-    static final List<WildPatch> PATCHES = List.of(
+    /** 야생 작물 + 야생 포도 덤불 (품종마다 하나). */
+    static final List<WildPatch> PATCHES = Stream.concat(Stream.of(
             new WildPatch("garlic", ModBlocks.WILD_GARLIC, Blocks.FERN),
             new WildPatch("chili_pepper", ModBlocks.WILD_CHILI_PEPPER, Blocks.SHORT_GRASS),
             new WildPatch("corn", ModBlocks.WILD_CORN, Blocks.SHORT_GRASS),
             new WildPatch("barley", ModBlocks.WILD_BARLEY, Blocks.DANDELION),
             new WildPatch("soybean", ModBlocks.WILD_SOYBEAN, Blocks.SHORT_GRASS),
             new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY)
-    );
+    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity())))
+            .toList();
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, ModWorldgenProvider::configuredFeatures)
@@ -137,7 +145,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         }
         for (WildPatch patch : PATCHES) {
             context.register(patch.placedFeature(), new PlacedFeature(configured.getOrThrow(patch.configuredFeature()),
-                    List.of(new WildCropRarityFilter(RARITY), InSquarePlacement.spread(),
+                    List.of(new WildCropRarityFilter(patch.rarity()), InSquarePlacement.spread(),
                             PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
         }
     }

@@ -9,6 +9,7 @@ import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -29,6 +30,16 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("barley")).addTag(Tags.Biomes.IS_PLAINS);
         tag(patch("soybean")).addTag(BiomeTags.IS_RIVER).addTag(Tags.Biomes.IS_SWAMP);
         tag(patch("strawberry")).addTag(Tags.Biomes.IS_FLORAL);
+
+        // 야생 포도 덤불 (설계 문서 5.1): 품종마다 다른 바이옴. 서리포도는 한랭, 황금포도는 희귀(정글, 드물게).
+        tag(patch("red_grape")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("white_grape")).addTag(Tags.Biomes.IS_BIRCH_FOREST);
+        tag(patch("black_grape")).addTag(Tags.Biomes.IS_SPOOKY);
+        tag(patch("pink_grape")).add(Biomes.CHERRY_GROVE);
+        tag(patch("muscat_grape")).add(Biomes.MEADOW);
+        tag(patch("golden_grape")).addTag(BiomeTags.IS_JUNGLE);
+        tag(patch("frost_grape")).addTag(Tags.Biomes.IS_SNOWY);
+        tag(patch("wild_grape")).addTag(BiomeTags.IS_TAIGA);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

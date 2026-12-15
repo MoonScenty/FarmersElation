@@ -1,0 +1,95 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#cluster"
+  },
+  "elements": [
+    {
+      "name": "송이 45",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        4
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          4
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "송이 -45",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        4
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          4
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    }
+  ]
+}

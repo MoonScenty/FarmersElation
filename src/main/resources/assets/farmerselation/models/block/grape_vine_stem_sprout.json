@@ -1,0 +1,72 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "farmerselation:block/grape_vine_leaves",
+    "leaves": "farmerselation:block/grape_vine_leaves"
+  },
+  "elements": [
+    {
+      "name": "덩굴 45",
+      "from": [
+        3,
+        0,
+        8
+      ],
+      "to": [
+        13,
+        8,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#leaves"
+        },
+        "south": {
+          "texture": "#leaves"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "name": "덩굴 -45",
+      "from": [
+        3,
+        0,
+        8
+      ],
+      "to": [
+        13,
+        8,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#leaves"
+        },
+        "south": {
+          "texture": "#leaves"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    }
+  ]
+}

@@ -89,6 +89,33 @@ public final class ModItems {
     public static final DeferredItem<Item> POPCORN = ITEMS.registerSimpleItem("popcorn",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));
 
+    // 포도. 지지대에 심어 덩굴로 키운다 (ModBlocks.GRAPE_VINES). 황금포도는 귀한 만큼 배부르고, 야생포도는 작다.
+    public static final DeferredItem<Item> RED_GRAPE = ITEMS.registerSimpleItem("red_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> WHITE_GRAPE = ITEMS.registerSimpleItem("white_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> BLACK_GRAPE = ITEMS.registerSimpleItem("black_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> PINK_GRAPE = ITEMS.registerSimpleItem("pink_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> MUSCAT_GRAPE = ITEMS.registerSimpleItem("muscat_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build()));
+    public static final DeferredItem<Item> GOLDEN_GRAPE = ITEMS.registerSimpleItem("golden_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> FROST_GRAPE = ITEMS.registerSimpleItem("frost_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> WILD_GRAPE = ITEMS.registerSimpleItem("wild_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+
+    public static final DeferredItem<BlockItem> RED_GRAPE_BUSH = blockItem("red_grape_bush", () -> ModBlocks.RED_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> WHITE_GRAPE_BUSH = blockItem("white_grape_bush", () -> ModBlocks.WHITE_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> BLACK_GRAPE_BUSH = blockItem("black_grape_bush", () -> ModBlocks.BLACK_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> PINK_GRAPE_BUSH = blockItem("pink_grape_bush", () -> ModBlocks.PINK_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> MUSCAT_GRAPE_BUSH = blockItem("muscat_grape_bush", () -> ModBlocks.MUSCAT_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> GOLDEN_GRAPE_BUSH = blockItem("golden_grape_bush", () -> ModBlocks.GOLDEN_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> FROST_GRAPE_BUSH = blockItem("frost_grape_bush", () -> ModBlocks.FROST_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> WILD_GRAPE_BUSH = blockItem("wild_grape_bush", () -> ModBlocks.WILD_GRAPE_BUSH.get());
+
     // 찜 요리. 찜기에서 찐다.
     /** 한 번에 둘씩 찐다. FD 만두(요리 냄비)와는 다른 음식이다. */
     public static final DeferredItem<Item> STEAMED_DUMPLING = ITEMS.registerSimpleItem("steamed_dumpling",

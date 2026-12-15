@@ -1,0 +1,245 @@
+package me.moonscenty.farmerselation.block;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.CommonHooks;
+
+/**
+ * 포도 덩굴 (설계 문서 5.2). 포도가 감긴 지지대로, 지지대처럼 이웃 지지대·덩굴과 가로대로 이어진다.
+ * <ul>
+ *   <li>심기: 흙·경작지 바로 위 지지대를 포도로 우클릭하면 그 품종 덩굴(뿌리, DISTANCE 0)이 된다.</li>
+ *   <li>자라기: 밝은 곳(빛 9 이상)에서 무작위 틱마다 AGE 0 새순 → 1 기둥을 덮음 → 2 가로대까지 잎 → 3 송이.
+ *       뼛가루로 한 단계씩 키울 수 있다.</li>
+ *   <li>뻗기: AGE 2 이상이면 이어진 이웃 지지대나 바로 위 지지대로 같은 품종 새순을 낸다.
+ *       새 덩굴의 DISTANCE는 하나씩 늘고, {@link #MAX_DISTANCE}에서 멈춘다 (덩굴 길이 제한).</li>
+ *   <li>수확: 익은 덩굴(AGE 3)을 우클릭하면 수확 루트 테이블(farmerselation:harvest/&lt;덩굴 이름&gt;)대로
+ *       포도가 떨어지고 AGE 2로 돌아간다. 덩굴은 남는다.</li>
+ *   <li>부수기: 지지대와 (익었으면) 포도가 떨어진다.</li>
+ * </ul>
+ * 모양은 지지대 멀티파트 위에 덩굴 조각(models/block/grape_vine_*)과 품종별 송이 모델을 덧붙인다.
+ */
+public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlock {
+    public static final MapCodec<GrapeVineBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            BuiltInRegistries.ITEM.byNameCodec().fieldOf("grape").forGetter(block -> block.getGrape().asItem()),
+            propertiesCodec()).apply(instance, (grape, properties) -> new GrapeVineBlock(() -> grape, properties)));
+
+    public static final int MAX_AGE = 3;
+    /** 이 단계부터 가로대에 잎이 퍼지고 이웃 지지대로 뻗는다. */
+    public static final int SPREAD_AGE = 2;
+    public static final int MAX_DISTANCE = 4;
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
+    public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, MAX_DISTANCE);
+    /** 무작위 틱마다 1/이 값 확률로 한 단계 자란다 (밀보다 조금 느리다). */
+    private static final int GROWTH_CHANCE = 6;
+    /** 무작위 틱마다 1/이 값 확률로 이웃 지지대로 뻗는다. */
+    private static final int SPREAD_CHANCE = 8;
+    private static final int MIN_LIGHT = 9;
+
+    private final Supplier<? extends ItemLike> grape;
+
+    public GrapeVineBlock(Supplier<? extends ItemLike> grape, Properties properties) {
+        super(properties);
+        this.grape = grape;
+        registerDefaultState(defaultBlockState().setValue(AGE, 0).setValue(DISTANCE, 0));
+    }
+
+    @Override
+    protected MapCodec<? extends CrossCollisionBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(AGE, DISTANCE);
+    }
+
+    public ItemLike getGrape() {
+        return grape.get();
+    }
+
+    /** 이 포도를 심으면 나는 덩굴. 포도가 아니면 null. */
+    public static GrapeVineBlock forGrape(ItemStack stack) {
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            if (stack.is(vine.get().getGrape().asItem())) {
+                return vine.get();
+            }
+        }
+        return null;
+    }
+
+    /** 뿌리를 내릴 수 있는 땅: 흙 종류(흙, 잔디, 거친 흙, FD 비옥한 흙 등)와 경작지. */
+    public static boolean canRootOn(BlockState soil) {
+        return soil.is(BlockTags.DIRT) || soil.getBlock() instanceof FarmBlock;
+    }
+
+    /** 지지대 상태(가로대 방향)를 그대로 두고 이 덩굴의 새순으로 바꾼 상태. */
+    public BlockState fromTrellis(BlockState trellis, int distance) {
+        return defaultBlockState()
+                .setValue(NORTH, trellis.getValue(NORTH)).setValue(EAST, trellis.getValue(EAST))
+                .setValue(SOUTH, trellis.getValue(SOUTH)).setValue(WEST, trellis.getValue(WEST))
+                .setValue(DISTANCE, distance);
+    }
+
+    /** 수확 루트 테이블: farmerselation:harvest/&lt;블록 이름&gt;. */
+    public ResourceKey<LootTable> harvestLootTable() {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(this);
+        return ResourceKey.create(Registries.LOOT_TABLE, FarmersElation.id("harvest/" + id.getPath()));
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return !state.getValue(WATERLOGGED)
+                && (state.getValue(AGE) < MAX_AGE || state.getValue(DISTANCE) < MAX_DISTANCE);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        int age = state.getValue(AGE);
+        if (age < MAX_AGE && level.getRawBrightness(pos, 0) >= MIN_LIGHT
+                && CommonHooks.canCropGrow(level, pos, state, random.nextInt(GROWTH_CHANCE) == 0)) {
+            level.setBlock(pos, state.setValue(AGE, age + 1), Block.UPDATE_CLIENTS);
+            CommonHooks.fireCropGrowPost(level, pos, state);
+        }
+        if (age >= SPREAD_AGE && random.nextInt(SPREAD_CHANCE) == 0) {
+            spread(state, level, pos, random);
+        }
+    }
+
+    /** 이어진 이웃 지지대 하나 또는 바로 위 지지대로 새순을 낸다. 빈 지지대가 없거나 길이 끝이면 아무 일도 없다. */
+    public boolean spread(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        int distance = state.getValue(DISTANCE);
+        if (distance >= MAX_DISTANCE) {
+            return false;
+        }
+        List<BlockPos> targets = new ArrayList<>();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            if (state.getValue(PROPERTY_BY_DIRECTION.get(direction))) {
+                targets.add(pos.relative(direction));
+            }
+        }
+        targets.add(pos.above());
+        targets.removeIf(target -> !isBareTrellis(level.getBlockState(target)));
+        if (targets.isEmpty()) {
+            return false;
+        }
+        BlockPos target = targets.get(random.nextInt(targets.size()));
+        level.setBlock(target, fromTrellis(level.getBlockState(target), distance + 1), Block.UPDATE_ALL);
+        return true;
+    }
+
+    private static boolean isBareTrellis(BlockState state) {
+        return state.is(ModBlocks.GRAPE_TRELLIS.get()) && !state.getValue(WATERLOGGED);
+    }
+
+    /** 덩굴에는 다시 심지 않는다. 익지 않았을 때 뼛가루는 뼛가루대로 쓰고, 나머지는 빈손 우클릭(수확)으로 넘긴다. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        if (state.getValue(AGE) < MAX_AGE) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            harvest(state, serverLevel, pos, player, hit.getDirection());
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private void harvest(BlockState state, ServerLevel level, BlockPos pos, Player player, Direction face) {
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.TOOL, player.getMainHandItem())
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
+                .create(LootContextParamSets.BLOCK);
+        for (ItemStack stack : level.getServer().reloadableRegistries().getLootTable(harvestLootTable())
+                .getRandomItems(params)) {
+            popResourceFromFace(level, pos, face, stack);
+        }
+        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F,
+                0.8F + level.random.nextFloat() * 0.4F);
+        BlockState picked = state.setValue(AGE, SPREAD_AGE);
+        level.setBlock(pos, picked, Block.UPDATE_CLIENTS);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return state.getValue(AGE) < MAX_AGE;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state.setValue(AGE, Math.min(MAX_AGE, state.getValue(AGE) + 1)), Block.UPDATE_CLIENTS);
+    }
+
+    /** 덩굴을 가운데 버튼으로 집으면 그 품종 포도. */
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return new ItemStack(getGrape());
+    }
+
+    /** 바닐라 덩굴과 같은 불 붙는 정도. */
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 100;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 15;
+    }
+}

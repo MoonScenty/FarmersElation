@@ -1,0 +1,77 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#cluster"
+  },
+  "elements": [
+    {
+      "name": "남쪽 송이",
+      "from": [
+        4,
+        1,
+        9.3
+      ],
+      "to": [
+        12,
+        13,
+        9.3
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "서쪽 송이",
+      "from": [
+        6.7,
+        3,
+        4
+      ],
+      "to": [
+        6.7,
+        15,
+        12
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#cluster",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

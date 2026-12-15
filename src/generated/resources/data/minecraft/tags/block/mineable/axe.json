@@ -3,6 +3,14 @@
     "farmerselation:kneading_board",
     "farmerselation:steamer",
     "farmerselation:food_press",
-    "farmerselation:grape_trellis"
+    "farmerselation:grape_trellis",
+    "farmerselation:red_grape_vine",
+    "farmerselation:white_grape_vine",
+    "farmerselation:black_grape_vine",
+    "farmerselation:pink_grape_vine",
+    "farmerselation:muscat_grape_vine",
+    "farmerselation:golden_grape_vine",
+    "farmerselation:frost_grape_vine",
+    "farmerselation:wild_grape_vine"
   ]
 }

@@ -29,6 +29,12 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SMALL_FLOWERS).add(set.wild().get());
         }
 
+        // 야생 포도 덤불도 야생 작물과 같다.
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            tag(ModTags.Blocks.WILD_CROPS).add(set.bush().get());
+            tag(BlockTags.SMALL_FLOWERS).add(set.bush().get());
+        }
+
         // 과일나무: 열매 잎은 잎(괭이로 빨리 캐고, 나무가 자랄 때 덮어쓴다), 묘목은 묘목.
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             tag(BlockTags.LEAVES).add(tree.leaves().get());
@@ -40,5 +46,8 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
                 ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get());
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
+        }
     }
 }

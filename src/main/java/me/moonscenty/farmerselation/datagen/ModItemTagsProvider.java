@@ -49,6 +49,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.SMALL_FLOWERS).add(wild);
         }
 
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            tag(ModTags.Items.WILD_CROPS).add(set.bush().get().asItem());
+            tag(ItemTags.SMALL_FLOWERS).add(set.bush().get().asItem());
+        }
+
         // 과일나무: 열매 잎·묘목 아이템 태그, 오렌지·올리브는 과일 음식(c:foods/fruit).
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             tag(ItemTags.LEAVES).add(tree.leaves().get().asItem());

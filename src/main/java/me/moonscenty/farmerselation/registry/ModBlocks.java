@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -10,6 +12,7 @@ import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
@@ -134,6 +137,27 @@ public final class ModBlocks {
                     .noOcclusion()
                     .ignitedByLava()));
 
+    /** 야생 포도 덤불: 품종마다 하나. FD 야생 작물처럼 가위로 캐면 덤불 그대로, 아니면 그 품종 포도가 떨어진다. */
+    public static final DeferredBlock<WildCropBlock> RED_GRAPE_BUSH = wildCrop("red_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> WHITE_GRAPE_BUSH = wildCrop("white_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> BLACK_GRAPE_BUSH = wildCrop("black_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> PINK_GRAPE_BUSH = wildCrop("pink_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> MUSCAT_GRAPE_BUSH = wildCrop("muscat_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> GOLDEN_GRAPE_BUSH = wildCrop("golden_grape_bush", MobEffects.ABSORPTION, 8);
+    public static final DeferredBlock<WildCropBlock> FROST_GRAPE_BUSH = wildCrop("frost_grape_bush", MobEffects.REGENERATION, 4);
+    public static final DeferredBlock<WildCropBlock> WILD_GRAPE_BUSH = wildCrop("wild_grape_bush", MobEffects.REGENERATION, 4);
+
+    /** 포도 덩굴: 품종마다 하나. 지지대에 포도를 심으면 생긴다 (아이템 없음). */
+    public static final List<DeferredBlock<GrapeVineBlock>> GRAPE_VINES = new ArrayList<>();
+    public static final DeferredBlock<GrapeVineBlock> RED_GRAPE_VINE = grapeVine("red_grape_vine", () -> ModItems.RED_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> WHITE_GRAPE_VINE = grapeVine("white_grape_vine", () -> ModItems.WHITE_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> BLACK_GRAPE_VINE = grapeVine("black_grape_vine", () -> ModItems.BLACK_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> PINK_GRAPE_VINE = grapeVine("pink_grape_vine", () -> ModItems.PINK_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> MUSCAT_GRAPE_VINE = grapeVine("muscat_grape_vine", () -> ModItems.MUSCAT_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> GOLDEN_GRAPE_VINE = grapeVine("golden_grape_vine", () -> ModItems.GOLDEN_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> FROST_GRAPE_VINE = grapeVine("frost_grape_vine", () -> ModItems.FROST_GRAPE.get());
+    public static final DeferredBlock<GrapeVineBlock> WILD_GRAPE_VINE = grapeVine("wild_grape_vine", () -> ModItems.WILD_GRAPE.get());
+
     private ModBlocks() {
     }
 
@@ -144,6 +168,13 @@ public final class ModBlocks {
     private static DeferredBlock<WildCropBlock> wildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
         return BLOCKS.register(name,
                 () -> new WildCropBlock(stewEffect, stewSeconds, Block.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+    }
+
+    private static DeferredBlock<GrapeVineBlock> grapeVine(String name, Supplier<? extends ItemLike> grape) {
+        DeferredBlock<GrapeVineBlock> vine = BLOCKS.register(name, () -> new GrapeVineBlock(grape,
+                Block.Properties.ofFullCopy(GRAPE_TRELLIS.get()).randomTicks().mapColor(MapColor.PLANT)));
+        GRAPE_VINES.add(vine);
+        return vine;
     }
 
     private static DeferredBlock<FruitLeavesBlock> fruitLeaves(String name) {

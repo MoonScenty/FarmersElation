@@ -1,0 +1,32 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "farmerselation:block/grape_vine_canopy",
+    "canopy": "farmerselation:block/grape_vine_canopy"
+  },
+  "elements": [
+    {
+      "name": "가로대 잎",
+      "from": [
+        8,
+        3,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#canopy"
+        },
+        "west": {
+          "texture": "#canopy"
+        }
+      }
+    }
+  ]
+}

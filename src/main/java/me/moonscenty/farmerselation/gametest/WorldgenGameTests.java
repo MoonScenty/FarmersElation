@@ -62,7 +62,20 @@ public final class WorldgenGameTests {
                 Biomes.FLOWER_FOREST, "patch_wild_strawberry");
         expected.forEach((biome, feature) -> helper.assertTrue(hasFeature(helper, biome, feature),
                 biome.location() + " 바이옴에 " + feature + "가 없다"));
+        // 야생 포도 덤불: 품종마다 다른 바이옴.
+        Map<ResourceKey<Biome>, String> grapes = Map.of(
+                Biomes.PLAINS, "patch_wild_red_grape",
+                Biomes.BIRCH_FOREST, "patch_wild_white_grape",
+                Biomes.DARK_FOREST, "patch_wild_black_grape",
+                Biomes.CHERRY_GROVE, "patch_wild_pink_grape",
+                Biomes.MEADOW, "patch_wild_muscat_grape",
+                Biomes.JUNGLE, "patch_wild_golden_grape",
+                Biomes.SNOWY_TAIGA, "patch_wild_frost_grape",
+                Biomes.TAIGA, "patch_wild_wild_grape");
+        grapes.forEach((biome, feature) -> helper.assertTrue(hasFeature(helper, biome, feature),
+                biome.location() + " 바이옴에 " + feature + "가 없다"));
         helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_corn"), "사막에 옥수수가 들어가면 안 된다");
+        helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_red_grape"), "사막에 포도가 들어가면 안 된다");
         helper.succeed();
     }
 
