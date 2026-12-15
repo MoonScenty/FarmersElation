@@ -1,0 +1,241 @@
+package me.moonscenty.farmerselation.block.entity;
+
+import java.util.Optional;
+
+import me.moonscenty.farmerselation.block.FermentationVatBlock;
+import me.moonscenty.farmerselation.item.GrapeDrinkItem;
+import me.moonscenty.farmerselation.recipe.FermentingRecipe;
+import me.moonscenty.farmerselation.registry.ModBlockEntities;
+import me.moonscenty.farmerselation.registry.ModRecipes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * 발효통의 액체, 발효 재료(효모), 발효 진행 상태.
+ * <ul>
+ *   <li>액체는 한 종류만 병 단위로 {@link #MAX_BOTTLES}병까지 담는다 (같은 아이템·같은 품종끼리만 더 붓는다).</li>
+ *   <li>발효 레시피의 재료인 액체가 있고, 레시피가 발효 재료를 요구하면 효모가 들어 있을 때 1틱씩 진행한다.
+ *       processing_time에 닿으면 통 안 액체 전부가 결과로 바뀌고 효모 하나를 쓴다. 열원은 필요 없다.</li>
+ *   <li>액체를 더 붓거나 덜면 진행도가 처음으로 돌아간다 (새 과즙이 섞이면 처음부터 발효).</li>
+ * </ul>
+ * 액체와 진행도는 클라이언트에 보내 렌더러가 액체 높이와 색(발효할수록 결과 색으로 바뀜)을 그린다.
+ * 발효 중인지는 블록 상태(FERMENTING)로 알려 기포를 그린다.
+ */
+public class FermentationVatBlockEntity extends BlockEntity {
+    public static final int MAX_BOTTLES = 4;
+    /** 진행도를 클라이언트에 다시 보내는 간격 (틱). 액체 색이 천천히 바뀌는 정도면 된다. */
+    private static final int SYNC_INTERVAL = 40;
+    /** 발효 레시피 재료가 아닌 액체(다 된 와인 등)의 기본 색. */
+    private static final int DEFAULT_COLOR = 0x8A5A3A;
+
+    private final RecipeManager.CachedCheck<SingleRecipeInput, FermentingRecipe> recipeCheck =
+            RecipeManager.createCheck(ModRecipes.FERMENTING.get());
+
+    private ItemStack liquid = ItemStack.EMPTY;
+    private ItemStack starter = ItemStack.EMPTY;
+    private int progress;
+
+    public FermentationVatBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.FERMENTATION_VAT.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FermentationVatBlockEntity vat) {
+        Optional<RecipeHolder<FermentingRecipe>> recipe = vat.currentRecipe();
+        if (recipe.isEmpty() && vat.progress != 0) {
+            vat.progress = 0;
+            vat.changed();
+        }
+        boolean fermenting = recipe.isPresent() && vat.hasStarterFor(recipe.get().value());
+        if (state.getValue(FermentationVatBlock.FERMENTING) != fermenting) {
+            level.setBlock(pos, state.setValue(FermentationVatBlock.FERMENTING, fermenting), Block.UPDATE_CLIENTS);
+        }
+        if (!fermenting) {
+            return;
+        }
+        if (++vat.progress >= recipe.get().value().processingTime()) {
+            vat.finish(recipe.get().value());
+        } else if (vat.progress % SYNC_INTERVAL == 0) {
+            vat.changed();
+        } else {
+            vat.setChanged();
+        }
+    }
+
+    private void finish(FermentingRecipe recipe) {
+        liquid = recipe.assemble(new SingleRecipeInput(liquid), level.registryAccess());
+        if (recipe.needsStarter()) {
+            starter = ItemStack.EMPTY;
+        }
+        progress = 0;
+        changed();
+    }
+
+    private boolean hasStarterFor(FermentingRecipe recipe) {
+        return !recipe.needsStarter() || recipe.starter().test(starter);
+    }
+
+    private Optional<RecipeHolder<FermentingRecipe>> currentRecipe() {
+        if (level == null || liquid.isEmpty()) {
+            return Optional.empty();
+        }
+        return recipeCheck.getRecipeFor(new SingleRecipeInput(liquid), level);
+    }
+
+    /** 이 병을 부을 수 있는지: 빈 통이면 발효 재료나 발효 결과인 액체, 아니면 지금 액체와 같은 것. */
+    public boolean canPour(ItemStack stack) {
+        if (stack.isEmpty() || level == null) {
+            return false;
+        }
+        if (!liquid.isEmpty()) {
+            return liquid.getCount() < MAX_BOTTLES && ItemStack.isSameItemSameComponents(liquid, stack);
+        }
+        return level.getRecipeManager().getAllRecipesFor(ModRecipes.FERMENTING.get()).stream()
+                .anyMatch(r -> r.value().ingredient().test(stack) || r.value().result().is(stack.getItem()));
+    }
+
+    /** 한 병을 붓는다. {@link #canPour}가 참일 때만 부른다. */
+    public void pour(ItemStack stack) {
+        if (liquid.isEmpty()) {
+            liquid = stack.copyWithCount(1);
+        } else {
+            liquid.grow(1);
+        }
+        progress = 0;
+        changed();
+    }
+
+    /** 한 병을 떠낸다. 비어 있으면 빈 스택. */
+    public ItemStack takeBottle() {
+        if (liquid.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack taken = liquid.split(1);
+        progress = 0;
+        changed();
+        return taken;
+    }
+
+    /** 발효 재료(효모 등)인지, 그리고 아직 넣지 않았는지. */
+    public boolean canAddStarter(ItemStack stack) {
+        if (!starter.isEmpty() || stack.isEmpty() || level == null) {
+            return false;
+        }
+        return level.getRecipeManager().getAllRecipesFor(ModRecipes.FERMENTING.get()).stream()
+                .anyMatch(r -> r.value().needsStarter() && r.value().starter().test(stack));
+    }
+
+    public void addStarter(ItemStack stack) {
+        starter = stack.copyWithCount(1);
+        changed();
+    }
+
+    public ItemStack getLiquid() {
+        return liquid;
+    }
+
+    public ItemStack getStarter() {
+        return starter;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    /** 지금 발효하는 레시피 기준 진행률 (0~1). 발효할 것이 없으면 0. */
+    public float getProgressRatio() {
+        return currentRecipe()
+                .map(recipe -> Math.min(1.0F, progress / (float) recipe.value().processingTime()))
+                .orElse(0.0F);
+    }
+
+    /** 다 되면 나올 것 (발효할 것이 없으면 빈 스택). */
+    public ItemStack getResultPreview() {
+        return currentRecipe()
+                .map(recipe -> recipe.value().assemble(new SingleRecipeInput(liquid), level.registryAccess()))
+                .orElse(ItemStack.EMPTY);
+    }
+
+    /** 효모가 필요한데 없어서 멈춰 있는지. */
+    public boolean isMissingStarter() {
+        return currentRecipe().map(recipe -> !hasStarterFor(recipe.value())).orElse(false);
+    }
+
+    /** 액체 색 (RGB): 발효가 진행될수록 결과 색에 가까워진다. */
+    public int getLiquidColor() {
+        int from = colorOf(liquid);
+        ItemStack result = getResultPreview();
+        if (result.isEmpty() || progress == 0) {
+            return from;
+        }
+        return lerp(from, colorOf(result), getProgressRatio());
+    }
+
+    private static int colorOf(ItemStack stack) {
+        Integer color = GrapeDrinkItem.colorOf(stack);
+        return color == null ? DEFAULT_COLOR : color;
+    }
+
+    private static int lerp(int a, int b, float t) {
+        return FastColor.ARGB32.color(0,
+                (int) (FastColor.ARGB32.red(a) + (FastColor.ARGB32.red(b) - FastColor.ARGB32.red(a)) * t),
+                (int) (FastColor.ARGB32.green(a) + (FastColor.ARGB32.green(b) - FastColor.ARGB32.green(a)) * t),
+                (int) (FastColor.ARGB32.blue(a) + (FastColor.ARGB32.blue(b) - FastColor.ARGB32.blue(a)) * t))
+                & 0xFFFFFF;
+    }
+
+    /** 부서질 때 떨굴 것: 아직 쓰지 않은 효모 (액체는 쏟아진다). */
+    public NonNullList<ItemStack> getDrops() {
+        return NonNullList.of(ItemStack.EMPTY, starter.copy());
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (!liquid.isEmpty()) {
+            tag.put("liquid", liquid.save(registries));
+        }
+        if (!starter.isEmpty()) {
+            tag.put("starter", starter.save(registries));
+        }
+        tag.putInt("progress", progress);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        liquid = ItemStack.parseOptional(registries, tag.getCompound("liquid"));
+        starter = ItemStack.parseOptional(registries, tag.getCompound("starter"));
+        progress = tag.getInt("progress");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}

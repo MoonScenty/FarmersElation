@@ -1,0 +1,372 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/fermentation_vat_side",
+    "side": "farmerselation:block/fermentation_vat_side",
+    "inside": "farmerselation:block/fermentation_vat_inside",
+    "top": "farmerselation:block/fermentation_vat_top",
+    "floor": "farmerselation:block/fermentation_vat_floor",
+    "bottom": "farmerselation:block/fermentation_vat_bottom",
+    "hoop": "farmerselation:block/fermentation_vat_hoop"
+  },
+  "elements": [
+    {
+      "name": "바닥",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#floor"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "서쪽 벽",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "동쪽 벽",
+      "from": [
+        14,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "북쪽 벽",
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        14,
+        12,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inside"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "남쪽 벽",
+      "from": [
+        2,
+        1,
+        14
+      ],
+      "to": [
+        14,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inside"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "아래 쇠테 북",
+      "from": [
+        0.5,
+        2,
+        0.5
+      ],
+      "to": [
+        15.5,
+        3.5,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "아래 쇠테 남",
+      "from": [
+        0.5,
+        2,
+        15
+      ],
+      "to": [
+        15.5,
+        3.5,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "아래 쇠테 서",
+      "from": [
+        0.5,
+        2,
+        1
+      ],
+      "to": [
+        1,
+        3.5,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "아래 쇠테 동",
+      "from": [
+        15,
+        2,
+        1
+      ],
+      "to": [
+        15.5,
+        3.5,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "위 쇠테 북",
+      "from": [
+        0.5,
+        8.5,
+        0.5
+      ],
+      "to": [
+        15.5,
+        10,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "위 쇠테 남",
+      "from": [
+        0.5,
+        8.5,
+        15
+      ],
+      "to": [
+        15.5,
+        10,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "위 쇠테 서",
+      "from": [
+        0.5,
+        8.5,
+        1
+      ],
+      "to": [
+        1,
+        10,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "위 쇠테 동",
+      "from": [
+        15,
+        8.5,
+        1
+      ],
+      "to": [
+        15.5,
+        10,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    }
+  ]
+}

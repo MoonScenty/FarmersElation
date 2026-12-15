@@ -11,6 +11,7 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
+import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
@@ -128,6 +129,14 @@ public final class ModBlocks {
                     .ignitedByLava()
                     .pushReaction(PushReaction.DESTROY)));
     /** 포도 지지대: 울타리처럼 가볍고 금방 부서지는 나무 기둥. */
+    /** 발효통: 쇠테 두른 나무 통. 통나무 통처럼 도끼로 캔다. */
+    public static final DeferredBlock<FermentationVatBlock> FERMENTATION_VAT = BLOCKS.register("fermentation_vat",
+            () -> new FermentationVatBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
     public static final DeferredBlock<GrapeTrellisBlock> GRAPE_TRELLIS = BLOCKS.register("grape_trellis",
             () -> new GrapeTrellisBlock(Block.Properties.of()
                     .mapColor(MapColor.PODZOL)

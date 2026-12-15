@@ -1,15 +1,22 @@
 package me.moonscenty.farmerselation.compat.jei;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -25,13 +32,32 @@ public class JeiCompat implements IModPlugin {
         return UID;
     }
 
+    /** 포도 주스·미숙성 와인은 품종(데이터 컴포넌트)마다 다른 아이템으로 보인다. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        ISubtypeInterpreter<ItemStack> variety = new ISubtypeInterpreter<>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, UidContext context) {
+                return stack.get(ModDataComponents.GRAPE.get());
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+                Item grape = stack.get(ModDataComponents.GRAPE.get());
+                return grape == null ? "" : BuiltInRegistries.ITEM.getKey(grape).toString();
+            }
+        };
+        registration.registerSubtypeInterpreter(ModItems.GRAPE_JUICE.get(), variety);
+        registration.registerSubtypeInterpreter(ModItems.YOUNG_WINE.get(), variety);
+    }
+
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
                 new BakingCategory(guiHelper), new SteamingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
-                new FryingCategory(guiHelper));
+                new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
     }
 
     @Override
@@ -47,9 +73,10 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));
         registration.addRecipes(PressingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get()));
         registration.addRecipes(FryingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FRYING.get()));
+        registration.addRecipes(FermentingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FERMENTING.get()));
     }
 
-    /** 맷돌·반죽대·화덕·찜기·절구·압착기·튀김솥을 U(용도)로 보면 각자의 레시피가 나온다. */
+    /** 맷돌·반죽대·화덕·찜기·절구·압착기·튀김솥·발효통을 U(용도)로 보면 각자의 레시피가 나온다. */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.MILLSTONE.get(), MillingCategory.TYPE);
@@ -59,5 +86,6 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FOOD_PRESS.get(), PressingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.DEEP_FRYER.get(), FryingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.FERMENTATION_VAT.get(), FermentingCategory.TYPE);
     }
 }

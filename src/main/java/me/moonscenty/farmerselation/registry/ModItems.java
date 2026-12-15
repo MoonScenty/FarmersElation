@@ -1,9 +1,12 @@
 package me.moonscenty.farmerselation.registry;
 
+import java.util.Map;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.item.GrapeJuiceItem;
+import me.moonscenty.farmerselation.item.GrapeDrinkItem;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -133,9 +136,27 @@ public final class ModItems {
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");
     public static final DeferredItem<DrinkableItem> APPLE_JUICE = juice("apple_juice");
-    /** 포도즙은 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeJuiceItem}). */
-    public static final DeferredItem<GrapeJuiceItem> GRAPE_JUICE = ITEMS.register("grape_juice",
-            () -> new GrapeJuiceItem(juiceProperties()));
+    /** 포도 주스는 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeDrinkItem}). 과즙 색은 포도 껍질 가운데 톤. */
+    public static final DeferredItem<GrapeDrinkItem> GRAPE_JUICE = ITEMS.register("grape_juice",
+            () -> new GrapeDrinkItem(juiceProperties(), Map.of(
+                    RED_GRAPE, 0xC03A44, WHITE_GRAPE, 0xDFE07A, BLACK_GRAPE, 0x7A3A9E, PINK_GRAPE, 0xEC80A8,
+                    MUSCAT_GRAPE, 0xE8E89A, GOLDEN_GRAPE, 0xF6C53C, FROST_GRAPE, 0x96B8E8, WILD_GRAPE, 0x5A4A8C),
+                    0x7A3A9E));
+    /**
+     * 미숙성 와인: 발효통에서 포도 주스를 발효한 것 (설계 문서 5.4~5.5의 Young 등급). 품종은 주스에서 이어진다.
+     * 거친 술이라 마시면 잠깐 멀미가 난다. 색은 품종별 와인 색.
+     */
+    public static final DeferredItem<GrapeDrinkItem> YOUNG_WINE = ITEMS.register("young_wine",
+            () -> new GrapeDrinkItem(new Item.Properties()
+                    .craftRemainder(Items.GLASS_BOTTLE)
+                    .stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 15 * 20), 1.0F).build()),
+                    Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE4D27A, BLACK_GRAPE, 0x4E1230, PINK_GRAPE, 0xE8849A,
+                            MUSCAT_GRAPE, 0xF0E294, GOLDEN_GRAPE, 0xEAB33A, FROST_GRAPE, 0xD4E4F4, WILD_GRAPE, 0x6A2448),
+                    0x6A1A30));
+    /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
+    public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
@@ -146,6 +167,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEP_FRYER = blockItem("deep_fryer", () -> ModBlocks.DEEP_FRYER.get());
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
     public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
+    public static final DeferredItem<BlockItem> FERMENTATION_VAT = blockItem("fermentation_vat", () -> ModBlocks.FERMENTATION_VAT.get());
 
     private ModItems() {
     }

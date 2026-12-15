@@ -5,8 +5,9 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.item.GrapeJuiceItem;
+import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
+import me.moonscenty.farmerselation.recipe.FermentingRecipe;
 import me.moonscenty.farmerselation.recipe.FryingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
@@ -151,6 +152,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_olive_oil", has(ModItems.OLIVE_OIL.get()))
                 .save(output);
 
+        // 발효통: 모델 모양 그대로 나무 통에 쇠테 두 줄. 포도 주스를 처음 얻으면 알려 준다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FERMENTATION_VAT.get())
+                .pattern("P P")
+                .pattern("I I")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_grape_juice", has(ModItems.GRAPE_JUICE.get()))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),
@@ -188,9 +199,22 @@ final class ModRecipeProvider extends RecipeProvider {
             Item grape = vine.get().getGrape().asItem();
             output.accept(FarmersElation.id("pressing/" + BuiltInRegistries.ITEM.getKey(grape).getPath() + "_juice"),
                     new PressingRecipe(SizedIngredient.of(grape, 2), Ingredient.of(Items.GLASS_BOTTLE),
-                            GrapeJuiceItem.of(grape), PressingRecipe.DEFAULT_TURNS),
+                            GrapeDrinkItem.of(ModItems.GRAPE_JUICE.get(), grape), PressingRecipe.DEFAULT_TURNS),
                     null);
         }
+        // 설계 문서 5.4: 발효통 - 포도 주스 + 효모 -> 미숙성 와인. 품종은 레시피가 주스에서 와인으로 옮긴다.
+        output.accept(FarmersElation.id("fermenting/young_wine"),
+                new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get()),
+                        new ItemStack(ModItems.YOUNG_WINE.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME),
+                null);
+        // 효모: 효모 배양통(설계 문서 5.3)이 생기기 전까지는 갈색 버섯 + 설탕 + 밀로 띄운다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.YEAST.get(), 2)
+                .requires(Items.BROWN_MUSHROOM)
+                .requires(Items.SUGAR)
+                .requires(Items.WHEAT)
+                .unlockedBy("has_brown_mushroom", has(Items.BROWN_MUSHROOM))
+                .save(output);
+
         // 설계 문서 3.4: 압착기 - 올리브 4개 -> 올리브유 1병.
         output.accept(FarmersElation.id("pressing/olive_oil"),
                 new PressingRecipe(SizedIngredient.of(ModItems.OLIVE.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),

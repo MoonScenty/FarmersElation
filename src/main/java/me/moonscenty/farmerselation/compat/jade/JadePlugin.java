@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.compat.jade;
 
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
+import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
@@ -9,6 +10,7 @@ import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
+import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
@@ -33,6 +35,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(MortarProvider.INSTANCE, MortarBlockEntity.class);
         registration.registerBlockDataProvider(FoodPressProvider.INSTANCE, FoodPressBlockEntity.class);
         registration.registerBlockDataProvider(DeepFryerProvider.INSTANCE, DeepFryerBlockEntity.class);
+        registration.registerBlockDataProvider(FermentationVatProvider.INSTANCE, FermentationVatBlockEntity.class);
     }
 
     @Override
@@ -44,5 +47,6 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(MortarProvider.INSTANCE, MortarBlock.class);
         registration.registerBlockComponent(FoodPressProvider.INSTANCE, FoodPressBlock.class);
         registration.registerBlockComponent(DeepFryerProvider.INSTANCE, DeepFryerBlock.class);
+        registration.registerBlockComponent(FermentationVatProvider.INSTANCE, FermentationVatBlock.class);
     }
 }

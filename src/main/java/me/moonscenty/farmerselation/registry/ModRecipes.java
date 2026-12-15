@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
+import me.moonscenty.farmerselation.recipe.FermentingRecipe;
 import me.moonscenty.farmerselation.recipe.FryingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
@@ -64,6 +65,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("frying", () -> RecipeType.simple(FarmersElation.id("frying")));
     public static final DeferredHolder<RecipeSerializer<?>, FryingRecipe.Serializer> FRYING_SERIALIZER =
             RECIPE_SERIALIZERS.register("frying", FryingRecipe.Serializer::new);
+
+    /** 발효통 발효. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<FermentingRecipe>> FERMENTING =
+            RECIPE_TYPES.register("fermenting", () -> RecipeType.simple(FarmersElation.id("fermenting")));
+    public static final DeferredHolder<RecipeSerializer<?>, FermentingRecipe.Serializer> FERMENTING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("fermenting", FermentingRecipe.Serializer::new);
 
     private ModRecipes() {
     }

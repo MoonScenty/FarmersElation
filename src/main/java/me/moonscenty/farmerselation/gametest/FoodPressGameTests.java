@@ -8,7 +8,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import me.moonscenty.farmerselation.registry.ModRecipes;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.recipe.PressingInput;
-import me.moonscenty.farmerselation.item.GrapeJuiceItem;
+import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -237,8 +237,10 @@ public final class FoodPressGameTests {
                             new PressingInput(new ItemStack(grape, 1), new ItemStack(Items.GLASS_BOTTLE)),
                             helper.getLevel()).isEmpty(), grape + " 하나로는 짜지 않는다");
         }
-        helper.assertTrue(GrapeJuiceItem.color(GrapeJuiceItem.of(ModItems.RED_GRAPE.get()))
-                != GrapeJuiceItem.color(GrapeJuiceItem.of(ModItems.WHITE_GRAPE.get())), "품종마다 과즙 색이 다르다");
+        helper.assertTrue(GrapeDrinkItem.colorOf(GrapeDrinkItem.of(ModItems.GRAPE_JUICE.get(), ModItems.RED_GRAPE.get()))
+                        .intValue() != GrapeDrinkItem.colorOf(
+                        GrapeDrinkItem.of(ModItems.GRAPE_JUICE.get(), ModItems.WHITE_GRAPE.get())).intValue(),
+                "품종마다 과즙 색이 다르다");
         helper.succeed();
     }
 }

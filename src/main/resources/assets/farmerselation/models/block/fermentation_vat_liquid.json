@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "farmerselation:block/fermentation_vat_side",
+    "liquid": "farmerselation:block/fermentation_vat_liquid"
+  },
+  "elements": [
+    {
+      "name": "액체",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquid",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

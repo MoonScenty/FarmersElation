@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.registry;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
+import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
@@ -49,6 +50,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DeepFryerBlockEntity>> DEEP_FRYER =
             BLOCK_ENTITY_TYPES.register("deep_fryer",
                     () -> BlockEntityType.Builder.of(DeepFryerBlockEntity::new, ModBlocks.DEEP_FRYER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FermentationVatBlockEntity>> FERMENTATION_VAT =
+            BLOCK_ENTITY_TYPES.register("fermentation_vat",
+                    () -> BlockEntityType.Builder.of(FermentationVatBlockEntity::new, ModBlocks.FERMENTATION_VAT.get()).build(null));
 
     private ModBlockEntities() {
     }

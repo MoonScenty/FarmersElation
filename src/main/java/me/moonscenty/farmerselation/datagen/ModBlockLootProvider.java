@@ -74,6 +74,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MORTAR.get());
         dropSelf(ModBlocks.FOOD_PRESS.get());
         dropSelf(ModBlocks.DEEP_FRYER.get());
+        dropSelf(ModBlocks.FERMENTATION_VAT.get());
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

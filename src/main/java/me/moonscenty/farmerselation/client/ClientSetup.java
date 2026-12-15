@@ -1,7 +1,7 @@
 package me.moonscenty.farmerselation.client;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.item.GrapeJuiceItem;
+import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -29,15 +29,17 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.MORTAR.get(), MortarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FOOD_PRESS.get(), FoodPressRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DEEP_FRYER.get(), DeepFryerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FERMENTATION_VAT.get(), FermentationVatRenderer::new);
     }
 
-    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니 모델도 굽게 한다. */
+    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체 모델도 굽게 한다. */
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
         event.register(FoodPressRenderer.SCREW_MODEL);
         event.register(DeepFryerRenderer.OIL_MODEL);
         event.register(DeepFryerRenderer.BASKET_MODEL);
+        event.register(FermentationVatRenderer.LIQUID_MODEL);
     }
 
     /**
@@ -59,8 +61,9 @@ public final class ClientSetup {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
                 ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get(), ModItems.OLIVE_LEAVES.get());
-        // 포도즙: 과즙과 송이(layer1)에 품종 색.
-        event.register((stack, tintIndex) -> tintIndex == 1 ? FastColor.ARGB32.opaque(GrapeJuiceItem.color(stack)) : -1,
-                ModItems.GRAPE_JUICE.get());
+        // 포도 음료: 내용물(layer1)에 품종 색.
+        event.register((stack, tintIndex) -> tintIndex == 1
+                        ? FastColor.ARGB32.opaque(((GrapeDrinkItem) stack.getItem()).color(stack)) : -1,
+                ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get());
     }
 }

@@ -51,6 +51,27 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jade." + FarmersElation.MOD_ID + ".kneading_board.progress", boardProgress);
     }
 
+    /** 발효통의 Jade 정보 창과 JEI 화면. */
+    protected void brewing(String vatConfig, String progress, String bottles, String noStarter, String fermentingTitle,
+                           String maxBottles) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_vat", vatConfig);
+        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.progress", progress);
+        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.bottles", bottles);
+        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.no_starter", noStarter);
+        add("jei." + FarmersElation.MOD_ID + ".fermenting", fermentingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".fermenting.bottles", maxBottles);
+    }
+
+    /** 품종별 미숙성 와인 이름. 순서: 적, 청, 흑, 분홍, 머스캣, 황금, 서리, 야생. */
+    protected void youngWines(String base, String... names) {
+        add(ModItems.YOUNG_WINE.get(), base);
+        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
+                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        for (int i = 0; i < grapes.size(); i++) {
+            add(ModItems.YOUNG_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
+        }
+    }
+
     /** JEI 레시피 화면. 분류마다 제목과 덧붙이는 글 (처리 시간, 반죽 횟수, 경험치, 물, 빻는 횟수). */
     protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads,
                        String bakingTitle, String experience, String steamingTitle, String water,
@@ -132,6 +153,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.GOLDEN_GRAPE.get()), "Golden Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.FROST_GRAPE.get()), "Frost Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WILD_GRAPE.get()), "Wild Grape Juice");
+            youngWines("Young Wine", "Young Red Wine", "Young White Wine", "Young Black Grape Wine", "Young Rosé Wine",
+                    "Young Muscat Wine", "Young Golden Wine", "Young Ice Wine", "Young Wild Grape Wine");
+            add(ModItems.YEAST.get(), "Yeast");
             add(ModBlocks.APPLE_LEAVES.get(), "Apple Leaves");
             add(ModBlocks.APPLE_SAPLING.get(), "Apple Sapling");
             add(ModItems.ORANGE.get(), "Orange");
@@ -186,6 +210,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
             add(ModBlocks.FOOD_PRESS.get(), "Food Press");
             add(ModBlocks.DEEP_FRYER.get(), "Deep Fryer");
+            add(ModBlocks.FERMENTATION_VAT.get(), "Fermentation Vat");
+            brewing("Fermentation Vat", "Fermenting: %s%%", "Bottles: %s/%s", "Needs yeast", "Fermenting",
+                    "Up to %s bottles");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
                     "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
                     "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)", "Food Press",
@@ -249,6 +276,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.GOLDEN_GRAPE.get()), "황금포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.FROST_GRAPE.get()), "서리포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WILD_GRAPE.get()), "야생포도 주스");
+            youngWines("미숙성 와인", "미숙성 레드 와인", "미숙성 화이트 와인", "미숙성 흑포도 와인", "미숙성 로제 와인",
+                    "미숙성 머스캣 와인", "미숙성 황금 와인", "미숙성 아이스 와인", "미숙성 야생포도 와인");
+            add(ModItems.YEAST.get(), "효모");
             add(ModBlocks.APPLE_LEAVES.get(), "사과나무 잎");
             add(ModBlocks.APPLE_SAPLING.get(), "사과나무 묘목");
             add(ModItems.ORANGE.get(), "오렌지");
@@ -303,6 +333,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MORTAR.get(), "절구");
             add(ModBlocks.FOOD_PRESS.get(), "압착기");
             add(ModBlocks.DEEP_FRYER.get(), "튀김솥");
+            add(ModBlocks.FERMENTATION_VAT.get(), "발효통");
+            brewing("발효통", "발효: %s%%", "병: %s/%s", "효모가 필요해요", "발효통 발효", "최대 %s병");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
                     "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
                     "절구", "진행률: %s%% (%s/%s번)", "압착기", "진행률: %s%% (%s/%s번)",

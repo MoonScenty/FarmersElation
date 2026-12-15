@@ -89,6 +89,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
             wildCrop(set.bush().get());
         }
         grapeTrellis();
+
+        // 발효통: 손으로 만든 통 모델 하나 (방향 없음). 안의 액체는 렌더러가 그린다.
+        ModelFile vatModel = models().getExistingFile(modLoc("block/fermentation_vat"));
+        simpleBlock(ModBlocks.FERMENTATION_VAT.get(), vatModel);
+        simpleBlockItem(ModBlocks.FERMENTATION_VAT.get(), vatModel);
     }
 
     /**
