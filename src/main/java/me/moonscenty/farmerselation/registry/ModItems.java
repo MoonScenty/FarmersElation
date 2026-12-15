@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -155,6 +156,18 @@ public final class ModItems {
                     Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE4D27A, BLACK_GRAPE, 0x4E1230, PINK_GRAPE, 0xE8849A,
                             MUSCAT_GRAPE, 0xF0E294, GOLDEN_GRAPE, 0xEAB33A, FROST_GRAPE, 0xD4E4F4, WILD_GRAPE, 0x6A2448),
                     0x6A1A30));
+    /**
+     * 숙성 와인: 오크 숙성통에서 일반 등급(3일) 이상 익힌 와인 (설계 문서 5.4~5.5). 품종과 숙성 틱을 갖는다.
+     * 코르크에 밀랍을 씌운 병. 색은 미숙성 와인보다 조금 깊다.
+     */
+    public static final DeferredItem<AgedWineItem> AGED_WINE = ITEMS.register("aged_wine",
+            () -> new AgedWineItem(new Item.Properties()
+                    .craftRemainder(Items.GLASS_BOTTLE)
+                    .stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).alwaysEdible().build()),
+                    Map.of(RED_GRAPE, 0x6E1022, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x3A0A24, PINK_GRAPE, 0xD86E86,
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A),
+                    0x5A1428));
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 
@@ -168,6 +181,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
     public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
     public static final DeferredItem<BlockItem> FERMENTATION_VAT = blockItem("fermentation_vat", () -> ModBlocks.FERMENTATION_VAT.get());
+    public static final DeferredItem<BlockItem> OAK_AGING_BARREL = blockItem("oak_aging_barrel", () -> ModBlocks.OAK_AGING_BARREL.get());
 
     private ModItems() {
     }

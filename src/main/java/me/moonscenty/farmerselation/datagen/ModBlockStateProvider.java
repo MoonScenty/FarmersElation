@@ -94,6 +94,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile vatModel = models().getExistingFile(modLoc("block/fermentation_vat"));
         simpleBlock(ModBlocks.FERMENTATION_VAT.get(), vatModel);
         simpleBlockItem(ModBlocks.FERMENTATION_VAT.get(), vatModel);
+
+        // 오크 숙성통: 손으로 만든 모델(꼭지가 북쪽)을 FACING대로 돌린다.
+        ModelFile barrelModel = models().getExistingFile(modLoc("block/oak_aging_barrel"));
+        horizontalBlock(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
+        simpleBlockItem(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
     }
 
     /**

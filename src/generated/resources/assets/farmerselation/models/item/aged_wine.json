@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "farmerselation:item/aged_wine",
+    "layer1": "farmerselation:item/aged_wine_overlay"
+  }
+}

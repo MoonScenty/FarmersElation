@@ -16,6 +16,7 @@ import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
+import me.moonscenty.farmerselation.block.OakAgingBarrelBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.world.ModTreeFeatures;
@@ -132,6 +133,14 @@ public final class ModBlocks {
     /** 발효통: 쇠테 두른 나무 통. 통나무 통처럼 도끼로 캔다. */
     public static final DeferredBlock<FermentationVatBlock> FERMENTATION_VAT = BLOCKS.register("fermentation_vat",
             () -> new FermentationVatBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+    /** 오크 숙성통: 받침대에 눕힌 쇠테 오크 통. 도끼로 캔다. */
+    public static final DeferredBlock<OakAgingBarrelBlock> OAK_AGING_BARREL = BLOCKS.register("oak_aging_barrel",
+            () -> new OakAgingBarrelBlock(Block.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F)

@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
+import me.moonscenty.farmerselation.block.OakAgingBarrelBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
@@ -15,6 +16,7 @@ import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
+import me.moonscenty.farmerselation.block.entity.OakAgingBarrelBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
@@ -36,6 +38,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(FoodPressProvider.INSTANCE, FoodPressBlockEntity.class);
         registration.registerBlockDataProvider(DeepFryerProvider.INSTANCE, DeepFryerBlockEntity.class);
         registration.registerBlockDataProvider(FermentationVatProvider.INSTANCE, FermentationVatBlockEntity.class);
+        registration.registerBlockDataProvider(OakAgingBarrelProvider.INSTANCE, OakAgingBarrelBlockEntity.class);
     }
 
     @Override
@@ -48,5 +51,6 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(FoodPressProvider.INSTANCE, FoodPressBlock.class);
         registration.registerBlockComponent(DeepFryerProvider.INSTANCE, DeepFryerBlock.class);
         registration.registerBlockComponent(FermentationVatProvider.INSTANCE, FermentationVatBlock.class);
+        registration.registerBlockComponent(OakAgingBarrelProvider.INSTANCE, OakAgingBarrelBlock.class);
     }
 }

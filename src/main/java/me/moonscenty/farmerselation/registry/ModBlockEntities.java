@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
+import me.moonscenty.farmerselation.block.entity.OakAgingBarrelBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -53,6 +54,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FermentationVatBlockEntity>> FERMENTATION_VAT =
             BLOCK_ENTITY_TYPES.register("fermentation_vat",
                     () -> BlockEntityType.Builder.of(FermentationVatBlockEntity::new, ModBlocks.FERMENTATION_VAT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OakAgingBarrelBlockEntity>> OAK_AGING_BARREL =
+            BLOCK_ENTITY_TYPES.register("oak_aging_barrel",
+                    () -> BlockEntityType.Builder.of(OakAgingBarrelBlockEntity::new, ModBlocks.OAK_AGING_BARREL.get()).build(null));
 
     private ModBlockEntities() {
     }

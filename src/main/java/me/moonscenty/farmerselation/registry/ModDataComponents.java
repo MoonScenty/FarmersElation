@@ -2,6 +2,8 @@ package me.moonscenty.farmerselation.registry;
 
 import java.util.function.Supplier;
 
+import com.mojang.serialization.Codec;
+
 import me.moonscenty.farmerselation.FarmersElation;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +25,13 @@ public final class ModDataComponents {
     public static final Supplier<DataComponentType<Item>> GRAPE = COMPONENTS.registerComponentType("grape",
             builder -> builder.persistent(BuiltInRegistries.ITEM.byNameCodec())
                     .networkSynchronized(ByteBufCodecs.registry(Registries.ITEM)));
+
+    /**
+     * 와인의 누적 숙성 틱 (설계 문서 5.5). 숙성통에서 보낸 게임 시간이 쌓이고, 꺼내도 그대로 남아
+     * 다시 넣으면 이어서 익는다. 등급은 이 값에서 정해진다 ({@link me.moonscenty.farmerselation.item.WineGrade}).
+     */
+    public static final Supplier<DataComponentType<Long>> WINE_AGE = COMPONENTS.registerComponentType("wine_age",
+            builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     private ModDataComponents() {
     }

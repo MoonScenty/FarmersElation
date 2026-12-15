@@ -42,6 +42,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer1", modLoc("item/young_wine_overlay"))
                 .texture("layer2", modLoc("item/young_wine_foam"));
         basicItem(ModItems.YEAST.get());
+        // 숙성 와인: 밀랍 씌운 병(layer0), 품종 색 와인(layer1).
+        withExistingParent("aged_wine", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/aged_wine"))
+                .texture("layer1", modLoc("item/aged_wine_overlay"));
 
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());

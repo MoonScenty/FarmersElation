@@ -64,6 +64,6 @@ public final class ClientSetup {
         // 포도 음료: 내용물(layer1)에 품종 색.
         event.register((stack, tintIndex) -> tintIndex == 1
                         ? FastColor.ARGB32.opaque(((GrapeDrinkItem) stack.getItem()).color(stack)) : -1,
-                ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get());
+                ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get(), ModItems.AGED_WINE.get());
     }
 }

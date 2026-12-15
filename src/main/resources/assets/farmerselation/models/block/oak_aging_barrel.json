@@ -1,0 +1,875 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/oak_aging_barrel_side",
+    "side": "farmerselation:block/oak_aging_barrel_side",
+    "top": "farmerselation:block/oak_aging_barrel_top",
+    "head": "farmerselation:block/oak_aging_barrel_head",
+    "hoop": "farmerselation:block/oak_aging_barrel_hoop",
+    "tap": "farmerselation:block/oak_aging_barrel_tap",
+    "bung": "farmerselation:block/oak_aging_barrel_bung",
+    "stand": "minecraft:block/dark_oak_planks"
+  },
+  "elements": [
+    {
+      "name": "통 가운데",
+      "from": [
+        3.0,
+        3.0,
+        1
+      ],
+      "to": [
+        13.0,
+        15.0,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head"
+        },
+        "south": {
+          "texture": "#head"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "통 서쪽 띠",
+      "from": [
+        2.0,
+        4.0,
+        1
+      ],
+      "to": [
+        3.0,
+        14.0,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head"
+        },
+        "south": {
+          "texture": "#head"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "통 동쪽 띠",
+      "from": [
+        13.0,
+        4.0,
+        1
+      ],
+      "to": [
+        14.0,
+        14.0,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head"
+        },
+        "south": {
+          "texture": "#head"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "쇠테 1 가운데",
+      "from": [
+        2.5,
+        2.5,
+        2
+      ],
+      "to": [
+        13.5,
+        15.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 1 서쪽",
+      "from": [
+        1.5,
+        3.5,
+        2
+      ],
+      "to": [
+        2.5,
+        14.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 1 동쪽",
+      "from": [
+        13.5,
+        3.5,
+        2
+      ],
+      "to": [
+        14.5,
+        14.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 2 가운데",
+      "from": [
+        2.5,
+        2.5,
+        5
+      ],
+      "to": [
+        13.5,
+        15.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 2 서쪽",
+      "from": [
+        1.5,
+        3.5,
+        5
+      ],
+      "to": [
+        2.5,
+        14.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 2 동쪽",
+      "from": [
+        13.5,
+        3.5,
+        5
+      ],
+      "to": [
+        14.5,
+        14.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 3 가운데",
+      "from": [
+        2.5,
+        2.5,
+        10
+      ],
+      "to": [
+        13.5,
+        15.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 3 서쪽",
+      "from": [
+        1.5,
+        3.5,
+        10
+      ],
+      "to": [
+        2.5,
+        14.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 3 동쪽",
+      "from": [
+        13.5,
+        3.5,
+        10
+      ],
+      "to": [
+        14.5,
+        14.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 4 가운데",
+      "from": [
+        2.5,
+        2.5,
+        13
+      ],
+      "to": [
+        13.5,
+        15.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 4 서쪽",
+      "from": [
+        1.5,
+        3.5,
+        13
+      ],
+      "to": [
+        2.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테 4 동쪽",
+      "from": [
+        13.5,
+        3.5,
+        13
+      ],
+      "to": [
+        14.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "up": {
+          "texture": "#hoop"
+        },
+        "down": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "꼭지 관",
+      "from": [
+        7.25,
+        5.75,
+        -1.0
+      ],
+      "to": [
+        8.75,
+        7.25,
+        1.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        },
+        "down": {
+          "texture": "#tap"
+        }
+      }
+    },
+    {
+      "name": "꼭지 주둥이",
+      "from": [
+        7.5,
+        4.75,
+        -1.0
+      ],
+      "to": [
+        8.5,
+        5.75,
+        0.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        },
+        "down": {
+          "texture": "#tap"
+        }
+      }
+    },
+    {
+      "name": "꼭지 손잡이",
+      "from": [
+        7.75,
+        7.25,
+        -0.5
+      ],
+      "to": [
+        8.25,
+        8.75,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        }
+      }
+    },
+    {
+      "name": "꼭지 손잡이 날개",
+      "from": [
+        6.75,
+        8.25,
+        -0.5
+      ],
+      "to": [
+        9.25,
+        8.75,
+        0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tap"
+        },
+        "south": {
+          "texture": "#tap"
+        },
+        "east": {
+          "texture": "#tap"
+        },
+        "west": {
+          "texture": "#tap"
+        },
+        "up": {
+          "texture": "#tap"
+        },
+        "down": {
+          "texture": "#tap"
+        }
+      }
+    },
+    {
+      "name": "마개",
+      "from": [
+        7.0,
+        15.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        15.75,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bung"
+        },
+        "south": {
+          "texture": "#bung"
+        },
+        "east": {
+          "texture": "#bung"
+        },
+        "west": {
+          "texture": "#bung"
+        },
+        "up": {
+          "texture": "#bung"
+        }
+      }
+    },
+    {
+      "name": "앞 받침 보",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        },
+        "down": {
+          "texture": "#stand",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "앞 받침 서쪽 기둥",
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        2,
+        6,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        }
+      }
+    },
+    {
+      "name": "앞 받침 동쪽 기둥",
+      "from": [
+        14,
+        2,
+        2
+      ],
+      "to": [
+        15,
+        6,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        }
+      }
+    },
+    {
+      "name": "앞 받침 가운데 받침",
+      "from": [
+        3,
+        2,
+        2
+      ],
+      "to": [
+        13,
+        3,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        }
+      }
+    },
+    {
+      "name": "뒤 받침 보",
+      "from": [
+        1,
+        0,
+        12
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        },
+        "down": {
+          "texture": "#stand",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "뒤 받침 서쪽 기둥",
+      "from": [
+        1,
+        2,
+        12
+      ],
+      "to": [
+        2,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        }
+      }
+    },
+    {
+      "name": "뒤 받침 동쪽 기둥",
+      "from": [
+        14,
+        2,
+        12
+      ],
+      "to": [
+        15,
+        6,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        },
+        "up": {
+          "texture": "#stand"
+        }
+      }
+    },
+    {
+      "name": "뒤 받침 가운데 받침",
+      "from": [
+        3,
+        2,
+        12
+      ],
+      "to": [
+        13,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stand"
+        },
+        "south": {
+          "texture": "#stand"
+        },
+        "east": {
+          "texture": "#stand"
+        },
+        "west": {
+          "texture": "#stand"
+        }
+      }
+    }
+  ]
+}

@@ -162,6 +162,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_grape_juice", has(ModItems.GRAPE_JUICE.get()))
                 .save(output);
 
+        // 오크 숙성통: 참나무 판자 통에 쇠테. 가운데가 빈 통 모양이라 바닐라 통(판자+반 블록)과 겹치지 않는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.OAK_AGING_BARREL.get())
+                .pattern("PPP")
+                .pattern("I I")
+                .pattern("PPP")
+                .define('P', Items.OAK_PLANKS)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

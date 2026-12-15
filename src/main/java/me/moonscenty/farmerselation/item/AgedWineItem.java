@@ -1,0 +1,52 @@
+package me.moonscenty.farmerselation.item;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
+import me.moonscenty.farmerselation.registry.ModDataComponents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+/**
+ * 숙성 와인: 오크 숙성통에서 일반 등급 이상 익힌 와인. 품종({@link ModDataComponents#GRAPE})과
+ * 누적 숙성 틱({@link ModDataComponents#WINE_AGE})을 갖고, 등급은 숙성 틱에서 정해진다 ({@link WineGrade}).
+ * 마시면 등급만큼 재생 효과가 길어지고(등급 × 10초), 빈티지부터는 흡수도 준다. 효과에는 상한이 있다 (설계 문서 5.5).
+ */
+public class AgedWineItem extends GrapeDrinkItem {
+    private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
+    private static final String AGE_KEY = "tooltip.farmerselation.wine_age";
+
+    public AgedWineItem(Properties properties, Map<Supplier<? extends Item>, Integer> colors, int defaultColor) {
+        super(properties, colors, defaultColor);
+    }
+
+    public static WineGrade grade(ItemStack stack) {
+        return WineGrade.of(stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L));
+    }
+
+    @Override
+    public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+        WineGrade grade = grade(stack);
+        int level0 = Math.max(1, grade.level());
+        consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20));
+        if (grade.level() >= WineGrade.VINTAGE.level()) {
+            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20, grade == WineGrade.LEGENDARY ? 1 : 0));
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable(GRADE_KEY, grade(stack).displayName()).withStyle(ChatFormatting.GRAY));
+        long days = stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L) / WineGrade.TICKS_PER_DAY;
+        tooltip.add(Component.translatable(AGE_KEY, days).withStyle(ChatFormatting.DARK_GRAY));
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
+}
