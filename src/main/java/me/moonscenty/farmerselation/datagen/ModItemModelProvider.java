@@ -44,6 +44,11 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ONION_RINGS.get());
         basicItem(ModItems.DONUT.get());
         basicItem(ModItems.POPCORN.get());
+        basicItem(ModItems.RAW_DUMPLING.get());
+        basicItem(ModItems.STEAMED_DUMPLING.get());
+        basicItem(ModItems.STEAMED_BUN.get());
+        basicItem(ModItems.STEAMED_CORN.get());
+        basicItem(ModItems.RICE_CAKE.get());
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             String sapling = BuiltInRegistries.BLOCK.getKey(tree.sapling().get()).getPath();
             withExistingParent(sapling, mcLoc("item/generated")).texture("layer0", modLoc("block/" + sapling));

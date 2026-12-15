@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:steaming",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:corn"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:steamed_corn"
+  }
+}

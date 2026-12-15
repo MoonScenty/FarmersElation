@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_meat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/raw_meat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_dumpling"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wheat_dough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/dough/wheat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wheat_dough",
+      "has_raw_meat"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_dumpling"
+    ]
+  }
+}

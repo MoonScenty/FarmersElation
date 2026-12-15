@@ -8,16 +8,20 @@ import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -134,5 +138,46 @@ public final class SteamerGameTests {
             helper.assertBlockProperty(POS, SteamerBlock.STEAMING, false);
             helper.succeed();
         });
+    }
+
+    /** FD 밀가루 반죽 + 날고기(닭·돼지·소·양) 또는 양배추 -> 생만두 2. */
+    @GameTest(template = "empty_5x4x5")
+    public static void dumplingsNeedDoughAndFilling(GameTestHelper helper) {
+        ItemStack dough = new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get());
+        for (ItemStack filling : List.of(new ItemStack(Items.PORKCHOP), new ItemStack(Items.BEEF),
+                new ItemStack(Items.CHICKEN), new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CABBAGE.get()),
+                new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CABBAGE_LEAF.get()))) {
+            CraftingInput grid = CraftingInput.of(2, 1, List.of(dough.copy(), filling));
+            ItemStack result = helper.getLevel().getRecipeManager()
+                    .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                    .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                    .orElse(ItemStack.EMPTY);
+            helper.assertTrue(result.is(ModItems.RAW_DUMPLING.get()) && result.getCount() == 2,
+                    filling + " 소로 생만두 2개가 나와야 한다: " + result);
+        }
+        helper.succeed();
+    }
+
+    /** 생만두 2 -> 찐만두 2, FD 밀가루 반죽 -> 찐빵, 옥수수 -> 찐 옥수수, FD 쌀 2 -> 떡. 모두 먹을 수 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void steamedFoodsHaveSteamingRecipes(GameTestHelper helper) {
+        assertSteams(helper, new ItemStack(ModItems.RAW_DUMPLING.get(), 2), ModItems.STEAMED_DUMPLING.get(), 2);
+        assertSteams(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get()), ModItems.STEAMED_BUN.get(), 1);
+        assertSteams(helper, new ItemStack(ModItems.CORN.get()), ModItems.STEAMED_CORN.get(), 1);
+        assertSteams(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), 2), ModItems.RICE_CAKE.get(), 1);
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(ModRecipes.STEAMING.get(),
+                new SingleRecipeInput(new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), 1)), helper.getLevel()).isEmpty(),
+                "쌀 하나로는 떡이 안 된다");
+        helper.succeed();
+    }
+
+    private static void assertSteams(GameTestHelper helper, ItemStack input, Item expected, int count) {
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(ModRecipes.STEAMING.get(), new SingleRecipeInput(input), helper.getLevel())
+                .map(recipe -> recipe.value().assemble(new SingleRecipeInput(input), helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(expected) && result.getCount() == count,
+                input + " 을 찌면 " + expected + " " + count + "개여야 한다: " + result);
+        helper.assertTrue(result.has(DataComponents.FOOD), expected + " 은 음식이다");
     }
 }

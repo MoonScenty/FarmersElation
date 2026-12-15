@@ -70,6 +70,8 @@ public final class ModItems {
     public static final DeferredItem<Item> BATTERED_CHICKEN = ITEMS.registerSimpleItem("battered_chicken");
     /** 양파를 둥글게 썰어 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 양파링을 만든다. */
     public static final DeferredItem<Item> BATTERED_ONION = ITEMS.registerSimpleItem("battered_onion");
+    /** 밀가루 반죽을 펴 만두피로 쓰고 고기나 양배추 소를 넣어 빚었다. 찜기에 쪄서 찐만두를 만든다. */
+    public static final DeferredItem<Item> RAW_DUMPLING = ITEMS.registerSimpleItem("raw_dumpling");
 
     // 튀김. 튀김솥에서 튀긴다.
     /** 감자 하나(조각 둘)와 기름을 써서 구운 감자보다 조금 더 든든하다. */
@@ -86,6 +88,19 @@ public final class ModItems {
     /** 옥수수 알을 튀겨 터뜨렸다. 주전부리라 배는 덜 차지만 빨리 먹는다. */
     public static final DeferredItem<Item> POPCORN = ITEMS.registerSimpleItem("popcorn",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));
+
+    // 찜 요리. 찜기에서 찐다.
+    /** 한 번에 둘씩 찐다. FD 만두(요리 냄비)와는 다른 음식이다. */
+    public static final DeferredItem<Item> STEAMED_DUMPLING = ITEMS.registerSimpleItem("steamed_dumpling",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    /** FD 밀가루 반죽을 그대로 쪘다. 화덕에 구우면 빵, 튀기면 도넛, 찌면 찐빵. */
+    public static final DeferredItem<Item> STEAMED_BUN = ITEMS.registerSimpleItem("steamed_bun",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> STEAMED_CORN = ITEMS.registerSimpleItem("steamed_corn",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    /** FD 쌀 둘을 쪄서 친 떡. */
+    public static final DeferredItem<Item> RICE_CAKE = ITEMS.registerSimpleItem("rice_cake",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).build()));
 
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");

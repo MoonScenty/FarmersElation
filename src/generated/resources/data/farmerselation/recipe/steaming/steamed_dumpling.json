@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:steaming",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:raw_dumpling"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:steamed_dumpling"
+  }
+}

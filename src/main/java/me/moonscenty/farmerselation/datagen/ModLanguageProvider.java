@@ -140,6 +140,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ONION_RINGS.get(), "Onion Rings");
             add(ModItems.DONUT.get(), "Donut");
             add(ModItems.POPCORN.get(), "Popcorn");
+            add(ModItems.RAW_DUMPLING.get(), "Raw Dumpling");
+            add(ModItems.STEAMED_DUMPLING.get(), "Steamed Dumpling");
+            add(ModItems.STEAMED_BUN.get(), "Steamed Bun");
+            add(ModItems.STEAMED_CORN.get(), "Steamed Corn");
+            add(ModItems.RICE_CAKE.get(), "Rice Cake");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
@@ -218,6 +223,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ONION_RINGS.get(), "양파링");
             add(ModItems.DONUT.get(), "도넛");
             add(ModItems.POPCORN.get(), "팝콘");
+            add(ModItems.RAW_DUMPLING.get(), "생만두");
+            add(ModItems.STEAMED_DUMPLING.get(), "찐만두");
+            add(ModItems.STEAMED_BUN.get(), "찐빵");
+            add(ModItems.STEAMED_CORN.get(), "찐 옥수수");
+            add(ModItems.RICE_CAKE.get(), "떡");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");

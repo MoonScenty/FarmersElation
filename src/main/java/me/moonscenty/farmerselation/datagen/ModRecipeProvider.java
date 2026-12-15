@@ -145,12 +145,21 @@ final class ModRecipeProvider extends RecipeProvider {
                         0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
                 null);
 
-        // 찜기: 설계 문서의 만두·찐빵은 아직 아이템이 없어서, 우선 찐 감자(바닐라 구운 감자로 대신)를 넣는다.
-        // 맷돌처럼 2개씩 찐다. 한 번에 물 1을 쓴다.
+        // 찜기: 한 번에 물 1을 쓴다. 감자는 바닐라 구운 감자로 대신해 2개씩 찐다.
         output.accept(FarmersElation.id("steaming/baked_potato"),
                 new SteamingRecipe(SizedIngredient.of(Items.POTATO, 2), new ItemStack(Items.BAKED_POTATO, 2),
                         SteamingRecipe.DEFAULT_PROCESSING_TIME),
                 null);
+        // 설계 문서 3.2 찜기: 만두, 찐빵. 찜기는 재료 한 가지만 받으므로 만두는 제작대에서 먼저 빚는다.
+        // 만두피는 FD 밀가루 반죽, 소는 날고기(FD 태그: 닭·돼지·소·양) 또는 양배추. 반죽 하나로 둘을 빚는다.
+        dumpling(output, "raw_dumpling", RAW_MEAT, "raw_meat");
+        dumpling(output, "raw_dumpling_from_cabbage", CABBAGES, "cabbage");
+        steaming(output, "steamed_dumpling", SizedIngredient.of(ModItems.RAW_DUMPLING.get(), 2),
+                new ItemStack(ModItems.STEAMED_DUMPLING.get(), 2));
+        steaming(output, "steamed_bun", SizedIngredient.of(WHEAT_DOUGH, 1), new ItemStack(ModItems.STEAMED_BUN.get()));
+        steaming(output, "steamed_corn", SizedIngredient.of(ModItems.CORN.get(), 1),
+                new ItemStack(ModItems.STEAMED_CORN.get()));
+        steaming(output, "rice_cake", SizedIngredient.of(RICE, 2), new ItemStack(ModItems.RICE_CAKE.get()));
 
         // 절구: 설계 문서 10장의 조미료 - 고추를 빻아 고춧가루. 4번 빻는다.
         output.accept(FarmersElation.id("grinding/chili_powder"),
@@ -210,6 +219,21 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    /** FD 밀가루 반죽 + 소 -> 생만두 2 (무형 제작). */
+    private static void dumpling(RecipeOutput output, String id, TagKey<Item> filling, String fillingName) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_DUMPLING.get(), 2)
+                .requires(WHEAT_DOUGH)
+                .requires(filling)
+                .unlockedBy("has_wheat_dough", has(WHEAT_DOUGH))
+                .unlockedBy("has_" + fillingName, has(filling))
+                .save(output, FarmersElation.id(id));
+    }
+
+    private static void steaming(RecipeOutput output, String name, SizedIngredient ingredient, ItemStack result) {
+        output.accept(FarmersElation.id("steaming/" + name),
+                new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
     private static void frying(RecipeOutput output, String name, SizedIngredient ingredient, ItemLike result,
                                int time) {
         output.accept(FarmersElation.id("frying/" + name),
@@ -221,6 +245,13 @@ final class ModRecipeProvider extends RecipeProvider {
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_chicken"));
     private static final TagKey<Item> ONIONS =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/onion"));
+    /** FD가 만드는 공통 태그: 날고기(닭·돼지·소·양), 양배추(통·잎), 쌀. */
+    private static final TagKey<Item> RAW_MEAT =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"));
+    private static final TagKey<Item> CABBAGES =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/cabbage"));
+    private static final TagKey<Item> RICE =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/rice"));
     /** FD가 만드는 공통 태그: 밀 반죽. */
     /** FD 칼 (c:tools/knife). FD 도마 레시피가 쓰는 것과 같다. */
     private static final TagKey<Item> KNIVES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tools/knife"));
