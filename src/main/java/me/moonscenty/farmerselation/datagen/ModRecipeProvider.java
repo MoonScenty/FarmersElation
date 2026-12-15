@@ -109,6 +109,22 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
 
+        // 압착기: 모델 모양 그대로 위에서부터 손잡이(막대)와 쇠 나사(철 주괴), 기둥(판자) 사이의 통(나무통),
+        // 받침 쟁반(나무 반 블록). 과일을 처음 얻으면 알려 준다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FOOD_PRESS.get())
+                .pattern("|I|")
+                .pattern("PBP")
+                .pattern("SSS")
+                .define('|', Items.STICK)
+                .define('I', Items.IRON_INGOT)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BARREL)
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_apple", has(Items.APPLE))
+                .unlockedBy("has_orange", has(ModItems.ORANGE.get()))
+                .unlockedBy("has_barrel", has(Items.BARREL))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

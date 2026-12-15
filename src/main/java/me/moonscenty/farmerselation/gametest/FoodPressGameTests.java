@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
+
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
@@ -13,6 +15,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -133,6 +137,23 @@ public final class FoodPressGameTests {
         helper.useBlock(POS, player);
         helper.assertTrue(player.getInventory().countItem(Items.APPLE) == 2 && press.getProgress() == 0,
                 "그다음 사과를 돌려받고 진행도는 0");
+        helper.succeed();
+    }
+
+    /** 막대 2, 철 주괴 1, 판자 2, 나무통 1, 나무 반 블록 3으로 압착기 하나. 나무 종류는 섞어도 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void foodPressIsCraftable(GameTestHelper helper) {
+        ItemStack stick = new ItemStack(Items.STICK);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                stick, new ItemStack(Items.IRON_INGOT), stick,
+                new ItemStack(Items.OAK_PLANKS), new ItemStack(Items.BARREL), new ItemStack(Items.SPRUCE_PLANKS),
+                new ItemStack(Items.BIRCH_SLAB), new ItemStack(Items.OAK_SLAB), new ItemStack(Items.CHERRY_SLAB)));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.FOOD_PRESS.get()) && result.getCount() == 1,
+                "압착기 1개가 나와야 한다: " + result);
         helper.succeed();
     }
 
