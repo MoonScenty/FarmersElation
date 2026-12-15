@@ -4,6 +4,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
+import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -36,6 +37,12 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCookingSerializer<BakingRecipe>> BAKING_SERIALIZER =
             RECIPE_SERIALIZERS.register("baking",
                     () -> new SimpleCookingSerializer<>(BakingRecipe::new, BakingRecipe.DEFAULT_COOKING_TIME));
+
+    /** 찜기 찌기. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<SteamingRecipe>> STEAMING =
+            RECIPE_TYPES.register("steaming", () -> RecipeType.simple(FarmersElation.id("steaming")));
+    public static final DeferredHolder<RecipeSerializer<?>, SteamingRecipe.Serializer> STEAMING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("steaming", SteamingRecipe.Serializer::new);
 
     private ModRecipes() {
     }

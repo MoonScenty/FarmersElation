@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
+import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -89,6 +90,13 @@ final class ModRecipeProvider extends RecipeProvider {
         output.accept(FarmersElation.id("baking/bread"),
                 new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(WHEAT_DOUGH), new ItemStack(Items.BREAD),
                         0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+
+        // 찜기: 설계 문서의 만두·찐빵은 아직 아이템이 없어서, 우선 찐 감자(바닐라 구운 감자로 대신)를 넣는다.
+        // 맷돌처럼 2개씩 찐다. 한 번에 물 1을 쓴다.
+        output.accept(FarmersElation.id("steaming/baked_potato"),
+                new SteamingRecipe(SizedIngredient.of(Items.POTATO, 2), new ItemStack(Items.BAKED_POTATO, 2),
+                        SteamingRecipe.DEFAULT_PROCESSING_TIME),
                 null);
 
         seeds(output);
