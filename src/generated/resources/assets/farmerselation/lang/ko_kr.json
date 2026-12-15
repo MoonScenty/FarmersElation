@@ -46,5 +46,7 @@
   "jei.farmerselation.kneading": "반죽대 반죽",
   "jei.farmerselation.kneading.kneads": "반죽 %s번",
   "jei.farmerselation.milling": "맷돌 제분",
-  "jei.farmerselation.milling.time": "%s초"
+  "jei.farmerselation.milling.time": "%s초",
+  "jei.farmerselation.steaming": "찜기 찌기",
+  "jei.farmerselation.steaming.water": "물 %s"
 }

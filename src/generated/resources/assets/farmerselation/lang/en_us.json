@@ -46,5 +46,7 @@
   "jei.farmerselation.kneading": "Kneading",
   "jei.farmerselation.kneading.kneads": "Knead %s times",
   "jei.farmerselation.milling": "Milling",
-  "jei.farmerselation.milling.time": "%s s"
+  "jei.farmerselation.milling.time": "%s s",
+  "jei.farmerselation.steaming": "Steaming",
+  "jei.farmerselation.steaming.water": "Water: %s"
 }

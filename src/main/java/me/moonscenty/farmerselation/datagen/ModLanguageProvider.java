@@ -33,9 +33,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jade." + FarmersElation.MOD_ID + ".kneading_board.progress", boardProgress);
     }
 
-    /** JEI 레시피 화면. 맷돌 제분 분류 제목 + 처리 시간(초). */
+    /** JEI 레시피 화면. 분류마다 제목과 덧붙이는 글 (처리 시간, 반죽 횟수, 경험치, 물). */
     protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads,
-                       String bakingTitle, String experience) {
+                       String bakingTitle, String experience, String steamingTitle, String water) {
+        add("jei." + FarmersElation.MOD_ID + ".steaming", steamingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".steaming.water", water);
         add("jei." + FarmersElation.MOD_ID + ".baking", bakingTitle);
         add("jei." + FarmersElation.MOD_ID + ".baking.experience", experience);
         add("jei." + FarmersElation.MOD_ID + ".milling", millingTitle);
@@ -98,7 +100,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STEAMER.get(), "Steamer");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
                     "Baking Oven", "Fire: %s s left");
-            jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP");
+            jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s");
         }
     }
 
@@ -148,7 +150,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STEAMER.get(), "찜기");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
                     "화덕", "불: %s초 남음");
-            jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s");
+            jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s");
         }
     }
 }
