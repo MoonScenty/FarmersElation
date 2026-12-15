@@ -71,6 +71,19 @@ final class ModRecipeProvider extends RecipeProvider {
                         KneadingRecipe.DEFAULT_KNEADS),
                 null);
 
+        // 화덕: 벽돌 블록으로 돔(가운데 빈칸이 굽는 칸), 아래 줄은 돌벽돌 받침단 가운데에 모닥불(장작 아궁이).
+        // 모델 모양 그대로다. FD 화덕(stove, 철 주괴 + 벽돌 + 모닥불)과 겹치지 않는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BAKING_OVEN.get())
+                .pattern("BBB")
+                .pattern("B B")
+                .pattern("SCS")
+                .define('B', Items.BRICKS)
+                .define('S', Items.STONE_BRICKS)
+                .define('C', Items.CAMPFIRE)
+                .unlockedBy("has_bricks", has(Items.BRICKS))
+                .unlockedBy("has_wheat_dough", has(WHEAT_DOUGH))
+                .save(output);
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

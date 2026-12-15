@@ -1,11 +1,13 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -15,6 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -140,6 +144,24 @@ public final class BakingOvenGameTests {
         helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
         helper.assertItemEntityCountIs(DOUGH.get(), POS, 2.0, 3);
         helper.assertItemEntityCountIs(Items.OAK_LOG, POS, 2.0, 2);
+        helper.succeed();
+    }
+
+    /** 벽돌 블록 5개로 돔, 돌벽돌 2개와 모닥불로 받침단을 놓으면 화덕이 나온다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void bakingOvenIsCraftable(GameTestHelper helper) {
+        ItemStack b = new ItemStack(Items.BRICKS);
+        ItemStack s = new ItemStack(Items.STONE_BRICKS);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                b, b, b,
+                b, ItemStack.EMPTY, b,
+                s, new ItemStack(Items.CAMPFIRE), s));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.BAKING_OVEN.get()) && result.getCount() == 1,
+                "화덕 1개가 나와야 한다: " + result);
         helper.succeed();
     }
 
