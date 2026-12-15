@@ -1,0 +1,19 @@
+{
+  "type": "farmerselation:pressing",
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:golden_grape"
+    }
+  ],
+  "result": {
+    "components": {
+      "farmerselation:grape": "farmerselation:golden_grape"
+    },
+    "count": 1,
+    "id": "farmerselation:grape_juice"
+  }
+}

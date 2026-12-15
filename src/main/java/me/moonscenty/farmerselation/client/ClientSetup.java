@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.client;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.GrapeJuiceItem;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -58,5 +59,8 @@ public final class ClientSetup {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
                 ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get(), ModItems.OLIVE_LEAVES.get());
+        // 포도즙: 과즙과 송이(layer1)에 품종 색.
+        event.register((stack, tintIndex) -> tintIndex == 1 ? FastColor.ARGB32.opaque(GrapeJuiceItem.color(stack)) : -1,
+                ModItems.GRAPE_JUICE.get());
     }
 }

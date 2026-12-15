@@ -3,6 +3,12 @@ package me.moonscenty.farmerselation.gametest;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import me.moonscenty.farmerselation.registry.ModRecipes;
+import me.moonscenty.farmerselation.registry.ModDataComponents;
+import me.moonscenty.farmerselation.recipe.PressingInput;
+import me.moonscenty.farmerselation.item.GrapeJuiceItem;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -210,5 +216,29 @@ public final class FoodPressGameTests {
     private static boolean contains(VoxelShape shape, double x, double y, double z) {
         Vec3 point = new Vec3(x / 16, y / 16, z / 16);
         return shape.toAabbs().stream().anyMatch(box -> box.contains(point));
+    }
+
+    /** 포도 2개 + 빈 병을 짜면 그 품종이 담긴 포도 주스. 하나로는 안 짜진다. 이름과 색도 품종을 따른다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void grapesPressIntoVarietyJuice(GameTestHelper helper) {
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            Item grape = vine.get().getGrape().asItem();
+            PressingInput input = new PressingInput(new ItemStack(grape, 2), new ItemStack(Items.GLASS_BOTTLE));
+            ItemStack juice = helper.getLevel().getRecipeManager()
+                    .getRecipeFor(ModRecipes.PRESSING.get(), input, helper.getLevel())
+                    .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess()))
+                    .orElse(ItemStack.EMPTY);
+            helper.assertTrue(juice.is(ModItems.GRAPE_JUICE.get()) && juice.get(ModDataComponents.GRAPE.get()) == grape,
+                    grape + " 2개를 짜면 그 품종 포도 주스여야 한다: " + juice + " " + juice.getComponents());
+            helper.assertTrue(juice.getHoverName().getContents() instanceof TranslatableContents name
+                            && name.getKey().equals("item.farmerselation.grape_juice." + vine.getId().getPath().replace("_vine", "")),
+                    "품종 이름이 붙어야 한다: " + juice.getHoverName());
+            helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(ModRecipes.PRESSING.get(),
+                            new PressingInput(new ItemStack(grape, 1), new ItemStack(Items.GLASS_BOTTLE)),
+                            helper.getLevel()).isEmpty(), grape + " 하나로는 짜지 않는다");
+        }
+        helper.assertTrue(GrapeJuiceItem.color(GrapeJuiceItem.of(ModItems.RED_GRAPE.get()))
+                != GrapeJuiceItem.color(GrapeJuiceItem.of(ModItems.WHITE_GRAPE.get())), "품종마다 과즙 색이 다르다");
+        helper.succeed();
     }
 }

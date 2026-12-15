@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.registry;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.GrapeJuiceItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -132,6 +133,9 @@ public final class ModItems {
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");
     public static final DeferredItem<DrinkableItem> APPLE_JUICE = juice("apple_juice");
+    /** 포도즙은 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeJuiceItem}). */
+    public static final DeferredItem<GrapeJuiceItem> GRAPE_JUICE = ITEMS.register("grape_juice",
+            () -> new GrapeJuiceItem(juiceProperties()));
 
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
@@ -153,10 +157,14 @@ public final class ModItems {
 
     /** 과일 둘을 짠 주스: 사과 하나보다 조금 더 배부르다. */
     private static DeferredItem<DrinkableItem> juice(String name) {
-        return ITEMS.register(name, () -> new DrinkableItem(new Item.Properties()
+        return ITEMS.register(name, () -> new DrinkableItem(juiceProperties()));
+    }
+
+    private static Item.Properties juiceProperties() {
+        return new Item.Properties()
                 .craftRemainder(Items.GLASS_BOTTLE)
                 .stacksTo(16)
-                .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible().build())));
+                .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible().build());
     }
 
     private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {

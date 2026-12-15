@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.GrapeJuiceItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -17,8 +18,14 @@ public final class ModCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + FarmersElation.MOD_ID))
                     .icon(() -> ModItems.GARLIC.get().getDefaultInstance())
-                    .displayItems((parameters, output) ->
-                            ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+                    .displayItems((parameters, output) -> ModItems.ITEMS.getEntries().forEach(item -> {
+                        // 포도즙은 품종마다 한 병씩 (품종 없는 포도즙은 넣지 않는다).
+                        if (item.get() == ModItems.GRAPE_JUICE.get()) {
+                            ModBlocks.GRAPE_VINES.forEach(vine -> output.accept(GrapeJuiceItem.of(vine.get().getGrape())));
+                        } else {
+                            output.accept(item.get());
+                        }
+                    }))
                     .build());
 
     private ModCreativeTabs() {

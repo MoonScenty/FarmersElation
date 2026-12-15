@@ -32,6 +32,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CHILI_POWDER.get());
         basicItem(ModItems.ORANGE_JUICE.get());
         basicItem(ModItems.APPLE_JUICE.get());
+        // 포도즙: 병은 그대로, 과즙(layer1)은 품종 색을 입힌다.
+        withExistingParent("grape_juice", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/grape_juice"))
+                .texture("layer1", modLoc("item/grape_juice_overlay"));
 
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());

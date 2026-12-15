@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.GrapeJuiceItem;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.FryingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
@@ -12,8 +13,10 @@ import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.PressingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
+import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -180,6 +183,14 @@ final class ModRecipeProvider extends RecipeProvider {
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
         pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
+        // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            Item grape = vine.get().getGrape().asItem();
+            output.accept(FarmersElation.id("pressing/" + BuiltInRegistries.ITEM.getKey(grape).getPath() + "_juice"),
+                    new PressingRecipe(SizedIngredient.of(grape, 2), Ingredient.of(Items.GLASS_BOTTLE),
+                            GrapeJuiceItem.of(grape), PressingRecipe.DEFAULT_TURNS),
+                    null);
+        }
         // 설계 문서 3.4: 압착기 - 올리브 4개 -> 올리브유 1병.
         output.accept(FarmersElation.id("pressing/olive_oil"),
                 new PressingRecipe(SizedIngredient.of(ModItems.OLIVE.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
