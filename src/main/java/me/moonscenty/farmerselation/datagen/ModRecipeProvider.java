@@ -86,6 +86,18 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wheat_dough", has(WHEAT_DOUGH))
                 .save(output);
 
+        // 절구: 돌 세 개로 오목한 그릇(V자), 위에 막대 공이. 모델 모양 그대로다.
+        // 돌 도구처럼 조약돌·흑암·심층암 조약돌 아무거나 쓴다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MORTAR.get())
+                .pattern(" | ")
+                .pattern("S S")
+                .pattern(" S ")
+                .define('|', Items.STICK)
+                .define('S', ItemTags.STONE_CRAFTING_MATERIALS)
+                .unlockedBy("has_cobblestone", has(ItemTags.STONE_CRAFTING_MATERIALS))
+                .unlockedBy("has_chili_pepper", has(ModItems.CHILI_PEPPER.get()))
+                .save(output);
+
         // 찜기: 대나무로 두른 통(ㄷ자) 위에 대나무 반 블록 뚜껑. 모델 모양 그대로다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.STEAMER.get())
                 .pattern(" S ")

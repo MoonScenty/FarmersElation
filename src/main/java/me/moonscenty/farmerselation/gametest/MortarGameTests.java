@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
+
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
@@ -12,7 +14,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -98,6 +103,25 @@ public final class MortarGameTests {
         helper.useBlock(POS, player);
         helper.assertTrue(mortar.getInput().isEmpty() && mortar.getProgress() == 0, "재료를 꺼내면 진행도가 0");
         helper.assertTrue(player.getInventory().countItem(ModItems.CHILI_PEPPER.get()) == 1, "고추를 돌려받는다");
+        helper.succeed();
+    }
+
+    /** 조약돌 3개와 막대기 하나로 절구 하나를 만든다. 심층암 조약돌도 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void mortarIsCraftable(GameTestHelper helper) {
+        for (Item stone : List.of(Items.COBBLESTONE, Items.COBBLED_DEEPSLATE)) {
+            ItemStack s = new ItemStack(stone);
+            CraftingInput grid = CraftingInput.of(3, 3, List.of(
+                    ItemStack.EMPTY, new ItemStack(Items.STICK), ItemStack.EMPTY,
+                    s, ItemStack.EMPTY, s,
+                    ItemStack.EMPTY, s, ItemStack.EMPTY));
+            ItemStack result = helper.getLevel().getRecipeManager()
+                    .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                    .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                    .orElse(ItemStack.EMPTY);
+            helper.assertTrue(result.is(ModItems.MORTAR.get()) && result.getCount() == 1,
+                    stone + "로 절구 1개가 나와야 한다: " + result);
+        }
         helper.succeed();
     }
 
