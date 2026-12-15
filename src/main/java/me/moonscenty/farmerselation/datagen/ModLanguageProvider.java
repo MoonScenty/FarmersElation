@@ -24,7 +24,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
     protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
                         String ovenConfig, String fuel, String steamerConfig, String water, String noHeat,
-                        String noWater, String mortarConfig, String mortarProgress) {
+                        String noWater, String mortarConfig, String mortarProgress, String pressConfig,
+                        String pressProgress, String noContainer) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".food_press", pressConfig);
+        add("jade." + FarmersElation.MOD_ID + ".food_press.progress", pressProgress);
+        add("jade." + FarmersElation.MOD_ID + ".food_press.no_container", noContainer);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".mortar", mortarConfig);
         add("jade." + FarmersElation.MOD_ID + ".mortar.progress", mortarProgress);
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".steamer", steamerConfig);
@@ -123,7 +127,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FOOD_PRESS.get(), "Food Press");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
                     "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
-                    "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)");
+                    "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)", "Food Press",
+                    "Progress: %s%% (%s/%s turns)", "Needs a container in front of the spout");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s",
                     "Grinding", "Pound %s times", "Pressing", "Turn the handle %s times");
         }
@@ -185,7 +190,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FOOD_PRESS.get(), "압착기");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
                     "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
-                    "절구", "진행률: %s%% (%s/%s번)");
+                    "절구", "진행률: %s%% (%s/%s번)", "압착기", "진행률: %s%% (%s/%s번)",
+                    "주둥이 앞에 병이 필요해요");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s",
                     "절구 빻기", "빻기 %s번", "압착기 압착", "손잡이 %s번 돌리기");
         }

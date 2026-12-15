@@ -239,6 +239,20 @@ public class FoodPressBlockEntity extends BlockEntity {
                 .orElse(0.0F);
     }
 
+    /**
+     * 통의 재료로 짤 수 있는데 받을 용기만 없는지 (용기가 없거나 다른 용기). Jade 경고에 쓴다.
+     * 재료 개수가 모자란 경우는 해당하지 않는다.
+     */
+    public boolean isMissingContainer() {
+        if (level == null || getInput().isEmpty() || currentRecipe().isPresent()) {
+            return false;
+        }
+        return level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get()).stream()
+                .map(RecipeHolder::value)
+                .anyMatch(recipe -> recipe.ingredient().test(getInput()) && recipe.needsContainer()
+                        && !recipe.container().test(getContainer()));
+    }
+
     /** 부서질 때 떨굴 내용물. */
     public NonNullList<ItemStack> getDrops() {
         return NonNullList.of(ItemStack.EMPTY, getInput().copy(), getContainer().copy(), getOutput().copy());

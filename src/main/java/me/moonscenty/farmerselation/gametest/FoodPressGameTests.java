@@ -98,6 +98,23 @@ public final class FoodPressGameTests {
         helper.succeed();
     }
 
+    /** Jade 경고: 짤 만큼 재료가 있는데 병만 없을 때만 "병이 필요해요". 재료가 모자라면 아니다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void reportsMissingBottle(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.FOOD_PRESS.get());
+        FoodPressBlockEntity press = helper.getBlockEntity(POS);
+        helper.assertFalse(press.isMissingContainer(), "빈 압착기는 경고가 없다");
+
+        press.insertIngredient(new ItemStack(Items.APPLE));
+        helper.assertFalse(press.isMissingContainer(), "사과 1개는 모자라서 병 경고가 아니다");
+        press.insertIngredient(new ItemStack(Items.APPLE));
+        helper.assertTrue(press.isMissingContainer(), "사과 2개에 병이 없으면 경고");
+
+        press.insertContainer(new ItemStack(Items.GLASS_BOTTLE));
+        helper.assertFalse(press.isMissingContainer(), "병을 놓으면 경고가 없어진다");
+        helper.succeed();
+    }
+
     /** 웅크리고 빈손 우클릭하면 용기, 그다음 재료 순으로 돌려받고, 재료를 빼면 진행도가 처음으로. */
     @GameTest(template = "empty_5x4x5")
     public static void sneakTakesContentsBack(GameTestHelper helper) {
