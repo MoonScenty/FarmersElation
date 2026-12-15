@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.registry;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
+import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import net.minecraft.core.registries.Registries;
@@ -43,6 +44,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("steaming", () -> RecipeType.simple(FarmersElation.id("steaming")));
     public static final DeferredHolder<RecipeSerializer<?>, SteamingRecipe.Serializer> STEAMING_SERIALIZER =
             RECIPE_SERIALIZERS.register("steaming", SteamingRecipe.Serializer::new);
+
+    /** 절구 빻기. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING =
+            RECIPE_TYPES.register("grinding", () -> RecipeType.simple(FarmersElation.id("grinding")));
+    public static final DeferredHolder<RecipeSerializer<?>, GrindingRecipe.Serializer> GRINDING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("grinding", GrindingRecipe.Serializer::new);
 
     private ModRecipes() {
     }

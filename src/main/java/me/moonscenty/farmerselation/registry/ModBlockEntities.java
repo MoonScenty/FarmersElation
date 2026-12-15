@@ -4,6 +4,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
+import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,6 +34,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamerBlockEntity>> STEAMER =
             BLOCK_ENTITY_TYPES.register("steamer",
                     () -> BlockEntityType.Builder.of(SteamerBlockEntity::new, ModBlocks.STEAMER.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MortarBlockEntity>> MORTAR =
+            BLOCK_ENTITY_TYPES.register("mortar",
+                    () -> BlockEntityType.Builder.of(MortarBlockEntity::new, ModBlocks.MORTAR.get()).build(null));
 
     private ModBlockEntities() {
     }

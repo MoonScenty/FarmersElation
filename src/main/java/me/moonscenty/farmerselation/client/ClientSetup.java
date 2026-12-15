@@ -19,6 +19,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.MILLSTONE.get(), MillstoneRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.KNEADING_BOARD.get(), KneadingBoardRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_OVEN.get(), BakingOvenRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MORTAR.get(), MortarRenderer::new);
     }
 
     /** 블록 상태가 쓰지 않는 윗돌 모델도 굽게 한다. */

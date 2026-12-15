@@ -27,5 +27,6 @@ final class ModItemModelProvider extends ItemModelProvider {
         }
 
         basicItem(ModItems.WHEAT_FLOUR.get());
+        basicItem(ModItems.CHILI_POWDER.get());
     }
 }

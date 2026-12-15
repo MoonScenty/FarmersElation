@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
+import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -107,6 +108,12 @@ final class ModRecipeProvider extends RecipeProvider {
         output.accept(FarmersElation.id("steaming/baked_potato"),
                 new SteamingRecipe(SizedIngredient.of(Items.POTATO, 2), new ItemStack(Items.BAKED_POTATO, 2),
                         SteamingRecipe.DEFAULT_PROCESSING_TIME),
+                null);
+
+        // 절구: 설계 문서 10장의 조미료 - 고추를 빻아 고춧가루. 4번 빻는다.
+        output.accept(FarmersElation.id("grinding/chili_powder"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.CHILI_PEPPER.get(), 1),
+                        new ItemStack(ModItems.CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
                 null);
 
         seeds(output);

@@ -100,6 +100,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WILD_STRAWBERRY.get(), "Wild Strawberry");
 
             add(ModItems.WHEAT_FLOUR.get(), "Wheat Flour");
+            add(ModItems.CHILI_POWDER.get(), "Chili Powder");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
@@ -152,6 +153,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WILD_STRAWBERRY.get(), "야생 딸기");
 
             add(ModItems.WHEAT_FLOUR.get(), "밀가루");
+            add(ModItems.CHILI_POWDER.get(), "고춧가루");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");

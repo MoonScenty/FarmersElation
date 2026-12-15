@@ -2,11 +2,18 @@ package me.moonscenty.farmerselation.gametest;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.MortarBlock;
+import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,6 +43,73 @@ public final class MortarGameTests {
         VoxelShape south = shape(helper);
         helper.assertTrue(contains(south, 5.5, 10, 8) && !contains(south, 10.5, 10, 8), "남쪽: 공이는 서쪽 위");
         helper.assertTrue(contains(south, 8, 3, 8), "그릇 몸통이 있어야 한다");
+        helper.succeed();
+    }
+
+    /** 고추 2개를 넣고 빈손으로 4번 빻으면 고춧가루 2개, 다시 4번이면 4개가 된다. 다 빻으면 빈손으로 꺼낸다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void playerGrindsChiliPowder(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.MORTAR.get());
+        MortarBlockEntity mortar = helper.getBlockEntity(POS);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CHILI_PEPPER.get(), 2));
+        helper.useBlock(POS, player);
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "고추 2개가 다 들어가야 한다");
+        helper.assertTrue(mortar.getRequiredPounds() == 4, "4번 빻아야 한다");
+
+        for (int i = 0; i < 3; i++) {
+            helper.useBlock(POS, player);
+        }
+        helper.assertTrue(mortar.getProgress() == 3 && mortar.getOutput().isEmpty(), "3번으로는 아직이다");
+        helper.useBlock(POS, player);
+        helper.assertTrue(mortar.getOutput().is(ModItems.CHILI_POWDER.get()) && mortar.getOutput().getCount() == 2,
+                "4번째에 고춧가루 2개가 나와야 한다");
+        helper.assertTrue(mortar.getInput().getCount() == 1, "고추 1개를 써야 한다");
+
+        for (int i = 0; i < 4; i++) {
+            helper.useBlock(POS, player);
+        }
+        helper.assertTrue(mortar.getInput().isEmpty() && mortar.getOutput().getCount() == 4, "고춧가루 4개");
+
+        helper.useBlock(POS, player); // 빻을 것이 없으니 꺼낸다
+        helper.assertTrue(player.getInventory().countItem(ModItems.CHILI_POWDER.get()) == 4, "빈손으로 꺼내야 한다");
+        helper.succeed();
+    }
+
+    /** 빻을 수 없는 것은 안 들어가고, 웅크리고 빈손 우클릭하면 재료를 돌려받으며 진행도가 처음으로 돌아간다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void sneakTakesIngredientBack(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.MORTAR.get());
+        MortarBlockEntity mortar = helper.getBlockEntity(POS);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT));
+        helper.useBlock(POS, player);
+        helper.assertTrue(mortar.getInput().isEmpty(), "흙은 안 들어가야 한다");
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CHILI_PEPPER.get()));
+        helper.useBlock(POS, player);
+        player.getInventory().clearContent();
+        helper.useBlock(POS, player);
+        helper.assertTrue(mortar.getProgress() == 1, "한 번 빻았다");
+
+        player.setShiftKeyDown(true);
+        helper.useBlock(POS, player);
+        helper.assertTrue(mortar.getInput().isEmpty() && mortar.getProgress() == 0, "재료를 꺼내면 진행도가 0");
+        helper.assertTrue(player.getInventory().countItem(ModItems.CHILI_PEPPER.get()) == 1, "고추를 돌려받는다");
+        helper.succeed();
+    }
+
+    /** 부수면 그릇 안의 것도 떨어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void breakingDropsContents(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.MORTAR.get());
+        MortarBlockEntity mortar = helper.getBlockEntity(POS);
+        mortar.insert(new ItemStack(ModItems.CHILI_PEPPER.get(), 3));
+        helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+        helper.assertItemEntityCountIs(ModItems.CHILI_PEPPER.get(), POS, 2.0, 3);
+        helper.assertItemEntityCountIs(ModItems.MORTAR.get(), POS, 2.0, 1);
         helper.succeed();
     }
 
