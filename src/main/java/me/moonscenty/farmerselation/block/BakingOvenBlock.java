@@ -2,38 +2,51 @@ package me.moonscenty.farmerselation.block;
 
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 import com.mojang.serialization.MapCodec;
 
+import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
+import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * 화덕. 아래 아궁이에 장작을 때서 위 굽는 칸에서 빵을 굽는다.
- * 아직은 놓을 수만 있고, 연료와 굽기 기능은 블록 엔티티와 함께 붙인다.
+ * 화면 없이 맷돌·반죽대처럼 우클릭으로 다룬다. 굽기 동작은 {@link BakingOvenBlockEntity} 참고.
+ * <ul>
+ *   <li>구울 재료를 들고 우클릭: 굽는 칸에 넣는다. 장작 같은 연료를 들고 우클릭: 아궁이에 넣는다.</li>
+ *   <li>빈손 우클릭: 다 구운 것을 꺼내고 경험치를 받는다.</li>
+ *   <li>웅크리고 빈손 우클릭: 다 구운 것, 없으면 굽던 재료, 없으면 연료를 꺼낸다.</li>
+ * </ul>
  * <ul>
  *   <li>FACING: 입구가 보는 방향. 놓을 때 플레이어 쪽을 본다. 모델은 북쪽이 기준이다.</li>
  *   <li>LIT: 아궁이에 불이 붙었는지. 켜지면 빛(13)을 내고, 굴뚝에서 연기가 나고, 불 소리가 난다.</li>
  * </ul>
  */
-public class BakingOvenBlock extends HorizontalDirectionalBlock {
+public class BakingOvenBlock extends AbstractFurnaceBlock {
     public static final MapCodec<BakingOvenBlock> CODEC = simpleCodec(BakingOvenBlock::new);
-    public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** 불이 켜졌을 때 밝기. 바닐라 화로와 같다. */
     public static final int LIT_LIGHT = 13;
 
@@ -45,24 +58,76 @@ public class BakingOvenBlock extends HorizontalDirectionalBlock {
             new double[] {4, 13, 4, 12, 14, 12},  // 돔 3단
             new double[] {6, 13, 9, 10, 16, 13}); // 굴뚝
 
+    /** FACING(북쪽)과 LIT(꺼짐) 기본값, 놓는 방향, 부서질 때 내용물·경험치 드롭은 AbstractFurnaceBlock이 한다. */
     public BakingOvenBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+    protected MapCodec<? extends AbstractFurnaceBlock> codec() {
         return CODEC;
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LIT);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new BakingOvenBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
+        return level.isClientSide ? null
+                : createTickerHelper(type, ModBlockEntities.BAKING_OVEN.get(), BakingOvenBlockEntity::serverTick);
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof BakingOvenBlockEntity oven)
+                || !(oven.isBakeable(stack) || oven.isOvenFuel(stack))) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        boolean fuel = !oven.isBakeable(stack);
+        ItemStack remainder = oven.insert(stack.copy());
+        int inserted = stack.getCount() - remainder.getCount();
+        if (inserted <= 0) {
+            // 칸에 다른 것이 있거나 가득 찼다. 대신 꺼내도록 넘긴다.
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        stack.consume(inserted, player);
+        level.playSound(null, pos, fuel ? SoundEvents.WOOD_PLACE : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS,
+                0.8F, 0.9F);
+        return ItemInteractionResult.CONSUME;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        if (!(level.getBlockEntity(pos) instanceof BakingOvenBlockEntity oven)) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        ItemStack taken = oven.takeResult(player);
+        if (taken.isEmpty() && player.isSecondaryUseActive()) {
+            taken = oven.takeInputOrFuel();
+        }
+        if (!taken.isEmpty()) {
+            ItemHandlerHelper.giveItemToPlayer(player, taken);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F,
+                    (level.random.nextFloat() - level.random.nextFloat()) * 1.4F + 2.0F);
+        }
+        return InteractionResult.CONSUME;
+    }
+
+    /** 화면이 없으므로 아무것도 열지 않는다 (우클릭은 위의 두 메서드가 처리한다). */
+    @Override
+    protected void openContainer(Level level, BlockPos pos, Player player) {
     }
 
     @Override

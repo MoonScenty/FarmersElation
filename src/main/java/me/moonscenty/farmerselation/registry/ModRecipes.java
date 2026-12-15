@@ -1,11 +1,13 @@
 package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -27,6 +29,13 @@ public final class ModRecipes {
             RECIPE_TYPES.register("kneading", () -> RecipeType.simple(FarmersElation.id("kneading")));
     public static final DeferredHolder<RecipeSerializer<?>, KneadingRecipe.Serializer> KNEADING_SERIALIZER =
             RECIPE_SERIALIZERS.register("kneading", KneadingRecipe.Serializer::new);
+
+    /** 화덕 굽기. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<BakingRecipe>> BAKING =
+            RECIPE_TYPES.register("baking", () -> RecipeType.simple(FarmersElation.id("baking")));
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCookingSerializer<BakingRecipe>> BAKING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("baking",
+                    () -> new SimpleCookingSerializer<>(BakingRecipe::new, BakingRecipe.DEFAULT_COOKING_TIME));
 
     private ModRecipes() {
     }

@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.KneadingBoardBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KneadingBoardBlockEntity>> KNEADING_BOARD =
             BLOCK_ENTITY_TYPES.register("kneading_board",
                     () -> BlockEntityType.Builder.of(KneadingBoardBlockEntity::new, ModBlocks.KNEADING_BOARD.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BakingOvenBlockEntity>> BAKING_OVEN =
+            BLOCK_ENTITY_TYPES.register("baking_oven",
+                    () -> BlockEntityType.Builder.of(BakingOvenBlockEntity::new, ModBlocks.BAKING_OVEN.get()).build(null));
 
     private ModBlockEntities() {
     }

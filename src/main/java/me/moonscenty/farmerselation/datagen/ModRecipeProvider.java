@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -15,9 +16,14 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -65,8 +71,19 @@ final class ModRecipeProvider extends RecipeProvider {
                         KneadingRecipe.DEFAULT_KNEADS),
                 null);
 
+        // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
+        // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
+        output.accept(FarmersElation.id("baking/bread"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(WHEAT_DOUGH), new ItemStack(Items.BREAD),
+                        0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+
         seeds(output);
     }
+
+    /** FD가 만드는 공통 태그: 밀 반죽. */
+    private static final TagKey<Item> WHEAT_DOUGH =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/dough/wheat"));
 
     /**
      * 수확물 1개 -> 씨앗 (바닐라 호박 -> 호박씨와 같은 무형 제작). 대두는 수확물을 그대로 심으므로 없다.
