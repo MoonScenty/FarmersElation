@@ -19,13 +19,23 @@ import net.minecraft.world.level.Level;
  * 숙성 와인: 오크 숙성통에서 일반 등급 이상 익힌 와인. 품종({@link ModDataComponents#GRAPE})과
  * 누적 숙성 틱({@link ModDataComponents#WINE_AGE})을 갖고, 등급은 숙성 틱에서 정해진다 ({@link WineGrade}).
  * 마시면 등급만큼 재생 효과가 길어지고(등급 × 10초), 빈티지부터는 흡수도 준다. 효과에는 상한이 있다 (설계 문서 5.5).
+ * 병입 와인은 유리병 두 병 분량이라 효과 시간이 두 배다 ({@code servings}).
  */
 public class AgedWineItem extends GrapeDrinkItem {
     private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
     private static final String AGE_KEY = "tooltip.farmerselation.wine_age";
 
+    private final int servings;
+
     public AgedWineItem(Properties properties, Map<Supplier<? extends Item>, Integer> colors, int defaultColor) {
+        this(properties, colors, defaultColor, 1);
+    }
+
+    /** @param servings 유리병 몇 병 분량인지. 효과 시간이 그만큼 길어진다. */
+    public AgedWineItem(Properties properties, Map<Supplier<? extends Item>, Integer> colors, int defaultColor,
+                        int servings) {
         super(properties, colors, defaultColor);
+        this.servings = servings;
     }
 
     public static WineGrade grade(ItemStack stack) {
@@ -36,9 +46,10 @@ public class AgedWineItem extends GrapeDrinkItem {
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
         WineGrade grade = grade(stack);
         int level0 = Math.max(1, grade.level());
-        consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20));
+        consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20 * servings));
         if (grade.level() >= WineGrade.VINTAGE.level()) {
-            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20, grade == WineGrade.LEGENDARY ? 1 : 0));
+            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings,
+                    grade == WineGrade.LEGENDARY ? 1 : 0));
         }
     }
 

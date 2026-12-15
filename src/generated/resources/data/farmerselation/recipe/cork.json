@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:tree_bark"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:cork"
+  }
+}

@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
+import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
@@ -57,6 +58,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OakAgingBarrelBlockEntity>> OAK_AGING_BARREL =
             BLOCK_ENTITY_TYPES.register("oak_aging_barrel",
                     () -> BlockEntityType.Builder.of(OakAgingBarrelBlockEntity::new, ModBlocks.OAK_AGING_BARREL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BottlingStationBlockEntity>> BOTTLING_STATION =
+            BLOCK_ENTITY_TYPES.register("bottling_station",
+                    () -> BlockEntityType.Builder.of(BottlingStationBlockEntity::new, ModBlocks.BOTTLING_STATION.get()).build(null));
 
     private ModBlockEntities() {
     }

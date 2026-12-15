@@ -76,6 +76,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.DEEP_FRYER.get());
         dropSelf(ModBlocks.FERMENTATION_VAT.get());
         dropSelf(ModBlocks.OAK_AGING_BARREL.get());
+        dropSelf(ModBlocks.BOTTLING_STATION.get());
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

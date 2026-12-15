@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "body": {
+      "parent": "farmerselation:block/bottling_station_body",
+      "render_type": "minecraft:cutout"
+    },
+    "lever": {
+      "parent": "farmerselation:block/bottling_station_lever",
+      "render_type": "minecraft:cutout"
+    },
+    "plunger": {
+      "parent": "farmerselation:block/bottling_station_plunger",
+      "render_type": "minecraft:cutout"
+    }
+  },
+  "item_render_order": [
+    "body",
+    "plunger",
+    "lever"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "farmerselation:block/bottling_station_base_side"
+  }
+}

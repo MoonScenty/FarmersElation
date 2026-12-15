@@ -32,7 +32,7 @@ public class JeiCompat implements IModPlugin {
         return UID;
     }
 
-    /** 포도 주스·미숙성 와인·숙성 와인은 품종(데이터 컴포넌트)마다 다른 아이템으로 보인다. */
+    /** 포도 주스·미숙성 와인·숙성 와인·병입 와인은 품종(데이터 컴포넌트)마다 다른 아이템으로 보인다. */
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         ISubtypeInterpreter<ItemStack> variety = new ISubtypeInterpreter<>() {
@@ -50,6 +50,7 @@ public class JeiCompat implements IModPlugin {
         registration.registerSubtypeInterpreter(ModItems.GRAPE_JUICE.get(), variety);
         registration.registerSubtypeInterpreter(ModItems.YOUNG_WINE.get(), variety);
         registration.registerSubtypeInterpreter(ModItems.AGED_WINE.get(), variety);
+        registration.registerSubtypeInterpreter(ModItems.BOTTLED_WINE.get(), variety);
     }
 
     @Override

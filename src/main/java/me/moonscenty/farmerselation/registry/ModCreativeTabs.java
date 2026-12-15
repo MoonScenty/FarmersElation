@@ -26,7 +26,7 @@ public final class ModCreativeTabs {
                         if (item.get() instanceof GrapeDrinkItem) {
                             ModBlocks.GRAPE_VINES.forEach(vine -> {
                                 ItemStack drink = GrapeDrinkItem.of(item.get(), vine.get().getGrape());
-                                if (item.get() instanceof AgedWineItem) {
+                                if (item.get() instanceof AgedWineItem) {  // 숙성·병입 와인
                                     drink.set(ModDataComponents.WINE_AGE.get(), WineGrade.COMMON.ticks());
                                 }
                                 output.accept(drink);

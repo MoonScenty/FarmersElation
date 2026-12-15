@@ -172,6 +172,34 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
                 .save(output);
 
+        // 병입기: 모델 모양 그대로 위에 쇠 팔(철 주괴), 가운데 쇠기둥과 레버(막대), 아래 나무 받침판(반 블록).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BOTTLING_STATION.get())
+                .pattern("II ")
+                .pattern("IS ")
+                .pattern("PPP")
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .define('P', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_aged_wine", has(ModItems.AGED_WINE.get()))
+                .save(output);
+        // 빈 와인병: 유리 넷(마름모)으로 목 긴 병 셋. 바닐라 유리병(유리 셋, V자)과 모양이 겹치지 않는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EMPTY_WINE_BOTTLE.get(), 3)
+                .pattern(" G ")
+                .pattern("G G")
+                .pattern(" G ")
+                .define('G', Items.GLASS)
+                .unlockedBy("has_glass", has(Items.GLASS))
+                .save(output);
+        // 코르크: FD 나무껍질 하나로 넷. 도마에서 칼로 깎아도 된다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CORK.get(), 4)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.TREE_BARK.get())
+                .unlockedBy("has_tree_bark", has(vectorwing.farmersdelight.common.registry.ModItems.TREE_BARK.get()))
+                .save(output);
+        CuttingBoardRecipeBuilder.cuttingRecipe(
+                        Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.TREE_BARK.get()),
+                        Ingredient.of(KNIVES), ModItems.CORK.get(), 4)
+                .build(output, FarmersElation.id("cutting/cork"));
+
         // 설계 문서 3.4: 화덕 - 빵 반죽 -> 빵. 화로 레시피는 재료가 1개라 반죽 1개 -> 빵 1개로 같은 비율이다.
         // FD 밀가루 반죽 태그를 받아 다른 모드의 밀 반죽도 구울 수 있다. 경험치는 바닐라 음식 굽기와 같다.
         output.accept(FarmersElation.id("baking/bread"),

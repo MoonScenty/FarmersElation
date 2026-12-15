@@ -99,6 +99,8 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile barrelModel = models().getExistingFile(modLoc("block/oak_aging_barrel"));
         horizontalBlock(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
         simpleBlockItem(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
+
+        bottlingStation();
     }
 
     /**
@@ -175,6 +177,24 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .child("base", itemModels().nested().parent(base))
                 .child("upper", itemModels().nested().parent(upper))
                 .end();
+    }
+
+    /** 병입기: 블록 상태는 몸통만 돌리고(누름대·레버는 렌더러가 움직인다), 아이템은 셋을 묶는다. */
+    private void bottlingStation() {
+        Block station = ModBlocks.BOTTLING_STATION.get();
+        ModelFile body = models().getExistingFile(modLoc("block/bottling_station_body"));
+        ModelFile item = models().getBuilder(name(station))
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/bottling_station_base_side"))
+                .customLoader(CompositeModelBuilder::begin)
+                .child("body", models().nested().parent(body).renderType("cutout"))
+                .child("plunger", models().nested().parent(models().getExistingFile(modLoc("block/bottling_station_plunger")))
+                        .renderType("cutout"))
+                .child("lever", models().nested().parent(models().getExistingFile(modLoc("block/bottling_station_lever")))
+                        .renderType("cutout"))
+                .end();
+        horizontalBlock(station, body);
+        simpleBlockItem(station, item);
     }
 
     private void deepFryer() {

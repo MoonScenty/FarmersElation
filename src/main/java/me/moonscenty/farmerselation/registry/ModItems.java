@@ -168,6 +168,22 @@ public final class ModItems {
                     Map.of(RED_GRAPE, 0x6E1022, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x3A0A24, PINK_GRAPE, 0xD86E86,
                             MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A),
                     0x5A1428));
+    /** 빈 와인병: 병입기에 끼워 숙성 와인 두 병을 담는다. 병입 와인을 마시면 돌아온다. */
+    public static final DeferredItem<Item> EMPTY_WINE_BOTTLE = ITEMS.registerSimpleItem("empty_wine_bottle");
+    /** 코르크: 병입기에서 와인병을 막는다. FD 나무껍질에서 깎는다. */
+    public static final DeferredItem<Item> CORK = ITEMS.registerSimpleItem("cork");
+    /**
+     * 병입 와인: 병입기에서 숙성 와인 두 병을 와인병에 담고 코르크로 막은 것 (설계 문서 5.4). 병입하면 숙성 등급이 고정된다.
+     * 상표에 품종 색. 두 병 분량이라 효과 시간이 두 배이고, 마시면 빈 와인병이 남는다.
+     */
+    public static final DeferredItem<AgedWineItem> BOTTLED_WINE = ITEMS.register("bottled_wine",
+            () -> new AgedWineItem(new Item.Properties()
+                    .craftRemainder(EMPTY_WINE_BOTTLE.get())
+                    .stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F).alwaysEdible().build()),
+                    Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x5A2448, PINK_GRAPE, 0xE07A92,
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xF0B030, FROST_GRAPE, 0xB8D4F0, WILD_GRAPE, 0x6A3A6A),
+                    0x8A1C2C, 2));
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 
@@ -182,6 +198,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
     public static final DeferredItem<BlockItem> FERMENTATION_VAT = blockItem("fermentation_vat", () -> ModBlocks.FERMENTATION_VAT.get());
     public static final DeferredItem<BlockItem> OAK_AGING_BARREL = blockItem("oak_aging_barrel", () -> ModBlocks.OAK_AGING_BARREL.get());
+    public static final DeferredItem<BlockItem> BOTTLING_STATION = blockItem("bottling_station", () -> ModBlocks.BOTTLING_STATION.get());
 
     private ModItems() {
     }

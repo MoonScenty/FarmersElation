@@ -30,9 +30,10 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.FOOD_PRESS.get(), FoodPressRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DEEP_FRYER.get(), DeepFryerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FERMENTATION_VAT.get(), FermentationVatRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BOTTLING_STATION.get(), BottlingStationRenderer::new);
     }
 
-    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체 모델도 굽게 한다. */
+    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체, 병입기 누름대·레버 모델도 굽게 한다. */
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
@@ -40,6 +41,8 @@ public final class ClientSetup {
         event.register(DeepFryerRenderer.OIL_MODEL);
         event.register(DeepFryerRenderer.BASKET_MODEL);
         event.register(FermentationVatRenderer.LIQUID_MODEL);
+        event.register(BottlingStationRenderer.PLUNGER_MODEL);
+        event.register(BottlingStationRenderer.LEVER_MODEL);
     }
 
     /**
@@ -64,6 +67,7 @@ public final class ClientSetup {
         // 포도 음료: 내용물(layer1)에 품종 색.
         event.register((stack, tintIndex) -> tintIndex == 1
                         ? FastColor.ARGB32.opaque(((GrapeDrinkItem) stack.getItem()).color(stack)) : -1,
-                ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get(), ModItems.AGED_WINE.get());
+                ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get(), ModItems.AGED_WINE.get(),
+                ModItems.BOTTLED_WINE.get());
     }
 }
