@@ -1,0 +1,175 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/grape_trellis_post",
+    "post": "farmerselation:block/grape_trellis_post",
+    "post_top": "farmerselation:block/grape_trellis_post_top",
+    "rail": "farmerselation:block/grape_trellis_rail",
+    "twine": "farmerselation:block/grape_trellis_twine"
+  },
+  "elements": [
+    {
+      "name": "기둥",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post_top",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "기둥 머리",
+      "from": [
+        6,
+        15,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "up": {
+          "texture": "#post_top"
+        },
+        "down": {
+          "texture": "#post_top"
+        }
+      }
+    },
+    {
+      "name": "노끈 4",
+      "from": [
+        6.9,
+        4,
+        6.9
+      ],
+      "to": [
+        9.1,
+        5,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#twine"
+        },
+        "south": {
+          "texture": "#twine"
+        },
+        "east": {
+          "texture": "#twine"
+        },
+        "west": {
+          "texture": "#twine"
+        },
+        "up": {
+          "texture": "#twine"
+        },
+        "down": {
+          "texture": "#twine"
+        }
+      }
+    },
+    {
+      "name": "노끈 9",
+      "from": [
+        6.9,
+        9,
+        6.9
+      ],
+      "to": [
+        9.1,
+        10,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#twine"
+        },
+        "south": {
+          "texture": "#twine"
+        },
+        "east": {
+          "texture": "#twine"
+        },
+        "west": {
+          "texture": "#twine"
+        },
+        "up": {
+          "texture": "#twine"
+        },
+        "down": {
+          "texture": "#twine"
+        }
+      }
+    },
+    {
+      "name": "노끈 14",
+      "from": [
+        6.9,
+        14,
+        6.9
+      ],
+      "to": [
+        9.1,
+        15,
+        9.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#twine"
+        },
+        "south": {
+          "texture": "#twine"
+        },
+        "east": {
+          "texture": "#twine"
+        },
+        "west": {
+          "texture": "#twine"
+        },
+        "up": {
+          "texture": "#twine"
+        },
+        "down": {
+          "texture": "#twine"
+        }
+      }
+    }
+  ]
+}

@@ -114,6 +114,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FOOD_PRESS = blockItem("food_press", () -> ModBlocks.FOOD_PRESS.get());
     public static final DeferredItem<BlockItem> DEEP_FRYER = blockItem("deep_fryer", () -> ModBlocks.DEEP_FRYER.get());
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
+    public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
 
     private ModItems() {
     }

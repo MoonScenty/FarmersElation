@@ -39,6 +39,6 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
-                ModBlocks.FOOD_PRESS.get());
+                ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get());
     }
 }

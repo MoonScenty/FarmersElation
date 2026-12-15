@@ -66,6 +66,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
                 .save(output);
 
+        // 포도 지지대: 막대기 기둥 셋에 실로 가로대를 묶는다. 포도밭은 여러 칸을 이어 쓰므로 4개.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GRAPE_TRELLIS.get(), 4)
+                .pattern(" | ")
+                .pattern("~|~")
+                .pattern(" | ")
+                .define('|', Tags.Items.RODS_WOODEN)
+                .define('~', Tags.Items.STRINGS)
+                .unlockedBy("has_string", has(Tags.Items.STRINGS))
+                .save(output);
+
         // 설계 문서 3.4: 반죽대 - 밀가루 2개 + 물 -> 빵 반죽 2개.
         // 반죽은 FD의 밀가루 반죽을 쓴다 (10장: 이미 있는 재료는 새로 만들지 않는다). 빈 양동이는 돌려준다.
         output.accept(FarmersElation.id("kneading/wheat_dough"),

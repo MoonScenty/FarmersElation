@@ -147,6 +147,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RICE_CAKE.get(), "Rice Cake");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
+            add(ModBlocks.GRAPE_TRELLIS.get(), "Grape Trellis");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
@@ -230,6 +231,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RICE_CAKE.get(), "떡");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
+            add(ModBlocks.GRAPE_TRELLIS.get(), "포도 지지대");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             add(ModBlocks.MORTAR.get(), "절구");

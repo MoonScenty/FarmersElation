@@ -4,16 +4,19 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
+import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -80,6 +83,27 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile kneadingModel = models().getExistingFile(modLoc("block/kneading_board"));
         horizontalBlock(kneadingBoard, kneadingModel);
         simpleBlockItem(kneadingBoard, kneadingModel);
+
+        grapeTrellis();
+    }
+
+    /**
+     * 포도 지지대: 울타리처럼 멀티파트. 기둥은 항상, 북쪽 가로대 모델은 이어진 방향마다 돌려서 붙인다.
+     * 아이템은 남북으로 가로대가 난 한 칸짜리 모양(grape_trellis_inventory).
+     */
+    private void grapeTrellis() {
+        Block trellis = ModBlocks.GRAPE_TRELLIS.get();
+        ModelFile post = models().getExistingFile(modLoc("block/grape_trellis_post"));
+        ModelFile side = models().getExistingFile(modLoc("block/grape_trellis_side"));
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(trellis);
+        builder.part().modelFile(post).addModel().end();
+        int rotation = 0;
+        for (BooleanProperty direction : new BooleanProperty[] {
+                GrapeTrellisBlock.NORTH, GrapeTrellisBlock.EAST, GrapeTrellisBlock.SOUTH, GrapeTrellisBlock.WEST}) {
+            builder.part().modelFile(side).rotationY(rotation).addModel().condition(direction, true).end();
+            rotation += 90;
+        }
+        simpleBlockItem(trellis, models().getExistingFile(modLoc("block/grape_trellis_inventory")));
     }
 
     /**

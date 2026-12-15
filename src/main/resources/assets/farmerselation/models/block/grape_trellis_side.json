@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/grape_trellis_post",
+    "post": "farmerselation:block/grape_trellis_post",
+    "post_top": "farmerselation:block/grape_trellis_post_top",
+    "rail": "farmerselation:block/grape_trellis_rail",
+    "twine": "farmerselation:block/grape_trellis_twine"
+  },
+  "elements": [
+    {
+      "name": "가로대 4",
+      "from": [
+        7.5,
+        4,
+        0
+      ],
+      "to": [
+        8.5,
+        5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "가로대 9",
+      "from": [
+        7.5,
+        9,
+        0
+      ],
+      "to": [
+        8.5,
+        10,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "가로대 14",
+      "from": [
+        7.5,
+        14,
+        0
+      ],
+      "to": [
+        8.5,
+        15,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "|": {
+      "tag": "c:rods/wooden"
+    },
+    "~": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    " | ",
+    "~|~",
+    " | "
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:grape_trellis"
+  }
+}

@@ -61,6 +61,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
 
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.KNEADING_BOARD.get());
+        dropSelf(ModBlocks.GRAPE_TRELLIS.get());
         dropSelf(ModBlocks.BAKING_OVEN.get());
         dropSelf(ModBlocks.STEAMER.get());
         dropSelf(ModBlocks.MORTAR.get());
