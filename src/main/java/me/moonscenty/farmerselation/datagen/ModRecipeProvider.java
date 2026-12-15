@@ -182,6 +182,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_aged_wine", has(ModItems.AGED_WINE.get()))
                 .save(output);
+        // 와인 보관대: 네 귀퉁이 판자, 가운데 열십자로 막대 넷 (칸막이). 가운데는 비운다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_RACK.get())
+                .pattern("PSP")
+                .pattern("S S")
+                .pattern("PSP")
+                .define('P', ItemTags.PLANKS)
+                .define('S', Items.STICK)
+                .unlockedBy("has_bottled_wine", has(ModItems.BOTTLED_WINE.get()))
+                .save(output);
         // 빈 와인병: 유리 넷(마름모)으로 목 긴 병 셋. 바닐라 유리병(유리 셋, V자)과 모양이 겹치지 않는다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EMPTY_WINE_BOTTLE.get(), 3)
                 .pattern(" G ")

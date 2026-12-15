@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.BottlingStationBlock;
+import me.moonscenty.farmerselation.block.WineRackBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
@@ -154,6 +155,15 @@ public final class ModBlocks {
                     .strength(2.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
+    /** 와인 보관대: 3x3 칸 오크 선반. 도끼로 캔다. */
+    public static final DeferredBlock<WineRackBlock> WINE_RACK = BLOCKS.register("wine_rack",
+            () -> new WineRackBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()));
     public static final DeferredBlock<GrapeTrellisBlock> GRAPE_TRELLIS = BLOCKS.register("grape_trellis",
             () -> new GrapeTrellisBlock(Block.Properties.of()
                     .mapColor(MapColor.PODZOL)

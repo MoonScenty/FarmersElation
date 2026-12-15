@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/wine_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/wine_rack"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/wine_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/wine_rack",
+      "y": 270
+    }
+  }
+}

@@ -91,6 +91,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("message." + FarmersElation.MOD_ID + ".bottling_station.need_cork", needCork);
     }
 
+    /** 와인 보관대 Jade 항목. */
+    protected void wineRack(String config, String count) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_rack", config);
+        add("jade." + FarmersElation.MOD_ID + ".wine_rack.count", count);
+    }
+
     /** 품종별 병입 와인 이름. 순서는 {@link #youngWines}와 같다. */
     protected void bottledWines(String base, String... names) {
         add(ModItems.BOTTLED_WINE.get(), base);
@@ -269,6 +275,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FERMENTATION_VAT.get(), "Fermentation Vat");
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
+            add(ModBlocks.WINE_RACK.get(), "Wine Rack");
+            wineRack("Wine Rack", "Wine: %s/%s");
             bottling("Bottling Station", "Wine: %s/%s · %s", "Corks: %s/%s", "Place an empty wine bottle",
                     "Pour aged wine (%s/%s)", "Needs a cork");
             aging("Oak Aging Barrel", "%s · aged %s days", "%s in %s days", "The barrel is empty",
@@ -405,6 +413,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FERMENTATION_VAT.get(), "발효통");
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
+            add(ModBlocks.WINE_RACK.get(), "와인 보관대");
+            wineRack("와인 보관대", "와인: %s/%s병");
             bottling("병입기", "와인: %s/%s · %s", "코르크: %s/%s", "빈 와인병을 세워 주세요",
                     "숙성 와인을 부어 주세요 (%s/%s)", "코르크가 필요해요");
             aging("오크 숙성통", "%s · %s일 숙성", "%s까지 %s일", "통이 비어 있어요",

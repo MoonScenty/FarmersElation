@@ -1,0 +1,166 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/wine_rack_side",
+    "glass": "farmerselation:block/wine_rack_bottle_glass",
+    "glass_dark": "farmerselation:block/wine_rack_bottle_bottom",
+    "label": "farmerselation:block/wine_rack_bottle_label",
+    "cork": "farmerselation:block/bottling_station_cork"
+  },
+  "elements": [
+    {
+      "name": "병 몸통",
+      "from": [
+        6.5,
+        6,
+        2.5
+      ],
+      "to": [
+        9.5,
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass_dark"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "상표",
+      "from": [
+        6.4,
+        5.9,
+        6
+      ],
+      "to": [
+        9.6,
+        9.1,
+        9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#label",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "병 어깨",
+      "from": [
+        7,
+        6.5,
+        1.5
+      ],
+      "to": [
+        9,
+        8.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "병 목",
+      "from": [
+        7.5,
+        7,
+        -0.5
+      ],
+      "to": [
+        8.5,
+        8,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        },
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "코르크",
+      "from": [
+        7.5,
+        7,
+        -1.5
+      ],
+      "to": [
+        8.5,
+        8,
+        -0.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cork"
+        },
+        "east": {
+          "texture": "#cork"
+        },
+        "west": {
+          "texture": "#cork"
+        },
+        "up": {
+          "texture": "#cork"
+        },
+        "down": {
+          "texture": "#cork"
+        }
+      }
+    }
+  ]
+}

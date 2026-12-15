@@ -101,6 +101,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
 
         bottlingStation();
+
+        // 와인 보관대: 선반만 돌린다 (병은 렌더러가 그린다).
+        ModelFile rackModel = models().getExistingFile(modLoc("block/wine_rack"));
+        horizontalBlock(ModBlocks.WINE_RACK.get(), rackModel);
+        simpleBlockItem(ModBlocks.WINE_RACK.get(), rackModel);
     }
 
     /**

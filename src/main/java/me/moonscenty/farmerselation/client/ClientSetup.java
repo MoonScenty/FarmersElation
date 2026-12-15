@@ -31,9 +31,10 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.DEEP_FRYER.get(), DeepFryerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FERMENTATION_VAT.get(), FermentationVatRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BOTTLING_STATION.get(), BottlingStationRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WINE_RACK.get(), WineRackRenderer::new);
     }
 
-    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체, 병입기 누름대·레버 모델도 굽게 한다. */
+    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체, 병입기 누름대·레버, 와인 보관대 병 모델도 굽게 한다. */
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
@@ -43,6 +44,7 @@ public final class ClientSetup {
         event.register(FermentationVatRenderer.LIQUID_MODEL);
         event.register(BottlingStationRenderer.PLUNGER_MODEL);
         event.register(BottlingStationRenderer.LEVER_MODEL);
+        event.register(WineRackRenderer.BOTTLE_MODEL);
     }
 
     /**
