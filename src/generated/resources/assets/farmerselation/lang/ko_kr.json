@@ -37,6 +37,8 @@
   "itemGroup.farmerselation": "파머스 일레이션",
   "jade.farmerselation.kneading_board.progress": "진행률: %s%% (%s/%s번)",
   "jade.farmerselation.millstone.progress": "진행률: %s%%",
+  "jei.farmerselation.baking": "화덕 굽기",
+  "jei.farmerselation.baking.experience": "경험치 %s",
   "jei.farmerselation.kneading": "반죽대 반죽",
   "jei.farmerselation.kneading.kneads": "반죽 %s번",
   "jei.farmerselation.milling": "맷돌 제분",

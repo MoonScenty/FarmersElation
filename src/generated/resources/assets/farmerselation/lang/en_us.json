@@ -37,6 +37,8 @@
   "itemGroup.farmerselation": "Farmer's Elation",
   "jade.farmerselation.kneading_board.progress": "Progress: %s%% (%s/%s kneads)",
   "jade.farmerselation.millstone.progress": "Progress: %s%%",
+  "jei.farmerselation.baking": "Baking",
+  "jei.farmerselation.baking.experience": "%s XP",
   "jei.farmerselation.kneading": "Kneading",
   "jei.farmerselation.kneading.kneads": "Knead %s times",
   "jei.farmerselation.milling": "Milling",

@@ -56,8 +56,8 @@ public class MillingCategory extends AbstractRecipeCategory<RecipeHolder<Milling
                 .setColor(0xFF808080);
     }
 
-    /** 100틱 -> "5", 30틱 -> "1.5" */
-    private static String seconds(int ticks) {
+    /** 100틱 -> "5", 30틱 -> "1.5". 화덕 분류도 같이 쓴다. */
+    static String seconds(int ticks) {
         return ticks % 20 == 0 ? Integer.toString(ticks / 20) : String.format("%.1f", ticks / 20.0F);
     }
 }
