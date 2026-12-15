@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.registry;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
@@ -52,6 +53,16 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(2.0F, 6.0F)
                     .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<BakingOvenBlock> BAKING_OVEN = BLOCKS.register("baking_oven",
+            () -> new BakingOvenBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .lightLevel(state -> state.getValue(BakingOvenBlock.LIT) ? BakingOvenBlock.LIT_LIGHT : 0)
                     .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<KneadingBoardBlock> KNEADING_BOARD = BLOCKS.register("kneading_board",

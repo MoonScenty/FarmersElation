@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -38,6 +39,13 @@ final class ModBlockStateProvider extends BlockStateProvider {
         }
 
         millstone();
+
+        // 화덕: 손으로 만든 모델 두 개(꺼짐, 켜짐)를 LIT에 따라 고르고 FACING대로 돌린다.
+        Block oven = ModBlocks.BAKING_OVEN.get();
+        ModelFile ovenModel = models().getExistingFile(modLoc("block/baking_oven"));
+        ModelFile ovenLitModel = models().getExistingFile(modLoc("block/baking_oven_lit"));
+        horizontalBlock(oven, state -> state.getValue(BakingOvenBlock.LIT) ? ovenLitModel : ovenModel);
+        simpleBlockItem(oven, ovenModel);
 
         // 반죽대: 손으로 만든 모델(밀대가 비스듬히 놓인 낮은 판)을 FACING대로 돌린다.
         Block kneadingBoard = ModBlocks.KNEADING_BOARD.get();

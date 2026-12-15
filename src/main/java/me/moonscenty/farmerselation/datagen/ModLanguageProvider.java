@@ -87,6 +87,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WHEAT_FLOUR.get(), "Wheat Flour");
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
+            add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)");
             jei("Milling", "%s s", "Kneading", "Knead %s times");
         }
@@ -134,6 +135,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WHEAT_FLOUR.get(), "밀가루");
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
+            add(ModBlocks.BAKING_OVEN.get(), "화덕");
             jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번");
         }
