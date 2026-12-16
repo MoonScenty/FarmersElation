@@ -4,7 +4,9 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.item.AgedWineItem;
+import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -246,6 +248,9 @@ public final class ModItems {
             () -> ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
     public static final DeferredItem<BlockItem> NETHER_GREENHOUSE_GLASS = blockItem("nether_greenhouse_glass",
             () -> ModBlocks.NETHER_GREENHOUSE_GLASS.get());
+    /** 마그마 비료: 네더 작물(화염고추, 진홍·영혼포도)을 뼛가루처럼 키운다. 블레이즈 가루와 뼛가루로 만든다. */
+    public static final DeferredItem<DimensionFertilizerItem> MAGMA_FERTILIZER = ITEMS.register("magma_fertilizer",
+            () -> new DimensionFertilizerItem(Greenhouse.Climate.NETHER, new Item.Properties()));
 
     // 엔드 농업
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
@@ -253,6 +258,9 @@ public final class ModItems {
             () -> ModBlocks.END_ENERGY_CRYSTAL.get());
     public static final DeferredItem<BlockItem> END_GREENHOUSE_GLASS = blockItem("end_greenhouse_glass",
             () -> ModBlocks.END_GREENHOUSE_GLASS.get());
+    /** 공허 비료: 엔드 작물(공허감자, 공허·별빛포도)을 뼛가루처럼 키운다. 엔더 진주와 뼛가루로 만든다. */
+    public static final DeferredItem<DimensionFertilizerItem> VOID_FERTILIZER = ITEMS.register("void_fertilizer",
+            () -> new DimensionFertilizerItem(Greenhouse.Climate.END, new Item.Properties()));
     /** 공허감자: 감자처럼 그대로 심고, 날로 먹을 수 있다 (수치는 바닐라 감자와 같다). */
     public static final DeferredItem<ItemNameBlockItem> VOID_POTATO = ITEMS.register("void_potato",
             () -> new ItemNameBlockItem(ModBlocks.VOID_POTATO_CROP.get(), new Item.Properties().food(Foods.POTATO)));

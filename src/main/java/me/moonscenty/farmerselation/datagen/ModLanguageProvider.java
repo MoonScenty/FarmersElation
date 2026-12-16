@@ -380,6 +380,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
             add(ModBlocks.END_SOIL.get(), "End Soil");
             add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), "Nether Greenhouse Glass");
+            add(ModItems.MAGMA_FERTILIZER.get(), "Magma Fertilizer");
+            add(ModItems.VOID_FERTILIZER.get(), "Void Fertilizer");
             add(ModBlocks.END_GREENHOUSE_GLASS.get(), "End Greenhouse Glass");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "End Energy Crystal");
             add(ModItems.VOID_POTATO.get(), "Void Potato");
@@ -580,6 +582,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
             add(ModBlocks.END_SOIL.get(), "엔드 토양");
             add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), "네더 온실 유리");
+            add(ModItems.MAGMA_FERTILIZER.get(), "마그마 비료");
+            add(ModItems.VOID_FERTILIZER.get(), "공허 비료");
             add(ModBlocks.END_GREENHOUSE_GLASS.get(), "엔드 온실 유리");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "엔드 에너지 결정");
             add(ModItems.VOID_POTATO.get(), "공허감자");

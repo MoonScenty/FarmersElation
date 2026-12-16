@@ -18,11 +18,11 @@ import net.neoforged.neoforge.common.CommonHooks;
  *   <li>그 땅 위에만 심는다. 바닐라 작물과 달리 빛이 없어도 산다 (차원 포도와 같다).</li>
  *   <li>땅에 기운이 남았을 때(1 이상)만 자란다. 다 빠지면 성장이 멈추지만 작물은 그대로 남는다.
  *       기운이 있는 땅은 젖은 경작지처럼 성장 속도를 계산한다 ({@link TilledSoilBlock#canSustainPlant}).</li>
- *   <li>뼛가루도 기운이 있는 땅에서만 듣는다.</li>
+ *   <li>뼛가루는 듣지 않는다. 고향 차원의 비료(마그마 비료, 공허 비료)로만 한 단계씩 자라고, 그것도 기운이 있는 땅에서만 듣는다.</li>
  *   <li>고향 차원에서만 자란다. 다른 차원에서는 위 16칸 안에 그 차원의 온실 유리가 있어야 한다 ({@link Greenhouse}).</li>
  * </ul>
  */
-public class SoilBoundCropBlock extends FourStageCropBlock {
+public class SoilBoundCropBlock extends FourStageCropBlock implements DimensionFertilizable {
     private final Supplier<? extends TilledSoilBlock> soil;
     private final Greenhouse.Climate climate;
 
@@ -34,6 +34,7 @@ public class SoilBoundCropBlock extends FourStageCropBlock {
     }
 
     /** 이 작물의 고향 차원. */
+    @Override
     public Greenhouse.Climate climate() {
         return climate;
     }
@@ -77,13 +78,25 @@ public class SoilBoundCropBlock extends FourStageCropBlock {
         }
     }
 
+    /** 뼛가루는 차원 작물에 듣지 않는다 (발사기·다른 모드의 뼛가루 효과도). 차원 비료를 쓴다. */
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return canGrowHere(level, pos) && super.isValidBonemealTarget(level, pos, state);
+        return false;
     }
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
-        return canGrowHere(level, pos);
+        return false;
+    }
+
+    @Override
+    public boolean canFertilize(LevelReader level, BlockPos pos, BlockState state) {
+        return !isMaxAge(state) && canGrowHere(level, pos);
+    }
+
+    /** 뼛가루 한 번과 같은 만큼 자란다 (4단계 작물은 한 단계). */
+    @Override
+    public void fertilize(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        growCrops(level, pos, state);
     }
 }

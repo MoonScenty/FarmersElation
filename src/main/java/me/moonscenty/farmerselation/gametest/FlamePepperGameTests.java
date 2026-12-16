@@ -6,6 +6,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
+import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModRecipes;
@@ -16,9 +17,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
@@ -87,7 +86,7 @@ public final class FlamePepperGameTests {
         helper.succeed();
     }
 
-    /** 뼛가루도 달궈진 땅에서만 듣고, 한 번에 한 단계씩 자란다. */
+    /** 마그마 비료도 달궈진 땅에서만 듣고, 한 번에 한 단계씩 자란다. */
     @GameTest(template = "empty_5x4x5")
     public static void bonemealNeedsHeatedSoil(GameTestHelper helper) {
         // 게임 테스트는 오버월드에서 돈다: 네더 작물은 네더 온실 유리 아래에서 키운다.
@@ -96,11 +95,13 @@ public final class FlamePepperGameTests {
         helper.setBlock(CROP, ModBlocks.FLAME_PEPPER_CROP.get());
         ServerLevel level = helper.getLevel();
         BlockPos crop = helper.absolutePos(CROP);
-        helper.assertFalse(BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, crop), "식은 땅에서는 뼛가루가 안 듣는다");
+        helper.assertFalse(DimensionFertilizerItem.fertilize(new ItemStack(ModItems.MAGMA_FERTILIZER.get()), level, crop),
+                "식은 땅에서는 마그마 비료가 안 듣는다");
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 0);
 
         helper.setBlock(SOIL, soil(3));
-        helper.assertTrue(BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, crop), "달궈진 땅에서는 듣는다");
+        helper.assertTrue(DimensionFertilizerItem.fertilize(new ItemStack(ModItems.MAGMA_FERTILIZER.get()), level, crop),
+                "달궈진 땅에서는 듣는다");
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 1);
         helper.succeed();
     }

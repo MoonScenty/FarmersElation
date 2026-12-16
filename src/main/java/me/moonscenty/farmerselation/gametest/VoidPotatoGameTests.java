@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
+import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -75,7 +75,7 @@ public final class VoidPotatoGameTests {
         helper.succeed();
     }
 
-    /** 에너지 없는 땅에서는 자라지 않고 (작물은 살아 있다), 에너지를 받은 땅에서는 자란다. 뼛가루도 그때만. */
+    /** 에너지 없는 땅에서는 자라지 않고 (작물은 살아 있다), 에너지를 받은 땅에서는 자란다. 공허 비료도 그때만. */
     @GameTest(template = "empty_5x4x5")
     public static void voidPotatoNeedsEnergizedSoil(GameTestHelper helper) {
         // 게임 테스트는 오버월드에서 돈다: 엔드 작물은 엔드 온실 유리 아래에서 키운다.
@@ -86,10 +86,12 @@ public final class VoidPotatoGameTests {
         helper.setBlock(CROP, ModBlocks.VOID_POTATO_CROP.get());
         randomTicks(helper, CROP, 600);
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 0);
-        helper.assertFalse(BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, crop), "에너지 없으면 뼛가루가 안 듣는다");
+        helper.assertFalse(DimensionFertilizerItem.fertilize(new ItemStack(ModItems.VOID_FERTILIZER.get()), level, crop),
+                "에너지 없으면 공허 비료가 안 듣는다");
 
         helper.setBlock(SOIL, soil(2));
-        helper.assertTrue(BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, crop), "에너지가 있으면 듣는다");
+        helper.assertTrue(DimensionFertilizerItem.fertilize(new ItemStack(ModItems.VOID_FERTILIZER.get()), level, crop),
+                "에너지가 있으면 듣는다");
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 1);
 
         helper.setBlock(SOIL, soil(EndSoilBlock.MAX_ENERGY));

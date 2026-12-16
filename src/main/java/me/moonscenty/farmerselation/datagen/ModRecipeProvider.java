@@ -133,6 +133,18 @@ final class ModRecipeProvider extends RecipeProvider {
         greenhouseGlass(output, ModItems.NETHER_GREENHOUSE_GLASS.get(), Items.MAGMA_CREAM);
         greenhouseGlass(output, ModItems.END_GREENHOUSE_GLASS.get(), Items.POPPED_CHORUS_FRUIT);
 
+        // 차원 비료: 그 차원 재료 하나와 뼛가루 하나로 둘 (네더는 블레이즈 가루, 엔드는 엔더 진주).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MAGMA_FERTILIZER.get(), 2)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.VOID_FERTILIZER.get(), 2)
+                .requires(Items.ENDER_PEARL)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
+                .save(output);
+
         // 구운 공허감자: 바닐라 감자처럼 화로·훈연기·모닥불에서 (경험치·시간도 같다).
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,
                         ModItems.BAKED_VOID_POTATO.get(), 0.35F, 200)

@@ -9,13 +9,13 @@ import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -47,11 +47,14 @@ public final class GreenhouseGameTests {
         }
     }
 
-    private static boolean bonemeal(GameTestHelper helper) {
-        return BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), helper.getLevel(), helper.absolutePos(CROP));
+    /** 그 작물에 맞는 차원 비료 하나를 준다. */
+    private static boolean fertilize(GameTestHelper helper) {
+        boolean nether = helper.getBlockState(CROP).is(ModBlocks.FLAME_PEPPER_CROP.get());
+        ItemStack stack = new ItemStack(nether ? ModItems.MAGMA_FERTILIZER.get() : ModItems.VOID_FERTILIZER.get());
+        return DimensionFertilizerItem.fertilize(stack, helper.getLevel(), helper.absolutePos(CROP));
     }
 
-    /** 오버월드의 화염고추: 유리가 없거나 엔드 온실 유리면 자라지도 뼛가루가 듣지도 않는다. 네더 온실 유리 아래에서는 자란다. */
+    /** 오버월드의 화염고추: 유리가 없거나 엔드 온실 유리면 자라지도 비료가 듣지도 않는다. 네더 온실 유리 아래에서는 자란다. */
     @GameTest(template = "empty_5x4x5")
     public static void flamePepperNeedsNetherGreenhouseGlass(GameTestHelper helper) {
         helper.setBlock(SOIL, ModBlocks.VOLCANIC_SOIL.get().defaultBlockState()
@@ -59,7 +62,7 @@ public final class GreenhouseGameTests {
         helper.setBlock(CROP, ModBlocks.FLAME_PEPPER_CROP.get());
         randomTicks(helper, CROP, 600);
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 0);
-        helper.assertFalse(bonemeal(helper), "네더 밖에서는 뼛가루가 안 듣는다");
+        helper.assertFalse(fertilize(helper), "네더 밖에서는 마그마 비료가 안 듣는다");
         helper.assertBlockPresent(ModBlocks.FLAME_PEPPER_CROP.get(), CROP);
 
         helper.setBlock(ROOF, ModBlocks.END_GREENHOUSE_GLASS.get());
@@ -67,7 +70,7 @@ public final class GreenhouseGameTests {
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, 0);
 
         helper.setBlock(ROOF, ModBlocks.NETHER_GREENHOUSE_GLASS.get());
-        helper.assertTrue(bonemeal(helper), "네더 온실 유리 아래에서는 뼛가루가 듣는다");
+        helper.assertTrue(fertilize(helper), "네더 온실 유리 아래에서는 마그마 비료가 듣는다");
         randomTicks(helper, CROP, 600);
         helper.assertBlockProperty(CROP, FourStageCropBlock.AGE, FourStageCropBlock.MAX_AGE);
         helper.succeed();
@@ -84,7 +87,7 @@ public final class GreenhouseGameTests {
 
         helper.setBlock(ROOF, ModBlocks.END_GREENHOUSE_GLASS.get());
         helper.setBlock(SOIL, ModBlocks.END_SOIL.get());
-        helper.assertFalse(bonemeal(helper), "온실 안이어도 에너지 없는 땅에서는 안 된다");
+        helper.assertFalse(fertilize(helper), "온실 안이어도 에너지 없는 땅에서는 안 된다");
 
         helper.setBlock(SOIL, ModBlocks.END_SOIL.get().defaultBlockState().setValue(EndSoilBlock.ENERGY, EndSoilBlock.MAX_ENERGY));
         randomTicks(helper, CROP, 600);
@@ -112,7 +115,7 @@ public final class GreenhouseGameTests {
         helper.succeed();
     }
 
-    /** 차원 포도도 같다: 오버월드의 진홍포도 덩굴은 네더 온실 유리 아래에서만 자라고 뼛가루도 그때만 듣는다. 오버월드 포도는 상관없다. */
+    /** 차원 포도도 같다: 오버월드의 진홍포도 덩굴은 네더 온실 유리 아래에서만 자라고 비료도 그때만 듣는다. 오버월드 포도는 상관없다. */
     @GameTest(template = "empty_5x4x5")
     public static void crimsonVineNeedsNetherGreenhouseGlass(GameTestHelper helper) {
         GrapeVineBlock crimson = ModBlocks.CRIMSON_GRAPE_VINE.get();
@@ -124,7 +127,7 @@ public final class GreenhouseGameTests {
         helper.setBlock(CROP, crimson.defaultBlockState());
         ServerLevel level = helper.getLevel();
         BlockPos vine = helper.absolutePos(CROP);
-        helper.assertFalse(crimson.isValidBonemealTarget(level, vine, helper.getBlockState(CROP)), "유리 없으면 뼛가루가 안 듣는다");
+        helper.assertFalse(crimson.canFertilize(level, vine, helper.getBlockState(CROP)), "유리 없으면 마그마 비료가 안 듣는다");
         randomTicks(helper, CROP, 200);
         helper.assertBlockProperty(CROP, GrapeVineBlock.AGE, 0);
 
@@ -142,7 +145,7 @@ public final class GreenhouseGameTests {
         boolean before = CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.get();
         CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(false);
         try {
-            helper.assertTrue(bonemeal(helper), "설정을 끄면 유리 없이도 뼛가루가 듣는다");
+            helper.assertTrue(fertilize(helper), "설정을 끄면 유리 없이도 공허 비료가 듣는다");
         } finally {
             CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(before);
         }

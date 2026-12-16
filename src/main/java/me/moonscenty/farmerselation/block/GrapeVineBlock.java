@@ -72,7 +72,7 @@ import net.neoforged.neoforge.common.CommonHooks;
  * </ul>
  * 모양은 지지대 멀티파트 위에 덩굴 조각(models/block/grape_vine_*)과 품종별 송이 모델을 덧붙인다.
  */
-public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlock {
+public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlock, DimensionFertilizable {
     public static final MapCodec<GrapeVineBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("grape").forGetter(block -> block.getGrape().asItem()),
             TagKey.codec(Registries.BLOCK).optionalFieldOf("dimension_soil")
@@ -162,6 +162,7 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
 
     /** 차원 품종의 고향 차원 (엔드 돌에 뿌리내리면 엔드, 나머지 차원 품종은 네더). 오버월드 품종은 null. */
     @Nullable
+    @Override
     public Greenhouse.Climate climate() {
         if (dimensionSoil == null) {
             return null;
@@ -295,7 +296,18 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < MAX_AGE && canGrowHere(level, pos);
+        // 차원 품종은 뼛가루 대신 고향 차원의 비료로 키운다.
+        return state.getValue(AGE) < MAX_AGE && !isDimensional();
+    }
+
+    @Override
+    public boolean canFertilize(LevelReader level, BlockPos pos, BlockState state) {
+        return isDimensional() && state.getValue(AGE) < MAX_AGE && canGrowHere(level, pos);
+    }
+
+    @Override
+    public void fertilize(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        performBonemeal(level, random, pos, state);
     }
 
     @Override
