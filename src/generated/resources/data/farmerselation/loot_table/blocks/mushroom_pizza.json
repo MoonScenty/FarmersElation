@@ -1,0 +1,85 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:mushroom_pizza",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "bites": "0"
+              }
+            }
+          ],
+          "name": "farmerselation:mushroom_pizza"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:mushroom_pizza",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "bites": "1"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 3.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "farmerselation:mushroom_pizza_slice"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:mushroom_pizza",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "bites": "2"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 2.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "farmerselation:mushroom_pizza_slice"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:mushroom_pizza",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "bites": "3"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": 1.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "farmerselation:mushroom_pizza_slice"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "farmerselation:blocks/mushroom_pizza"
+}

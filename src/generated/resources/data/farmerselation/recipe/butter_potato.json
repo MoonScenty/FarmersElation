@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "item": "farmerselation:green_onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:butter_potato"
+  }
+}

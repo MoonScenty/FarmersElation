@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:baking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "farmerselation:raw_smoked_meat_pizza"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:smoked_meat_pizza"
+  }
+}

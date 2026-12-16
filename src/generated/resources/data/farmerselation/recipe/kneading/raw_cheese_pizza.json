@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "c:foods/dough/wheat"
+    },
+    {
+      "count": 1,
+      "item": "farmersdelight:tomato_sauce"
+    },
+    {
+      "count": 2,
+      "item": "farmerselation:cheese_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_cheese_pizza"
+  }
+}

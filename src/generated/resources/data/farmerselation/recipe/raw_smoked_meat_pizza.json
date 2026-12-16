@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_cheese_pizza"
+    },
+    [
+      {
+        "item": "farmerselation:smoked_beef"
+      },
+      {
+        "item": "farmerselation:smoked_chicken"
+      },
+      {
+        "item": "farmersdelight:smoked_ham"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_smoked_meat_pizza"
+  }
+}

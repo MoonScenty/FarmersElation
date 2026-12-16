@@ -550,6 +550,33 @@ public final class ModItems {
     /** 치즈 샌드위치 구이: 석쇠에 구워 버터와 치즈가 녹았다. */
     public static final DeferredItem<Item> GRILLED_CHEESE_SANDWICH = ITEMS.registerSimpleItem("grilled_cheese_sandwich",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    // 피자: 반죽대에서 날 치즈 피자를 빚고(버섯·훈제 고기는 조합대에서 얹는다), 화덕에 구워 땅에 놓고 칼로 자른다.
+    public static final DeferredItem<Item> RAW_CHEESE_PIZZA = ITEMS.registerSimpleItem("raw_cheese_pizza");
+    public static final DeferredItem<BlockItem> CHEESE_PIZZA = ITEMS.register("cheese_pizza",
+            () -> new BlockItem(ModBlocks.CHEESE_PIZZA.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CHEESE_PIZZA_SLICE = ITEMS.registerSimpleItem("cheese_pizza_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_MUSHROOM_PIZZA = ITEMS.registerSimpleItem("raw_mushroom_pizza");
+    public static final DeferredItem<BlockItem> MUSHROOM_PIZZA = ITEMS.register("mushroom_pizza",
+            () -> new BlockItem(ModBlocks.MUSHROOM_PIZZA.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> MUSHROOM_PIZZA_SLICE = ITEMS.registerSimpleItem("mushroom_pizza_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_SMOKED_MEAT_PIZZA = ITEMS.registerSimpleItem("raw_smoked_meat_pizza");
+    public static final DeferredItem<BlockItem> SMOKED_MEAT_PIZZA = ITEMS.register("smoked_meat_pizza",
+            () -> new BlockItem(ModBlocks.SMOKED_MEAT_PIZZA.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> SMOKED_MEAT_PIZZA_SLICE = ITEMS.registerSimpleItem("smoked_meat_pizza_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build()));
+    // 치즈 요리.
+    /** 버터 감자구이: 구운 감자보다 훨씬 든든하다. */
+    public static final DeferredItem<Item> BUTTER_POTATO = ITEMS.registerSimpleItem("butter_potato",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
+    /** 치즈 오믈렛: FD 조리 냄비에서 달걀 둘에 치즈와 버터를 넣어 부친다. */
+    public static final DeferredItem<Item> CHEESE_OMELETTE = ITEMS.registerSimpleItem("cheese_omelette",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
+    /** 치즈 떡볶이: 떡볶이에 치즈를 얹어 조금 더 든든하다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CHEESE_TTEOKBOKKI = ITEMS.register("cheese_tteokbokki",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F).build()), true));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

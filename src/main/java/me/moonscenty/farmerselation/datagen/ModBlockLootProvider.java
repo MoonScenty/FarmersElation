@@ -122,17 +122,10 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CHEESE_STATION.get());
         dropSelf(ModBlocks.AGING_RACK.get());
         dropSelf(ModBlocks.FRESH_CHEESE_WHEEL.get());
-        // 숙성 치즈 덩이: 자르지 않은 채 부수면 덩이 그대로, 자르기 시작했으면 남은 조각 수만큼 치즈 조각.
-        Block aged = ModBlocks.AGED_CHEESE_WHEEL.get();
-        LootPool.Builder agedPool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
-        for (int bites = 0; bites < 4; bites++) {
-            LootItemCondition.Builder at = LootItemBlockStatePropertyCondition.hasBlockStateProperties(aged)
-                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PieBlock.BITES, bites));
-            agedPool.add(bites == 0 ? LootItem.lootTableItem(aged).when(at)
-                    : LootItem.lootTableItem(ModItems.CHEESE_SLICE.get()).when(at)
-                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4 - bites))));
-        }
-        add(aged, LootTable.lootTable().withPool(agedPool));
+        slicedFood(ModBlocks.AGED_CHEESE_WHEEL.get(), ModItems.CHEESE_SLICE.get());
+        slicedFood(ModBlocks.CHEESE_PIZZA.get(), ModItems.CHEESE_PIZZA_SLICE.get());
+        slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), ModItems.MUSHROOM_PIZZA_SLICE.get());
+        slicedFood(ModBlocks.SMOKED_MEAT_PIZZA.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get());
         // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
         Block feast = ModBlocks.WINE_BRAISED_BEEF_BLOCK.get();
         LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)
@@ -141,6 +134,19 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full).add(LootItem.lootTableItem(feast)))
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full.invert())
                         .add(LootItem.lootTableItem(Items.BOWL))));
+    }
+
+    /** 칼로 잘라 먹는 블록(숙성 치즈 덩이, 피자): 자르지 않은 채 부수면 그대로, 자르기 시작했으면 남은 조각 수만큼 조각. */
+    private void slicedFood(Block block, Item slice) {
+        LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+        for (int bites = 0; bites < 4; bites++) {
+            LootItemCondition.Builder at = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PieBlock.BITES, bites));
+            pool.add(bites == 0 ? LootItem.lootTableItem(block).when(at)
+                    : LootItem.lootTableItem(slice).when(at)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4 - bites))));
+        }
+        add(block, LootTable.lootTable().withPool(pool));
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

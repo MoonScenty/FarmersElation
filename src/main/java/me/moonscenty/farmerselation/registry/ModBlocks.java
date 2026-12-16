@@ -28,6 +28,7 @@ import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
+import me.moonscenty.farmerselation.block.PizzaBlock;
 import me.moonscenty.farmerselation.block.AgingRackBlock;
 import me.moonscenty.farmerselation.block.ButterChurnBlock;
 import me.moonscenty.farmerselation.block.CheeseStationBlock;
@@ -480,6 +481,16 @@ public final class ModBlocks {
     public static final DeferredBlock<AgedCheeseWheelBlock> AGED_CHEESE_WHEEL = BLOCKS.register("aged_cheese_wheel",
             () -> new AgedCheeseWheelBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.GOLD),
                     ModItems.CHEESE_SLICE));
+    // 피자: 화덕에 구운 한 판을 땅에 놓고 칼로 잘라 먹는다.
+    public static final DeferredBlock<PizzaBlock> CHEESE_PIZZA = BLOCKS.register("cheese_pizza",
+            () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
+                    ModItems.CHEESE_PIZZA_SLICE));
+    public static final DeferredBlock<PizzaBlock> MUSHROOM_PIZZA = BLOCKS.register("mushroom_pizza",
+            () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
+                    ModItems.MUSHROOM_PIZZA_SLICE));
+    public static final DeferredBlock<PizzaBlock> SMOKED_MEAT_PIZZA = BLOCKS.register("smoked_meat_pizza",
+            () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
+                    ModItems.SMOKED_MEAT_PIZZA_SLICE));
 
     private static DeferredBlock<Block> crate(String name) {
         return BLOCKS.register(name, () -> new Block(Block.Properties.of()

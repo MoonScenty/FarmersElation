@@ -343,6 +343,54 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
                 .save(output);
         grilling(output, "grilled_cheese_sandwich", ModItems.CHEESE_SANDWICH.get(), ModItems.GRILLED_CHEESE_SANDWICH.get());
+        // 피자: 반죽대에서 밀가루 반죽에 FD 토마토 소스(그릇이 돌아온다)와 치즈 조각을 올려 날 치즈 피자를 빚는다.
+        // 반죽대 재료 칸이 셋이라 버섯·훈제 고기는 조합대에서 날 치즈 피자에 얹는다. 화덕에서 굽는다.
+        output.accept(FarmersElation.id("kneading/raw_cheese_pizza"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(WHEAT_DOUGH, 1),
+                                SizedIngredient.of(vectorwing.farmersdelight.common.registry.ModItems.TOMATO_SAUCE.get(), 1),
+                                SizedIngredient.of(ModItems.CHEESE_SLICE.get(), 2)),
+                        new ItemStack(ModItems.RAW_CHEESE_PIZZA.get()), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_MUSHROOM_PIZZA.get())
+                .requires(ModItems.RAW_CHEESE_PIZZA.get())
+                .requires(Tags.Items.MUSHROOMS)
+                .requires(Tags.Items.MUSHROOMS)
+                .unlockedBy("has_raw_cheese_pizza", has(ModItems.RAW_CHEESE_PIZZA.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_SMOKED_MEAT_PIZZA.get())
+                .requires(ModItems.RAW_CHEESE_PIZZA.get())
+                .requires(Ingredient.of(ModItems.SMOKED_BEEF.get(), ModItems.SMOKED_CHICKEN.get(), vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get()))
+                .unlockedBy("has_raw_cheese_pizza", has(ModItems.RAW_CHEESE_PIZZA.get()))
+                .save(output);
+        for (var pizza : List.of(List.of(ModItems.RAW_CHEESE_PIZZA, ModItems.CHEESE_PIZZA),
+                List.of(ModItems.RAW_MUSHROOM_PIZZA, ModItems.MUSHROOM_PIZZA),
+                List.of(ModItems.RAW_SMOKED_MEAT_PIZZA, ModItems.SMOKED_MEAT_PIZZA))) {
+            output.accept(FarmersElation.id("baking/" + pizza.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(pizza.get(0).get()),
+                            new ItemStack(pizza.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME * 2),
+                    null);
+        }
+        // 치즈 요리: 버터 감자구이는 구운 감자에 버터·대파, 치즈 떡볶이는 떡볶이에 치즈를 얹는다. 치즈 오믈렛은 조리 냄비에서.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BUTTER_POTATO.get())
+                .requires(Items.BAKED_POTATO)
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.GREEN_ONION.get())
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHEESE_TTEOKBOKKI.get())
+                .requires(ModItems.TTEOKBOKKI.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHEESE_OMELETTE.get(), 1, 200, 1.0F)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(ModItems.BUTTER.get())
+                .unlockedByAnyIngredient(ModItems.CHEESE_SLICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cheese_omelette"));
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);

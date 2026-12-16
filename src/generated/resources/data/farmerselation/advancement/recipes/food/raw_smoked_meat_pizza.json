@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_cheese_pizza": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raw_cheese_pizza"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_smoked_meat_pizza"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_cheese_pizza"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_smoked_meat_pizza"
+    ]
+  }
+}

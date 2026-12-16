@@ -44,6 +44,18 @@ final class ModBlockStateProvider extends BlockStateProvider {
         super(output, FarmersElation.MOD_ID, fileHelper);
     }
 
+    /** FD 파이처럼 잘라 먹는 블록: 자른 만큼(BITES) 모델 name, name_1~3을 FACING대로 돌린다. */
+    private void slicedFood(Block block, String name) {
+        ModelFile[] models = new ModelFile[4];
+        for (int bites = 0; bites < 4; bites++) {
+            models[bites] = models().getExistingFile(modLoc("block/" + name + (bites == 0 ? "" : "_" + bites)));
+        }
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(PieBlock.BITES)])
+                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
+                .build());
+    }
+
     @Override
     protected void registerStatesAndModels() {
         for (CropSet set : CropSet.ALL) {
@@ -255,14 +267,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.AGING_RACK.get(), agingRack);
         // 치즈 덩이: 생치즈는 한 모양, 숙성 치즈는 자른 만큼(BITES) 4분의 1씩 빠진 모양을 FD 파이처럼 FACING대로 돌린다.
         simpleBlock(ModBlocks.FRESH_CHEESE_WHEEL.get(), models().getExistingFile(modLoc("block/fresh_cheese_wheel")));
-        ModelFile[] wheel = new ModelFile[4];
-        for (int bites = 0; bites < 4; bites++) {
-            wheel[bites] = models().getExistingFile(modLoc("block/aged_cheese_wheel" + (bites == 0 ? "" : "_" + bites)));
-        }
-        getVariantBuilder(ModBlocks.AGED_CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(wheel[state.getValue(PieBlock.BITES)])
-                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
-                .build());
+        slicedFood(ModBlocks.AGED_CHEESE_WHEEL.get(), "aged_cheese_wheel");
+        // 피자 한 판도 같은 방식이다.
+        slicedFood(ModBlocks.CHEESE_PIZZA.get(), "cheese_pizza");
+        slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), "mushroom_pizza");
+        slicedFood(ModBlocks.SMOKED_MEAT_PIZZA.get(), "smoked_meat_pizza");
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");
