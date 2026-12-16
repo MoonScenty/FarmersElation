@@ -28,6 +28,7 @@ import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.DryingRackBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
+import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.world.ModTreeFeatures;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -274,6 +275,19 @@ public final class ModBlocks {
             () -> ModItems.VOID_GRAPE.get(), GrapeVineBlock.END_SOIL, MapColor.COLOR_PURPLE);
     public static final DeferredBlock<GrapeVineBlock> STARLIGHT_GRAPE_VINE = dimensionGrapeVine("starlight_grape_vine",
             () -> ModItems.STARLIGHT_GRAPE.get(), GrapeVineBlock.END_SOIL, MapColor.COLOR_BLUE);
+
+    /** 화산 토양: 현무암을 괭이로 간 네더 경작지. 현무암처럼 곡괭이로 캐고, 부수면 현무암이 나온다. */
+    public static final DeferredBlock<VolcanicSoilBlock> VOLCANIC_SOIL = BLOCKS.register("volcanic_soil",
+            () -> new VolcanicSoilBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(1.25F, 4.2F)
+                    .sound(SoundType.BASALT)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)
+                    .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);

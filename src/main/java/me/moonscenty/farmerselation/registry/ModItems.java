@@ -239,6 +239,9 @@ public final class ModItems {
     public static final DeferredItem<Item> JERKY = ITEMS.registerSimpleItem("jerky",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build()));
 
+    // 네더 농업
+    public static final DeferredItem<BlockItem> VOLCANIC_SOIL = blockItem("volcanic_soil", () -> ModBlocks.VOLCANIC_SOIL.get());
+
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
     public static final DeferredItem<BlockItem> BAKING_OVEN = blockItem("baking_oven", () -> ModBlocks.BAKING_OVEN.get());

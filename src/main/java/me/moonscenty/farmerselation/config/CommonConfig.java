@@ -26,6 +26,24 @@ public final class CommonConfig {
         BUILDER.pop();
     }
 
+    // [farming]
+    static {
+        BUILDER.push("farming");
+    }
+
+    public static final ModConfigSpec.BooleanValue VOLCANIC_SOIL_TRAMPLING = BUILDER
+            .comment("Jumping or falling onto Volcanic Soil turns it back into Basalt, like vanilla Farmland.")
+            .define("volcanicSoilTrampling", true);
+
+    static {
+        BUILDER.pop();
+    }
+
+    /** 화산 토양이 밟히면 현무암으로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
+    public static boolean volcanicSoilTrampling() {
+        return !SPEC.isLoaded() || VOLCANIC_SOIL_TRAMPLING.get();
+    }
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private CommonConfig() {

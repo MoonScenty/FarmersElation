@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation;
 
 import com.mojang.logging.LogUtils;
+import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.config.CommonConfig;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -14,6 +15,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 @Mod(FarmersElation.MOD_ID)
@@ -31,6 +33,9 @@ public final class FarmersElation {
         ModPlacementModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
+
+        // 괭이로 현무암을 갈면 화산 토양이 된다.
+        NeoForge.EVENT_BUS.addListener(VolcanicSoilBlock::tillBasalt);
     }
 
     /** {@code farmerselation:<path>} 형태의 ResourceLocation을 만든다. */

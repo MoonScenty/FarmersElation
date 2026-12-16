@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -93,6 +94,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // 와인잔은 블록이 담긴 그대로(와인 한 잔이나 빈 잔) 떨군다 (WineGlassBlock#onRemove).
         add(ModBlocks.WINE_GLASS.get(), noDrop());
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
+        // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
+        dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

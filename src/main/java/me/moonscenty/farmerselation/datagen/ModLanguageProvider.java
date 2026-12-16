@@ -23,6 +23,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add(CONFIG + ".wildCropFrequencyMultiplier", frequency);
     }
 
+    /** 설정 화면의 [farming] 항목. */
+    protected void farmingConfig(String section, String volcanicSoilTrampling) {
+        add(CONFIG + ".farming", section);
+        add(CONFIG + ".volcanicSoilTrampling", volcanicSoilTrampling);
+    }
+
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
     protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
                         String ovenConfig, String fuel, String steamerConfig, String water, String noHeat,
@@ -244,6 +250,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
+            farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt");
 
             add(ModItems.GARLIC.get(), "Garlic");
             add(ModItems.GARLIC_CLOVE.get(), "Garlic Clove");
@@ -365,6 +372,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOID_GRAPE_VINE.get(), "Void Grape Vine");
             add(ModItems.STARLIGHT_GRAPE.get(), "Starlight Grapes");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "Starlight Grape Vine");
+            add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             dryingRack("Drying Rack", "Raisins", "Jerky", "%s%%", "Dried", "Rained on, not drying", "Drying",
@@ -427,6 +435,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
+            farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감");
 
             add(ModItems.GARLIC.get(), "마늘");
             add(ModItems.GARLIC_CLOVE.get(), "마늘쪽");
@@ -548,6 +557,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOID_GRAPE_VINE.get(), "공허포도 덩굴");
             add(ModItems.STARLIGHT_GRAPE.get(), "별빛포도");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "별빛포도 덩굴");
+            add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             dryingRack("건조대", "건포도", "육포", "%s%%", "다 말랐음", "비를 맞아 마르지 않음", "건조대 말리기",
