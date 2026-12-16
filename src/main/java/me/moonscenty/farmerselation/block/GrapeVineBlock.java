@@ -59,8 +59,8 @@ import net.neoforged.neoforge.common.CommonHooks;
  * <ul>
  *   <li>심기: 흙·경작지 바로 위 지지대를 포도로 우클릭하면 그 품종 덩굴(뿌리, DISTANCE 0)이 된다.
  *       삽목으로 심으면 한 단계 자란 덩굴(AGE 1)로 시작한다.</li>
- *   <li>네더 품종: 흙 대신 그 품종의 땅(진홍포도는 나일리움, 영혼포도는 영혼 모래·흙) 위 지지대에 심고,
- *       빛 조건 없이 자란다.</li>
+ *   <li>차원 품종(네더·엔드): 흙 대신 그 품종의 땅(진홍포도는 나일리움, 영혼포도는 영혼 모래·흙,
+ *       공허포도는 엔드 돌) 위 지지대에 심고, 빛 조건 없이 자란다.</li>
  *   <li>자라기: 밝은 곳(빛 9 이상)에서 무작위 틱마다 AGE 0 새순 → 1 기둥을 덮음 → 2 가로대까지 잎 → 3 송이.
  *       뼛가루로 한 단계씩 키울 수 있다.</li>
  *   <li>뻗기: AGE 2 이상이면 이어진 이웃 지지대나 바로 위 지지대로 같은 품종 새순을 낸다.
@@ -75,8 +75,8 @@ import net.neoforged.neoforge.common.CommonHooks;
 public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlock {
     public static final MapCodec<GrapeVineBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             BuiltInRegistries.ITEM.byNameCodec().fieldOf("grape").forGetter(block -> block.getGrape().asItem()),
-            TagKey.codec(Registries.BLOCK).optionalFieldOf("nether_soil")
-                    .forGetter(block -> Optional.ofNullable(block.netherSoil)),
+            TagKey.codec(Registries.BLOCK).optionalFieldOf("dimension_soil")
+                    .forGetter(block -> Optional.ofNullable(block.dimensionSoil)),
             propertiesCodec()).apply(instance, (grape, soil, properties) ->
                     new GrapeVineBlock(() -> grape, soil.orElse(null), properties)));
 
@@ -93,21 +93,24 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
     private static final int MIN_LIGHT = 9;
 
     private final Supplier<? extends ItemLike> grape;
+    /** 엔드 품종(공허포도)이 뿌리내리는 땅. 기본은 엔드 돌, 데이터팩으로 늘릴 수 있다. */
+    public static final TagKey<Block> END_SOIL = BlockTags.create(FarmersElation.id("end_grape_soil"));
+
     /**
-     * 네더 품종이 뿌리내리는 땅 (진홍포도는 나일리움, 영혼포도는 영혼 모래·흙). 오버월드 품종은 null.
-     * 네더 품종은 어두운 네더에서도 자라고 불에 타지 않으며, 잎·덩굴도 자기 그림을 쓴다.
+     * 차원 품종(네더·엔드)이 뿌리내리는 땅 (진홍포도는 나일리움, 영혼포도는 영혼 모래·흙, 공허포도는 엔드 돌).
+     * 오버월드 품종은 null. 차원 품종은 어두운 네더·엔드에서도 자라고 불에 타지 않으며, 잎·덩굴도 자기 그림을 쓴다.
      */
     @Nullable
-    private final TagKey<Block> netherSoil;
+    private final TagKey<Block> dimensionSoil;
 
     public GrapeVineBlock(Supplier<? extends ItemLike> grape, Properties properties) {
         this(grape, null, properties);
     }
 
-    public GrapeVineBlock(Supplier<? extends ItemLike> grape, @Nullable TagKey<Block> netherSoil, Properties properties) {
+    public GrapeVineBlock(Supplier<? extends ItemLike> grape, @Nullable TagKey<Block> dimensionSoil, Properties properties) {
         super(properties);
         this.grape = grape;
-        this.netherSoil = netherSoil;
+        this.dimensionSoil = dimensionSoil;
         registerDefaultState(defaultBlockState().setValue(AGE, 0).setValue(DISTANCE, 0));
     }
 
@@ -126,8 +129,8 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return grape.get();
     }
 
-    public boolean isNether() {
-        return netherSoil != null;
+    public boolean isDimensional() {
+        return dimensionSoil != null;
     }
 
     /** 이 포도(또는 그 품종 삽목)를 심으면 나는 덩굴. 포도나 품종 있는 삽목이 아니면 null. */
@@ -151,15 +154,15 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
 
     /**
      * 뿌리를 내릴 수 있는 땅. 오버월드 품종은 흙 종류(흙, 잔디, 거친 흙, FD 비옥한 흙 등)와 경작지,
-     * 네더 품종은 그 품종의 땅 태그.
+     * 차원 품종은 그 품종의 땅 태그.
      */
     public boolean canRootOn(BlockState soil) {
-        return netherSoil != null ? soil.is(netherSoil) : soil.is(BlockTags.DIRT) || soil.getBlock() instanceof FarmBlock;
+        return dimensionSoil != null ? soil.is(dimensionSoil) : soil.is(BlockTags.DIRT) || soil.getBlock() instanceof FarmBlock;
     }
 
-    /** 자라는 데 필요한 밝기. 네더 품종은 빛이 없어도 자란다. */
+    /** 자라는 데 필요한 밝기. 차원 품종은 빛이 없어도 자란다. */
     public int minLight() {
-        return isNether() ? 0 : MIN_LIGHT;
+        return isDimensional() ? 0 : MIN_LIGHT;
     }
 
     /** 지지대 상태(가로대 방향)를 그대로 두고 이 덩굴의 새순으로 바꾼 상태. */
@@ -293,14 +296,14 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return new ItemStack(getGrape());
     }
 
-    /** 바닐라 덩굴과 같은 불 붙는 정도. 네더 품종은 진홍빛 자루처럼 타지 않는다. */
+    /** 바닐라 덩굴과 같은 불 붙는 정도. 차원 품종은 진홍빛 자루처럼 타지 않는다. */
     @Override
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return isNether() ? 0 : 100;
+        return isDimensional() ? 0 : 100;
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return isNether() ? 0 : 15;
+        return isDimensional() ? 0 : 15;
     }
 }

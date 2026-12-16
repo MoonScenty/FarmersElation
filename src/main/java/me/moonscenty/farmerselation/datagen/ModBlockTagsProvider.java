@@ -3,10 +3,12 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.tag.ModTags;
@@ -54,5 +56,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         for (var vine : ModBlocks.GRAPE_VINES) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
         }
+        // 공허포도가 뿌리내리는 엔드 땅.
+        tag(GrapeVineBlock.END_SOIL).add(Blocks.END_STONE);
     }
 }

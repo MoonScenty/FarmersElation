@@ -1,0 +1,8 @@
+{
+  "parent": "farmerselation:block/grape_vine_canopy",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "canopy": "farmerselation:block/void_grape_vine_canopy",
+    "particle": "farmerselation:block/void_grape_vine_canopy"
+  }
+}

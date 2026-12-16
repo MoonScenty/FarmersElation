@@ -42,6 +42,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("wild_grape")).addTag(BiomeTags.IS_TAIGA);
         tag(patch("crimson_grape")).add(Biomes.CRIMSON_FOREST);
         tag(patch("soul_grape")).add(Biomes.SOUL_SAND_VALLEY);
+        // 엔드 바깥 섬. 고지(END_HIGHLANDS)는 별빛포도 자리로 남겨 둔다 (설계 문서 5.1).
+        tag(patch("void_grape")).add(Biomes.END_MIDLANDS, Biomes.END_BARRENS);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

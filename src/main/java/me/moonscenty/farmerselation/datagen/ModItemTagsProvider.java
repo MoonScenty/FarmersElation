@@ -53,11 +53,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 포도 수확 가위도 가위다 (공용 태그 c:tools/shear).
         tag(Tags.Items.TOOLS_SHEAR).add(ModItems.PRUNING_SHEARS.get());
 
-        // 포도 바구니에 담는 포도: 품종 포도 열 가지 (네더 진홍포도·영혼포도 포함).
+        // 포도 바구니에 담는 포도: 품종 포도 열한 가지 (네더 진홍포도·영혼포도, 엔드 공허포도 포함).
         tag(GrapeBasketBlockEntity.GRAPES).add(ModItems.RED_GRAPE.get(), ModItems.WHITE_GRAPE.get(),
                 ModItems.BLACK_GRAPE.get(), ModItems.PINK_GRAPE.get(), ModItems.MUSCAT_GRAPE.get(),
                 ModItems.GOLDEN_GRAPE.get(), ModItems.FROST_GRAPE.get(), ModItems.WILD_GRAPE.get(),
-                ModItems.CRIMSON_GRAPE.get(), ModItems.SOUL_GRAPE.get());
+                ModItems.CRIMSON_GRAPE.get(), ModItems.SOUL_GRAPE.get(), ModItems.VOID_GRAPE.get());
 
         for (GrapeBushSet set : GrapeBushSet.ALL) {
             tag(ModTags.Items.WILD_CROPS).add(set.bush().get().asItem());

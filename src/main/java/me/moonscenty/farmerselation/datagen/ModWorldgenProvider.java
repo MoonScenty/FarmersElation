@@ -87,18 +87,14 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
      * @param companion 야생 작물 사이에 섞여 나는 바닐라 식물
      */
     record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity,
-                     @Nullable TagKey<Block> netherSoil) {
+                     @Nullable TagKey<Block> dimensionSoil, boolean layered) {
         WildPatch(String name, Supplier<? extends Block> wild, Block companion) {
-            this(name, wild, companion, RARITY, null);
+            this(name, wild, companion, RARITY, null, false);
         }
 
-        boolean nether() {
-            return netherSoil != null;
-        }
-
-        /** 심는 땅: 오버월드는 흙(잔디 포함), 네더는 그 품종의 땅. */
+        /** 심는 땅: 오버월드는 흙(잔디 포함), 네더·엔드는 그 품종의 땅. */
         TagKey<Block> soil() {
-            return netherSoil != null ? netherSoil : BlockTags.DIRT;
+            return dimensionSoil != null ? dimensionSoil : BlockTags.DIRT;
         }
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeature() {
@@ -126,7 +122,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("barley", ModBlocks.WILD_BARLEY, Blocks.DANDELION),
             new WildPatch("soybean", ModBlocks.WILD_SOYBEAN, Blocks.SHORT_GRASS),
             new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY)
-    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.netherSoil())))
+    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
@@ -159,7 +155,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         }
         for (WildPatch patch : PATCHES) {
             // 네더는 천장이 있어 하늘 높이(HEIGHTMAP)로는 지붕 위에 놓이므로, 바닐라 진홍빛 뿌리처럼 층마다 바닥을 찾는다.
-            List<PlacementModifier> placement = patch.nether()
+            List<PlacementModifier> placement = patch.layered()
                     ? List.of(new WildCropRarityFilter(patch.rarity()), CountOnEveryLayerPlacement.of(1), BiomeFilter.biome())
                     : List.of(new WildCropRarityFilter(patch.rarity()), InSquarePlacement.spread(),
                             PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
