@@ -1,0 +1,575 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "farmerselation:block/wine_glass",
+    "glass": "farmerselation:block/wine_glass",
+    "rim": "farmerselation:block/wine_glass_rim",
+    "foot": "farmerselation:block/wine_glass_foot",
+    "stem": "farmerselation:block/wine_glass_stem",
+    "glass_floor": "farmerselation:block/wine_glass_floor"
+  },
+  "elements": [
+    {
+      "name": "받침",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        0.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "다리",
+      "from": [
+        7.5,
+        0.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        4,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stem"
+        },
+        "south": {
+          "texture": "#stem"
+        },
+        "east": {
+          "texture": "#stem"
+        },
+        "west": {
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "name": "잔 밑",
+      "from": [
+        6.5,
+        4,
+        6.5
+      ],
+      "to": [
+        9.5,
+        5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass_floor"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "몸통 아래 서",
+      "from": [
+        6,
+        5,
+        6
+      ],
+      "to": [
+        6.5,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 아래 동",
+      "from": [
+        9.5,
+        5,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 아래 북",
+      "from": [
+        6.5,
+        5,
+        6
+      ],
+      "to": [
+        9.5,
+        6,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 아래 남",
+      "from": [
+        6.5,
+        5,
+        9.5
+      ],
+      "to": [
+        9.5,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 서",
+      "from": [
+        5.5,
+        6,
+        5.5
+      ],
+      "to": [
+        6.0,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 동",
+      "from": [
+        10.0,
+        6,
+        5.5
+      ],
+      "to": [
+        10.5,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 북",
+      "from": [
+        6.0,
+        6,
+        5.5
+      ],
+      "to": [
+        10.0,
+        8.5,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "몸통 남",
+      "from": [
+        6.0,
+        6,
+        10.0
+      ],
+      "to": [
+        10.0,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "입술 서",
+      "from": [
+        6,
+        8.5,
+        6
+      ],
+      "to": [
+        6.5,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "입술 동",
+      "from": [
+        9.5,
+        8.5,
+        6
+      ],
+      "to": [
+        10,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "입술 북",
+      "from": [
+        6.5,
+        8.5,
+        6
+      ],
+      "to": [
+        9.5,
+        9.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "입술 남",
+      "from": [
+        6.5,
+        8.5,
+        9.5
+      ],
+      "to": [
+        9.5,
+        9.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "턱 up",
+      "from": [
+        5.5,
+        8.5,
+        5.5
+      ],
+      "to": [
+        6,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "턱 up",
+      "from": [
+        10,
+        8.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "턱 up",
+      "from": [
+        6,
+        8.5,
+        5.5
+      ],
+      "to": [
+        10,
+        8.5,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "턱 up",
+      "from": [
+        6,
+        8.5,
+        10
+      ],
+      "to": [
+        10,
+        8.5,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "턱 down",
+      "from": [
+        5.5,
+        6,
+        5.5
+      ],
+      "to": [
+        6,
+        6,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "턱 down",
+      "from": [
+        10,
+        6,
+        5.5
+      ],
+      "to": [
+        10.5,
+        6,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "턱 down",
+      "from": [
+        6,
+        6,
+        5.5
+      ],
+      "to": [
+        10,
+        6,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "턱 down",
+      "from": [
+        6,
+        6,
+        10
+      ],
+      "to": [
+        10,
+        6,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glass"
+        }
+      }
+    }
+  ]
+}

@@ -192,6 +192,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 와인잔: 유리 셋으로 잔(V자), 가운데 아래 유리판 받침. 바닐라 유리병(V자 두 줄)과 줄 수가 달라 겹치지 않는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_GLASS.get(), 2)
+                .pattern("G G")
+                .pattern(" G ")
+                .pattern(" P ")
+                .define('G', Items.GLASS)
+                .define('P', Items.GLASS_PANE)
+                .unlockedBy("has_bottled_wine", has(ModItems.BOTTLED_WINE.get()))
+                .unlockedBy("has_aged_wine", has(ModItems.AGED_WINE.get()))
+                .save(output);
         // 와인 보관대: 네 귀퉁이 판자, 가운데 열십자로 막대 넷 (칸막이). 가운데는 비운다.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_RACK.get())
                 .pattern("PSP")

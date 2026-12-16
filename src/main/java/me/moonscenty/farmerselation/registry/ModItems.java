@@ -184,6 +184,17 @@ public final class ModItems {
                     Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x5A2448, PINK_GRAPE, 0xE07A92,
                             MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xF0B030, FROST_GRAPE, 0xB8D4F0, WILD_GRAPE, 0x6A3A6A),
                     0x8A1C2C, 2));
+    /** 와인잔: 놓아 두고 병입 와인이나 숙성 와인을 따른다. 와인 한 잔을 마시면 돌아온다. */
+    public static final DeferredItem<BlockItem> WINE_GLASS = blockItem("wine_glass", () -> ModBlocks.WINE_GLASS.get());
+    /** 와인 한 잔: 숙성 와인 한 병 분량. 품종·숙성을 그대로 잇는다. 색은 잔에 비치는 와인 색 (숙성 와인과 같다). */
+    public static final DeferredItem<AgedWineItem> GLASS_OF_WINE = ITEMS.register("glass_of_wine",
+            () -> new AgedWineItem(new Item.Properties()
+                    .craftRemainder(WINE_GLASS.get())
+                    .stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).alwaysEdible().build()),
+                    Map.of(RED_GRAPE, 0x6E1022, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x3A0A24, PINK_GRAPE, 0xD86E86,
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A),
+                    0x5A1428));
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 

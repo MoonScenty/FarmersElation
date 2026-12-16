@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.BottlingStationBlock;
+import me.moonscenty.farmerselation.block.WineGlassBlock;
 import me.moonscenty.farmerselation.block.WineRackBlock;
 import me.moonscenty.farmerselation.block.YeastCultivatorBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
@@ -164,6 +165,14 @@ public final class ModBlocks {
                     .strength(1.25F)
                     .sound(SoundType.DECORATED_POT)
                     .noOcclusion()));
+    /** 와인잔: 굽 달린 유리잔. 맨손으로 바로 깨지지 않고 담긴 그대로 떨어진다. */
+    public static final DeferredBlock<WineGlassBlock> WINE_GLASS = BLOCKS.register("wine_glass",
+            () -> new WineGlassBlock(Block.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .strength(0.3F)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
     /** 와인 보관대: 3x3 칸 오크 선반. 도끼로 캔다. */
     public static final DeferredBlock<WineRackBlock> WINE_RACK = BLOCKS.register("wine_rack",
             () -> new WineRackBlock(Block.Properties.of()

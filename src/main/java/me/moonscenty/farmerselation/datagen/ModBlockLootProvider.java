@@ -78,6 +78,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.OAK_AGING_BARREL.get());
         dropSelf(ModBlocks.BOTTLING_STATION.get());
         dropSelf(ModBlocks.WINE_RACK.get());
+        // 와인잔은 블록이 담긴 그대로(와인 한 잔이나 빈 잔) 떨군다 (WineGlassBlock#onRemove).
+        add(ModBlocks.WINE_GLASS.get(), noDrop());
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
     }
 

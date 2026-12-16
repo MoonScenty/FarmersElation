@@ -33,6 +33,13 @@ public final class ModDataComponents {
     public static final Supplier<DataComponentType<Long>> WINE_AGE = COMPONENTS.registerComponentType("wine_age",
             builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /**
+     * 병에 남은 잔 수. 병입 와인은 두 잔 분량이고, 와인잔에 한 잔 따르면 1이 된다.
+     * 없으면 가득 찬 병이다 ({@link me.moonscenty.farmerselation.item.AgedWineItem#servings(net.minecraft.world.item.ItemStack)}).
+     */
+    public static final Supplier<DataComponentType<Integer>> SERVINGS = COMPONENTS.registerComponentType("servings",
+            builder -> builder.persistent(Codec.intRange(1, 64)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private ModDataComponents() {
     }
 

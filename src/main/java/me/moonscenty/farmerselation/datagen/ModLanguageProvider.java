@@ -102,6 +102,20 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.growing", growing);
     }
 
+    /** 와인잔: 블록·아이템 이름, 품종별 와인 한 잔, 병에 남은 양, Jade. 품종 순서는 {@link #youngWines}와 같다. */
+    protected void wineGlass(String glass, String config, String empty, String servings, String base, String... names) {
+        add(ModItems.WINE_GLASS.get(), glass);
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_glass", config);
+        add("jade." + FarmersElation.MOD_ID + ".wine_glass.empty", empty);
+        add("tooltip." + FarmersElation.MOD_ID + ".wine_servings", servings);
+        add(ModItems.GLASS_OF_WINE.get(), base);
+        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
+                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        for (int i = 0; i < grapes.size(); i++) {
+            add(ModItems.GLASS_OF_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
+        }
+    }
+
     /** 와인 보관대 Jade 항목. */
     protected void wineRack(String config, String count) {
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_rack", config);
@@ -287,6 +301,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
+            wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
+                    "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
+                    "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "Yeast Cultivator");
             yeastCultivator("Yeast Cultivator", "Yeast: %s/%s", "Sugar: %s/%s",
                     "Add a starter (brown mushroom or yeast)", "Feed it sugar", "Growing... (%s sugar left)");
@@ -428,6 +445,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
+            wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
+                    "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
+                    "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "효모 배양통");
             yeastCultivator("효모 배양통", "효모: %s/%s", "설탕: %s/%s",
                     "씨 효모를 넣어 주세요 (갈색 버섯이나 효모)", "설탕을 먹여 주세요", "효모가 자라는 중 (설탕 %s개 남음)");

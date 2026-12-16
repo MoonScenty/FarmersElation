@@ -48,6 +48,11 @@ final class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer1", modLoc("item/aged_wine_overlay"));
         basicItem(ModItems.EMPTY_WINE_BOTTLE.get());
         basicItem(ModItems.CORK.get());
+        basicItem(ModItems.WINE_GLASS.get());
+        // 와인 한 잔: 유리잔(layer0), 품종 색 와인(layer1).
+        withExistingParent("glass_of_wine", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/glass_of_wine"))
+                .texture("layer1", modLoc("item/glass_of_wine_wine"));
         // 병입 와인: 코르크 막은 초록 병(layer0), 품종 색 상표(layer1).
         withExistingParent("bottled_wine", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/bottled_wine"))
