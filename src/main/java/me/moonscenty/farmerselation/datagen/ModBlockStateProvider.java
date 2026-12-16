@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import vectorwing.farmersdelight.common.block.FeastBlock;
+import vectorwing.farmersdelight.common.block.PieBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -186,6 +187,23 @@ final class ModBlockStateProvider extends BlockStateProvider {
                     .rotationY(((int) state.getValue(FeastBlock.FACING).toYRot() + 180) % 360)
                     .build();
         });
+
+        // 체리 파이: FD 파이 틀(통 파이, 한 조각·두 조각·세 조각 먹은 모양)에 체리 윗면·단면. 바닥·옆은 FD 파이 그대로.
+        ResourceLocation pieBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_bottom");
+        ResourceLocation pieSide = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_side");
+        ModelFile[] pie = new ModelFile[4];
+        pie[0] = models().withExistingParent("cherry_pie", ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie"))
+                .texture("bottom", pieBottom).texture("side", pieSide).texture("top", modLoc("block/cherry_pie_top"));
+        for (int bites = 1; bites < 4; bites++) {
+            pie[bites] = models().withExistingParent("cherry_pie_slice" + bites,
+                            ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie_slice" + bites))
+                    .texture("bottom", pieBottom).texture("side", pieSide).texture("top", modLoc("block/cherry_pie_top"))
+                    .texture("inner", modLoc("block/cherry_pie_inner"));
+        }
+        getVariantBuilder(ModBlocks.CHERRY_PIE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(pie[state.getValue(PieBlock.BITES)])
+                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
+                .build());
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");

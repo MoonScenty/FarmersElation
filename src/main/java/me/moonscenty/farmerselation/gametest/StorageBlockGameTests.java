@@ -34,15 +34,20 @@ public final class StorageBlockGameTests {
     }
 
     private static Map<Block, Item> storage() {
-        return Map.of(ModBlocks.GARLIC_CRATE.get(), ModItems.GARLIC.get(),
-                ModBlocks.CHILI_PEPPER_CRATE.get(), ModItems.CHILI_PEPPER.get(),
-                ModBlocks.CORN_CRATE.get(), ModItems.CORN.get(),
-                ModBlocks.STRAWBERRY_CRATE.get(), ModItems.STRAWBERRY.get(),
-                ModBlocks.ORANGE_CRATE.get(), ModItems.ORANGE.get(),
-                ModBlocks.OLIVE_CRATE.get(), ModItems.OLIVE.get(),
-                ModBlocks.FLAME_PEPPER_CRATE.get(), ModItems.FLAME_PEPPER.get(),
-                ModBlocks.VOID_POTATO_CRATE.get(), ModItems.VOID_POTATO.get(),
-                ModBlocks.BARLEY_BAG.get(), ModItems.BARLEY.get());
+        return Map.ofEntries(
+                Map.entry(ModBlocks.GARLIC_CRATE.get(), ModItems.GARLIC.get()),
+                Map.entry(ModBlocks.CHILI_PEPPER_CRATE.get(), ModItems.CHILI_PEPPER.get()),
+                Map.entry(ModBlocks.CORN_CRATE.get(), ModItems.CORN.get()),
+                Map.entry(ModBlocks.STRAWBERRY_CRATE.get(), ModItems.STRAWBERRY.get()),
+                Map.entry(ModBlocks.ORANGE_CRATE.get(), ModItems.ORANGE.get()),
+                Map.entry(ModBlocks.OLIVE_CRATE.get(), ModItems.OLIVE.get()),
+                Map.entry(ModBlocks.FLAME_PEPPER_CRATE.get(), ModItems.FLAME_PEPPER.get()),
+                Map.entry(ModBlocks.VOID_POTATO_CRATE.get(), ModItems.VOID_POTATO.get()),
+                Map.entry(ModBlocks.BARLEY_BAG.get(), ModItems.BARLEY.get()),
+                Map.entry(ModBlocks.LEMON_CRATE.get(), ModItems.LEMON.get()),
+                Map.entry(ModBlocks.PEACH_CRATE.get(), ModItems.PEACH.get()),
+                Map.entry(ModBlocks.PEAR_CRATE.get(), ModItems.PEAR.get()),
+                Map.entry(ModBlocks.CHERRY_CRATE.get(), ModItems.CHERRY.get()));
     }
 
     private static ItemStack craft(ServerLevel level, CraftingInput grid) {

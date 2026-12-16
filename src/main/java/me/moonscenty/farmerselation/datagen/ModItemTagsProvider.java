@@ -99,7 +99,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         }
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
-        tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get());
+        tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get());
+        tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get());

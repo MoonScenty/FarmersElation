@@ -42,6 +42,12 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.VOID_POTATO_SOUP.get());
         basicItem(ModItems.VOID_FERTILIZER.get());
         basicItem(ModItems.ORANGE_JUICE.get());
+        basicItem(ModItems.LEMON_JUICE.get());
+        basicItem(ModItems.PEACH_JUICE.get());
+        basicItem(ModItems.CHERRY_PIE.get());
+        basicItem(ModItems.CHERRY_PIE_SLICE.get());
+        basicItem(ModItems.PEACH_COMPOTE.get());
+        basicItem(ModItems.STEAMED_PEAR.get());
         basicItem(ModItems.APPLE_JUICE.get());
         // 포도즙: 병은 그대로, 과즙(layer1)은 품종 색을 입힌다.
         withExistingParent("grape_juice", mcLoc("item/generated"))

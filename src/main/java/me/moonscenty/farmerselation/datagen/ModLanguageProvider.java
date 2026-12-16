@@ -289,6 +289,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHILI_POWDER.get(), "Chili Powder");
             add(ModItems.ORANGE_JUICE.get(), "Orange Juice");
             add(ModItems.APPLE_JUICE.get(), "Apple Juice");
+            add(ModItems.LEMON_JUICE.get(), "Lemon Juice");
+            add(ModItems.PEACH_JUICE.get(), "Peach Juice");
+            add(ModItems.CHERRY_PIE.get(), "Cherry Pie");
+            add(ModItems.CHERRY_PIE_SLICE.get(), "Slice of Cherry Pie");
+            add(ModItems.PEACH_COMPOTE.get(), "Peach Compote");
+            add(ModItems.STEAMED_PEAR.get(), "Honey Steamed Pear");
             add(ModItems.GRAPE_JUICE.get(), "Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.RED_GRAPE.get()), "Red Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WHITE_GRAPE.get()), "White Grape Juice");
@@ -414,6 +420,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OLIVE_CRATE.get(), "Olive Crate");
             add(ModBlocks.FLAME_PEPPER_CRATE.get(), "Flame Pepper Crate");
             add(ModBlocks.VOID_POTATO_CRATE.get(), "Void Potato Crate");
+            add(ModBlocks.LEMON_CRATE.get(), "Lemon Crate");
+            add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
+            add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
+            add(ModBlocks.CHERRY_CRATE.get(), "Cherry Crate");
             add(ModBlocks.BARLEY_BAG.get(), "Barley Bag");
             add(ModItems.GOLDEN_SICKLE.get(), "Golden Sickle");
             add(ModItems.DIAMOND_SICKLE.get(), "Diamond Sickle");
@@ -523,6 +533,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHILI_POWDER.get(), "고춧가루");
             add(ModItems.ORANGE_JUICE.get(), "오렌지 주스");
             add(ModItems.APPLE_JUICE.get(), "사과 주스");
+            add(ModItems.LEMON_JUICE.get(), "레몬즙");
+            add(ModItems.PEACH_JUICE.get(), "복숭아 주스");
+            add(ModItems.CHERRY_PIE.get(), "체리 파이");
+            add(ModItems.CHERRY_PIE_SLICE.get(), "체리 파이 조각");
+            add(ModItems.PEACH_COMPOTE.get(), "복숭아 콤포트");
+            add(ModItems.STEAMED_PEAR.get(), "배숙");
             add(ModItems.GRAPE_JUICE.get(), "포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.RED_GRAPE.get()), "적포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WHITE_GRAPE.get()), "청포도 주스");
@@ -647,6 +663,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OLIVE_CRATE.get(), "올리브 상자");
             add(ModBlocks.FLAME_PEPPER_CRATE.get(), "화염고추 상자");
             add(ModBlocks.VOID_POTATO_CRATE.get(), "공허감자 상자");
+            add(ModBlocks.LEMON_CRATE.get(), "레몬 상자");
+            add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
+            add(ModBlocks.PEAR_CRATE.get(), "배 상자");
+            add(ModBlocks.CHERRY_CRATE.get(), "체리 상자");
             add(ModBlocks.BARLEY_BAG.get(), "보리 자루");
             add(ModItems.GOLDEN_SICKLE.get(), "금 낫");
             add(ModItems.DIAMOND_SICKLE.get(), "다이아몬드 낫");

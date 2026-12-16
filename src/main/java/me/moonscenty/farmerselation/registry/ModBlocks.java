@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import vectorwing.farmersdelight.common.block.FeastBlock;
+import vectorwing.farmersdelight.common.block.PieBlock;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -364,6 +365,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> OLIVE_CRATE = crate("olive_crate");
     public static final DeferredBlock<Block> FLAME_PEPPER_CRATE = crate("flame_pepper_crate");
     public static final DeferredBlock<Block> VOID_POTATO_CRATE = crate("void_potato_crate");
+    public static final DeferredBlock<Block> LEMON_CRATE = crate("lemon_crate");
+    public static final DeferredBlock<Block> PEACH_CRATE = crate("peach_crate");
+    public static final DeferredBlock<Block> PEAR_CRATE = crate("pear_crate");
+    public static final DeferredBlock<Block> CHERRY_CRATE = crate("cherry_crate");
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
@@ -372,6 +377,9 @@ public final class ModBlocks {
      * 포도주 소고기찜 (연회 음식, 설계 문서 11.3): 나무 냄비에 담긴 4인분. FD 연회 블록이라 그릇을 들고 우클릭하면
      * 1인분씩 떠 가고, 남은 인분은 블록 상태(servings)에 남는다. 다 먹은 빈 냄비를 우클릭하면 치워지며 그릇이 나온다.
      */
+    /** 체리 파이: FD 파이처럼 땅에 놓고 네 번 떠먹거나 칼로 한 조각씩 자른다. 부수면 아무것도 남지 않는다. */
+    public static final DeferredBlock<PieBlock> CHERRY_PIE = BLOCKS.register("cherry_pie",
+            () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.CHERRY_PIE_SLICE));
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.WINE_BRAISED_BEEF.get(), true));

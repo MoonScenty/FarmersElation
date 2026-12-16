@@ -35,6 +35,10 @@
     "farmerselation:orange_crate",
     "farmerselation:olive_crate",
     "farmerselation:flame_pepper_crate",
-    "farmerselation:void_potato_crate"
+    "farmerselation:void_potato_crate",
+    "farmerselation:lemon_crate",
+    "farmerselation:peach_crate",
+    "farmerselation:pear_crate",
+    "farmerselation:cherry_crate"
   ]
 }

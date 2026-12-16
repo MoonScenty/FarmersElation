@@ -167,6 +167,42 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GLASS_OF_WINE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/wine_braised_beef_block"));
+        // 복숭아 콤포트: 복숭아 둘을 설탕에 졸여 그릇에 (FD 디저트처럼 200틱, 경험치 1).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PEACH_COMPOTE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.PEACH.get(), 2)
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.PEACH.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/peach_compote"));
+        // 배숙: 배를 꿀물에 쪄 그릇에. 꿀병의 빈 병은 냄비가 돌려준다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.STEAMED_PEAR.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.PEAR.get())
+                .addIngredient(Items.HONEY_BOTTLE)
+                .unlockedByAnyIngredient(ModItems.PEAR.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/steamed_pear"));
+
+        // 체리 파이: FD 사과 파이와 같은 틀 (밀 셋, 체리 셋, 설탕 둘, FD 파이 껍질). 조각 넷을 모아도 되고, 칼로 넷으로 자른다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHERRY_PIE.get())
+                .pattern("###")
+                .pattern("ccc")
+                .pattern("xOx")
+                .define('#', TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops/wheat")))
+                .define('c', ModItems.CHERRY.get())
+                .define('x', Items.SUGAR)
+                .define('O', vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .unlockedBy("has_cherry", has(ModItems.CHERRY.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHERRY_PIE.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.CHERRY_PIE_SLICE.get())
+                .unlockedBy("has_cherry_pie_slice", has(ModItems.CHERRY_PIE_SLICE.get()))
+                .save(output, FarmersElation.id("cherry_pie_from_slices"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.CHERRY_PIE.get()), Ingredient.of(KNIVES),
+                        ModItems.CHERRY_PIE_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/cherry_pie"));
+
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_POTATO_SOUP.get(), 1, 200, 1.0F)
                 .addIngredient(ModItems.VOID_POTATO.get(), 2)
                 .addIngredient(Tags.Items.DRINKS_MILK)
@@ -486,6 +522,8 @@ final class ModRecipeProvider extends RecipeProvider {
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
         pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
+        pressing(output, "lemon_juice", ModItems.LEMON.get(), ModItems.LEMON_JUICE.get());
+        pressing(output, "peach_juice", ModItems.PEACH.get(), ModItems.PEACH_JUICE.get());
         // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
         for (var vine : ModBlocks.GRAPE_VINES) {
             Item grape = vine.get().getGrape().asItem();

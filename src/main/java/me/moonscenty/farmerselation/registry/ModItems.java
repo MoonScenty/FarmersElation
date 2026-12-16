@@ -211,6 +211,8 @@ public final class ModItems {
     // 음료. 압착기로 과일을 짜서 유리병에 받는다. FD 음료처럼 배가 불러도 마실 수 있고, 마시면 빈 병이 남는다.
     public static final DeferredItem<DrinkableItem> ORANGE_JUICE = juice("orange_juice");
     public static final DeferredItem<DrinkableItem> APPLE_JUICE = juice("apple_juice");
+    public static final DeferredItem<DrinkableItem> LEMON_JUICE = juice("lemon_juice");
+    public static final DeferredItem<DrinkableItem> PEACH_JUICE = juice("peach_juice");
     /** 포도 주스는 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeDrinkItem}). 과즙 색은 포도 껍질 가운데 톤. */
     public static final DeferredItem<GrapeDrinkItem> GRAPE_JUICE = ITEMS.register("grape_juice",
             () -> new GrapeDrinkItem(juiceProperties(), varietyColors(
@@ -422,6 +424,25 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FLAME_PEPPER_CRATE = blockItem("flame_pepper_crate", () -> ModBlocks.FLAME_PEPPER_CRATE.get());
     public static final DeferredItem<BlockItem> VOID_POTATO_CRATE = blockItem("void_potato_crate", () -> ModBlocks.VOID_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> BARLEY_BAG = blockItem("barley_bag", () -> ModBlocks.BARLEY_BAG.get());
+    public static final DeferredItem<BlockItem> LEMON_CRATE = blockItem("lemon_crate", () -> ModBlocks.LEMON_CRATE.get());
+    public static final DeferredItem<BlockItem> PEACH_CRATE = blockItem("peach_crate", () -> ModBlocks.PEACH_CRATE.get());
+    public static final DeferredItem<BlockItem> PEAR_CRATE = blockItem("pear_crate", () -> ModBlocks.PEAR_CRATE.get());
+    public static final DeferredItem<BlockItem> CHERRY_CRATE = blockItem("cherry_crate", () -> ModBlocks.CHERRY_CRATE.get());
+
+    /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
+    public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());
+    public static final DeferredItem<Item> CHERRY_PIE_SLICE = ITEMS.registerSimpleItem("cherry_pie_slice",
+            new Item.Properties().food(FoodValues.PIE_SLICE));
+    /** 복숭아 콤포트: 설탕 시럽에 졸인 복숭아. FD 과일 샐러드보다 조금 더 든든하다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> PEACH_COMPOTE = ITEMS.register("peach_compote",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()), true));
+    /** 배숙: 꿀물에 찐 배. 몸을 덥혀 FD 편안함 효과(추위·허기 저항)가 3분 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> STEAMED_PEAR = ITEMS.register("steamed_pear",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
 
     private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));

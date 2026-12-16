@@ -8,6 +8,10 @@
     "#c:storage_blocks/olive",
     "#c:storage_blocks/flame_pepper",
     "#c:storage_blocks/void_potato",
+    "#c:storage_blocks/lemon",
+    "#c:storage_blocks/peach",
+    "#c:storage_blocks/pear",
+    "#c:storage_blocks/cherry",
     "#c:storage_blocks/barley"
   ]
 }
