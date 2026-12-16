@@ -189,6 +189,41 @@ public final class KimchiGameTests {
         helper.succeed();
     }
 
+    /**
+     * 오이와 피클: 다 자란 오이를 부수면 오이, 오이 하나는 오이씨 둘, 야생 오이는 늪에 난다.
+     * 오이 둘·설탕·마늘로 피클용 썬 오이 둘, 항아리에서 익히면 피클이 보인다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void cucumbersBecomePicklesInTheJar(GameTestHelper helper) {
+        BlockPos plant = new BlockPos(0, 1, 0);
+        helper.setBlock(plant.below(), Blocks.FARMLAND);
+        helper.setBlock(plant, ModBlocks.CUCUMBER_CROP.get().defaultBlockState()
+                .setValue(FourStageCropBlock.AGE, FourStageCropBlock.MAX_AGE));
+        helper.getLevel().destroyBlock(helper.absolutePos(plant), true);
+        helper.assertItemEntityPresent(ModItems.CUCUMBER.get(), plant, 1.0);
+        helper.assertTrue(hasFeature(helper, Biomes.SWAMP, "patch_wild_cucumber"), "늪에 야생 오이가 없다");
+
+        ServerLevel level = helper.getLevel();
+        CraftingInput one = CraftingInput.of(1, 1, List.of(new ItemStack(ModItems.CUCUMBER.get())));
+        ItemStack seeds = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, one, level)
+                .map(r -> r.value().assemble(one, level.registryAccess())).orElse(ItemStack.EMPTY);
+        helper.assertTrue(seeds.is(ModItems.CUCUMBER_SEEDS.get()) && seeds.getCount() == 2, "오이 → 오이씨 둘: " + seeds);
+        CraftingInput grid = CraftingInput.of(2, 2, List.of(new ItemStack(ModItems.CUCUMBER.get()),
+                new ItemStack(ModItems.CUCUMBER.get()), new ItemStack(Items.SUGAR), new ItemStack(ModItems.GARLIC.get())));
+        ItemStack sliced = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
+                .map(r -> r.value().assemble(grid, level.registryAccess())).orElse(ItemStack.EMPTY);
+        helper.assertTrue(sliced.is(ModItems.PICKLING_CUCUMBERS.get()) && sliced.getCount() == 2, "피클용 썬 오이 둘: " + sliced);
+
+        helper.setBlock(JAR, ModBlocks.FERMENTATION_JAR.get());
+        FermentationJarBlockEntity jar = jar(helper);
+        jar.insert(sliced);
+        helper.assertBlockProperty(JAR, FermentationJarBlock.CONTENTS, FermentationJarBlock.Contents.FERMENTING);
+        ferment(helper, jar, 9600);
+        helper.assertBlockProperty(JAR, FermentationJarBlock.CONTENTS, FermentationJarBlock.Contents.PICKLE);
+        helper.assertTrue(jar.getOutput().is(ModItems.PICKLE.get()) && jar.getOutput().getCount() == 2, "피클 둘: " + jar.getOutput());
+        helper.succeed();
+    }
+
     private static FermentationJarBlockEntity jar(GameTestHelper helper) {
         return (FermentationJarBlockEntity) helper.getBlockEntity(JAR);
     }

@@ -133,6 +133,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("radish", ModBlocks.WILD_RADISH, Blocks.SHORT_GRASS),
             new WildPatch("green_onion", ModBlocks.WILD_GREEN_ONION, Blocks.SHORT_GRASS),
             new WildPatch("ginger", ModBlocks.WILD_GINGER, Blocks.FERN),
+            new WildPatch("cucumber", ModBlocks.WILD_CUCUMBER, Blocks.SHORT_GRASS),
             // 네더 황무지 한 곳뿐이라 네 배로 자주. 바닐라처럼 네더랙 위 버섯과 섞여, 층마다 바닥에.
             new WildPatch("flame_pepper", ModBlocks.WILD_FLAME_PEPPER, Blocks.RED_MUSHROOM, RARITY / 4,
                     FlamePepperCropBlock.WILD_SOIL, true),

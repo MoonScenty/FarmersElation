@@ -87,6 +87,12 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> GINGER = seed("ginger", () -> ModBlocks.GINGER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_GINGER = blockItem("wild_ginger", () -> ModBlocks.WILD_GINGER.get());
 
+    /** 오이: 수박 조각처럼 시원하게 조금 배부르다. */
+    public static final DeferredItem<Item> CUCUMBER = ITEMS.registerSimpleItem("cucumber",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    public static final DeferredItem<ItemNameBlockItem> CUCUMBER_SEEDS = seed("cucumber_seeds", () -> ModBlocks.CUCUMBER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CUCUMBER = blockItem("wild_cucumber", () -> ModBlocks.WILD_CUCUMBER.get());
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());
@@ -452,6 +458,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> RADISH_CRATE = blockItem("radish_crate", () -> ModBlocks.RADISH_CRATE.get());
     public static final DeferredItem<BlockItem> GREEN_ONION_CRATE = blockItem("green_onion_crate", () -> ModBlocks.GREEN_ONION_CRATE.get());
     public static final DeferredItem<BlockItem> GINGER_CRATE = blockItem("ginger_crate", () -> ModBlocks.GINGER_CRATE.get());
+    public static final DeferredItem<BlockItem> CUCUMBER_CRATE = blockItem("cucumber_crate", () -> ModBlocks.CUCUMBER_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());
@@ -476,6 +483,10 @@ public final class ModItems {
     public static final DeferredItem<Item> KIMCHI = ITEMS.registerSimpleItem("kimchi",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
     public static final DeferredItem<Item> KKAKDUGI = ITEMS.registerSimpleItem("kkakdugi",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
+    /** 피클: 썬 오이를 설탕·마늘과 항아리에 익힌다. 김치처럼 반찬이다. */
+    public static final DeferredItem<Item> PICKLING_CUCUMBERS = ITEMS.registerSimpleItem("pickling_cucumbers");
+    public static final DeferredItem<Item> PICKLE = ITEMS.registerSimpleItem("pickle",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",

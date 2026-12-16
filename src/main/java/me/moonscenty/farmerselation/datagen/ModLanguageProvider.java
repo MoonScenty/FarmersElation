@@ -285,6 +285,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GINGER_CROP.get(), "Ginger Crop");
             add(ModBlocks.WILD_GINGER.get(), "Wild Ginger");
 
+            add(ModItems.CUCUMBER.get(), "Cucumber");
+            add(ModItems.CUCUMBER_SEEDS.get(), "Cucumber Seeds");
+            add(ModBlocks.CUCUMBER_CROP.get(), "Cucumber Crop");
+            add(ModBlocks.WILD_CUCUMBER.get(), "Wild Cucumber");
+
             add(ModItems.CORN.get(), "Corn");
             add(ModItems.CORN_KERNELS.get(), "Corn Kernels");
             add(ModBlocks.CORN_CROP.get(), "Corn Crop");
@@ -318,6 +323,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.SEASONED_RADISH.get(), "Seasoned Radish");
             add(ModItems.KIMCHI.get(), "Kimchi");
             add(ModItems.KKAKDUGI.get(), "Kkakdugi");
+            add(ModItems.PICKLING_CUCUMBERS.get(), "Pickling Cucumbers");
+            add(ModItems.PICKLE.get(), "Pickle");
             add(ModItems.KIMCHI_JJIGAE.get(), "Kimchi Jjigae");
             add(ModItems.KIMCHI_FRIED_RICE.get(), "Kimchi Fried Rice");
             add(ModItems.GRAPE_JUICE.get(), "Grape Juice");
@@ -455,6 +462,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.RADISH_CRATE.get(), "Radish Crate");
             add(ModBlocks.GREEN_ONION_CRATE.get(), "Green Onion Crate");
             add(ModBlocks.GINGER_CRATE.get(), "Ginger Crate");
+            add(ModBlocks.CUCUMBER_CRATE.get(), "Cucumber Crate");
             add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
             add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
             add(ModBlocks.CHERRY_CRATE.get(), "Cherry Crate");
@@ -563,6 +571,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GINGER_CROP.get(), "생강 작물");
             add(ModBlocks.WILD_GINGER.get(), "야생 생강");
 
+            add(ModItems.CUCUMBER.get(), "오이");
+            add(ModItems.CUCUMBER_SEEDS.get(), "오이씨");
+            add(ModBlocks.CUCUMBER_CROP.get(), "오이 작물");
+            add(ModBlocks.WILD_CUCUMBER.get(), "야생 오이");
+
             add(ModItems.CORN.get(), "옥수수");
             add(ModItems.CORN_KERNELS.get(), "옥수수 알");
             add(ModBlocks.CORN_CROP.get(), "옥수수 작물");
@@ -596,6 +609,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.SEASONED_RADISH.get(), "양념 버무린 무");
             add(ModItems.KIMCHI.get(), "김치");
             add(ModItems.KKAKDUGI.get(), "깍두기");
+            add(ModItems.PICKLING_CUCUMBERS.get(), "피클용 썬 오이");
+            add(ModItems.PICKLE.get(), "피클");
             add(ModItems.KIMCHI_JJIGAE.get(), "김치찌개");
             add(ModItems.KIMCHI_FRIED_RICE.get(), "김치볶음밥");
             add(ModItems.GRAPE_JUICE.get(), "포도 주스");
@@ -732,6 +747,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.RADISH_CRATE.get(), "무 상자");
             add(ModBlocks.GREEN_ONION_CRATE.get(), "대파 상자");
             add(ModBlocks.GINGER_CRATE.get(), "생강 상자");
+            add(ModBlocks.CUCUMBER_CRATE.get(), "오이 상자");
             add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
             add(ModBlocks.PEAR_CRATE.get(), "배 상자");
             add(ModBlocks.CHERRY_CRATE.get(), "체리 상자");

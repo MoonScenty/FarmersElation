@@ -215,6 +215,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 case FERMENTING -> "_closed";
                 case KIMCHI -> "_kimchi";
                 case KKAKDUGI -> "_kkakdugi";
+                case PICKLE -> "_pickle";
             };
             return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/fermentation_jar" + suffix))).build();
         });

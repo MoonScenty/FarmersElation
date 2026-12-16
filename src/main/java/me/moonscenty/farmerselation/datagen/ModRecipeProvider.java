@@ -208,6 +208,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.BRICK)
                 .unlockedBy("has_brick", has(Items.BRICK))
                 .save(output);
+        // 피클: 오이 둘을 썰어 설탕·마늘과 버무린다 (소금 없이). 둘이 나와 항아리에서 피클 둘이 된다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PICKLING_CUCUMBERS.get(), 2)
+                .requires(ModItems.CUCUMBER.get(), 2)
+                .requires(Items.SUGAR)
+                .requires(ModItems.GARLIC.get())
+                .unlockedBy("has_cucumber", has(ModItems.CUCUMBER.get()))
+                .save(output);
+        jarFermenting(output, "pickle", ModItems.PICKLING_CUCUMBERS.get(), ModItems.PICKLE.get(), 9600);
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);
@@ -692,7 +700,7 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /**
      * 수확물 1개 -> 씨앗 (바닐라 호박 -> 호박씨와 같은 무형 제작). 대두는 수확물을 그대로 심으므로 없다.
-     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수·대파는 2, 보리·딸기·배추·무는 1.
+     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수·대파·오이는 2, 보리·딸기·배추·무는 1.
      */
     private static void seeds(RecipeOutput output) {
         Map<String, Integer> counts = Map.of(
@@ -704,7 +712,8 @@ final class ModRecipeProvider extends RecipeProvider {
                 "strawberry", 1,
                 "napa_cabbage", 1,
                 "radish", 1,
-                "green_onion", 2);
+                "green_onion", 2,
+                "cucumber", 2);
         for (CropSet set : CropSet.ALL) {
             if (set.seedIsProduct()) {
                 continue;

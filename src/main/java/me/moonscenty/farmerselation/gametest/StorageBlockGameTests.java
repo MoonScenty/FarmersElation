@@ -51,7 +51,8 @@ public final class StorageBlockGameTests {
                 Map.entry(ModBlocks.NAPA_CABBAGE_CRATE.get(), ModItems.NAPA_CABBAGE.get()),
                 Map.entry(ModBlocks.RADISH_CRATE.get(), ModItems.RADISH.get()),
                 Map.entry(ModBlocks.GREEN_ONION_CRATE.get(), ModItems.GREEN_ONION.get()),
-                Map.entry(ModBlocks.GINGER_CRATE.get(), ModItems.GINGER.get()));
+                Map.entry(ModBlocks.GINGER_CRATE.get(), ModItems.GINGER.get()),
+                Map.entry(ModBlocks.CUCUMBER_CRATE.get(), ModItems.CUCUMBER.get()));
     }
 
     private static ItemStack craft(ServerLevel level, CraftingInput grid) {

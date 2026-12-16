@@ -26,7 +26,8 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("napa_cabbage", ModBlocks.NAPA_CABBAGE_CROP, ModItems.NAPA_CABBAGE, ModItems.NAPA_CABBAGE_SEEDS, ModBlocks.WILD_NAPA_CABBAGE),
             new CropSet("radish", ModBlocks.RADISH_CROP, ModItems.RADISH, ModItems.RADISH_SEEDS, ModBlocks.WILD_RADISH),
             new CropSet("green_onion", ModBlocks.GREEN_ONION_CROP, ModItems.GREEN_ONION, ModItems.GREEN_ONION_SEEDS, ModBlocks.WILD_GREEN_ONION),
-            new CropSet("ginger", ModBlocks.GINGER_CROP, ModItems.GINGER, ModItems.GINGER, ModBlocks.WILD_GINGER)
+            new CropSet("ginger", ModBlocks.GINGER_CROP, ModItems.GINGER, ModItems.GINGER, ModBlocks.WILD_GINGER),
+            new CropSet("cucumber", ModBlocks.CUCUMBER_CROP, ModItems.CUCUMBER, ModItems.CUCUMBER_SEEDS, ModBlocks.WILD_CUCUMBER)
     );
 
     /** 네더 작물: 화산 토양에 심는다. 야생 작물은 네더 황무지에 난다. */

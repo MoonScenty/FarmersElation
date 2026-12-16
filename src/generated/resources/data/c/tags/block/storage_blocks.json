@@ -16,6 +16,7 @@
     "#c:storage_blocks/radish",
     "#c:storage_blocks/green_onion",
     "#c:storage_blocks/ginger",
+    "#c:storage_blocks/cucumber",
     "#c:storage_blocks/barley"
   ]
 }

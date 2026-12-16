@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:cucumber"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:cucumber_seeds"
+  }
+}

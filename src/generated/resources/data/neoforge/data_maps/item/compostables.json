@@ -33,6 +33,12 @@
     "farmerselation:corn_kernels": {
       "chance": 0.3
     },
+    "farmerselation:cucumber": {
+      "chance": 0.65
+    },
+    "farmerselation:cucumber_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:flame_pepper": {
       "chance": 0.65
     },
@@ -130,6 +136,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_corn": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_cucumber": {
       "chance": 0.65
     },
     "farmerselation:wild_flame_pepper": {

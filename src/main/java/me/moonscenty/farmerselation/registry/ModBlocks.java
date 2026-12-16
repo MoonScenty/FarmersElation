@@ -77,6 +77,7 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> RADISH_CROP = crop("radish_crop", () -> ModItems.RADISH_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> GREEN_ONION_CROP = crop("green_onion_crop", () -> ModItems.GREEN_ONION_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> GINGER_CROP = crop("ginger_crop", () -> ModItems.GINGER.get());
+    public static final DeferredBlock<FourStageCropBlock> CUCUMBER_CROP = crop("cucumber_crop", () -> ModItems.CUCUMBER_SEEDS.get());
 
     // 야생 작물. Farmer's Delight의 야생 작물과 같은 블록 클래스를 쓴다.
     // 효과는 수상한 스튜에 넣었을 때 붙는 효과다.
@@ -90,6 +91,7 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_RADISH = wildCrop("wild_radish", MobEffects.DIG_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_GREEN_ONION = wildCrop("wild_green_onion", MobEffects.REGENERATION, 4);
     public static final DeferredBlock<WildCropBlock> WILD_GINGER = wildCrop("wild_ginger", MobEffects.FIRE_RESISTANCE, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_CUCUMBER = wildCrop("wild_cucumber", MobEffects.WATER_BREATHING, 6);
 
     // 과일나무: 바닐라 나무 원목·잎 사이에 열매 잎이 섞여 자란다. 묘목은 열매 잎에서 떨어진다.
     public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES = fruitLeaves("apple_leaves");
@@ -383,6 +385,7 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> RADISH_CRATE = crate("radish_crate");
     public static final DeferredBlock<Block> GREEN_ONION_CRATE = crate("green_onion_crate");
     public static final DeferredBlock<Block> GINGER_CRATE = crate("ginger_crate");
+    public static final DeferredBlock<Block> CUCUMBER_CRATE = crate("cucumber_crate");
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));

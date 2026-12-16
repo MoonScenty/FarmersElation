@@ -11,6 +11,9 @@
     },
     "contents=kkakdugi": {
       "model": "farmerselation:block/fermentation_jar_kkakdugi"
+    },
+    "contents=pickle": {
+      "model": "farmerselation:block/fermentation_jar_pickle"
     }
   }
 }

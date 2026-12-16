@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:cucumber"
+    },
+    {
+      "item": "farmerselation:cucumber"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "farmerselation:garlic"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:pickling_cucumbers"
+  }
+}
