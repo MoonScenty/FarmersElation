@@ -240,6 +240,10 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> VOID_GRAPE_BUSH = BLOCKS.register("void_grape_bush",
             () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 4,
                     Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.SAND)));
+    /** 별빛포도 덤불: 엔드 고지의 엔드 돌 위에 난다 (설계 문서 5.1). 수상한 스튜는 야간 투시. */
+    public static final DeferredBlock<WildCropBlock> STARLIGHT_GRAPE_BUSH = BLOCKS.register("starlight_grape_bush",
+            () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.NIGHT_VISION, 4,
+                    Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_BLUE)));
 
     /** 포도 덩굴: 품종마다 하나. 지지대에 포도를 심으면 생긴다 (아이템 없음). */
     public static final List<DeferredBlock<GrapeVineBlock>> GRAPE_VINES = new ArrayList<>();
@@ -258,6 +262,8 @@ public final class ModBlocks {
             () -> ModItems.SOUL_GRAPE.get(), BlockTags.SOUL_FIRE_BASE_BLOCKS, MapColor.COLOR_CYAN);
     public static final DeferredBlock<GrapeVineBlock> VOID_GRAPE_VINE = dimensionGrapeVine("void_grape_vine",
             () -> ModItems.VOID_GRAPE.get(), GrapeVineBlock.END_SOIL, MapColor.COLOR_PURPLE);
+    public static final DeferredBlock<GrapeVineBlock> STARLIGHT_GRAPE_VINE = dimensionGrapeVine("starlight_grape_vine",
+            () -> ModItems.STARLIGHT_GRAPE.get(), GrapeVineBlock.END_SOIL, MapColor.COLOR_BLUE);
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);

@@ -46,6 +46,9 @@ record GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? exte
                     ModWorldgenProvider.RARITY / 4, BlockTags.SOUL_FIRE_BASE_BLOCKS, true),
             // 엔드: 바깥 섬(중부·불모지)의 엔드 돌 위에 후렴 꽃과 섞여. 섬이 넓어 오버월드 품종과 같은 빈도.
             new GrapeBushSet("void_grape", ModBlocks.VOID_GRAPE_BUSH, ModItems.VOID_GRAPE, Blocks.CHORUS_FLOWER,
+                    ModWorldgenProvider.RARITY, GrapeVineBlock.END_SOIL, false),
+            // 엔드 고지: 엔드 돌 위에 후렴 꽃과 섞여.
+            new GrapeBushSet("starlight_grape", ModBlocks.STARLIGHT_GRAPE_BUSH, ModItems.STARLIGHT_GRAPE, Blocks.CHORUS_FLOWER,
                     ModWorldgenProvider.RARITY, GrapeVineBlock.END_SOIL, false)
     );
 }
