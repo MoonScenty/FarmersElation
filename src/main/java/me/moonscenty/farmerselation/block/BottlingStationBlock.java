@@ -8,6 +8,7 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -132,6 +133,15 @@ public class BottlingStationBlock extends HorizontalDirectionalBlock implements 
                 station.pour(stack);
                 player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
                 level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 0.9F);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (stack.is(ModItems.EMPTY_WINE_BOTTLE.get()) || stack.is(ModItems.CORK.get())
+                || BottlingStationBlockEntity.isAgedWine(stack)) {
+            // 넣을 수 없을 때(자리가 찼거나 품종이 다를 때) 병입기 재료를 든 채 누르면 빈손 동작(병 꺼내기,
+            // 레버 누르기)으로 넘기지 않고 무엇이 모자란지만 알린다.
+            if (!level.isClientSide && !station.hasFinishedBottle()) {
+                player.displayClientMessage(missing(station), true);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }

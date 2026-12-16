@@ -99,6 +99,34 @@ public final class BottlingStationGameTests {
         helper.succeed();
     }
 
+    /** 넣을 수 없을 때 재료를 든 채 눌러도 빈손 동작(레버 누르기, 병 꺼내기)이 일어나지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void heldIngredientsNeverFallThrough(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.BOTTLING_STATION.get());
+        BottlingStationBlockEntity station = helper.getBlockEntity(POS);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        station.placeBottle();
+        station.pour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1));
+        station.pour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1));
+        station.addCorks(BottlingStationBlockEntity.MAX_CORKS);
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CORK.get(), 3));
+        helper.useBlock(POS, player);
+        helper.assertTrue(station.hasEmptyBottle() && station.getCorks() == BottlingStationBlockEntity.MAX_CORKS,
+                "코르크가 가득할 때 코르크를 들고 눌러도 레버가 눌리지 않는다");
+        player.setItemInHand(InteractionHand.MAIN_HAND, agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1));
+        helper.useBlock(POS, player);
+        helper.assertTrue(station.hasEmptyBottle() && player.getMainHandItem().getCount() == 1,
+                "와인이 가득할 때 와인을 들고 눌러도 막히지 않는다");
+
+        station.cork();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.EMPTY_WINE_BOTTLE.get()));
+        helper.useBlock(POS, player);
+        helper.assertTrue(station.hasFinishedBottle(), "빈 와인병을 들고 눌러도 다 된 병이 빠지지 않는다");
+        helper.assertTrue(player.getInventory().countItem(ModItems.BOTTLED_WINE.get()) == 0, "손에 들어오지 않는다");
+        helper.succeed();
+    }
+
     /** 부수면 병, 부어 둔 와인(숙성 와인 병으로), 코르크가 떨어진다. 와인이 든 빈 병은 웅크려도 꺼내지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void breakingReturnsEverything(GameTestHelper helper) {
