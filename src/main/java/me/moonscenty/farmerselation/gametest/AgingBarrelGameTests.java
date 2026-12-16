@@ -247,4 +247,45 @@ public final class AgingBarrelGameTests {
         helper.assertTrue(result.is(ModItems.BIRCH_AGING_BARREL.get()), "자작나무 숙성통이 나와야 한다: " + result);
         helper.succeed();
     }
+
+    /** 짙은 참나무 숙성통은 0.75배로 느리게 익는다: 게임 시간 4일이면 와인은 3일 익어 일반 등급.
+     *  그 와인은 효과 시간이 1.25배다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void darkOakBarrelAgesSlowlyButRicher(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.DARK_OAK_AGING_BARREL.get());
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+        agedFor(helper, barrel, 4 * WineGrade.TICKS_PER_DAY);
+        helper.assertTrue(barrel.getAge() == 3 * WineGrade.TICKS_PER_DAY, "4일이면 3일 익는다: " + barrel.getAge());
+        helper.assertTrue(barrel.getGrade() == WineGrade.COMMON, "일반 등급: " + barrel.getGrade());
+        // 숙성(7일)까지 와인으로 4일 = 게임 시간 16/3일, 올림.
+        long expected = (4 * WineGrade.TICKS_PER_DAY * 100 + 74) / 75;
+        helper.assertTrue(barrel.ticksToNextGrade() == expected, "숙성까지 게임 시간: " + barrel.ticksToNextGrade());
+        ItemStack dark = barrel.takeBottle();
+        helper.assertTrue(AgedWineItem.wood(dark) == BarrelWood.DARK_OAK, "짙은 참나무 숙성이 병에 남는다");
+
+        ItemStack oak = dark.copy();
+        oak.remove(ModDataComponents.BARREL_WOOD.get());
+        Player oakDrinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player darkDrinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        oak.finishUsingItem(helper.getLevel(), oakDrinker);
+        dark.finishUsingItem(helper.getLevel(), darkDrinker);
+        int oakTicks = oakDrinker.getEffect(MobEffects.REGENERATION).getDuration();
+        int darkTicks = darkDrinker.getEffect(MobEffects.REGENERATION).getDuration();
+        helper.assertTrue(darkTicks * 4 == oakTicks * 5, "짙은 참나무는 1.25배: " + darkTicks + " / " + oakTicks);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x4x5")
+    public static void darkOakBarrelRecipe(GameTestHelper helper) {
+        ItemStack p = new ItemStack(Items.DARK_OAK_PLANKS);
+        ItemStack i = new ItemStack(Items.IRON_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(p, p, p, i, ItemStack.EMPTY, i, p, p, p));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.DARK_OAK_AGING_BARREL.get()), "짙은 참나무 숙성통이 나와야 한다: " + result);
+        helper.succeed();
+    }
 }

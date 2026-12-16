@@ -150,6 +150,9 @@ public final class ModBlocks {
     /** 자작나무 숙성통: 가벼운 풍미, 1.5배 빨리 익는다. 도끼로 캔다. */
     public static final DeferredBlock<AgingBarrelBlock> BIRCH_AGING_BARREL = agingBarrel("birch_aging_barrel",
             BarrelWood.BIRCH, MapColor.SAND);
+    /** 짙은 참나무 숙성통: 진한 풍미, 0.75배로 느리게 익는다. 도끼로 캔다. */
+    public static final DeferredBlock<AgingBarrelBlock> DARK_OAK_AGING_BARREL = agingBarrel("dark_oak_aging_barrel",
+            BarrelWood.DARK_OAK, MapColor.COLOR_BROWN);
     /** 병입기: 나무 받침판 위 레버식 코르크 압입기. 도끼로 캔다. */
     public static final DeferredBlock<BottlingStationBlock> BOTTLING_STATION = BLOCKS.register("bottling_station",
             () -> new BottlingStationBlock(Block.Properties.of()

@@ -15,11 +15,13 @@ import net.minecraft.util.StringRepresentable;
  * <ul>
  *   <li>오크: 기준. 숙성 속도와 효과 모두 100%.</li>
  *   <li>자작나무: 가벼운 풍미. 1.5배 빨리 익지만 마셨을 때 효과 시간이 3/4이다.</li>
+ *   <li>짙은 참나무: 진한 풍미. 0.75배로 느리게 익지만 효과 시간이 1.25배다.</li>
  * </ul>
  */
 public enum BarrelWood implements StringRepresentable {
     OAK(100, 100, ChatFormatting.GOLD),
-    BIRCH(150, 75, ChatFormatting.YELLOW);
+    BIRCH(150, 75, ChatFormatting.YELLOW),
+    DARK_OAK(75, 125, ChatFormatting.RED);
 
     public static final StringRepresentable.EnumCodec<BarrelWood> CODEC = StringRepresentable.fromEnum(BarrelWood::values);
     public static final StreamCodec<ByteBuf, BarrelWood> STREAM_CODEC =

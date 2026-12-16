@@ -64,7 +64,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jei." + FarmersElation.MOD_ID + ".fermenting.bottles", maxBottles);
     }
 
-    /** 숙성통 나무: 와인 설명의 풍미 줄 (오크, 자작나무 순). */
+    /** 숙성통 나무: 와인 설명의 풍미 줄 (BarrelWood 순서: 오크, 자작나무, 짙은 참나무). */
     protected void barrelWoods(String... flavors) {
         BarrelWood[] values = BarrelWood.values();
         for (int i = 0; i < values.length; i++) {
@@ -318,7 +318,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FERMENTATION_VAT.get(), "Fermentation Vat");
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
             add(ModBlocks.BIRCH_AGING_BARREL.get(), "Birch Aging Barrel");
-            barrelWoods("Oak aged · Rich", "Birch aged · Light");
+            add(ModBlocks.DARK_OAK_AGING_BARREL.get(), "Dark Oak Aging Barrel");
+            barrelWoods("Oak aged · Balanced", "Birch aged · Light", "Dark oak aged · Rich");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
@@ -466,7 +467,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FERMENTATION_VAT.get(), "발효통");
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
             add(ModBlocks.BIRCH_AGING_BARREL.get(), "자작나무 숙성통");
-            barrelWoods("오크 숙성 · 깊은 풍미", "자작나무 숙성 · 가벼운 풍미");
+            add(ModBlocks.DARK_OAK_AGING_BARREL.get(), "짙은 참나무 숙성통");
+            barrelWoods("오크 숙성 · 균형 잡힌 풍미", "자작나무 숙성 · 가벼운 풍미", "짙은 참나무 숙성 · 진한 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
