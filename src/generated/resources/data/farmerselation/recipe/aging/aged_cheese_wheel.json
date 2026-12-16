@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:aging",
+  "ingredient": {
+    "item": "farmerselation:fresh_cheese_wheel"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:aged_cheese_wheel"
+  }
+}

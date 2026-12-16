@@ -11,6 +11,9 @@ import me.moonscenty.farmerselation.block.entity.YeastCultivatorBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationJarBlockEntity;
 import me.moonscenty.farmerselation.block.entity.GrillBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SmokehouseBlockEntity;
+import me.moonscenty.farmerselation.block.entity.AgingRackBlockEntity;
+import me.moonscenty.farmerselation.block.entity.ButterChurnBlockEntity;
+import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FertilizerSpreaderBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
@@ -94,6 +97,15 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmokehouseBlockEntity>> SMOKEHOUSE =
             BLOCK_ENTITY_TYPES.register("smokehouse",
                     () -> BlockEntityType.Builder.of(SmokehouseBlockEntity::new, ModBlocks.SMOKEHOUSE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ButterChurnBlockEntity>> BUTTER_CHURN =
+            BLOCK_ENTITY_TYPES.register("butter_churn",
+                    () -> BlockEntityType.Builder.of(ButterChurnBlockEntity::new, ModBlocks.BUTTER_CHURN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CheeseStationBlockEntity>> CHEESE_STATION =
+            BLOCK_ENTITY_TYPES.register("cheese_station",
+                    () -> BlockEntityType.Builder.of(CheeseStationBlockEntity::new, ModBlocks.CHEESE_STATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AgingRackBlockEntity>> AGING_RACK =
+            BLOCK_ENTITY_TYPES.register("aging_rack",
+                    () -> BlockEntityType.Builder.of(AgingRackBlockEntity::new, ModBlocks.AGING_RACK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineGlassBlockEntity>> WINE_GLASS =
             BLOCK_ENTITY_TYPES.register("wine_glass",
                     () -> BlockEntityType.Builder.of(WineGlassBlockEntity::new, ModBlocks.WINE_GLASS.get()).build(null));

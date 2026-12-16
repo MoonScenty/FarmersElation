@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 
 /**
  * JEI 연동. JEI가 @JeiPlugin을 찾아 불러 주므로, JEI가 없으면 이 패키지의 클래스는 아예 로드되지 않는다.
@@ -26,6 +27,8 @@ import net.minecraft.resources.ResourceLocation;
 @JeiPlugin
 public class JeiCompat implements IModPlugin {
     private static final ResourceLocation UID = FarmersElation.id("jei_plugin");
+    static final String INFO_BUTTER = "jei." + FarmersElation.MOD_ID + ".info.butter";
+    static final String INFO_FRESH_CHEESE = "jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel";
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -59,7 +62,7 @@ public class JeiCompat implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
-                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper),
+                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new AgingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
                 new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
     }
@@ -78,6 +81,10 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(JarFermentingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.JAR_FERMENTING.get()));
         registration.addRecipes(GrillingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRILLING.get()));
         registration.addRecipes(SmokehouseCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.SMOKEHOUSE.get()));
+        registration.addRecipes(AgingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.AGING.get()));
+        // 버터 제조기·치즈 제조대는 레시피 대신 손으로 하는 순서라 설명 쪽지로 보인다.
+        registration.addItemStackInfo(new ItemStack(ModItems.BUTTER.get()), Component.translatable(INFO_BUTTER));
+        registration.addItemStackInfo(new ItemStack(ModItems.FRESH_CHEESE_WHEEL.get()), Component.translatable(INFO_FRESH_CHEESE));
         registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));
         registration.addRecipes(PressingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get()));
         registration.addRecipes(FryingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FRYING.get()));
@@ -94,6 +101,7 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.DRYING_RACK.get(), DryingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FERMENTATION_JAR.get(), JarFermentingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.SMOKEHOUSE.get(), SmokehouseCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.AGING_RACK.get(), AgingCategory.TYPE);
         // 석쇠는 양념 고기 굽기와 함께 모닥불 레시피도 (절반 시간에) 굽는다.
         registration.addRecipeCatalyst(ModItems.GRILL.get(), GrillingCategory.TYPE, mezz.jei.api.constants.RecipeTypes.CAMPFIRE_COOKING);
         registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);

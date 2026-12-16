@@ -31,6 +31,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.ItemAbilities;
 import vectorwing.farmersdelight.common.block.FeastBlock;
+import vectorwing.farmersdelight.common.block.PieBlock;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.neoforged.neoforge.common.loot.CanItemPerformAbility;
 
 /**
@@ -115,6 +118,21 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FERMENTATION_JAR.get());
         dropSelf(ModBlocks.GRILL.get());
         dropSelf(ModBlocks.SMOKEHOUSE.get());
+        dropSelf(ModBlocks.BUTTER_CHURN.get());
+        dropSelf(ModBlocks.CHEESE_STATION.get());
+        dropSelf(ModBlocks.AGING_RACK.get());
+        dropSelf(ModBlocks.FRESH_CHEESE_WHEEL.get());
+        // 숙성 치즈 덩이: 자르지 않은 채 부수면 덩이 그대로, 자르기 시작했으면 남은 조각 수만큼 치즈 조각.
+        Block aged = ModBlocks.AGED_CHEESE_WHEEL.get();
+        LootPool.Builder agedPool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+        for (int bites = 0; bites < 4; bites++) {
+            LootItemCondition.Builder at = LootItemBlockStatePropertyCondition.hasBlockStateProperties(aged)
+                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PieBlock.BITES, bites));
+            agedPool.add(bites == 0 ? LootItem.lootTableItem(aged).when(at)
+                    : LootItem.lootTableItem(ModItems.CHEESE_SLICE.get()).when(at)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4 - bites))));
+        }
+        add(aged, LootTable.lootTable().withPool(agedPool));
         // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
         Block feast = ModBlocks.WINE_BRAISED_BEEF_BLOCK.get();
         LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)

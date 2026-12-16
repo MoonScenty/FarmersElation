@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/aging_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/aging_rack"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/aging_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/aging_rack",
+      "y": 270
+    }
+  }
+}

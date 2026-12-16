@@ -29,6 +29,8 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.DRYING_RACK.get(), DryingRackRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRILL.get(), GrillRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SMOKEHOUSE.get(), SmokehouseRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BUTTER_CHURN.get(), ButterChurnRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.AGING_RACK.get(), AgingRackRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_OVEN.get(), BakingOvenRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MORTAR.get(), MortarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FOOD_PRESS.get(), FoodPressRenderer::new);
@@ -58,6 +60,7 @@ public final class ClientSetup {
         event.register(WineCoolerRenderer.BOTTLE_MODEL);
         event.register(GrapeBasketRenderer.GRAPES_MODEL);
         event.register(YeastCultivatorRenderer.CULTURE_MODEL);
+        event.register(ButterChurnRenderer.DASHER_MODEL);
     }
 
     /**

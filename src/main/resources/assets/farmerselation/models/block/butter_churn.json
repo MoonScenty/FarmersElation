@@ -1,0 +1,375 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/butter_churn_side",
+    "side": "farmerselation:block/butter_churn_side",
+    "hoop": "farmerselation:block/butter_churn_hoop",
+    "top": "farmerselation:block/butter_churn_top",
+    "bottom": "farmerselation:block/butter_churn_bottom"
+  },
+  "elements": [
+    {
+      "name": "통",
+      "from": [
+        3,
+        0,
+        4.0
+      ],
+      "to": [
+        13,
+        12,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "통",
+      "from": [
+        4.0,
+        0,
+        3
+      ],
+      "to": [
+        12.0,
+        12,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "통",
+      "from": [
+        4.0,
+        0,
+        12.0
+      ],
+      "to": [
+        12.0,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        2.75,
+        2,
+        3.75
+      ],
+      "to": [
+        13.25,
+        3,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        3.75,
+        2,
+        2.75
+      ],
+      "to": [
+        12.25,
+        3,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        3.75,
+        2,
+        12.25
+      ],
+      "to": [
+        12.25,
+        3,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        2.75,
+        9,
+        3.75
+      ],
+      "to": [
+        13.25,
+        10,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        3.75,
+        9,
+        2.75
+      ],
+      "to": [
+        12.25,
+        10,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "쇠테",
+      "from": [
+        3.75,
+        9,
+        12.25
+      ],
+      "to": [
+        12.25,
+        10,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hoop"
+        },
+        "south": {
+          "texture": "#hoop"
+        },
+        "east": {
+          "texture": "#hoop"
+        },
+        "west": {
+          "texture": "#hoop"
+        }
+      }
+    },
+    {
+      "name": "뚜껑",
+      "from": [
+        4,
+        12,
+        5.0
+      ],
+      "to": [
+        12,
+        13,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "뚜껑",
+      "from": [
+        5.0,
+        12,
+        4
+      ],
+      "to": [
+        11.0,
+        13,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "뚜껑",
+      "from": [
+        5.0,
+        12,
+        11.0
+      ],
+      "to": [
+        11.0,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

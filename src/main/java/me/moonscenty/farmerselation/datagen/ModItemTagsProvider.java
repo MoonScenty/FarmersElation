@@ -12,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
+import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -97,6 +98,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.SMOKED_CHICKEN.get(), ModItems.SMOKED_BEEF.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"))).add(ModItems.SMOKED_SALMON.get());
+        // 치즈 제조대 응고제: 레몬즙 (다른 모드가 식초 등을 더할 수 있다).
+        tag(CheeseStationBlockEntity.COAGULANTS).add(ModItems.LEMON_JUICE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
         tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(), ModItems.CUCUMBER.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).

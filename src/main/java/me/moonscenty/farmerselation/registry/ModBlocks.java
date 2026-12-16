@@ -27,6 +27,11 @@ import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
+import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
+import me.moonscenty.farmerselation.block.AgingRackBlock;
+import me.moonscenty.farmerselation.block.ButterChurnBlock;
+import me.moonscenty.farmerselation.block.CheeseStationBlock;
+import me.moonscenty.farmerselation.block.CheeseWheelBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
@@ -441,6 +446,40 @@ public final class ModBlocks {
                     .sound(SoundType.WOOD)
                     .ignitedByLava()
                     .noOcclusion()));
+
+    // 유제품 (설계 문서 3장): 버터 제조기, 치즈 제조대, 숙성 선반과 치즈 덩이.
+    /** 버터 제조기: 우유를 붓고 빈손으로 저어 버터를 만든다 ({@link ButterChurnBlock}). */
+    public static final DeferredBlock<ButterChurnBlock> BUTTER_CHURN = BLOCKS.register("butter_churn",
+            () -> new ButterChurnBlock(Block.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion()));
+    /** 치즈 제조대: 우유에 레몬즙을 넣어 엉기게 한다 ({@link CheeseStationBlock}). */
+    public static final DeferredBlock<CheeseStationBlock> CHEESE_STATION = BLOCKS.register("cheese_station",
+            () -> new CheeseStationBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion()));
+    /** 숙성 선반: 생치즈 덩이를 올려 숙성 치즈 덩이로 익힌다 ({@link AgingRackBlock}). */
+    public static final DeferredBlock<AgingRackBlock> AGING_RACK = BLOCKS.register("aging_rack",
+            () -> new AgingRackBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion()));
+    public static final DeferredBlock<CheeseWheelBlock> FRESH_CHEESE_WHEEL = BLOCKS.register("fresh_cheese_wheel",
+            () -> new CheeseWheelBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.SNOW)));
+    public static final DeferredBlock<AgedCheeseWheelBlock> AGED_CHEESE_WHEEL = BLOCKS.register("aged_cheese_wheel",
+            () -> new AgedCheeseWheelBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.GOLD),
+                    ModItems.CHEESE_SLICE));
 
     private static DeferredBlock<Block> crate(String name) {
         return BLOCKS.register(name, () -> new Block(Block.Properties.of()

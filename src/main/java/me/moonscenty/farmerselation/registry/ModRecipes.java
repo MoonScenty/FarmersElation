@@ -13,6 +13,7 @@ import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
+import me.moonscenty.farmerselation.recipe.AgingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -75,6 +76,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("smoking", () -> RecipeType.simple(FarmersElation.id("smoking")));
     public static final DeferredHolder<RecipeSerializer<?>, SmokehouseRecipe.Serializer> SMOKEHOUSE_SERIALIZER =
             RECIPE_SERIALIZERS.register("smoking", SmokehouseRecipe.Serializer::new);
+
+    /** 숙성 선반 숙성 (생치즈 덩이 → 숙성 치즈 덩이). */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<AgingRecipe>> AGING =
+            RECIPE_TYPES.register("aging", () -> RecipeType.simple(FarmersElation.id("aging")));
+    public static final DeferredHolder<RecipeSerializer<?>, AgingRecipe.Serializer> AGING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("aging", AgingRecipe.Serializer::new);
 
     /** 절구 빻기. */
     public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING =

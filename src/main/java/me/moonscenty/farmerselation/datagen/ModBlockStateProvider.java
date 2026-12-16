@@ -27,6 +27,7 @@ import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
+import me.moonscenty.farmerselation.block.CheeseStationBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -235,6 +236,33 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile smokehouse = models().getExistingFile(modLoc("block/smokehouse"));
         horizontalBlock(ModBlocks.SMOKEHOUSE.get(), smokehouse);
         simpleBlockItem(ModBlocks.SMOKEHOUSE.get(), smokehouse);
+
+        // 유제품: 버터 제조기(돌지 않는 둥근 통, 교반봉은 렌더러), 치즈 제조대(FACING, 통에 든 것), 숙성 선반(FACING).
+        ModelFile churn = models().getExistingFile(modLoc("block/butter_churn"));
+        simpleBlock(ModBlocks.BUTTER_CHURN.get(), churn);
+        simpleBlockItem(ModBlocks.BUTTER_CHURN.get(), churn);
+        ModelFile stationEmpty = models().getExistingFile(modLoc("block/cheese_station"));
+        ModelFile stationMilk = models().getExistingFile(modLoc("block/cheese_station_milk"));
+        ModelFile stationCurd = models().getExistingFile(modLoc("block/cheese_station_curd"));
+        horizontalBlock(ModBlocks.CHEESE_STATION.get(), state -> switch (state.getValue(CheeseStationBlock.CONTENTS)) {
+            case EMPTY -> stationEmpty;
+            case MILK -> stationMilk;
+            case CURD -> stationCurd;
+        });
+        simpleBlockItem(ModBlocks.CHEESE_STATION.get(), stationEmpty);
+        ModelFile agingRack = models().getExistingFile(modLoc("block/aging_rack"));
+        horizontalBlock(ModBlocks.AGING_RACK.get(), agingRack);
+        simpleBlockItem(ModBlocks.AGING_RACK.get(), agingRack);
+        // 치즈 덩이: 생치즈는 한 모양, 숙성 치즈는 자른 만큼(BITES) 4분의 1씩 빠진 모양을 FD 파이처럼 FACING대로 돌린다.
+        simpleBlock(ModBlocks.FRESH_CHEESE_WHEEL.get(), models().getExistingFile(modLoc("block/fresh_cheese_wheel")));
+        ModelFile[] wheel = new ModelFile[4];
+        for (int bites = 0; bites < 4; bites++) {
+            wheel[bites] = models().getExistingFile(modLoc("block/aged_cheese_wheel" + (bites == 0 ? "" : "_" + bites)));
+        }
+        getVariantBuilder(ModBlocks.AGED_CHEESE_WHEEL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(wheel[state.getValue(PieBlock.BITES)])
+                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
+                .build());
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");

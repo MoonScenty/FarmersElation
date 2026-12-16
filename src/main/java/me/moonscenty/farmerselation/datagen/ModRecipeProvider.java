@@ -18,6 +18,7 @@ import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
+import me.moonscenty.farmerselation.recipe.AgingRecipe;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -305,6 +306,43 @@ final class ModRecipeProvider extends RecipeProvider {
         smoking(output, "smoked_beef", Items.BEEF, ModItems.SMOKED_BEEF.get());
         smoking(output, "smoked_ham", vectorwing.farmersdelight.common.registry.ModItems.HAM.get(),
                 vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get());
+        // 유제품 장비: 버터 제조기는 판자 통에 양동이와 막대(교반봉), 치즈 제조대는 막대 다리 위 판자 통, 숙성 선반은 판자 두 칸.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BUTTER_CHURN.get())
+                .pattern(" S ")
+                .pattern("PBP")
+                .pattern("PPP")
+                .define('S', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_milk_bucket", has(Items.MILK_BUCKET))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CHEESE_STATION.get())
+                .pattern("P P")
+                .pattern("PPP")
+                .pattern("S S")
+                .define('S', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_milk_bucket", has(Items.MILK_BUCKET))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.AGING_RACK.get())
+                .pattern("PPP")
+                .pattern("S S")
+                .pattern("PPP")
+                .define('S', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_fresh_cheese_wheel", has(ModItems.FRESH_CHEESE_WHEEL.get()))
+                .save(output);
+        // 생치즈 덩이는 숙성 선반에서 하루 지나 숙성 치즈 덩이가 된다.
+        output.accept(FarmersElation.id("aging/aged_cheese_wheel"), new AgingRecipe(Ingredient.of(ModItems.FRESH_CHEESE_WHEEL.get()),
+                new ItemStack(ModItems.AGED_CHEESE_WHEEL.get()), AgingRecipe.DEFAULT_PROCESSING_TIME), null);
+        // 치즈 샌드위치: 빵에 버터를 바르고 치즈 조각을 끼워, 석쇠에 굽는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHEESE_SANDWICH.get())
+                .requires(Items.BREAD)
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        grilling(output, "grilled_cheese_sandwich", ModItems.CHEESE_SANDWICH.get(), ModItems.GRILLED_CHEESE_SANDWICH.get());
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);

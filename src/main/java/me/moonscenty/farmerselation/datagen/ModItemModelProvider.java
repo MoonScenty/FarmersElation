@@ -61,6 +61,12 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SMOKED_SALMON.get());
         basicItem(ModItems.SMOKED_CHICKEN.get());
         basicItem(ModItems.SMOKED_BEEF.get());
+        basicItem(ModItems.BUTTER.get());
+        basicItem(ModItems.CHEESE_SLICE.get());
+        basicItem(ModItems.FRESH_CHEESE_WHEEL.get());
+        basicItem(ModItems.AGED_CHEESE_WHEEL.get());
+        basicItem(ModItems.CHEESE_SANDWICH.get());
+        basicItem(ModItems.GRILLED_CHEESE_SANDWICH.get());
         basicItem(ModItems.FRESH_MEJU.get());
         basicItem(ModItems.MEJU.get());
         basicItem(ModItems.DOENJANG.get());

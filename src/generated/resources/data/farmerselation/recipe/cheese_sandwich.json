@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:cheese_sandwich"
+  }
+}

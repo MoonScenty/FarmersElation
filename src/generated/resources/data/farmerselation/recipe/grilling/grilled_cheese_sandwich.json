@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:cheese_sandwich"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:grilled_cheese_sandwich"
+  }
+}

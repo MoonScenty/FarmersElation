@@ -33,6 +33,11 @@ public final class ModCapabilities {
         event.registerBlockEntity(item, ModBlockEntities.GRILL.get(), (be, side) -> be.automation(side));
         // 훈연실: 위·옆에서 재료를 걸고, 옆으로 다 훈연된 것만 꺼낸다 (아래는 모닥불 자리).
         event.registerBlockEntity(item, ModBlockEntities.SMOKEHOUSE.get(), (be, side) -> be.automation(side));
+        // 버터 제조기·치즈 제조대: 위·옆으로 우유 양동이(치즈 제조대는 응고제도)를 붓고, 아래로 결과와 빈 그릇을 꺼낸다.
+        event.registerBlockEntity(item, ModBlockEntities.BUTTER_CHURN.get(), (be, side) -> be.automation(side));
+        event.registerBlockEntity(item, ModBlockEntities.CHEESE_STATION.get(), (be, side) -> be.automation(side));
+        // 숙성 선반: 위·옆으로 숙성할 것을 올리고, 아래로 다 숙성된 것만 꺼낸다.
+        event.registerBlockEntity(item, ModBlockEntities.AGING_RACK.get(), (be, side) -> be.automation(side));
         // 화덕은 바닐라 화로 칸 규칙(위: 굽는 칸, 옆: 아궁이, 아래: 결과·빈 양동이)을 파이프에도 그대로 보인다.
         event.registerBlockEntity(item, ModBlockEntities.BAKING_OVEN.get(),
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));

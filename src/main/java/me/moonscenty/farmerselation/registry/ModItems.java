@@ -534,6 +534,22 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build()));
     public static final DeferredItem<Item> SMOKED_BEEF = ITEMS.registerSimpleItem("smoked_beef",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.9F).build()));
+    // 유제품: 버터 제조기·치즈 제조대·숙성 선반, 생치즈·숙성 치즈 덩이 (땅에 놓는다), 치즈 조각과 치즈 샌드위치.
+    public static final DeferredItem<BlockItem> BUTTER_CHURN = blockItem("butter_churn", () -> ModBlocks.BUTTER_CHURN.get());
+    public static final DeferredItem<BlockItem> CHEESE_STATION = blockItem("cheese_station", () -> ModBlocks.CHEESE_STATION.get());
+    public static final DeferredItem<BlockItem> AGING_RACK = blockItem("aging_rack", () -> ModBlocks.AGING_RACK.get());
+    public static final DeferredItem<Item> BUTTER = ITEMS.registerSimpleItem("butter");
+    public static final DeferredItem<BlockItem> FRESH_CHEESE_WHEEL = ITEMS.register("fresh_cheese_wheel",
+            () -> new BlockItem(ModBlocks.FRESH_CHEESE_WHEEL.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BlockItem> AGED_CHEESE_WHEEL = ITEMS.register("aged_cheese_wheel",
+            () -> new BlockItem(ModBlocks.AGED_CHEESE_WHEEL.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CHEESE_SLICE = ITEMS.registerSimpleItem("cheese_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).fast().build()));
+    public static final DeferredItem<Item> CHEESE_SANDWICH = ITEMS.registerSimpleItem("cheese_sandwich",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()));
+    /** 치즈 샌드위치 구이: 석쇠에 구워 버터와 치즈가 녹았다. */
+    public static final DeferredItem<Item> GRILLED_CHEESE_SANDWICH = ITEMS.registerSimpleItem("grilled_cheese_sandwich",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

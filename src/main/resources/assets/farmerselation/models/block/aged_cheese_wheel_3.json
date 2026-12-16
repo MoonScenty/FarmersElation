@@ -1,0 +1,113 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/aged_cheese_wheel_side",
+    "side": "farmerselation:block/aged_cheese_wheel_side",
+    "top": "farmerselation:block/aged_cheese_wheel_top",
+    "inner": "farmerselation:block/aged_cheese_wheel_inner"
+  },
+  "elements": [
+    {
+      "name": "덩이",
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        8,
+        6,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "덩이",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        6,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "덩이",
+      "from": [
+        4,
+        0,
+        2
+      ],
+      "to": [
+        8,
+        6,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "contents=curd,facing=east": {
+      "model": "farmerselation:block/cheese_station_curd",
+      "y": 90
+    },
+    "contents=curd,facing=north": {
+      "model": "farmerselation:block/cheese_station_curd"
+    },
+    "contents=curd,facing=south": {
+      "model": "farmerselation:block/cheese_station_curd",
+      "y": 180
+    },
+    "contents=curd,facing=west": {
+      "model": "farmerselation:block/cheese_station_curd",
+      "y": 270
+    },
+    "contents=empty,facing=east": {
+      "model": "farmerselation:block/cheese_station",
+      "y": 90
+    },
+    "contents=empty,facing=north": {
+      "model": "farmerselation:block/cheese_station"
+    },
+    "contents=empty,facing=south": {
+      "model": "farmerselation:block/cheese_station",
+      "y": 180
+    },
+    "contents=empty,facing=west": {
+      "model": "farmerselation:block/cheese_station",
+      "y": 270
+    },
+    "contents=milk,facing=east": {
+      "model": "farmerselation:block/cheese_station_milk",
+      "y": 90
+    },
+    "contents=milk,facing=north": {
+      "model": "farmerselation:block/cheese_station_milk"
+    },
+    "contents=milk,facing=south": {
+      "model": "farmerselation:block/cheese_station_milk",
+      "y": 180
+    },
+    "contents=milk,facing=west": {
+      "model": "farmerselation:block/cheese_station_milk",
+      "y": 270
+    }
+  }
+}

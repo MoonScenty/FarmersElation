@@ -64,7 +64,8 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), ModBlocks.FERTILIZER_SPREADER.get(),
-                ModBlocks.SMOKEHOUSE.get());
+                ModBlocks.SMOKEHOUSE.get(), ModBlocks.BUTTER_CHURN.get(), ModBlocks.CHEESE_STATION.get(),
+                ModBlocks.AGING_RACK.get());
         // 농산물 상자는 나무 상자라 도끼로 (자루는 양털처럼 아무 도구로나). 공용 저장 블록 태그.
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             if (set.crate()) {
