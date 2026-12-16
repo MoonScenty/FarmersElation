@@ -16,10 +16,18 @@ public final class ModTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> APPLE_TREE = key("apple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = key("orange_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_TREE = key("olive_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LEMON_TREE = key("lemon_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PEACH_TREE = key("peach_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PEAR_TREE = key("pear_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHERRY_TREE = key("cherry_tree");
 
     public static final TreeGrower APPLE = grower("apple", APPLE_TREE);
     public static final TreeGrower ORANGE = grower("orange", ORANGE_TREE);
     public static final TreeGrower OLIVE = grower("olive", OLIVE_TREE);
+    public static final TreeGrower LEMON = grower("lemon", LEMON_TREE);
+    public static final TreeGrower PEACH = grower("peach", PEACH_TREE);
+    public static final TreeGrower PEAR = grower("pear", PEAR_TREE);
+    public static final TreeGrower CHERRY = grower("cherry", CHERRY_TREE);
 
     private ModTreeFeatures() {
     }

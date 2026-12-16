@@ -79,6 +79,24 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build()));
     public static final DeferredItem<BlockItem> OLIVE_SAPLING = blockItem("olive_sapling", () -> ModBlocks.OLIVE_SAPLING.get());
     public static final DeferredItem<BlockItem> OLIVE_LEAVES = blockItem("olive_leaves", () -> ModBlocks.OLIVE_LEAVES.get());
+    /** 레몬은 시어서 날로는 조금만 배가 찬다. 주로 즙·요리에 쓴다. */
+    public static final DeferredItem<Item> LEMON = ITEMS.registerSimpleItem("lemon",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+    public static final DeferredItem<BlockItem> LEMON_SAPLING = blockItem("lemon_sapling", () -> ModBlocks.LEMON_SAPLING.get());
+    public static final DeferredItem<BlockItem> LEMON_LEAVES = blockItem("lemon_leaves", () -> ModBlocks.LEMON_LEAVES.get());
+    public static final DeferredItem<Item> PEACH = ITEMS.registerSimpleItem("peach",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build()));
+    public static final DeferredItem<BlockItem> PEACH_SAPLING = blockItem("peach_sapling", () -> ModBlocks.PEACH_SAPLING.get());
+    public static final DeferredItem<BlockItem> PEACH_LEAVES = blockItem("peach_leaves", () -> ModBlocks.PEACH_LEAVES.get());
+    public static final DeferredItem<Item> PEAR = ITEMS.registerSimpleItem("pear",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()));
+    public static final DeferredItem<BlockItem> PEAR_SAPLING = blockItem("pear_sapling", () -> ModBlocks.PEAR_SAPLING.get());
+    public static final DeferredItem<BlockItem> PEAR_LEAVES = blockItem("pear_leaves", () -> ModBlocks.PEAR_LEAVES.get());
+    /** 체리는 작아서 배가 조금 차지만 빨리 먹는다 (마른 켈프처럼). 한 번에 2~3개 딴다. */
+    public static final DeferredItem<Item> CHERRY = ITEMS.registerSimpleItem("cherry",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).fast().build()));
+    public static final DeferredItem<BlockItem> CHERRY_SAPLING = blockItem("cherry_sapling", () -> ModBlocks.CHERRY_SAPLING.get());
+    public static final DeferredItem<BlockItem> CHERRY_LEAVES = blockItem("cherry_leaves", () -> ModBlocks.CHERRY_LEAVES.get());
 
     // 중간 식재료
     public static final DeferredItem<Item> WHEAT_FLOUR = ITEMS.registerSimpleItem("wheat_flour");

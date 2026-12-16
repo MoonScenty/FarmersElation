@@ -40,16 +40,28 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
                     ModTreeFeatures.ORANGE_TREE, Shape.OAK, 1, 2),
             // 올리브는 작은 열매라 한 번에 더 많이 딴다 (압착기에 4개가 든다).
             new FruitTreeSet("olive", ModBlocks.OLIVE_LEAVES, ModBlocks.OLIVE_SAPLING, ModItems.OLIVE,
-                    ModTreeFeatures.OLIVE_TREE, Shape.ACACIA, 2, 3)
+                    ModTreeFeatures.OLIVE_TREE, Shape.ACACIA, 2, 3),
+            new FruitTreeSet("lemon", ModBlocks.LEMON_LEAVES, ModBlocks.LEMON_SAPLING, ModItems.LEMON,
+                    ModTreeFeatures.LEMON_TREE, Shape.OAK, 1, 2),
+            new FruitTreeSet("peach", ModBlocks.PEACH_LEAVES, ModBlocks.PEACH_SAPLING, ModItems.PEACH,
+                    ModTreeFeatures.PEACH_TREE, Shape.OAK, 1, 2),
+            new FruitTreeSet("pear", ModBlocks.PEAR_LEAVES, ModBlocks.PEAR_SAPLING, ModItems.PEAR,
+                    ModTreeFeatures.PEAR_TREE, Shape.OAK, 1, 2),
+            // 체리도 작은 열매라 한 번에 더 딴다.
+            new FruitTreeSet("cherry", ModBlocks.CHERRY_LEAVES, ModBlocks.CHERRY_SAPLING, ModItems.CHERRY,
+                    ModTreeFeatures.CHERRY_TREE, Shape.CHERRY, 2, 3)
     );
 
     /**
      * 줄기·잎을 빌려 오는 바닐라 나무. 열매 잎 0단계의 모습과 나무에 섞이는 일반 잎도 이 잎이다.
      * OAK은 바닐라 참나무 모양, ACACIA는 바닐라 아카시아를 낮고 작게 줄인 모양 (갈라진 줄기, 납작한 수관).
+     * CHERRY는 바닐라 벚나무를 조금 줄인 모양 (가지가 옆으로 뻗고 끝마다 넓은 분홍 수관). 벚나무 잎은 바이옴 색을
+     * 입히지 않으므로 이 모양의 열매 잎도 색을 입히지 않는다 ({@link #tinted}).
      */
     enum Shape {
         OAK(Blocks.OAK_LOG, Blocks.OAK_LEAVES),
-        ACACIA(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES);
+        ACACIA(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES),
+        CHERRY(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES);
 
         final Block log;
         final Block baseLeaves;
@@ -57,6 +69,11 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
         Shape(Block log, Block baseLeaves) {
             this.log = log;
             this.baseLeaves = baseLeaves;
+        }
+
+        /** 바탕 잎에 바이옴 잎 색을 입히는지. */
+        boolean tinted() {
+            return this != CHERRY;
         }
     }
 

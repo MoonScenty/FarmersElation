@@ -391,7 +391,8 @@ final class ModBlockStateProvider extends BlockStateProvider {
         stages[0] = models().withExistingParent(name + "_stage0", mcLoc("block/leaves"))
                 .texture("all", base);
         for (int age = 1; age <= FruitLeavesBlock.MAX_AGE; age++) {
-            stages[age] = models().withExistingParent(name + "_stage" + age, modLoc("block/template_fruit_leaves"))
+            stages[age] = models().withExistingParent(name + "_stage" + age, modLoc(tree.shape().tinted()
+                            ? "block/template_fruit_leaves" : "block/template_fruit_leaves_untinted"))
                     .texture("leaves", base)
                     .texture("fruit", modLoc("block/" + name + "_stage" + age));
         }

@@ -27,6 +27,9 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.WeightedListInt;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -43,7 +46,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.AcaciaFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.CherryTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -218,6 +223,17 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     new ForkingTrunkPlacer(4, 1, 1),
                     foliage,
                     new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
+                    new TwoLayersFeatureSize(1, 0, 2));
+            // 바닐라 벚나무(줄기 7, 가지 2~4칸, 수관 반지름 4)를 줄기 5, 가지 2~3칸, 수관 반지름 3으로 줄였다.
+            case CHERRY -> new TreeConfiguration.TreeConfigurationBuilder(
+                    BlockStateProvider.simple(shape.log),
+                    new CherryTrunkPlacer(5, 1, 0,
+                            new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder()
+                                    .add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 2).build()),
+                            UniformInt.of(2, 3), UniformInt.of(-3, -2), UniformInt.of(-1, 0)),
+                    foliage,
+                    new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4),
+                            0.25F, 0.5F, 0.16666667F, 0.33333334F),
                     new TwoLayersFeatureSize(1, 0, 2));
         };
         return builder.ignoreVines().build();

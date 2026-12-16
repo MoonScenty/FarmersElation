@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_pear_tree",
+  "features": "farmerselation:pear_tree",
+  "step": "vegetal_decoration"
+}

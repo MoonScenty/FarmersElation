@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_lemon_tree",
+  "features": "farmerselation:lemon_tree",
+  "step": "vegetal_decoration"
+}

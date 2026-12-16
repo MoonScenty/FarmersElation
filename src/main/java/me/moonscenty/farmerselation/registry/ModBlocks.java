@@ -88,6 +88,18 @@ public final class ModBlocks {
     // 올리브나무는 아카시아 원목·잎 사이에 열매 잎이 섞인다.
     public static final DeferredBlock<FruitLeavesBlock> OLIVE_LEAVES = fruitLeaves("olive_leaves");
     public static final DeferredBlock<SaplingBlock> OLIVE_SAPLING = sapling("olive_sapling", ModTreeFeatures.OLIVE);
+    // 레몬·복숭아·배나무는 참나무 원목·잎 사이에 열매 잎이 섞인다.
+    public static final DeferredBlock<FruitLeavesBlock> LEMON_LEAVES = fruitLeaves("lemon_leaves");
+    public static final DeferredBlock<SaplingBlock> LEMON_SAPLING = sapling("lemon_sapling", ModTreeFeatures.LEMON);
+    public static final DeferredBlock<FruitLeavesBlock> PEACH_LEAVES = fruitLeaves("peach_leaves");
+    public static final DeferredBlock<SaplingBlock> PEACH_SAPLING = sapling("peach_sapling", ModTreeFeatures.PEACH);
+    public static final DeferredBlock<FruitLeavesBlock> PEAR_LEAVES = fruitLeaves("pear_leaves");
+    public static final DeferredBlock<SaplingBlock> PEAR_SAPLING = sapling("pear_sapling", ModTreeFeatures.PEAR);
+    // 체리나무는 바닐라 벚나무 원목·분홍 잎 사이에 열매 잎이 섞인다. 소리·지도 색도 벚나무를 따른다.
+    public static final DeferredBlock<FruitLeavesBlock> CHERRY_LEAVES = BLOCKS.register("cherry_leaves",
+            () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES), true));
+    public static final DeferredBlock<SaplingBlock> CHERRY_SAPLING = BLOCKS.register("cherry_sapling",
+            () -> new SaplingBlock(ModTreeFeatures.CHERRY, Block.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)));
 
     // 조리 도구
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = BLOCKS.register("millstone",

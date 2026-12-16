@@ -2,6 +2,10 @@
   "values": [
     "farmerselation:apple_sapling",
     "farmerselation:orange_sapling",
-    "farmerselation:olive_sapling"
+    "farmerselation:olive_sapling",
+    "farmerselation:lemon_sapling",
+    "farmerselation:peach_sapling",
+    "farmerselation:pear_sapling",
+    "farmerselation:cherry_sapling"
   ]
 }

@@ -26,7 +26,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** 과일나무 (사과·오렌지·올리브): 열매 잎의 수확·성장, 묘목이 자란 나무, 월드 생성 바이옴. */
+/** 과일나무 (사과·오렌지·올리브·레몬·복숭아·배·체리): 열매 잎의 수확·성장, 묘목이 자란 나무, 월드 생성 바이옴. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class FruitTreeGameTests {
@@ -146,6 +146,82 @@ public final class FruitTreeGameTests {
         helper.assertFalse(hasFeature(helper, Biomes.FOREST, "orange_tree"), "숲에 오렌지나무가 있으면 안 된다");
         helper.assertTrue(hasFeature(helper, Biomes.SAVANNA, "olive_tree"), "사바나에 올리브나무가 없다");
         helper.assertFalse(hasFeature(helper, Biomes.FOREST, "olive_tree"), "숲에 올리브나무가 있으면 안 된다");
+        helper.succeed();
+    }
+
+    /** 묘목을 바로 키워, 그 원목 줄기에 그 열매 잎과 바탕 잎이 섞였는지 본다. 바탕 잎이 열매 잎보다 많다. */
+    private static void assertGrowsInto(GameTestHelper helper, SaplingBlock sapling, Block log, Block fruitLeaves,
+                                        Block baseLeaves, Block foreignLeaves) {
+        BlockPos center = new BlockPos(SIZE / 2, 1, SIZE / 2);
+        helper.setBlock(center.below(), Blocks.DIRT);
+        helper.setBlock(center, sapling);
+        ServerLevel level = helper.getLevel();
+        sapling.advanceTree(level, helper.absolutePos(center), sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1),
+                level.random);
+        helper.assertBlockPresent(log, center);
+        int fruit = count(helper, fruitLeaves);
+        int base = count(helper, baseLeaves);
+        helper.assertTrue(fruit > 0, "열매 잎이 없다: " + fruitLeaves);
+        helper.assertTrue(base > fruit, "바탕 잎이 열매 잎보다 많아야 한다 (바탕 " + base + ", 열매 " + fruit + ")");
+        helper.assertTrue(count(helper, foreignLeaves) == 0, "다른 나무 잎이 섞이면 안 된다: " + foreignLeaves);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void lemonSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.LEMON_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.LEMON_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void peachSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.PEACH_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.PEACH_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void pearSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.PEAR_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.PEAR_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    /** 체리 묘목은 벚나무 원목에 분홍 벚나무 잎과 체리 열매 잎이 섞인 나무로 자란다. */
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void cherrySaplingGrowsCherryShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.CHERRY_SAPLING.get(), Blocks.CHERRY_LOG, ModBlocks.CHERRY_LEAVES.get(),
+                Blocks.CHERRY_LEAVES, Blocks.OAK_LEAVES);
+    }
+
+    /** 익은 체리 잎은 한 번에 체리 2~3개, 레몬·복숭아·배는 1~2개 (행운 없이). */
+    @GameTest(template = "empty_5x4x5")
+    public static void newFruitHarvestCounts(GameTestHelper helper) {
+        record Case(FruitLeavesBlock leaves, net.minecraft.world.item.Item fruit, int min, int max) {
+        }
+        for (Case c : java.util.List.of(new Case(ModBlocks.CHERRY_LEAVES.get(), ModItems.CHERRY.get(), 2, 3),
+                new Case(ModBlocks.LEMON_LEAVES.get(), ModItems.LEMON.get(), 1, 2),
+                new Case(ModBlocks.PEACH_LEAVES.get(), ModItems.PEACH.get(), 1, 2),
+                new Case(ModBlocks.PEAR_LEAVES.get(), ModItems.PEAR.get(), 1, 2))) {
+            helper.setBlock(POS, leaves(c.leaves(), FruitLeavesBlock.MAX_AGE, true));
+            helper.useBlock(POS, helper.makeMockPlayer(GameType.SURVIVAL));
+            helper.assertBlockProperty(POS, FruitLeavesBlock.AGE, 0);
+            var drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(POS)).inflate(2.0));
+            int n = drops.stream().filter(e -> e.getItem().is(c.fruit())).mapToInt(e -> e.getItem().getCount()).sum();
+            helper.assertTrue(n >= c.min() && n <= c.max(), c.fruit() + " 개수: " + n);
+            drops.forEach(ItemEntity::discard);
+        }
+        helper.succeed();
+    }
+
+    /** 배는 숲, 체리·복숭아는 벚나무 숲, 레몬은 사바나. */
+    @GameTest(template = "empty_5x4x5")
+    public static void newFruitTreesAreAddedToTheirBiomes(GameTestHelper helper) {
+        helper.assertTrue(hasFeature(helper, Biomes.FOREST, "pear_tree"), "숲에 배나무가 없다");
+        helper.assertTrue(hasFeature(helper, Biomes.CHERRY_GROVE, "cherry_tree"), "벚나무 숲에 체리나무가 없다");
+        helper.assertTrue(hasFeature(helper, Biomes.CHERRY_GROVE, "peach_tree"), "벚나무 숲에 복숭아나무가 없다");
+        helper.assertTrue(hasFeature(helper, Biomes.SAVANNA, "lemon_tree"), "사바나에 레몬나무가 없다");
+        helper.assertFalse(hasFeature(helper, Biomes.FOREST, "cherry_tree"), "숲에 체리나무가 있으면 안 된다");
+        helper.assertFalse(hasFeature(helper, Biomes.CHERRY_GROVE, "pear_tree"), "벚나무 숲에 배나무가 있으면 안 된다");
+        helper.assertFalse(hasFeature(helper, Biomes.FOREST, "lemon_tree"), "숲에 레몬나무가 있으면 안 된다");
         helper.succeed();
     }
 

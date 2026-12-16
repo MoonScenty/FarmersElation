@@ -2,6 +2,10 @@
   "values": [
     "farmerselation:apple_leaves",
     "farmerselation:orange_leaves",
-    "farmerselation:olive_leaves"
+    "farmerselation:olive_leaves",
+    "farmerselation:lemon_leaves",
+    "farmerselation:peach_leaves",
+    "farmerselation:pear_leaves",
+    "farmerselation:cherry_leaves"
   ]
 }

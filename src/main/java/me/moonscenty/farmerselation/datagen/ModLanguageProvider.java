@@ -323,6 +323,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.OLIVE.get(), "Olive");
             add(ModBlocks.OLIVE_LEAVES.get(), "Olive Leaves");
             add(ModBlocks.OLIVE_SAPLING.get(), "Olive Sapling");
+            add(ModItems.LEMON.get(), "Lemon");
+            add(ModBlocks.LEMON_LEAVES.get(), "Lemon Leaves");
+            add(ModBlocks.LEMON_SAPLING.get(), "Lemon Sapling");
+            add(ModItems.PEACH.get(), "Peach");
+            add(ModBlocks.PEACH_LEAVES.get(), "Peach Leaves");
+            add(ModBlocks.PEACH_SAPLING.get(), "Peach Sapling");
+            add(ModItems.PEAR.get(), "Pear");
+            add(ModBlocks.PEAR_LEAVES.get(), "Pear Leaves");
+            add(ModBlocks.PEAR_SAPLING.get(), "Pear Sapling");
+            // 바닐라 벚나무(Cherry Leaves/Sapling)와 겹치지 않게 Sweet Cherry.
+            add(ModItems.CHERRY.get(), "Cherry");
+            add(ModBlocks.CHERRY_LEAVES.get(), "Sweet Cherry Leaves");
+            add(ModBlocks.CHERRY_SAPLING.get(), "Sweet Cherry Sapling");
             add(ModItems.OLIVE_OIL.get(), "Olive Oil");
             add(ModItems.POTATO_SLICES.get(), "Potato Slices");
             add(ModItems.FRENCH_FRIES.get(), "French Fries");
@@ -544,6 +557,18 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.OLIVE.get(), "올리브");
             add(ModBlocks.OLIVE_LEAVES.get(), "올리브나무 잎");
             add(ModBlocks.OLIVE_SAPLING.get(), "올리브나무 묘목");
+            add(ModItems.LEMON.get(), "레몬");
+            add(ModBlocks.LEMON_LEAVES.get(), "레몬나무 잎");
+            add(ModBlocks.LEMON_SAPLING.get(), "레몬나무 묘목");
+            add(ModItems.PEACH.get(), "복숭아");
+            add(ModBlocks.PEACH_LEAVES.get(), "복숭아나무 잎");
+            add(ModBlocks.PEACH_SAPLING.get(), "복숭아나무 묘목");
+            add(ModItems.PEAR.get(), "배");
+            add(ModBlocks.PEAR_LEAVES.get(), "배나무 잎");
+            add(ModBlocks.PEAR_SAPLING.get(), "배나무 묘목");
+            add(ModItems.CHERRY.get(), "체리");
+            add(ModBlocks.CHERRY_LEAVES.get(), "체리나무 잎");
+            add(ModBlocks.CHERRY_SAPLING.get(), "체리나무 묘목");
             add(ModItems.OLIVE_OIL.get(), "올리브유");
             add(ModItems.POTATO_SLICES.get(), "감자 조각");
             add(ModItems.FRENCH_FRIES.get(), "감자튀김");

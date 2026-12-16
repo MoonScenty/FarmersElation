@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_peach_tree",
+  "features": "farmerselation:peach_tree",
+  "step": "vegetal_decoration"
+}

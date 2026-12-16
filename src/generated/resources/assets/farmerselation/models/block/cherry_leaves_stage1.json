@@ -1,0 +1,7 @@
+{
+  "parent": "farmerselation:block/template_fruit_leaves_untinted",
+  "textures": {
+    "fruit": "farmerselation:block/cherry_leaves_stage1",
+    "leaves": "minecraft:block/cherry_leaves"
+  }
+}

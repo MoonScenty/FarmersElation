@@ -83,6 +83,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());
         basicItem(ModItems.OLIVE.get());
+        basicItem(ModItems.LEMON.get());
+        basicItem(ModItems.PEACH.get());
+        basicItem(ModItems.PEAR.get());
+        basicItem(ModItems.CHERRY.get());
         basicItem(ModItems.OLIVE_OIL.get());
         basicItem(ModItems.POTATO_SLICES.get());
         basicItem(ModItems.FRENCH_FRIES.get());

@@ -63,9 +63,30 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
     /** 무작위 틱마다 1/GROWTH_CHANCE 확률로 한 단계 자란다. 기본 틱 속도에서 한 단계에 평균 5~6분. */
     public static final int GROWTH_CHANCE = 5;
 
+    private final boolean petals;
+
     public FruitLeavesBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    /** @param petals 바닐라 벚나무 잎처럼 아래로 꽃잎 입자를 흩날리는지 (체리나무). */
+    public FruitLeavesBlock(Properties properties, boolean petals) {
         super(properties);
+        this.petals = petals;
         registerDefaultState(defaultBlockState().setValue(AGE, 0));
+    }
+
+    /** 바닐라 벚나무 잎과 같다: 1/10 확률로, 아래가 막혀 있지 않으면 꽃잎 하나가 떨어진다. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        super.animateTick(state, level, pos, random);
+        if (petals && random.nextInt(10) == 0) {
+            BlockPos below = pos.below();
+            if (!isFaceFull(level.getBlockState(below).getCollisionShape(level, below), Direction.UP)) {
+                net.minecraft.util.ParticleUtils.spawnParticleBelow(level, pos, random,
+                        net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES);
+            }
+        }
     }
 
     @Override

@@ -53,6 +53,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);
         tag(tree("orange")).addTag(Tags.Biomes.IS_SAVANNA);
         tag(tree("olive")).addTag(Tags.Biomes.IS_SAVANNA);
+        // 2차 묶음: 배는 숲, 체리·복숭아는 벚나무 숲, 레몬은 (설계 표에 없어) 오렌지와 같은 사바나.
+        tag(tree("pear")).addTag(BiomeTags.IS_FOREST);
+        tag(tree("cherry")).add(Biomes.CHERRY_GROVE);
+        tag(tree("peach")).add(Biomes.CHERRY_GROVE);
+        tag(tree("lemon")).addTag(Tags.Biomes.IS_SAVANNA);
     }
 
     private static TagKey<Biome> tree(String name) {

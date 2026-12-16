@@ -12,6 +12,15 @@
     "farmerselation:barley_seeds": {
       "chance": 0.3
     },
+    "farmerselation:cherry": {
+      "chance": 0.65
+    },
+    "farmerselation:cherry_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:cherry_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:chili_pepper": {
       "chance": 0.65
     },
@@ -36,6 +45,15 @@
     "farmerselation:garlic_clove": {
       "chance": 0.3
     },
+    "farmerselation:lemon": {
+      "chance": 0.65
+    },
+    "farmerselation:lemon_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:lemon_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:olive": {
       "chance": 0.65
     },
@@ -52,6 +70,24 @@
       "chance": 0.3
     },
     "farmerselation:orange_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:peach": {
+      "chance": 0.65
+    },
+    "farmerselation:peach_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:peach_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:pear": {
+      "chance": 0.65
+    },
+    "farmerselation:pear_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:pear_sapling": {
       "chance": 0.3
     },
     "farmerselation:soybean": {
