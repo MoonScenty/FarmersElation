@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModDataComponents;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -83,6 +85,10 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BOTTLING_STATION.get());
         dropSelf(ModBlocks.WINE_RACK.get());
         dropSelf(ModBlocks.WINE_COOLER.get());
+        // 포도 바구니는 담긴 포도째 떨군다 (블록 엔티티의 내용물 컴포넌트를 아이템에 복사).
+        add(ModBlocks.GRAPE_BASKET.get(), block -> createSingleItemTable(block)
+                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                        .include(ModDataComponents.GRAPE_BASKET_CONTENTS.get())));
         // 와인잔은 블록이 담긴 그대로(와인 한 잔이나 빈 잔) 떨군다 (WineGlassBlock#onRemove).
         add(ModBlocks.WINE_GLASS.get(), noDrop());
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());

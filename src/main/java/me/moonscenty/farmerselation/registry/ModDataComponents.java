@@ -6,6 +6,7 @@ import com.mojang.serialization.Codec;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.item.BarrelWood;
+import me.moonscenty.farmerselation.item.GrapeBasketContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -53,6 +54,11 @@ public final class ModDataComponents {
      */
     public static final Supplier<DataComponentType<BarrelWood>> BARREL_WOOD = COMPONENTS.registerComponentType("barrel_wood",
             builder -> builder.persistent(BarrelWood.CODEC).networkSynchronized(BarrelWood.STREAM_CODEC));
+
+    /** 포도 바구니에 담긴 포도 (품종과 개수). 바구니 아이템에 붙어 담긴 채로 옮긴다. */
+    public static final Supplier<DataComponentType<GrapeBasketContents>> GRAPE_BASKET_CONTENTS =
+            COMPONENTS.registerComponentType("grape_basket_contents",
+                    builder -> builder.persistent(GrapeBasketContents.CODEC).networkSynchronized(GrapeBasketContents.STREAM_CODEC));
 
     private ModDataComponents() {
     }

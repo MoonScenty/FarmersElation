@@ -228,6 +228,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 포도 바구니: 막대기로 엮은 낮은 바구니 (사다리 "S S/SSS/S S"와 다른 모양).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRAPE_BASKET.get())
+                .pattern("S S")
+                .pattern("S S")
+                .pattern("SSS")
+                .define('S', Items.STICK)
+                .unlockedBy("has_red_grape", has(ModItems.RED_GRAPE.get()))
+                .save(output);
         // 와인 냉각통: 철 주괴로 양동이(U자 두 줄 + 바닥), 맨 위 양옆에 철 조각 손잡이. 가마솥(맨 위가 철 주괴)과 다르다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WINE_COOLER.get())
                 .pattern("N N")

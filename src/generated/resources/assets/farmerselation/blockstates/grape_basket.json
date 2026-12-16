@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/grape_basket",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/grape_basket"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/grape_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/grape_basket",
+      "y": 270
+    }
+  }
+}

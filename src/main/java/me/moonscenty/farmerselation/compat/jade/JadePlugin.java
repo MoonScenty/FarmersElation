@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.compat.jade;
 
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.BottlingStationBlock;
+import me.moonscenty.farmerselation.block.GrapeBasketBlock;
 import me.moonscenty.farmerselation.block.WineCoolerBlock;
 import me.moonscenty.farmerselation.block.WineGlassBlock;
 import me.moonscenty.farmerselation.block.WineRackBlock;
@@ -16,6 +17,7 @@ import me.moonscenty.farmerselation.block.AgingBarrelBlock;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
+import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineCoolerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineGlassBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineRackBlockEntity;
@@ -53,6 +55,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(WineRackProvider.INSTANCE, WineRackBlockEntity.class);
         registration.registerBlockDataProvider(WineGlassProvider.INSTANCE, WineGlassBlockEntity.class);
         registration.registerBlockDataProvider(WineCoolerProvider.INSTANCE, WineCoolerBlockEntity.class);
+        registration.registerBlockDataProvider(GrapeBasketProvider.INSTANCE, GrapeBasketBlockEntity.class);
         registration.registerBlockDataProvider(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlockEntity.class);
     }
 
@@ -71,6 +74,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(WineRackProvider.INSTANCE, WineRackBlock.class);
         registration.registerBlockComponent(WineGlassProvider.INSTANCE, WineGlassBlock.class);
         registration.registerBlockComponent(WineCoolerProvider.INSTANCE, WineCoolerBlock.class);
+        registration.registerBlockComponent(GrapeBasketProvider.INSTANCE, GrapeBasketBlock.class);
         registration.registerBlockComponent(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlock.class);
     }
 }

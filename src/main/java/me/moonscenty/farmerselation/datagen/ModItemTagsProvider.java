@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
+import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -48,6 +49,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ModTags.Items.WILD_CROPS).add(wild);
             tag(ItemTags.SMALL_FLOWERS).add(wild);
         }
+
+        // 포도 바구니에 담는 포도: 품종 포도 여덟 가지.
+        tag(GrapeBasketBlockEntity.GRAPES).add(ModItems.RED_GRAPE.get(), ModItems.WHITE_GRAPE.get(),
+                ModItems.BLACK_GRAPE.get(), ModItems.PINK_GRAPE.get(), ModItems.MUSCAT_GRAPE.get(),
+                ModItems.GOLDEN_GRAPE.get(), ModItems.FROST_GRAPE.get(), ModItems.WILD_GRAPE.get());
 
         for (GrapeBushSet set : GrapeBushSet.ALL) {
             tag(ModTags.Items.WILD_CROPS).add(set.bush().get().asItem());

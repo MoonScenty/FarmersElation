@@ -215,6 +215,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WARPED_AGING_BARREL = blockItem("warped_aging_barrel", () -> ModBlocks.WARPED_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> YEAST_CULTIVATOR = blockItem("yeast_cultivator", () -> ModBlocks.YEAST_CULTIVATOR.get());
     public static final DeferredItem<BlockItem> BOTTLING_STATION = blockItem("bottling_station", () -> ModBlocks.BOTTLING_STATION.get());
+    /** 포도 바구니: 담긴 포도는 한 개만 쌓인다 (내용물이 아이템마다 달라서). */
+    public static final DeferredItem<BlockItem> GRAPE_BASKET = ITEMS.register("grape_basket",
+            () -> new BlockItem(ModBlocks.GRAPE_BASKET.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> WINE_COOLER = blockItem("wine_cooler", () -> ModBlocks.WINE_COOLER.get());
     public static final DeferredItem<BlockItem> WINE_RACK = blockItem("wine_rack", () -> ModBlocks.WINE_RACK.get());
 

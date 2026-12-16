@@ -112,6 +112,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
         simpleBlockItem(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
 
+        // 포도 바구니: 바구니만 돌린다 (포도 더미는 렌더러가 그린다).
+        ModelFile basketModel = models().getExistingFile(modLoc("block/grape_basket"));
+        horizontalBlock(ModBlocks.GRAPE_BASKET.get(), basketModel);
+        simpleBlockItem(ModBlocks.GRAPE_BASKET.get(), basketModel);
+
         // 와인 냉각통: 양동이만 돌린다 (얼음과 병은 렌더러가 그린다).
         ModelFile coolerModel = models().getExistingFile(modLoc("block/wine_cooler"));
         horizontalBlock(ModBlocks.WINE_COOLER.get(), coolerModel);

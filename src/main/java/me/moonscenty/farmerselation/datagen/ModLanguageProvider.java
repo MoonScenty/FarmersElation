@@ -125,6 +125,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 포도 바구니: Jade, 우클릭 안내, 아이템 설명. */
+    protected void grapeBasket(String config, String count, String empty, String other, String full, String contents) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".grape_basket", config);
+        add("jade." + FarmersElation.MOD_ID + ".grape_basket.count", count);
+        add("message." + FarmersElation.MOD_ID + ".grape_basket.empty", empty);
+        add("message." + FarmersElation.MOD_ID + ".grape_basket.other_variety", other);
+        add("message." + FarmersElation.MOD_ID + ".grape_basket.full", full);
+        add("tooltip." + FarmersElation.MOD_ID + ".grape_basket.contents", contents);
+    }
+
     /** 와인 냉각통: Jade, 빈손 우클릭 안내, 차가운 와인 설명. */
     protected void wineCooler(String config, String ice, String needBottle, String needIce, String chilled) {
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_cooler", config);
@@ -326,6 +336,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
+            add(ModBlocks.GRAPE_BASKET.get(), "Grape Basket");
+            grapeBasket("Grape Basket", "%s/%s", "The basket is empty", "Holds another variety", "The basket is full",
+                    "%s %s/%s");
             wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
             wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
                     "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
@@ -478,6 +491,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
+            add(ModBlocks.GRAPE_BASKET.get(), "포도 바구니");
+            grapeBasket("포도 바구니", "%s/%s개", "바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
+                    "바구니가 가득 찼어요", "%s %s/%s개");
             wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
             wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
                     "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
