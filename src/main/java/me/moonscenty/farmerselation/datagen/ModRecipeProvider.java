@@ -198,6 +198,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('G', Items.GOLD_INGOT)
                 .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
                 .save(output);
+        // 뒤틀린 숙성통: 같은 모양에 뒤틀린 판자, 짙은 테는 철 주괴 (네더라이트 주괴는 너무 귀하다).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WARPED_AGING_BARREL.get())
+                .pattern("PPP")
+                .pattern("I I")
+                .pattern("PPP")
+                .define('P', Items.WARPED_PLANKS)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
+                .save(output);
 
         // 병입기: 모델 모양 그대로 위에 쇠 팔(철 주괴), 가운데 쇠기둥과 레버(막대), 아래 나무 받침판(반 블록).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BOTTLING_STATION.get())

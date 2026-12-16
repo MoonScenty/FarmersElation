@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
  * 병입 와인은 유리병 두 병 분량이라 효과 시간이 두 배다 ({@code servings}). 와인잔에 한 잔 따른 병은
  * 남은 양만큼만 효과가 난다 ({@link ModDataComponents#SERVINGS}). 냉각통에서 식힌 와인({@link ModDataComponents#CHILLED})은
  * 잔마다 화염 저항 30초가 더 붙는다. 자작나무 숙성통에서 익힌 와인({@link ModDataComponents#BARREL_WOOD})은 효과 시간이
- * 3/4, 짙은 참나무는 1.25배다. 진홍빛 숙성통 와인은 잔마다 힘 30초가 붙는다 ({@link BarrelWood}).
+ * 3/4, 짙은 참나무는 1.25배다. 진홍빛 숙성통 와인은 잔마다 힘, 뒤틀린 숙성통 와인은 느린 낙하 30초가 붙는다 ({@link BarrelWood}).
  */
 public class AgedWineItem extends GrapeDrinkItem {
     private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
@@ -91,6 +91,9 @@ public class AgedWineItem extends GrapeDrinkItem {
         if (wood(stack) == BarrelWood.CRIMSON) {
             // 진홍빛 숙성 (네더 특산 와인): 잔마다 힘 30초.
             consumer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 30 * 20 * servings / 100));
+        } else if (wood(stack) == BarrelWood.WARPED) {
+            // 뒤틀린 숙성 (특수 숙성): 잔마다 느린 낙하 30초.
+            consumer.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30 * 20 * servings / 100));
         }
         if (grade.level() >= WineGrade.VINTAGE.level()) {
             consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings / 100,

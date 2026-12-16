@@ -156,6 +156,9 @@ public final class ModBlocks {
     /** 진홍빛 숙성통: 네더 특산 와인. 네더에서 2배로 익는다. 네더 나무라 타지 않는다. 도끼로 캔다. */
     public static final DeferredBlock<AgingBarrelBlock> CRIMSON_AGING_BARREL = agingBarrel("crimson_aging_barrel",
             BarrelWood.CRIMSON, MapColor.CRIMSON_STEM, SoundType.NETHER_WOOD);
+    /** 뒤틀린 숙성통: 특수 숙성. 엔드에서 2배로 익는다. 네더 나무라 타지 않는다. 도끼로 캔다. */
+    public static final DeferredBlock<AgingBarrelBlock> WARPED_AGING_BARREL = agingBarrel("warped_aging_barrel",
+            BarrelWood.WARPED, MapColor.WARPED_STEM, SoundType.NETHER_WOOD);
     /** 병입기: 나무 받침판 위 레버식 코르크 압입기. 도끼로 캔다. */
     public static final DeferredBlock<BottlingStationBlock> BOTTLING_STATION = BLOCKS.register("bottling_station",
             () -> new BottlingStationBlock(Block.Properties.of()

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/warped_aging_barrel",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/warped_aging_barrel"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/warped_aging_barrel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/warped_aging_barrel",
+      "y": 270
+    }
+  }
+}

@@ -16,13 +16,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * 숙성통의 와인과 숙성 상태 (설계 문서 5.5). 숙성 속도는 통의 나무({@link BarrelWood})를 따른다: 게임 시간이 흐른 만큼
- * {@link BarrelWood#aged}틱 익는다 (오크 1배, 자작나무 1.5배, 짙은 참나무 0.75배, 진홍빛은 네더에서 2배). 떠낸 병에는 그 나무가 기록된다.
+ * {@link BarrelWood#aged}틱 익는다 (오크 1배, 자작나무 1.5배, 짙은 참나무 0.75배, 진홍빛은 네더, 뒤틀린은 엔드에서 2배). 떠낸 병에는 그 나무가 기록된다.
  * <ul>
  *   <li>한 품종의 와인을 {@link #MAX_BOTTLES}병까지 담는다. 미숙성 와인이든 이미 익힌 와인이든 품종만 같으면 함께 담긴다.</li>
  *   <li>숙성은 지연 계산한다: 채운 순간의 숙성 틱과 그때의 게임 시간만 저장하고, 볼 때마다
@@ -96,9 +95,10 @@ public class AgingBarrelBlockEntity extends BlockEntity {
         return getBlockState().getBlock() instanceof AgingBarrelBlock barrel ? barrel.wood() : BarrelWood.OAK;
     }
 
-    /** 네더에 놓인 통인지 (진홍빛 숙성통은 네더에서 2배로 익는다). 통은 옮길 수 없어 채운 뒤로 줄곧 같은 곳이다. */
-    public boolean inNether() {
-        return level != null && level.dimension() == Level.NETHER;
+    /** 나무의 고향 차원에 놓인 통인지 (진홍빛은 네더, 뒤틀린은 엔드에서 2배로 익는다).
+     *  통은 옮길 수 없어 채운 뒤로 줄곧 같은 곳이다. */
+    public boolean atHome() {
+        return level != null && getWood().isHome(level.dimension());
     }
 
     /** 지금 떠내면 나올 와인 count병. 비어 있으면 빈 스택. */
@@ -121,7 +121,7 @@ public class AgingBarrelBlockEntity extends BlockEntity {
 
     /** 지금의 누적 숙성 틱. 비어 있으면 0. */
     public long getAge() {
-        return bottles == 0 ? 0 : ageAtFill + getWood().aged(Math.max(0, now() - fillTime), inNether());
+        return bottles == 0 ? 0 : ageAtFill + getWood().aged(Math.max(0, now() - fillTime), atHome());
     }
 
     public WineGrade getGrade() {
@@ -131,7 +131,7 @@ public class AgingBarrelBlockEntity extends BlockEntity {
     /** 다음 등급까지 남은 게임 시간 틱 (통의 숙성 속도를 반영). 전설이거나 비어 있으면 0. */
     public long ticksToNextGrade() {
         WineGrade next = getGrade().next();
-        return bottles == 0 || next == null ? 0 : getWood().gameTicksFor(next.ticks() - getAge(), inNether());
+        return bottles == 0 || next == null ? 0 : getWood().gameTicksFor(next.ticks() - getAge(), atHome());
     }
 
     public int getBottles() {

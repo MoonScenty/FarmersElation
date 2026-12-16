@@ -27,6 +27,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -296,7 +297,7 @@ public final class AgingBarrelGameTests {
         AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
         agedFor(helper, barrel, 4 * WineGrade.TICKS_PER_DAY);
-        helper.assertTrue(!barrel.inNether(), "시험 세계는 오버월드");
+        helper.assertTrue(!barrel.atHome(), "시험 세계는 오버월드라 고향이 아니다");
         helper.assertTrue(barrel.getAge() == 4 * WineGrade.TICKS_PER_DAY, "오버월드에서는 1배: " + barrel.getAge());
         helper.assertTrue(BarrelWood.CRIMSON.aged(WineGrade.TICKS_PER_DAY, true) == 2 * WineGrade.TICKS_PER_DAY,
                 "네더에서는 2배로 익는다");
@@ -328,6 +329,44 @@ public final class AgingBarrelGameTests {
                 .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
         helper.assertTrue(result.is(ModItems.CRIMSON_AGING_BARREL.get()), "진홍빛 숙성통이 나와야 한다: " + result);
+        helper.succeed();
+    }
+
+    /** 뒤틀린 숙성통은 오버월드에서 1배, 엔드에서 2배로 익는다 (네더는 고향이 아니다). 그 와인은 느린 낙하가 붙는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void warpedBarrelAgesInTheEnd(GameTestHelper helper) {
+        helper.assertTrue(BarrelWood.WARPED.isHome(Level.END) && !BarrelWood.WARPED.isHome(Level.NETHER),
+                "뒤틀린의 고향은 엔드");
+        helper.assertTrue(BarrelWood.CRIMSON.isHome(Level.NETHER) && !BarrelWood.CRIMSON.isHome(Level.END),
+                "진홍빛의 고향은 네더");
+        helper.assertTrue(!BarrelWood.OAK.isHome(Level.OVERWORLD), "오크는 고향이 없다");
+        helper.assertTrue(BarrelWood.WARPED.aged(WineGrade.TICKS_PER_DAY, true) == 2 * WineGrade.TICKS_PER_DAY,
+                "엔드에서는 2배");
+
+        helper.setBlock(POS, ModBlocks.WARPED_AGING_BARREL.get());
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        barrel.pour(youngWine(ModItems.WHITE_GRAPE.get(), 1));
+        agedFor(helper, barrel, 3 * WineGrade.TICKS_PER_DAY);
+        helper.assertTrue(barrel.getAge() == 3 * WineGrade.TICKS_PER_DAY, "오버월드에서는 1배: " + barrel.getAge());
+        ItemStack wine = barrel.takeBottle();
+        helper.assertTrue(AgedWineItem.wood(wine) == BarrelWood.WARPED, "뒤틀린 숙성이 병에 남는다");
+        Player drinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        wine.finishUsingItem(helper.getLevel(), drinker);
+        helper.assertTrue(drinker.hasEffect(MobEffects.SLOW_FALLING), "뒤틀린 와인은 느린 낙하");
+        helper.assertTrue(!drinker.hasEffect(MobEffects.DAMAGE_BOOST), "힘은 진홍빛 와인만");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x4x5")
+    public static void warpedBarrelRecipe(GameTestHelper helper) {
+        ItemStack p = new ItemStack(Items.WARPED_PLANKS);
+        ItemStack i = new ItemStack(Items.IRON_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(p, p, p, i, ItemStack.EMPTY, i, p, p, p));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.WARPED_AGING_BARREL.get()), "뒤틀린 숙성통이 나와야 한다: " + result);
         helper.succeed();
     }
 }

@@ -64,7 +64,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jei." + FarmersElation.MOD_ID + ".fermenting.bottles", maxBottles);
     }
 
-    /** 숙성통 나무: 와인 설명의 풍미 줄 (BarrelWood 순서: 오크, 자작나무, 짙은 참나무, 진홍빛). */
+    /** 숙성통 나무: 와인 설명의 풍미 줄 (BarrelWood 순서: 오크, 자작나무, 짙은 참나무, 진홍빛, 뒤틀린). */
     protected void barrelWoods(String... flavors) {
         BarrelWood[] values = BarrelWood.values();
         for (int i = 0; i < values.length; i++) {
@@ -320,7 +320,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BIRCH_AGING_BARREL.get(), "Birch Aging Barrel");
             add(ModBlocks.DARK_OAK_AGING_BARREL.get(), "Dark Oak Aging Barrel");
             add(ModBlocks.CRIMSON_AGING_BARREL.get(), "Crimson Aging Barrel");
-            barrelWoods("Oak aged · Balanced", "Birch aged · Light", "Dark oak aged · Rich", "Crimson aged · Nether spice");
+            add(ModBlocks.WARPED_AGING_BARREL.get(), "Warped Aging Barrel");
+            barrelWoods("Oak aged · Balanced", "Birch aged · Light", "Dark oak aged · Rich", "Crimson aged · Nether spice",
+                    "Warped aged · Otherworldly");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
@@ -470,8 +472,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BIRCH_AGING_BARREL.get(), "자작나무 숙성통");
             add(ModBlocks.DARK_OAK_AGING_BARREL.get(), "짙은 참나무 숙성통");
             add(ModBlocks.CRIMSON_AGING_BARREL.get(), "진홍빛 숙성통");
+            add(ModBlocks.WARPED_AGING_BARREL.get(), "뒤틀린 숙성통");
             barrelWoods("오크 숙성 · 균형 잡힌 풍미", "자작나무 숙성 · 가벼운 풍미", "짙은 참나무 숙성 · 진한 풍미",
-                    "진홍빛 숙성 · 네더의 매운 풍미");
+                    "진홍빛 숙성 · 네더의 매운 풍미", "뒤틀린 숙성 · 이계의 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
