@@ -50,7 +50,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
-                ModBlocks.END_SOIL.get());
+                ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
                 ModBlocks.DRYING_RACK.get(),
                 ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get(), ModBlocks.FERMENTATION_VAT.get(),
@@ -65,8 +65,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(GrapeVineBlock.END_SOIL).add(Blocks.END_STONE);
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
-        // 엔드 에너지 결정이 생기면 여기에 더한다.
-        tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD);
+        tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get());
         tag(EndSoilBlock.CROPS);
         // 화산 토양을 경작지처럼 쓰는 네더 작물, 야생 화염고추가 나는 네더 황무지 땅.
         for (CropSet set : CropSet.NETHER) {

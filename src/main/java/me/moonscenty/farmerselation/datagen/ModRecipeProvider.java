@@ -127,6 +127,17 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
 
+        // 엔드 에너지 결정: 모델 모양 그대로 위에서부터 수정(튀긴 코러스 열매 셋), 단(퍼퍼 블록), 받침(엔드 돌 벽돌 셋).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.END_ENERGY_CRYSTAL.get())
+                .pattern(" C ")
+                .pattern("CPC")
+                .pattern("BBB")
+                .define('C', Items.POPPED_CHORUS_FRUIT)
+                .define('P', Items.PURPUR_BLOCK)
+                .define('B', Items.END_STONE_BRICKS)
+                .unlockedBy("has_popped_chorus_fruit", has(Items.POPPED_CHORUS_FRUIT))
+                .save(output);
+
         // 용암 관개로: 가마솥처럼 윤나는 흑암 벽돌 다섯으로 수로 둘 (밭에 길게 놓으니 둘씩).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LAVA_IRRIGATION_CHANNEL.get(), 2)
                 .pattern("B B")

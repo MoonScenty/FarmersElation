@@ -246,6 +246,8 @@ public final class ModItems {
 
     // 엔드 농업
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
+    public static final DeferredItem<BlockItem> END_ENERGY_CRYSTAL = blockItem("end_energy_crystal",
+            () -> ModBlocks.END_ENERGY_CRYSTAL.get());
     public static final DeferredItem<Item> FLAME_PEPPER = ITEMS.registerSimpleItem("flame_pepper");
     public static final DeferredItem<ItemNameBlockItem> FLAME_PEPPER_SEEDS = seed("flame_pepper_seeds", () -> ModBlocks.FLAME_PEPPER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_FLAME_PEPPER = blockItem("wild_flame_pepper", () -> ModBlocks.WILD_FLAME_PEPPER.get());

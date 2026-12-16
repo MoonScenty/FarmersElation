@@ -15,6 +15,7 @@ import me.moonscenty.farmerselation.block.YeastCultivatorBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
@@ -298,6 +299,13 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> EndSoilBlock.isEnergized(state) ? EndSoilBlock.ENERGIZED_LIGHT : 0)));
+    /** 엔드 에너지 결정: 코러스 열매로 충전해 주변 엔드 토양에 에너지를 준다. 엔드 돌 벽돌 받침에 수정 소리. */
+    public static final DeferredBlock<EndEnergyCrystalBlock> END_ENERGY_CRYSTAL = BLOCKS.register("end_energy_crystal",
+            () -> new EndEnergyCrystalBlock(Block.Properties.ofFullCopy(Blocks.END_STONE_BRICKS)
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .sound(SoundType.AMETHYST)
+                    .noOcclusion()
+                    .lightLevel(state -> EndEnergyCrystalBlock.isCharged(state) ? EndEnergyCrystalBlock.CHARGED_LIGHT : 0)));
     /** 용암 관개로: 용암을 담아 두고 열만 주변 화산 토양에 전한다. 윤나는 흑암 벽돌로 만든다. */
     public static final DeferredBlock<LavaIrrigationChannelBlock> LAVA_IRRIGATION_CHANNEL = BLOCKS.register(
             "lava_irrigation_channel",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "farmerselation:block/end_energy_crystal_empty"
+    },
+    "charge=1": {
+      "model": "farmerselation:block/end_energy_crystal"
+    },
+    "charge=2": {
+      "model": "farmerselation:block/end_energy_crystal"
+    },
+    "charge=3": {
+      "model": "farmerselation:block/end_energy_crystal"
+    },
+    "charge=4": {
+      "model": "farmerselation:block/end_energy_crystal"
+    }
+  }
+}

@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
+import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
@@ -153,6 +154,13 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.END_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(EndSoilBlock.isEnergized(state) ? energizedEndSoilModel : endSoilModel).build());
         simpleBlockItem(ModBlocks.END_SOIL.get(), endSoilModel);
+
+        // 엔드 에너지 결정: 충전이 남았으면 빛나는 수정, 다 닳았으면 빈 수정. 아이템은 충전된 모습 (빛나는 쪽이 알아보기 쉽다).
+        ModelFile crystalModel = models().getExistingFile(modLoc("block/end_energy_crystal"));
+        ModelFile emptyCrystalModel = models().getExistingFile(modLoc("block/end_energy_crystal_empty"));
+        getVariantBuilder(ModBlocks.END_ENERGY_CRYSTAL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(EndEnergyCrystalBlock.isCharged(state) ? crystalModel : emptyCrystalModel).build());
+        simpleBlockItem(ModBlocks.END_ENERGY_CRYSTAL.get(), crystalModel);
 
         lavaIrrigationChannel();
     }

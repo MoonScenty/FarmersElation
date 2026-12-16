@@ -376,6 +376,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
             add(ModBlocks.END_SOIL.get(), "End Soil");
+            add(ModBlocks.END_ENERGY_CRYSTAL.get(), "End Energy Crystal");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
@@ -568,6 +569,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
             add(ModBlocks.END_SOIL.get(), "엔드 토양");
+            add(ModBlocks.END_ENERGY_CRYSTAL.get(), "엔드 에너지 결정");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");

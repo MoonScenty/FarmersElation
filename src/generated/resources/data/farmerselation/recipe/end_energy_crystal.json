@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "C": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "P": {
+      "item": "minecraft:purpur_block"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CPC",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:end_energy_crystal"
+  }
+}
