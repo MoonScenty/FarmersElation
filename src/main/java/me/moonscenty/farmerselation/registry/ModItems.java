@@ -488,6 +488,35 @@ public final class ModItems {
     public static final DeferredItem<Item> PICKLING_CUCUMBERS = ITEMS.registerSimpleItem("pickling_cucumbers");
     public static final DeferredItem<Item> PICKLE = ITEMS.registerSimpleItem("pickle",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
+    // 장 담그기: 대두를 쪄 메주를 빚고 말려, 발효 항아리에서 된장·고추장으로 익힌다. 간장은 된장을 짜서 얻는다.
+    public static final DeferredItem<Item> FRESH_MEJU = ITEMS.registerSimpleItem("fresh_meju");
+    public static final DeferredItem<Item> MEJU = ITEMS.registerSimpleItem("meju");
+    public static final DeferredItem<Item> DOENJANG = ITEMS.registerSimpleItem("doenjang");
+    public static final DeferredItem<Item> GOCHUJANG_BASE = ITEMS.registerSimpleItem("gochujang_base");
+    public static final DeferredItem<Item> GOCHUJANG = ITEMS.registerSimpleItem("gochujang");
+    /** 간장: 병에 든 양념. 요리에 쓰면 빈 병이 남는다. */
+    public static final DeferredItem<Item> SOY_SAUCE = ITEMS.registerSimpleItem("soy_sauce",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 된장찌개: 김치찌개처럼 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> DOENJANG_JJIGAE = ITEMS.register("doenjang_jjigae",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 떡볶이: 떡이 든든하다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> TTEOKBOKKI = ITEMS.register("tteokbokki",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F).build()), true));
+    /** 비빔밥: 여러 나물·고기·달걀을 고루 먹어 FD 영양 효과가 오래 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BIBIMBAP = ITEMS.register("bibimbap",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
+    /** 간장계란밥: 간단한 한 그릇. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> SOY_SAUCE_EGG_RICE = ITEMS.register("soy_sauce_egg_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()), true));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

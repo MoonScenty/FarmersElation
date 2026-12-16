@@ -1,10 +1,16 @@
 {
   "variants": {
+    "contents=doenjang": {
+      "model": "farmerselation:block/fermentation_jar_doenjang"
+    },
     "contents=empty": {
       "model": "farmerselation:block/fermentation_jar"
     },
     "contents=fermenting": {
       "model": "farmerselation:block/fermentation_jar_closed"
+    },
+    "contents=gochujang": {
+      "model": "farmerselation:block/fermentation_jar_gochujang"
     },
     "contents=kimchi": {
       "model": "farmerselation:block/fermentation_jar_kimchi"

@@ -216,6 +216,8 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 case KIMCHI -> "_kimchi";
                 case KKAKDUGI -> "_kkakdugi";
                 case PICKLE -> "_pickle";
+                case DOENJANG -> "_doenjang";
+                case GOCHUJANG -> "_gochujang";
             };
             return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/fermentation_jar" + suffix))).build();
         });

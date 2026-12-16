@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:steaming",
+  "ingredients": [
+    {
+      "count": 3,
+      "item": "farmerselation:soybean"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:fresh_meju"
+  }
+}

@@ -216,6 +216,51 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cucumber", has(ModItems.CUCUMBER.get()))
                 .save(output);
         jarFermenting(output, "pickle", ModItems.PICKLING_CUCUMBERS.get(), ModItems.PICKLE.get(), 9600);
+        // 장 담그기 (소금 없이): 대두 셋을 찜기에 쪄 생메주, 건조대에 말려 메주, 항아리에서 하루 익혀 된장.
+        // 고추장은 메주·고춧가루·쌀·설탕 반죽을 하루 익힌다. 간장은 된장 둘을 압착기에 짜 병에 받는다.
+        steaming(output, "fresh_meju", SizedIngredient.of(ModItems.SOYBEAN.get(), 3), new ItemStack(ModItems.FRESH_MEJU.get()));
+        drying(output, "meju", Ingredient.of(ModItems.FRESH_MEJU.get()), ModItems.MEJU.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        jarFermenting(output, "doenjang", ModItems.MEJU.get(), ModItems.DOENJANG.get(), 24000);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.GOCHUJANG_BASE.get())
+                .requires(ModItems.MEJU.get())
+                .requires(ModItems.CHILI_POWDER.get(), 2)
+                .requires(RICE)
+                .requires(Items.SUGAR)
+                .unlockedBy("has_meju", has(ModItems.MEJU.get()))
+                .save(output);
+        jarFermenting(output, "gochujang", ModItems.GOCHUJANG_BASE.get(), ModItems.GOCHUJANG.get(), 24000);
+        pressing(output, "soy_sauce", ModItems.DOENJANG.get(), ModItems.SOY_SAUCE.get());
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DOENJANG_JJIGAE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.DOENJANG.get())
+                .addIngredient(Items.POTATO)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.DOENJANG.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/doenjang_jjigae"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.TTEOKBOKKI.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RICE_CAKE.get(), 2)
+                .addIngredient(ModItems.GOCHUJANG.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.GOCHUJANG.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/tteokbokki"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BIBIMBAP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.GOCHUJANG.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Items.CARROT)
+                .addIngredient(Items.BEEF)
+                .unlockedByAnyIngredient(ModItems.GOCHUJANG.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/bibimbap"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SOY_SAUCE_EGG_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/soy_sauce_egg_rice"));
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);

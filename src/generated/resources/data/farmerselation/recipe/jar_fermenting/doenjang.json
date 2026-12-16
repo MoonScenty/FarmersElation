@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:jar_fermenting",
+  "ingredient": {
+    "item": "farmerselation:meju"
+  },
+  "processing_time": 24000,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:doenjang"
+  }
+}
