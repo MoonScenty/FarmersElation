@@ -203,8 +203,10 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
      * 과일나무 모양. 잎은 바탕 나무 잎 13 : 열매 잎 7 (빈 잎 3, 꽃 1, 덜 익음 1, 익음 2)로 섞는다.
      * <ul>
      *   <li>OAK: 바닐라 참나무와 같다 (줄기 4~6칸, 반지름 2 둥근 잎).</li>
-     *   <li>ACACIA: 바닐라 아카시아(줄기 5~9칸, 수관 반지름 2)를 줄기 4~6칸, 수관 반지름 1로 낮고 작게 줄였다.
-     *       줄기가 비스듬히 휘거나 두 갈래로 갈라지고, 끝마다 납작한 수관이 얹힌다.</li>
+     *   <li>ACACIA: 바닐라 아카시아(줄기 5~9칸, 수관 반지름 2)를 줄기 5~6칸, 수관 반지름 1로 낮고 작게 줄였다.
+     *       줄기가 비스듬히 휘거나 두 갈래로 갈라지고, 끝마다 납작한 수관이 얹힌다.
+     *       휘기 시작하는 높이는 줄기 길이 - 1~4라, 줄기가 4칸이면 밑동부터 휘어 묘목 자리를 비우고 옆에 선다.
+     *       그래서 바닐라처럼 줄기를 5칸 이상으로 둔다.</li>
      * </ul>
      */
     private static TreeConfiguration fruitTree(FruitTreeSet tree) {
@@ -225,7 +227,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     new TwoLayersFeatureSize(1, 0, 1));
             case ACACIA -> new TreeConfiguration.TreeConfigurationBuilder(
                     BlockStateProvider.simple(shape.log),
-                    new ForkingTrunkPlacer(4, 1, 1),
+                    new ForkingTrunkPlacer(5, 1, 0),
                     foliage,
                     new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                     new TwoLayersFeatureSize(1, 0, 2));

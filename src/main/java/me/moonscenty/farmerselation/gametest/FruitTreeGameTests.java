@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -82,46 +83,18 @@ public final class FruitTreeGameTests {
         helper.succeed();
     }
 
-    /**
-     * 오렌지 묘목은 참나무 원목 줄기에 오렌지 열매 잎이 섞인 나무로 자란다.
-     * 테스트 틀은 3칸 높이라 천장(방벽)을 열어야 나무가 들어간다.
-     */
+    /** 오렌지 묘목은 참나무 원목 줄기에 오렌지 열매 잎이 섞인 나무로 자란다. */
     @GameTest(template = "empty_13x3x13", skyAccess = true)
     public static void saplingGrowsFruitTree(GameTestHelper helper) {
-        BlockPos center = new BlockPos(SIZE / 2, 1, SIZE / 2);
-        helper.setBlock(center.below(), Blocks.DIRT);
-        helper.setBlock(center, ModBlocks.ORANGE_SAPLING.get());
-        ServerLevel level = helper.getLevel();
-        SaplingBlock sapling = ModBlocks.ORANGE_SAPLING.get();
-        sapling.advanceTree(level, helper.absolutePos(center),
-                sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1), level.random);
-
-        helper.assertBlockPresent(Blocks.OAK_LOG, center);
-        int fruit = count(helper, ModBlocks.ORANGE_LEAVES.get());
-        int oak = count(helper, Blocks.OAK_LEAVES);
-        helper.assertTrue(fruit > 0, "열매 잎이 없다");
-        helper.assertTrue(oak > fruit, "참나무 잎이 열매 잎보다 많아야 한다 (참나무 " + oak + ", 열매 " + fruit + ")");
-        helper.succeed();
+        assertGrowsInto(helper, ModBlocks.ORANGE_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.ORANGE_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
     }
 
-    /** 올리브 묘목은 아카시아 원목 줄기에 올리브 열매 잎이 섞인 나무로 자란다. */
+    /** 올리브 묘목은 아카시아 원목 줄기에 올리브 열매 잎이 섞인 나무로 자란다 (밑동이 늘 묘목 자리에 선다). */
     @GameTest(template = "empty_13x3x13", skyAccess = true)
     public static void oliveSaplingGrowsAcaciaShapedTree(GameTestHelper helper) {
-        BlockPos center = new BlockPos(SIZE / 2, 1, SIZE / 2);
-        helper.setBlock(center.below(), Blocks.DIRT);
-        helper.setBlock(center, ModBlocks.OLIVE_SAPLING.get());
-        ServerLevel level = helper.getLevel();
-        SaplingBlock sapling = ModBlocks.OLIVE_SAPLING.get();
-        sapling.advanceTree(level, helper.absolutePos(center),
-                sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1), level.random);
-
-        helper.assertBlockPresent(Blocks.ACACIA_LOG, center);
-        int fruit = count(helper, ModBlocks.OLIVE_LEAVES.get());
-        int acacia = count(helper, Blocks.ACACIA_LEAVES);
-        helper.assertTrue(fruit > 0, "올리브 열매 잎이 없다");
-        helper.assertTrue(acacia > fruit, "아카시아 잎이 열매 잎보다 많아야 한다 (아카시아 " + acacia + ", 열매 " + fruit + ")");
-        helper.assertTrue(count(helper, Blocks.OAK_LEAVES) == 0, "올리브나무에 참나무 잎이 섞이면 안 된다");
-        helper.succeed();
+        assertGrowsInto(helper, ModBlocks.OLIVE_SAPLING.get(), Blocks.ACACIA_LOG, ModBlocks.OLIVE_LEAVES.get(),
+                Blocks.ACACIA_LEAVES, Blocks.OAK_LEAVES);
     }
 
     /** 익은 올리브 잎은 한 번에 올리브 2~3개 (행운 없이). */
@@ -149,22 +122,45 @@ public final class FruitTreeGameTests {
         helper.succeed();
     }
 
-    /** 묘목을 바로 키워, 그 원목 줄기에 그 열매 잎과 바탕 잎이 섞였는지 본다. 바탕 잎이 열매 잎보다 많다. */
+    /** 나무 모양과 잎 섞기는 무작위라, 정해진 시드 {@value #TREES}개로 키워 결과가 늘 같게 한다. */
+    private static final int TREES = 8;
+
+    /**
+     * 묘목을 정해진 시드로 {@link #TREES}번 키운다. 나무마다 묘목 자리에 그 원목이 서고, 열매 잎이 섞이고, 다른 나무 잎은 없다.
+     * 잎은 바탕 13 : 열매 7로 섞이니 모두 합하면 바탕 잎이 열매 잎보다 많다 (나무 하나로는 가끔 뒤집힌다).
+     */
     private static void assertGrowsInto(GameTestHelper helper, SaplingBlock sapling, Block log, Block fruitLeaves,
                                         Block baseLeaves, Block foreignLeaves) {
         BlockPos center = new BlockPos(SIZE / 2, 1, SIZE / 2);
-        helper.setBlock(center.below(), Blocks.DIRT);
-        helper.setBlock(center, sapling);
         ServerLevel level = helper.getLevel();
-        sapling.advanceTree(level, helper.absolutePos(center), sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1),
-                level.random);
-        helper.assertBlockPresent(log, center);
-        int fruit = count(helper, fruitLeaves);
-        int base = count(helper, baseLeaves);
-        helper.assertTrue(fruit > 0, "열매 잎이 없다: " + fruitLeaves);
+        int fruit = 0;
+        int base = 0;
+        for (int seed = 0; seed < TREES; seed++) {
+            clear(helper);
+            helper.setBlock(center.below(), Blocks.DIRT);
+            helper.setBlock(center, sapling);
+            sapling.advanceTree(level, helper.absolutePos(center),
+                    sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1), RandomSource.create(seed));
+            helper.assertBlockPresent(log, center);
+            int treeFruit = count(helper, fruitLeaves);
+            helper.assertTrue(treeFruit > 0, "열매 잎이 없다 (시드 " + seed + "): " + fruitLeaves);
+            helper.assertTrue(count(helper, foreignLeaves) == 0, "다른 나무 잎이 섞이면 안 된다: " + foreignLeaves);
+            fruit += treeFruit;
+            base += count(helper, baseLeaves);
+        }
         helper.assertTrue(base > fruit, "바탕 잎이 열매 잎보다 많아야 한다 (바탕 " + base + ", 열매 " + fruit + ")");
-        helper.assertTrue(count(helper, foreignLeaves) == 0, "다른 나무 잎이 섞이면 안 된다: " + foreignLeaves);
         helper.succeed();
+    }
+
+    /** 앞서 키운 나무를 지운다 (바닥 위 전부). */
+    private static void clear(GameTestHelper helper) {
+        for (int x = 0; x < SIZE; x++) {
+            for (int y = 1; y < 12; y++) {
+                for (int z = 0; z < SIZE; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                }
+            }
+        }
     }
 
     @GameTest(template = "empty_13x3x13", skyAccess = true)
