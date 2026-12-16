@@ -116,6 +116,15 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 와인 냉각통: Jade, 빈손 우클릭 안내, 차가운 와인 설명. */
+    protected void wineCooler(String config, String ice, String needBottle, String needIce, String chilled) {
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_cooler", config);
+        add("jade." + FarmersElation.MOD_ID + ".wine_cooler.ice", ice);
+        add("message." + FarmersElation.MOD_ID + ".wine_cooler.need_bottle", needBottle);
+        add("message." + FarmersElation.MOD_ID + ".wine_cooler.need_ice", needIce);
+        add("tooltip." + FarmersElation.MOD_ID + ".wine_chilled", chilled);
+    }
+
     /** 와인 보관대 Jade 항목. */
     protected void wineRack(String config, String count) {
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_rack", config);
@@ -301,6 +310,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
+            add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
+            wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
             wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
                     "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
                     "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine");
@@ -445,6 +456,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
+            add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
+            wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
             wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
                     "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
                     "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔");

@@ -9,6 +9,8 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -39,6 +41,10 @@ public final class ModDataComponents {
      */
     public static final Supplier<DataComponentType<Integer>> SERVINGS = COMPONENTS.registerComponentType("servings",
             builder -> builder.persistent(Codec.intRange(1, 64)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** 와인 냉각통에서 차갑게 식힌 와인 (설계 문서 5.3: 냉각 와인). 잔에 따라도 이어진다. */
+    public static final Supplier<DataComponentType<Unit>> CHILLED = COMPONENTS.registerComponentType("chilled",
+            builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
     private ModDataComponents() {
     }

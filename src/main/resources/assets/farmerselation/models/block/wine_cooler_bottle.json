@@ -1,0 +1,166 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/wine_cooler_side",
+    "glass": "farmerselation:block/wine_rack_bottle_glass",
+    "glass_dark": "farmerselation:block/wine_rack_bottle_bottom",
+    "label": "farmerselation:block/wine_rack_bottle_label",
+    "cork": "farmerselation:block/bottling_station_cork"
+  },
+  "elements": [
+    {
+      "name": "병 몸통",
+      "from": [
+        6.5,
+        3,
+        6.5
+      ],
+      "to": [
+        9.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass_dark"
+        },
+        "down": {
+          "texture": "#glass_dark"
+        }
+      }
+    },
+    {
+      "name": "상표",
+      "from": [
+        6.4,
+        6,
+        6.4
+      ],
+      "to": [
+        9.6,
+        9,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#label",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#label",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "병 어깨",
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "병 목",
+      "from": [
+        7.5,
+        13,
+        7.5
+      ],
+      "to": [
+        8.5,
+        15.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#glass"
+        }
+      }
+    },
+    {
+      "name": "코르크",
+      "from": [
+        7.5,
+        15.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cork"
+        },
+        "south": {
+          "texture": "#cork"
+        },
+        "east": {
+          "texture": "#cork"
+        },
+        "west": {
+          "texture": "#cork"
+        },
+        "up": {
+          "texture": "#cork"
+        }
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,11 +38,14 @@ public class WineGlassBlockEntity extends BlockEntity {
         return wine.isEmpty() && isPourable(stack);
     }
 
-    /** 한 잔 따른다. 품종과 숙성 틱을 그대로 잇는다. {@link #canPour}가 참일 때만 부른다. */
+    /** 한 잔 따른다. 품종과 숙성 틱, 차가움을 그대로 잇는다. {@link #canPour}가 참일 때만 부른다. */
     public void pour(ItemStack source) {
         ItemStack glass = new ItemStack(ModItems.GLASS_OF_WINE.get());
         glass.set(ModDataComponents.GRAPE.get(), source.get(ModDataComponents.GRAPE.get()));
         glass.set(ModDataComponents.WINE_AGE.get(), source.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L));
+        if (source.has(ModDataComponents.CHILLED.get())) {
+            glass.set(ModDataComponents.CHILLED.get(), Unit.INSTANCE);
+        }
         wine = glass;
         changed();
     }

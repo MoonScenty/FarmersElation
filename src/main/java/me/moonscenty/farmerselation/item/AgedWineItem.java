@@ -20,12 +20,14 @@ import net.minecraft.world.level.Level;
  * 누적 숙성 틱({@link ModDataComponents#WINE_AGE})을 갖고, 등급은 숙성 틱에서 정해진다 ({@link WineGrade}).
  * 마시면 등급만큼 재생 효과가 길어지고(등급 × 10초), 빈티지부터는 흡수도 준다. 효과에는 상한이 있다 (설계 문서 5.5).
  * 병입 와인은 유리병 두 병 분량이라 효과 시간이 두 배다 ({@code servings}). 와인잔에 한 잔 따른 병은
- * 남은 양만큼만 효과가 난다 ({@link ModDataComponents#SERVINGS}).
+ * 남은 양만큼만 효과가 난다 ({@link ModDataComponents#SERVINGS}). 냉각통에서 식힌 와인({@link ModDataComponents#CHILLED})은
+ * 잔마다 화염 저항 30초가 더 붙는다.
  */
 public class AgedWineItem extends GrapeDrinkItem {
     private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
     private static final String AGE_KEY = "tooltip.farmerselation.wine_age";
     private static final String SERVINGS_KEY = "tooltip.farmerselation.wine_servings";
+    private static final String CHILLED_KEY = "tooltip.farmerselation.wine_chilled";
 
     private final int servings;
 
@@ -50,6 +52,11 @@ public class AgedWineItem extends GrapeDrinkItem {
         return Math.min(servings, stack.getOrDefault(ModDataComponents.SERVINGS.get(), servings));
     }
 
+    /** 와인 냉각통에서 식힌 와인인지. */
+    public static boolean isChilled(ItemStack stack) {
+        return stack.has(ModDataComponents.CHILLED.get());
+    }
+
     public static WineGrade grade(ItemStack stack) {
         return WineGrade.of(stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L));
     }
@@ -60,6 +67,10 @@ public class AgedWineItem extends GrapeDrinkItem {
         int level0 = Math.max(1, grade.level());
         int servings = servings(stack);
         consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20 * servings));
+        if (isChilled(stack)) {
+            // 차가운 와인: 열기를 식혀 잔마다 화염 저항 30초.
+            consumer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20 * servings));
+        }
         if (grade.level() >= WineGrade.VINTAGE.level()) {
             consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings,
                     grade == WineGrade.LEGENDARY ? 1 : 0));
@@ -68,6 +79,9 @@ public class AgedWineItem extends GrapeDrinkItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        if (isChilled(stack)) {
+            tooltip.add(Component.translatable(CHILLED_KEY).withStyle(ChatFormatting.AQUA));
+        }
         tooltip.add(Component.translatable(GRADE_KEY, grade(stack).displayName()).withStyle(ChatFormatting.GRAY));
         long days = stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L) / WineGrade.TICKS_PER_DAY;
         tooltip.add(Component.translatable(AGE_KEY, days).withStyle(ChatFormatting.DARK_GRAY));

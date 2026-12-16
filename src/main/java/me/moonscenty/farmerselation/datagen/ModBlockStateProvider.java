@@ -107,6 +107,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
         simpleBlockItem(ModBlocks.YEAST_CULTIVATOR.get(), yeastModel);
 
+        // 와인 냉각통: 양동이만 돌린다 (얼음과 병은 렌더러가 그린다).
+        ModelFile coolerModel = models().getExistingFile(modLoc("block/wine_cooler"));
+        horizontalBlock(ModBlocks.WINE_COOLER.get(), coolerModel);
+        simpleBlockItem(ModBlocks.WINE_COOLER.get(), coolerModel);
+
         // 와인잔: 방향 없음. 아이템은 손에 든 잔 그림(item/wine_glass)이다.
         simpleBlock(ModBlocks.WINE_GLASS.get(), models().getExistingFile(modLoc("block/wine_glass")));
 
