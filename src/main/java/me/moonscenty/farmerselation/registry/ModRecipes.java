@@ -14,6 +14,7 @@ import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
+import me.moonscenty.farmerselation.recipe.PreservingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -82,6 +83,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("aging", () -> RecipeType.simple(FarmersElation.id("aging")));
     public static final DeferredHolder<RecipeSerializer<?>, AgingRecipe.Serializer> AGING_SERIALIZER =
             RECIPE_SERIALIZERS.register("aging", AgingRecipe.Serializer::new);
+
+    /** 보존용 항아리 잼 담그기 (과일 4개 + 설탕 → 잼). */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<PreservingRecipe>> PRESERVING =
+            RECIPE_TYPES.register("preserving", () -> RecipeType.simple(FarmersElation.id("preserving")));
+    public static final DeferredHolder<RecipeSerializer<?>, PreservingRecipe.Serializer> PRESERVING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("preserving", PreservingRecipe.Serializer::new);
 
     /** 절구 빻기. */
     public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING =

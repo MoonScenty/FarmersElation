@@ -28,6 +28,7 @@ import vectorwing.farmersdelight.common.block.PieBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.CheeseStationBlock;
+import me.moonscenty.farmerselation.block.PreservingJarBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -268,6 +269,14 @@ final class ModBlockStateProvider extends BlockStateProvider {
         // 치즈 덩이: 생치즈는 한 모양, 숙성 치즈는 자른 만큼(BITES) 4분의 1씩 빠진 모양을 FD 파이처럼 FACING대로 돌린다.
         simpleBlock(ModBlocks.FRESH_CHEESE_WHEEL.get(), models().getExistingFile(modLoc("block/fresh_cheese_wheel")));
         slicedFood(ModBlocks.AGED_CHEESE_WHEEL.get(), "aged_cheese_wheel");
+        // 보존용 항아리: 빈 병, 잼마다 익는 중(_raw)과 다 된 모습.
+        getVariantBuilder(ModBlocks.PRESERVING_JAR.get()).forAllStates(state -> {
+            PreservingJarBlock.Contents contents = state.getValue(PreservingJarBlock.CONTENTS);
+            String name = contents == PreservingJarBlock.Contents.EMPTY ? "preserving_jar"
+                    : "preserving_jar_" + contents.getSerializedName();
+            return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/" + name))).build();
+        });
+        simpleBlockItem(ModBlocks.PRESERVING_JAR.get(), models().getExistingFile(modLoc("block/preserving_jar")));
         // 피자 한 판도 같은 방식이다.
         slicedFood(ModBlocks.CHEESE_PIZZA.get(), "cheese_pizza");
         slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), "mushroom_pizza");

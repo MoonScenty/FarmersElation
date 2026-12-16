@@ -550,6 +550,27 @@ public final class ModItems {
     /** 치즈 샌드위치 구이: 석쇠에 구워 버터와 치즈가 녹았다. */
     public static final DeferredItem<Item> GRILLED_CHEESE_SANDWICH = ITEMS.registerSimpleItem("grilled_cheese_sandwich",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    // 보존용 항아리: 잼과 과일청은 유리병에 떠 담아, 쓰고 나면 유리병이 남는다.
+    public static final DeferredItem<BlockItem> PRESERVING_JAR = blockItem("preserving_jar", () -> ModBlocks.PRESERVING_JAR.get());
+    public static final DeferredItem<Item> STRAWBERRY_JAM = ITEMS.registerSimpleItem("strawberry_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> CHERRY_JAM = ITEMS.registerSimpleItem("cherry_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> PEACH_JAM = ITEMS.registerSimpleItem("peach_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> GRAPE_JAM = ITEMS.registerSimpleItem("grape_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> ORANGE_MARMALADE = ITEMS.registerSimpleItem("orange_marmalade",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> LEMON_CHEONG = ITEMS.registerSimpleItem("lemon_cheong",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 버터 잼 토스트: 빵에 버터와 잼을 발랐다. */
+    public static final DeferredItem<Item> JAM_TOAST = ITEMS.registerSimpleItem("jam_toast",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
+    /** 레몬차: 레몬청을 물에 타 마신다. 마시면 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> LEMON_TEA = ITEMS.register("lemon_tea",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).alwaysEdible().build())));
     // 피자: 반죽대에서 날 치즈 피자를 빚고(버섯·훈제 고기는 조합대에서 얹는다), 화덕에 구워 땅에 놓고 칼로 자른다.
     public static final DeferredItem<Item> RAW_CHEESE_PIZZA = ITEMS.registerSimpleItem("raw_cheese_pizza");
     public static final DeferredItem<BlockItem> CHEESE_PIZZA = ITEMS.register("cheese_pizza",

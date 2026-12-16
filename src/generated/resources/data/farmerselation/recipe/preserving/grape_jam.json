@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "tag": "farmerselation:grapes"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:grape_jam"
+  }
+}

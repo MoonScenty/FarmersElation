@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "tag": "farmerselation:jams"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:jam_toast"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "farmerselation:block/preserving_jar_glass",
+    "glass": "farmerselation:block/preserving_jar_glass",
+    "glass_bottom": "farmerselation:block/preserving_jar_glass_bottom",
+    "neck": "farmerselation:block/preserving_jar_neck",
+    "rim": "farmerselation:block/preserving_jar_rim",
+    "cloth": "farmerselation:block/preserving_jar_cloth",
+    "cloth_side": "farmerselation:block/preserving_jar_cloth_side",
+    "empty": "farmerselation:block/preserving_jar_empty"
+  },
+  "elements": [
+    {
+      "name": "빈 바닥",
+      "from": [
+        3.5,
+        0.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        0.6,
+        12.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#empty"
+        }
+      }
+    },
+    {
+      "name": "유리 몸통",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#glass_bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "어깨",
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "목",
+      "from": [
+        4.5,
+        9,
+        4.5
+      ],
+      "to": [
+        11.5,
+        10.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    }
+  ]
+}

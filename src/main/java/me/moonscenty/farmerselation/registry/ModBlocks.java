@@ -29,6 +29,7 @@ import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
 import me.moonscenty.farmerselation.block.PizzaBlock;
+import me.moonscenty.farmerselation.block.PreservingJarBlock;
 import me.moonscenty.farmerselation.block.AgingRackBlock;
 import me.moonscenty.farmerselation.block.ButterChurnBlock;
 import me.moonscenty.farmerselation.block.CheeseStationBlock;
@@ -481,6 +482,14 @@ public final class ModBlocks {
     public static final DeferredBlock<AgedCheeseWheelBlock> AGED_CHEESE_WHEEL = BLOCKS.register("aged_cheese_wheel",
             () -> new AgedCheeseWheelBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.GOLD),
                     ModItems.CHEESE_SLICE));
+    /** 보존용 항아리: 과일과 설탕을 넣어 잼을 담그는 유리 저장병 ({@link PreservingJarBlock}). */
+    public static final DeferredBlock<PreservingJarBlock> PRESERVING_JAR = BLOCKS.register("preserving_jar",
+            () -> new PreservingJarBlock(Block.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .instrument(NoteBlockInstrument.HAT)
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()));
     // 피자: 화덕에 구운 한 판을 땅에 놓고 칼로 잘라 먹는다.
     public static final DeferredBlock<PizzaBlock> CHEESE_PIZZA = BLOCKS.register("cheese_pizza",
             () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),

@@ -19,6 +19,11 @@ import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.core.component.DataComponents;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
+import me.moonscenty.farmerselation.recipe.PreservingRecipe;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -343,6 +348,36 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
                 .save(output);
         grilling(output, "grilled_cheese_sandwich", ModItems.CHEESE_SANDWICH.get(), ModItems.GRILLED_CHEESE_SANDWICH.get());
+        // 보존용 항아리: 유리 병에 천(양탄자)을 덮어 실로 묶는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRESERVING_JAR.get())
+                .pattern("SCS")
+                .pattern("G G")
+                .pattern("GGG")
+                .define('S', Tags.Items.STRINGS)
+                .define('C', ItemTags.WOOL_CARPETS)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_sugar", has(Items.SUGAR))
+                .save(output);
+        // 잼 담그기: 과일 4개와 설탕 하나로 하루 지나 네 번 떠낼 잼이 된다.
+        preserving(output, "strawberry_jam", Ingredient.of(ModItems.STRAWBERRY.get()), ModItems.STRAWBERRY_JAM.get());
+        preserving(output, "cherry_jam", Ingredient.of(ModItems.CHERRY.get()), ModItems.CHERRY_JAM.get());
+        preserving(output, "peach_jam", Ingredient.of(ModItems.PEACH.get()), ModItems.PEACH_JAM.get());
+        preserving(output, "grape_jam", Ingredient.of(GrapeBasketBlockEntity.GRAPES), ModItems.GRAPE_JAM.get());
+        preserving(output, "orange_marmalade", Ingredient.of(ModItems.ORANGE.get()), ModItems.ORANGE_MARMALADE.get());
+        preserving(output, "lemon_cheong", Ingredient.of(ModItems.LEMON.get()), ModItems.LEMON_CHEONG.get());
+        // 버터 잼 토스트: 빵에 버터와 아무 잼 (잼 병은 돌려받는다). 레몬차: 레몬청을 물병에 탄다 (레몬청 병은 돌려받는다).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.JAM_TOAST.get())
+                .requires(Items.BREAD)
+                .requires(ModItems.BUTTER.get())
+                .requires(ItemTags.create(FarmersElation.id("jams")))
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.LEMON_TEA.get())
+                .requires(ModItems.LEMON_CHEONG.get())
+                .requires(DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS,
+                        new PotionContents(Potions.WATER), Items.POTION))
+                .unlockedBy("has_lemon_cheong", has(ModItems.LEMON_CHEONG.get()))
+                .save(output);
         // 피자: 반죽대에서 밀가루 반죽에 FD 토마토 소스(그릇이 돌아온다)와 치즈 조각을 올려 날 치즈 피자를 빚는다.
         // 반죽대 재료 칸이 셋이라 버섯·훈제 고기는 조합대에서 날 치즈 피자에 얹는다. 화덕에서 굽는다.
         output.accept(FarmersElation.id("kneading/raw_cheese_pizza"),
@@ -842,6 +877,11 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void smoking(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {
         output.accept(FarmersElation.id("smoking/" + name), new SmokehouseRecipe(Ingredient.of(ingredient),
                 new ItemStack(result), SmokehouseRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    private static void preserving(RecipeOutput output, String name, Ingredient fruit, ItemLike jam) {
+        output.accept(FarmersElation.id("preserving/" + name),
+                new PreservingRecipe(fruit, new ItemStack(jam, 4), PreservingRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
     private static void grilling(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {

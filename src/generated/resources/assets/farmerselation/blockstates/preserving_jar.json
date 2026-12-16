@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "contents=cherry_jam": {
+      "model": "farmerselation:block/preserving_jar_cherry_jam"
+    },
+    "contents=cherry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_cherry_jam_raw"
+    },
+    "contents=empty": {
+      "model": "farmerselation:block/preserving_jar"
+    },
+    "contents=grape_jam": {
+      "model": "farmerselation:block/preserving_jar_grape_jam"
+    },
+    "contents=grape_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_grape_jam_raw"
+    },
+    "contents=lemon_cheong": {
+      "model": "farmerselation:block/preserving_jar_lemon_cheong"
+    },
+    "contents=lemon_cheong_raw": {
+      "model": "farmerselation:block/preserving_jar_lemon_cheong_raw"
+    },
+    "contents=orange_marmalade": {
+      "model": "farmerselation:block/preserving_jar_orange_marmalade"
+    },
+    "contents=orange_marmalade_raw": {
+      "model": "farmerselation:block/preserving_jar_orange_marmalade_raw"
+    },
+    "contents=peach_jam": {
+      "model": "farmerselation:block/preserving_jar_peach_jam"
+    },
+    "contents=peach_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_peach_jam_raw"
+    },
+    "contents=strawberry_jam": {
+      "model": "farmerselation:block/preserving_jar_strawberry_jam"
+    },
+    "contents=strawberry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_strawberry_jam_raw"
+    }
+  }
+}

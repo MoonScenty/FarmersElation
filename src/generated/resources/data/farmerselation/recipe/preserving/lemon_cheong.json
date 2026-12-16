@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:lemon"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:lemon_cheong"
+  }
+}

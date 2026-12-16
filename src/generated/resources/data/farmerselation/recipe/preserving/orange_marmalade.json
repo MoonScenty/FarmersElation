@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:orange"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:orange_marmalade"
+  }
+}
