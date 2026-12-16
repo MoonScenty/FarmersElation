@@ -39,6 +39,10 @@
     "farmerselation:lemon_crate",
     "farmerselation:peach_crate",
     "farmerselation:pear_crate",
-    "farmerselation:cherry_crate"
+    "farmerselation:cherry_crate",
+    "farmerselation:napa_cabbage_crate",
+    "farmerselation:radish_crate",
+    "farmerselation:green_onion_crate",
+    "farmerselation:ginger_crate"
   ]
 }

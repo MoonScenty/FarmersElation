@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_napa_cabbage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:napa_cabbage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:seasoned_napa_cabbage"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_napa_cabbage"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:seasoned_napa_cabbage"
+    ]
+  }
+}

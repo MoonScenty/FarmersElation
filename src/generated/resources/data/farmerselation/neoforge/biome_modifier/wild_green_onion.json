@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_green_onion",
+  "features": "farmerselation:patch_wild_green_onion",
+  "step": "vegetal_decoration"
+}

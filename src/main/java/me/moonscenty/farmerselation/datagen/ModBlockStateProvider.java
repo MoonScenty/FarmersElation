@@ -25,6 +25,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
+import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -204,6 +205,20 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(pie[state.getValue(PieBlock.BITES)])
                 .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
                 .build());
+
+        // 발효 항아리: 비었으면 열린 입, 익는 중에는 뚜껑, 다 익으면 열린 입에 김치·깍두기. 아이템은 빈 항아리.
+        ModelFile emptyJar = models().getExistingFile(modLoc("block/fermentation_jar"));
+        getVariantBuilder(ModBlocks.FERMENTATION_JAR.get()).forAllStates(state -> {
+            FermentationJarBlock.Contents contents = state.getValue(FermentationJarBlock.CONTENTS);
+            String suffix = switch (contents) {
+                case EMPTY -> "";
+                case FERMENTING -> "_closed";
+                case KIMCHI -> "_kimchi";
+                case KKAKDUGI -> "_kkakdugi";
+            };
+            return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/fermentation_jar" + suffix))).build();
+        });
+        simpleBlockItem(ModBlocks.FERMENTATION_JAR.get(), emptyJar);
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");

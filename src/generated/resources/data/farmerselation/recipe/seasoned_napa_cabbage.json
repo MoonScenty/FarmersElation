@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:napa_cabbage"
+    },
+    {
+      "item": "farmerselation:chili_powder"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:green_onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:seasoned_napa_cabbage"
+  }
+}

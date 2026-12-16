@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_napa_cabbage",
+  "features": "farmerselation:patch_wild_napa_cabbage",
+  "step": "vegetal_decoration"
+}

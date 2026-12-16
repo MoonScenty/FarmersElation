@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_radish",
+  "features": "farmerselation:patch_wild_radish",
+  "step": "vegetal_decoration"
+}

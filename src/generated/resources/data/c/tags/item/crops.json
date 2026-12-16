@@ -6,6 +6,10 @@
     "#c:crops/barley",
     "#c:crops/soybean",
     "#c:crops/strawberry",
+    "#c:crops/napa_cabbage",
+    "#c:crops/radish",
+    "#c:crops/green_onion",
+    "#c:crops/ginger",
     "#c:crops/flame_pepper",
     "#c:crops/void_potato"
   ]

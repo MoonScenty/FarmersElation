@@ -6,6 +6,10 @@
     "farmerselation:barley_crop",
     "farmerselation:soybean_crop",
     "farmerselation:strawberry_crop",
+    "farmerselation:napa_cabbage_crop",
+    "farmerselation:radish_crop",
+    "farmerselation:green_onion_crop",
+    "farmerselation:ginger_crop",
     "farmerselation:flame_pepper_crop",
     "farmerselation:void_potato_crop"
   ]

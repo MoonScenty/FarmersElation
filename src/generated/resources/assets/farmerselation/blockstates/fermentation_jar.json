@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "contents=empty": {
+      "model": "farmerselation:block/fermentation_jar"
+    },
+    "contents=fermenting": {
+      "model": "farmerselation:block/fermentation_jar_closed"
+    },
+    "contents=kimchi": {
+      "model": "farmerselation:block/fermentation_jar_kimchi"
+    },
+    "contents=kkakdugi": {
+      "model": "farmerselation:block/fermentation_jar_kkakdugi"
+    }
+  }
+}

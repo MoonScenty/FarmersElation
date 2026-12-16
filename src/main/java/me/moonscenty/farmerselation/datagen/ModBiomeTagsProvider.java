@@ -30,6 +30,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("barley")).addTag(Tags.Biomes.IS_PLAINS);
         tag(patch("soybean")).addTag(BiomeTags.IS_RIVER).addTag(Tags.Biomes.IS_SWAMP);
         tag(patch("strawberry")).addTag(Tags.Biomes.IS_FLORAL);
+        // 김치 재료: 배추는 서늘한 타이가, 무는 평원, 대파는 숲, 생강은 따뜻하고 습한 정글.
+        tag(patch("napa_cabbage")).addTag(BiomeTags.IS_TAIGA);
+        tag(patch("radish")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("green_onion")).addTag(BiomeTags.IS_FOREST);
+        tag(patch("ginger")).addTag(BiomeTags.IS_JUNGLE);
 
         // 야생 포도 덤불 (설계 문서 5.1): 품종마다 다른 바이옴. 서리포도는 한랭, 황금포도는 희귀(정글, 드물게).
         tag(patch("red_grape")).addTag(Tags.Biomes.IS_PLAINS);

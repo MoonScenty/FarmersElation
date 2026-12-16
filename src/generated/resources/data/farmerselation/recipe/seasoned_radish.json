@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:radish"
+    },
+    {
+      "item": "farmerselation:chili_powder"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:ginger"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:seasoned_radish"
+  }
+}

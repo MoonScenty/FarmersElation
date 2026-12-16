@@ -10,6 +10,7 @@ import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.PressingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
+import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -54,6 +55,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("drying", () -> RecipeType.simple(FarmersElation.id("drying")));
     public static final DeferredHolder<RecipeSerializer<?>, DryingRecipe.Serializer> DRYING_SERIALIZER =
             RECIPE_SERIALIZERS.register("drying", DryingRecipe.Serializer::new);
+
+    /** 발효 항아리 익히기 (김치·깍두기). */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<JarFermentingRecipe>> JAR_FERMENTING =
+            RECIPE_TYPES.register("jar_fermenting", () -> RecipeType.simple(FarmersElation.id("jar_fermenting")));
+    public static final DeferredHolder<RecipeSerializer<?>, JarFermentingRecipe.Serializer> JAR_FERMENTING_SERIALIZER =
+            RECIPE_SERIALIZERS.register("jar_fermenting", JarFermentingRecipe.Serializer::new);
 
     /** 절구 빻기. */
     public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING =

@@ -15,6 +15,8 @@ import me.moonscenty.farmerselation.recipe.PressingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
+import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
+import vectorwing.farmersdelight.common.tag.CommonTags;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -178,9 +180,54 @@ final class ModRecipeProvider extends RecipeProvider {
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.STEAMED_PEAR.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.PEAR.get())
                 .addIngredient(Items.HONEY_BOTTLE)
+                .addIngredient(ModItems.GINGER.get())
                 .unlockedByAnyIngredient(ModItems.PEAR.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/steamed_pear"));
+
+        // 김치 (설계 문서 10.1): 배추·무를 양념에 버무려 발효 항아리에 넣는다. 소금은 쓰지 않는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SEASONED_NAPA_CABBAGE.get())
+                .requires(ModItems.NAPA_CABBAGE.get())
+                .requires(ModItems.CHILI_POWDER.get())
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.GREEN_ONION.get())
+                .unlockedBy("has_napa_cabbage", has(ModItems.NAPA_CABBAGE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SEASONED_RADISH.get())
+                .requires(ModItems.RADISH.get())
+                .requires(ModItems.CHILI_POWDER.get())
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.GINGER.get())
+                .unlockedBy("has_radish", has(ModItems.RADISH.get()))
+                .save(output);
+        // 발효 항아리: 벽돌(구운 흙)로 빚은 옹기. 화분(벽돌 셋)보다 크다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FERMENTATION_JAR.get())
+                .pattern("B B")
+                .pattern("B B")
+                .pattern("BBB")
+                .define('B', Items.BRICK)
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
+        // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
+        jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
+                JarFermentingRecipe.DEFAULT_PROCESSING_TIME);
+        jarFermenting(output, "kkakdugi", ModItems.SEASONED_RADISH.get(), ModItems.KKAKDUGI.get(), 9600);
+        // 김치찌개·김치볶음밥: FD 조리 냄비에서 끓여 그릇에 (FD 스튜처럼 200틱, 경험치 1).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KIMCHI_JJIGAE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.KIMCHI.get(), 2)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.KIMCHI.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/kimchi_jjigae"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KIMCHI_FRIED_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.KIMCHI.get())
+                .addIngredient(RICE)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.KIMCHI.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/kimchi_fried_rice"));
 
         // 체리 파이: FD 사과 파이와 같은 틀 (밀 셋, 체리 셋, 설탕 둘, FD 파이 껍질). 조각 넷을 모아도 되고, 칼로 넷으로 자른다.
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHERRY_PIE.get())
@@ -609,6 +656,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
+    private static void jarFermenting(RecipeOutput output, String name, ItemLike ingredient, ItemLike result, int time) {
+        output.accept(FarmersElation.id("jar_fermenting/" + name),
+                new JarFermentingRecipe(Ingredient.of(ingredient), new ItemStack(result), time), null);
+    }
+
     private static void drying(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int time) {
         output.accept(FarmersElation.id("drying/" + name), new DryingRecipe(ingredient, new ItemStack(result), time),
                 null);
@@ -640,7 +692,7 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /**
      * 수확물 1개 -> 씨앗 (바닐라 호박 -> 호박씨와 같은 무형 제작). 대두는 수확물을 그대로 심으므로 없다.
-     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수는 2, 보리·딸기는 1.
+     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수·대파는 2, 보리·딸기·배추·무는 1.
      */
     private static void seeds(RecipeOutput output) {
         Map<String, Integer> counts = Map.of(
@@ -649,7 +701,10 @@ final class ModRecipeProvider extends RecipeProvider {
                 "flame_pepper", 2,
                 "corn", 2,
                 "barley", 1,
-                "strawberry", 1);
+                "strawberry", 1,
+                "napa_cabbage", 1,
+                "radish", 1,
+                "green_onion", 2);
         for (CropSet set : CropSet.ALL) {
             if (set.seedIsProduct()) {
                 continue;

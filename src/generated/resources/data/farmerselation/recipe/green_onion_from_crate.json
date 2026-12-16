@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:green_onion_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:green_onion"
+  }
+}

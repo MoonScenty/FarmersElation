@@ -45,6 +45,15 @@
     "farmerselation:garlic_clove": {
       "chance": 0.3
     },
+    "farmerselation:ginger": {
+      "chance": 0.65
+    },
+    "farmerselation:green_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:green_onion_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:lemon": {
       "chance": 0.65
     },
@@ -52,6 +61,12 @@
       "chance": 0.3
     },
     "farmerselation:lemon_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:napa_cabbage": {
+      "chance": 0.65
+    },
+    "farmerselation:napa_cabbage_seeds": {
       "chance": 0.3
     },
     "farmerselation:olive": {
@@ -90,6 +105,12 @@
     "farmerselation:pear_sapling": {
       "chance": 0.3
     },
+    "farmerselation:radish": {
+      "chance": 0.65
+    },
+    "farmerselation:radish_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:soybean": {
       "chance": 0.65
     },
@@ -115,6 +136,18 @@
       "chance": 0.65
     },
     "farmerselation:wild_garlic": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_ginger": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_green_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_napa_cabbage": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_radish": {
       "chance": 0.65
     },
     "farmerselation:wild_soybean": {

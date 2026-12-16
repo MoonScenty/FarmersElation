@@ -266,6 +266,25 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CHILI_PEPPER_CROP.get(), "Chili Pepper Crop");
             add(ModBlocks.WILD_CHILI_PEPPER.get(), "Wild Chili Pepper");
 
+            add(ModItems.NAPA_CABBAGE.get(), "Napa Cabbage");
+            add(ModItems.NAPA_CABBAGE_SEEDS.get(), "Napa Cabbage Seeds");
+            add(ModBlocks.NAPA_CABBAGE_CROP.get(), "Napa Cabbage Crop");
+            add(ModBlocks.WILD_NAPA_CABBAGE.get(), "Wild Napa Cabbage");
+
+            add(ModItems.RADISH.get(), "Radish");
+            add(ModItems.RADISH_SEEDS.get(), "Radish Seeds");
+            add(ModBlocks.RADISH_CROP.get(), "Radish Crop");
+            add(ModBlocks.WILD_RADISH.get(), "Wild Radish");
+
+            add(ModItems.GREEN_ONION.get(), "Green Onion");
+            add(ModItems.GREEN_ONION_SEEDS.get(), "Green Onion Seeds");
+            add(ModBlocks.GREEN_ONION_CROP.get(), "Green Onion Crop");
+            add(ModBlocks.WILD_GREEN_ONION.get(), "Wild Green Onion");
+
+            add(ModItems.GINGER.get(), "Ginger");
+            add(ModBlocks.GINGER_CROP.get(), "Ginger Crop");
+            add(ModBlocks.WILD_GINGER.get(), "Wild Ginger");
+
             add(ModItems.CORN.get(), "Corn");
             add(ModItems.CORN_KERNELS.get(), "Corn Kernels");
             add(ModBlocks.CORN_CROP.get(), "Corn Crop");
@@ -295,6 +314,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHERRY_PIE_SLICE.get(), "Slice of Cherry Pie");
             add(ModItems.PEACH_COMPOTE.get(), "Peach Compote");
             add(ModItems.STEAMED_PEAR.get(), "Honey Steamed Pear");
+            add(ModItems.SEASONED_NAPA_CABBAGE.get(), "Seasoned Napa Cabbage");
+            add(ModItems.SEASONED_RADISH.get(), "Seasoned Radish");
+            add(ModItems.KIMCHI.get(), "Kimchi");
+            add(ModItems.KKAKDUGI.get(), "Kkakdugi");
+            add(ModItems.KIMCHI_JJIGAE.get(), "Kimchi Jjigae");
+            add(ModItems.KIMCHI_FRIED_RICE.get(), "Kimchi Fried Rice");
             add(ModItems.GRAPE_JUICE.get(), "Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.RED_GRAPE.get()), "Red Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WHITE_GRAPE.get()), "White Grape Juice");
@@ -412,6 +437,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
+            add(ModBlocks.FERMENTATION_JAR.get(), "Fermentation Jar");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "Fermentation Jar");
+            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "Fermenting %s%%");
+            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.ready", "Ready");
+            add("jei." + FarmersElation.MOD_ID + ".jar_fermenting", "Jar Fermenting");
             add(ModBlocks.GARLIC_CRATE.get(), "Garlic Crate");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "Chili Pepper Crate");
             add(ModBlocks.CORN_CRATE.get(), "Corn Crate");
@@ -421,6 +451,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FLAME_PEPPER_CRATE.get(), "Flame Pepper Crate");
             add(ModBlocks.VOID_POTATO_CRATE.get(), "Void Potato Crate");
             add(ModBlocks.LEMON_CRATE.get(), "Lemon Crate");
+            add(ModBlocks.NAPA_CABBAGE_CRATE.get(), "Napa Cabbage Crate");
+            add(ModBlocks.RADISH_CRATE.get(), "Radish Crate");
+            add(ModBlocks.GREEN_ONION_CRATE.get(), "Green Onion Crate");
+            add(ModBlocks.GINGER_CRATE.get(), "Ginger Crate");
             add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
             add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
             add(ModBlocks.CHERRY_CRATE.get(), "Cherry Crate");
@@ -510,6 +544,25 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CHILI_PEPPER_CROP.get(), "고추 작물");
             add(ModBlocks.WILD_CHILI_PEPPER.get(), "야생 고추");
 
+            add(ModItems.NAPA_CABBAGE.get(), "배추");
+            add(ModItems.NAPA_CABBAGE_SEEDS.get(), "배추씨");
+            add(ModBlocks.NAPA_CABBAGE_CROP.get(), "배추 작물");
+            add(ModBlocks.WILD_NAPA_CABBAGE.get(), "야생 배추");
+
+            add(ModItems.RADISH.get(), "무");
+            add(ModItems.RADISH_SEEDS.get(), "무씨");
+            add(ModBlocks.RADISH_CROP.get(), "무 작물");
+            add(ModBlocks.WILD_RADISH.get(), "야생 무");
+
+            add(ModItems.GREEN_ONION.get(), "대파");
+            add(ModItems.GREEN_ONION_SEEDS.get(), "파씨");
+            add(ModBlocks.GREEN_ONION_CROP.get(), "대파 작물");
+            add(ModBlocks.WILD_GREEN_ONION.get(), "야생 대파");
+
+            add(ModItems.GINGER.get(), "생강");
+            add(ModBlocks.GINGER_CROP.get(), "생강 작물");
+            add(ModBlocks.WILD_GINGER.get(), "야생 생강");
+
             add(ModItems.CORN.get(), "옥수수");
             add(ModItems.CORN_KERNELS.get(), "옥수수 알");
             add(ModBlocks.CORN_CROP.get(), "옥수수 작물");
@@ -539,6 +592,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHERRY_PIE_SLICE.get(), "체리 파이 조각");
             add(ModItems.PEACH_COMPOTE.get(), "복숭아 콤포트");
             add(ModItems.STEAMED_PEAR.get(), "배숙");
+            add(ModItems.SEASONED_NAPA_CABBAGE.get(), "양념 버무린 배추");
+            add(ModItems.SEASONED_RADISH.get(), "양념 버무린 무");
+            add(ModItems.KIMCHI.get(), "김치");
+            add(ModItems.KKAKDUGI.get(), "깍두기");
+            add(ModItems.KIMCHI_JJIGAE.get(), "김치찌개");
+            add(ModItems.KIMCHI_FRIED_RICE.get(), "김치볶음밥");
             add(ModItems.GRAPE_JUICE.get(), "포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.RED_GRAPE.get()), "적포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WHITE_GRAPE.get()), "청포도 주스");
@@ -655,6 +714,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");
+            add(ModBlocks.FERMENTATION_JAR.get(), "발효 항아리");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "발효 항아리");
+            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "익는 중 %s%%");
+            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.ready", "다 익었음");
+            add("jei." + FarmersElation.MOD_ID + ".jar_fermenting", "항아리 발효");
             add(ModBlocks.GARLIC_CRATE.get(), "마늘 상자");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "고추 상자");
             add(ModBlocks.CORN_CRATE.get(), "옥수수 상자");
@@ -664,6 +728,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FLAME_PEPPER_CRATE.get(), "화염고추 상자");
             add(ModBlocks.VOID_POTATO_CRATE.get(), "공허감자 상자");
             add(ModBlocks.LEMON_CRATE.get(), "레몬 상자");
+            add(ModBlocks.NAPA_CABBAGE_CRATE.get(), "배추 상자");
+            add(ModBlocks.RADISH_CRATE.get(), "무 상자");
+            add(ModBlocks.GREEN_ONION_CRATE.get(), "대파 상자");
+            add(ModBlocks.GINGER_CRATE.get(), "생강 상자");
             add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
             add(ModBlocks.PEAR_CRATE.get(), "배 상자");
             add(ModBlocks.CHERRY_CRATE.get(), "체리 상자");

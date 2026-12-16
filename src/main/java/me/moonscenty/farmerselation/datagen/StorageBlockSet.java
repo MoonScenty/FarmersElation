@@ -30,6 +30,10 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("peach", ModBlocks.PEACH_CRATE, ModItems.PEACH, true),
             new StorageBlockSet("pear", ModBlocks.PEAR_CRATE, ModItems.PEAR, true),
             new StorageBlockSet("cherry", ModBlocks.CHERRY_CRATE, ModItems.CHERRY, true),
+            new StorageBlockSet("napa_cabbage", ModBlocks.NAPA_CABBAGE_CRATE, ModItems.NAPA_CABBAGE, true),
+            new StorageBlockSet("radish", ModBlocks.RADISH_CRATE, ModItems.RADISH, true),
+            new StorageBlockSet("green_onion", ModBlocks.GREEN_ONION_CRATE, ModItems.GREEN_ONION, true),
+            new StorageBlockSet("ginger", ModBlocks.GINGER_CRATE, ModItems.GINGER, true),
             new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false));
 
     private ResourceLocation tagId() {

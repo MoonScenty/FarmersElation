@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:jar_fermenting",
+  "ingredient": {
+    "item": "farmerselation:seasoned_radish"
+  },
+  "processing_time": 9600,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:kkakdugi"
+  }
+}

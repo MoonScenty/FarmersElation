@@ -12,6 +12,10 @@
     "#c:storage_blocks/peach",
     "#c:storage_blocks/pear",
     "#c:storage_blocks/cherry",
+    "#c:storage_blocks/napa_cabbage",
+    "#c:storage_blocks/radish",
+    "#c:storage_blocks/green_onion",
+    "#c:storage_blocks/ginger",
     "#c:storage_blocks/barley"
   ]
 }

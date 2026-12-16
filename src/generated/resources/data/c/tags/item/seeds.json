@@ -5,6 +5,9 @@
     "#c:seeds/corn",
     "#c:seeds/barley",
     "#c:seeds/strawberry",
+    "#c:seeds/napa_cabbage",
+    "#c:seeds/radish",
+    "#c:seeds/green_onion",
     "#c:seeds/flame_pepper"
   ]
 }

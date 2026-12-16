@@ -27,6 +27,8 @@ public final class ModCapabilities {
         // 비료 살포기: 위·옆에서 비료를 채운다. 꺼내지는 않는다 (뿌려서 쓴다).
         event.registerBlockEntity(item, ModBlockEntities.FERTILIZER_SPREADER.get(),
                 (be, side) -> AutomationItemHandler.of(be.getInventory(), side, slot -> true, slot -> false));
+        // 발효 항아리: 위·옆에서 버무린 재료를 넣고, 아래로 다 익은 김치·깍두기를 꺼낸다.
+        event.registerBlockEntity(item, ModBlockEntities.FERMENTATION_JAR.get(), (be, side) -> be.automation(side));
         // 화덕은 바닐라 화로 칸 규칙(위: 굽는 칸, 옆: 아궁이, 아래: 결과·빈 양동이)을 파이프에도 그대로 보인다.
         event.registerBlockEntity(item, ModBlockEntities.BAKING_OVEN.get(),
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));

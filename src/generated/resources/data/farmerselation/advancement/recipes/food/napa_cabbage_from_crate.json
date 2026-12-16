@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_napa_cabbage_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:napa_cabbage_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:napa_cabbage_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_napa_cabbage_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:napa_cabbage_from_crate"
+    ]
+  }
+}

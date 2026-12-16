@@ -67,6 +67,26 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> STRAWBERRY_SEEDS = seed("strawberry_seeds", () -> ModBlocks.STRAWBERRY_CROP.get());
     public static final DeferredItem<BlockItem> WILD_STRAWBERRY = blockItem("wild_strawberry", () -> ModBlocks.WILD_STRAWBERRY.get());
 
+    // 김치 재료. 배추는 FD 양배추처럼 날로 먹을 수 있다.
+    public static final DeferredItem<Item> NAPA_CABBAGE = ITEMS.registerSimpleItem("napa_cabbage",
+            new Item.Properties().food(FoodValues.CABBAGE));
+    public static final DeferredItem<ItemNameBlockItem> NAPA_CABBAGE_SEEDS = seed("napa_cabbage_seeds", () -> ModBlocks.NAPA_CABBAGE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_NAPA_CABBAGE = blockItem("wild_napa_cabbage", () -> ModBlocks.WILD_NAPA_CABBAGE.get());
+
+    /** 무: 당근보다 조금 덜 든든하다. */
+    public static final DeferredItem<Item> RADISH = ITEMS.registerSimpleItem("radish",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build()));
+    public static final DeferredItem<ItemNameBlockItem> RADISH_SEEDS = seed("radish_seeds", () -> ModBlocks.RADISH_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_RADISH = blockItem("wild_radish", () -> ModBlocks.WILD_RADISH.get());
+
+    public static final DeferredItem<Item> GREEN_ONION = ITEMS.registerSimpleItem("green_onion");
+    public static final DeferredItem<ItemNameBlockItem> GREEN_ONION_SEEDS = seed("green_onion_seeds", () -> ModBlocks.GREEN_ONION_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_GREEN_ONION = blockItem("wild_green_onion", () -> ModBlocks.WILD_GREEN_ONION.get());
+
+    /** 생강은 수확물이면서 그대로 심는 씨앗이다. */
+    public static final DeferredItem<ItemNameBlockItem> GINGER = seed("ginger", () -> ModBlocks.GINGER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_GINGER = blockItem("wild_ginger", () -> ModBlocks.WILD_GINGER.get());
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());
@@ -428,6 +448,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> PEACH_CRATE = blockItem("peach_crate", () -> ModBlocks.PEACH_CRATE.get());
     public static final DeferredItem<BlockItem> PEAR_CRATE = blockItem("pear_crate", () -> ModBlocks.PEAR_CRATE.get());
     public static final DeferredItem<BlockItem> CHERRY_CRATE = blockItem("cherry_crate", () -> ModBlocks.CHERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> NAPA_CABBAGE_CRATE = blockItem("napa_cabbage_crate", () -> ModBlocks.NAPA_CABBAGE_CRATE.get());
+    public static final DeferredItem<BlockItem> RADISH_CRATE = blockItem("radish_crate", () -> ModBlocks.RADISH_CRATE.get());
+    public static final DeferredItem<BlockItem> GREEN_ONION_CRATE = blockItem("green_onion_crate", () -> ModBlocks.GREEN_ONION_CRATE.get());
+    public static final DeferredItem<BlockItem> GINGER_CRATE = blockItem("ginger_crate", () -> ModBlocks.GINGER_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());
@@ -443,6 +467,25 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+
+    // 김치 (설계 문서 10.1): 배추·무를 양념에 버무려 발효 항아리에서 익힌다.
+    public static final DeferredItem<BlockItem> FERMENTATION_JAR = blockItem("fermentation_jar", () -> ModBlocks.FERMENTATION_JAR.get());
+    public static final DeferredItem<Item> SEASONED_NAPA_CABBAGE = ITEMS.registerSimpleItem("seasoned_napa_cabbage");
+    public static final DeferredItem<Item> SEASONED_RADISH = ITEMS.registerSimpleItem("seasoned_radish");
+    /** 김치·깍두기: 반찬이라 조금씩 배부르고 빨리 먹는다. */
+    public static final DeferredItem<Item> KIMCHI = ITEMS.registerSimpleItem("kimchi",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
+    public static final DeferredItem<Item> KKAKDUGI = ITEMS.registerSimpleItem("kkakdugi",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).fast().build()));
+    /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 김치볶음밥: FD 볶음밥과 같은 값 (영양 효과). 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> KIMCHI_FRIED_RICE = ITEMS.register("kimchi_fried_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(FoodValues.FRIED_RICE), true));
 
     private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
