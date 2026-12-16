@@ -114,6 +114,9 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
     public static final DeferredItem<Item> WILD_GRAPE = ITEMS.registerSimpleItem("wild_grape",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+    /** 진홍포도: 네더 진홍빛 숲 품종. 나일리움 위 지지대에서 키운다. */
+    public static final DeferredItem<Item> CRIMSON_GRAPE = ITEMS.registerSimpleItem("crimson_grape",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
 
     /**
      * 포도 수확 가위 (설계 문서 5.3: 포도, 삽목 수확). 전정가위. 익은 덩굴을 거두면 포도가 하나 더 나오고 가끔 삽목이 나온다.
@@ -134,6 +137,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GOLDEN_GRAPE_BUSH = blockItem("golden_grape_bush", () -> ModBlocks.GOLDEN_GRAPE_BUSH.get());
     public static final DeferredItem<BlockItem> FROST_GRAPE_BUSH = blockItem("frost_grape_bush", () -> ModBlocks.FROST_GRAPE_BUSH.get());
     public static final DeferredItem<BlockItem> WILD_GRAPE_BUSH = blockItem("wild_grape_bush", () -> ModBlocks.WILD_GRAPE_BUSH.get());
+    public static final DeferredItem<BlockItem> CRIMSON_GRAPE_BUSH = blockItem("crimson_grape_bush", () -> ModBlocks.CRIMSON_GRAPE_BUSH.get());
 
     // 찜 요리. 찜기에서 찐다.
     /** 한 번에 둘씩 찐다. FD 만두(요리 냄비)와는 다른 음식이다. */
@@ -155,7 +159,8 @@ public final class ModItems {
     public static final DeferredItem<GrapeDrinkItem> GRAPE_JUICE = ITEMS.register("grape_juice",
             () -> new GrapeDrinkItem(juiceProperties(), Map.of(
                     RED_GRAPE, 0xC03A44, WHITE_GRAPE, 0xDFE07A, BLACK_GRAPE, 0x7A3A9E, PINK_GRAPE, 0xEC80A8,
-                    MUSCAT_GRAPE, 0xE8E89A, GOLDEN_GRAPE, 0xF6C53C, FROST_GRAPE, 0x96B8E8, WILD_GRAPE, 0x5A4A8C),
+                    MUSCAT_GRAPE, 0xE8E89A, GOLDEN_GRAPE, 0xF6C53C, FROST_GRAPE, 0x96B8E8, WILD_GRAPE, 0x5A4A8C,
+                    CRIMSON_GRAPE, 0xB8203A),
                     0x7A3A9E));
     /**
      * 미숙성 와인: 발효통에서 포도 주스를 발효한 것 (설계 문서 5.4~5.5의 Young 등급). 품종은 주스에서 이어진다.
@@ -168,7 +173,8 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 15 * 20), 1.0F).build()),
                     Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE4D27A, BLACK_GRAPE, 0x4E1230, PINK_GRAPE, 0xE8849A,
-                            MUSCAT_GRAPE, 0xF0E294, GOLDEN_GRAPE, 0xEAB33A, FROST_GRAPE, 0xD4E4F4, WILD_GRAPE, 0x6A2448),
+                            MUSCAT_GRAPE, 0xF0E294, GOLDEN_GRAPE, 0xEAB33A, FROST_GRAPE, 0xD4E4F4, WILD_GRAPE, 0x6A2448,
+                            CRIMSON_GRAPE, 0xA4142C),
                     0x6A1A30));
     /**
      * 숙성 와인: 오크 숙성통에서 일반 등급(3일) 이상 익힌 와인 (설계 문서 5.4~5.5). 품종과 숙성 틱을 갖는다.
@@ -180,7 +186,8 @@ public final class ModItems {
                     .stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).alwaysEdible().build()),
                     Map.of(RED_GRAPE, 0x6E1022, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x3A0A24, PINK_GRAPE, 0xD86E86,
-                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A),
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A,
+                            CRIMSON_GRAPE, 0x820C20),
                     0x5A1428));
     /** 빈 와인병: 병입기에 끼워 숙성 와인 두 병을 담는다. 병입 와인을 마시면 돌아온다. */
     public static final DeferredItem<Item> EMPTY_WINE_BOTTLE = ITEMS.registerSimpleItem("empty_wine_bottle");
@@ -196,7 +203,8 @@ public final class ModItems {
                     .stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F).alwaysEdible().build()),
                     Map.of(RED_GRAPE, 0x8A1C2C, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x5A2448, PINK_GRAPE, 0xE07A92,
-                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xF0B030, FROST_GRAPE, 0xB8D4F0, WILD_GRAPE, 0x6A3A6A),
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xF0B030, FROST_GRAPE, 0xB8D4F0, WILD_GRAPE, 0x6A3A6A,
+                            CRIMSON_GRAPE, 0x9C1426),
                     0x8A1C2C, 2));
     /** 와인잔: 놓아 두고 병입 와인이나 숙성 와인을 따른다. 와인 한 잔을 마시면 돌아온다. */
     public static final DeferredItem<BlockItem> WINE_GLASS = blockItem("wine_glass", () -> ModBlocks.WINE_GLASS.get());
@@ -207,7 +215,8 @@ public final class ModItems {
                     .stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).alwaysEdible().build()),
                     Map.of(RED_GRAPE, 0x6E1022, WHITE_GRAPE, 0xE0BE5A, BLACK_GRAPE, 0x3A0A24, PINK_GRAPE, 0xD86E86,
-                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A),
+                            MUSCAT_GRAPE, 0xEACF6E, GOLDEN_GRAPE, 0xE09E22, FROST_GRAPE, 0xE6D88A, WILD_GRAPE, 0x541A3A,
+                            CRIMSON_GRAPE, 0x820C20),
                     0x5A1428));
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");

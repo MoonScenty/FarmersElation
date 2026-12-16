@@ -15,9 +15,14 @@ import net.minecraft.world.level.block.Blocks;
  *
  * @param name   품종 이름 (red_grape → patch_wild_red_grape)
  * @param rarity 청크당 1/rarity 확률. 황금포도는 설계 문서 5.1의 "희귀"라 다른 품종의 네 배로 드물다.
+ * @param nether 네더 품종: 나일리움 위에, 네더의 층층이 바닥마다 놓는다 (하늘 높이 기준이 아니라).
  */
 record GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? extends Item> grape, Block companion,
-                    int rarity) {
+                    int rarity, boolean nether) {
+    GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? extends Item> grape, Block companion, int rarity) {
+        this(name, bush, grape, companion, rarity, false);
+    }
+
     static final List<GrapeBushSet> ALL = List.of(
             new GrapeBushSet("red_grape", ModBlocks.RED_GRAPE_BUSH, ModItems.RED_GRAPE, Blocks.SHORT_GRASS, ModWorldgenProvider.RARITY),
             new GrapeBushSet("white_grape", ModBlocks.WHITE_GRAPE_BUSH, ModItems.WHITE_GRAPE, Blocks.FERN, ModWorldgenProvider.RARITY),
@@ -26,6 +31,9 @@ record GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? exte
             new GrapeBushSet("muscat_grape", ModBlocks.MUSCAT_GRAPE_BUSH, ModItems.MUSCAT_GRAPE, Blocks.OXEYE_DAISY, ModWorldgenProvider.RARITY),
             new GrapeBushSet("golden_grape", ModBlocks.GOLDEN_GRAPE_BUSH, ModItems.GOLDEN_GRAPE, Blocks.FERN, ModWorldgenProvider.RARITY * 4),
             new GrapeBushSet("frost_grape", ModBlocks.FROST_GRAPE_BUSH, ModItems.FROST_GRAPE, Blocks.FERN, ModWorldgenProvider.RARITY),
-            new GrapeBushSet("wild_grape", ModBlocks.WILD_GRAPE_BUSH, ModItems.WILD_GRAPE, Blocks.SWEET_BERRY_BUSH, ModWorldgenProvider.RARITY)
+            new GrapeBushSet("wild_grape", ModBlocks.WILD_GRAPE_BUSH, ModItems.WILD_GRAPE, Blocks.SWEET_BERRY_BUSH, ModWorldgenProvider.RARITY),
+            // 네더: 진홍빛 숲 한 곳뿐이라 네 배로 자주 난다. 진홍빛 뿌리와 섞여 나일리움 위에.
+            new GrapeBushSet("crimson_grape", ModBlocks.CRIMSON_GRAPE_BUSH, ModItems.CRIMSON_GRAPE, Blocks.CRIMSON_ROOTS,
+                    ModWorldgenProvider.RARITY / 4, true)
     );
 }

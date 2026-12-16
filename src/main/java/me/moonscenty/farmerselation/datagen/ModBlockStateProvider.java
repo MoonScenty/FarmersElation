@@ -167,6 +167,17 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile sprout = models().getExistingFile(modLoc("block/grape_vine_stem_sprout"));
         ModelFile stem = models().getExistingFile(modLoc("block/grape_vine_stem"));
         ModelFile canopy = models().getExistingFile(modLoc("block/grape_vine_canopy"));
+        if (vine.isNether()) {
+            // 네더 품종은 차원 색 잎·덩굴 그림(<품종>_vine_leaves, <품종>_vine_canopy)을 입힌다.
+            ResourceLocation leaves = modLoc("block/" + variety + "_vine_leaves");
+            ResourceLocation canopyTexture = modLoc("block/" + variety + "_vine_canopy");
+            sprout = models().withExistingParent(variety + "_vine_stem_sprout", modLoc("block/grape_vine_stem_sprout"))
+                    .texture("leaves", leaves).texture("particle", leaves).renderType("cutout");
+            stem = models().withExistingParent(variety + "_vine_stem", modLoc("block/grape_vine_stem"))
+                    .texture("leaves", leaves).texture("particle", leaves).renderType("cutout");
+            canopy = models().withExistingParent(variety + "_vine_canopy", modLoc("block/grape_vine_canopy"))
+                    .texture("canopy", canopyTexture).texture("particle", canopyTexture).renderType("cutout");
+        }
         ResourceLocation cluster = modLoc("block/" + variety + "_vine_cluster");
         ModelFile clusterPost = models().withExistingParent(variety + "_vine_cluster_post",
                 modLoc("block/template_grape_vine_cluster_post")).texture("cluster", cluster).renderType("cutout");

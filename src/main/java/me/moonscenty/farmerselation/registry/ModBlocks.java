@@ -20,6 +20,7 @@ import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
+import me.moonscenty.farmerselation.block.NetherWildCropBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
@@ -225,6 +226,9 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> GOLDEN_GRAPE_BUSH = wildCrop("golden_grape_bush", MobEffects.ABSORPTION, 8);
     public static final DeferredBlock<WildCropBlock> FROST_GRAPE_BUSH = wildCrop("frost_grape_bush", MobEffects.REGENERATION, 4);
     public static final DeferredBlock<WildCropBlock> WILD_GRAPE_BUSH = wildCrop("wild_grape_bush", MobEffects.REGENERATION, 4);
+    /** 진홍포도 덤불: 진홍빛 숲의 나일리움 위에 난다 (설계 문서 5.1). 수상한 스튜는 화염 저항. */
+    public static final DeferredBlock<WildCropBlock> CRIMSON_GRAPE_BUSH = BLOCKS.register("crimson_grape_bush",
+            () -> new NetherWildCropBlock(MobEffects.FIRE_RESISTANCE, 4, Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS)));
 
     /** 포도 덩굴: 품종마다 하나. 지지대에 포도를 심으면 생긴다 (아이템 없음). */
     public static final List<DeferredBlock<GrapeVineBlock>> GRAPE_VINES = new ArrayList<>();
@@ -236,6 +240,9 @@ public final class ModBlocks {
     public static final DeferredBlock<GrapeVineBlock> GOLDEN_GRAPE_VINE = grapeVine("golden_grape_vine", () -> ModItems.GOLDEN_GRAPE.get());
     public static final DeferredBlock<GrapeVineBlock> FROST_GRAPE_VINE = grapeVine("frost_grape_vine", () -> ModItems.FROST_GRAPE.get());
     public static final DeferredBlock<GrapeVineBlock> WILD_GRAPE_VINE = grapeVine("wild_grape_vine", () -> ModItems.WILD_GRAPE.get());
+    /** 네더 품종: 나일리움 위 지지대에 심고 어두워도 자란다. 진홍빛 자루처럼 불에 타지 않는다. */
+    public static final DeferredBlock<GrapeVineBlock> CRIMSON_GRAPE_VINE = netherGrapeVine("crimson_grape_vine",
+            () -> ModItems.CRIMSON_GRAPE.get(), MapColor.CRIMSON_NYLIUM);
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);
@@ -261,6 +268,14 @@ public final class ModBlocks {
     private static DeferredBlock<WildCropBlock> wildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
         return BLOCKS.register(name,
                 () -> new WildCropBlock(stewEffect, stewSeconds, Block.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+    }
+
+    private static DeferredBlock<GrapeVineBlock> netherGrapeVine(String name, Supplier<? extends ItemLike> grape,
+                                                                 MapColor color) {
+        DeferredBlock<GrapeVineBlock> vine = BLOCKS.register(name, () -> new GrapeVineBlock(grape, true,
+                Block.Properties.ofFullCopy(GRAPE_TRELLIS.get()).randomTicks().mapColor(color)));
+        GRAPE_VINES.add(vine);
+        return vine;
     }
 
     private static DeferredBlock<GrapeVineBlock> grapeVine(String name, Supplier<? extends ItemLike> grape) {

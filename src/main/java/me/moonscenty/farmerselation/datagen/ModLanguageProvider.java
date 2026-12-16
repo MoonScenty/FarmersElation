@@ -111,6 +111,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.growing", growing);
     }
 
+    /** 품종별 이름을 받는 도우미들의 품종 순서. */
+    private static final java.util.List<net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item>> GRAPES =
+            java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
+                    ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE,
+                    ModItems.CRIMSON_GRAPE);
+
     /** 와인잔: 블록·아이템 이름, 품종별 와인 한 잔, 병에 남은 양, Jade. 품종 순서는 {@link #youngWines}와 같다. */
     protected void wineGlass(String glass, String config, String empty, String servings, String base, String... names) {
         add(ModItems.WINE_GLASS.get(), glass);
@@ -118,8 +124,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jade." + FarmersElation.MOD_ID + ".wine_glass.empty", empty);
         add("tooltip." + FarmersElation.MOD_ID + ".wine_servings", servings);
         add(ModItems.GLASS_OF_WINE.get(), base);
-        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
-                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        var grapes = GRAPES;
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.GLASS_OF_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
@@ -129,8 +134,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
     protected void pruning(String shears, String base, String... names) {
         add(ModItems.PRUNING_SHEARS.get(), shears);
         add(ModItems.GRAPE_CUTTING.get(), base);
-        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
-                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        var grapes = GRAPES;
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.GRAPE_CUTTING.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
@@ -164,8 +168,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** 품종별 병입 와인 이름. 순서는 {@link #youngWines}와 같다. */
     protected void bottledWines(String base, String... names) {
         add(ModItems.BOTTLED_WINE.get(), base);
-        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
-                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        var grapes = GRAPES;
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.BOTTLED_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
@@ -174,18 +177,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
     /** 품종별 숙성 와인 이름. 순서는 {@link #youngWines}와 같다. */
     protected void agedWines(String base, String... names) {
         add(ModItems.AGED_WINE.get(), base);
-        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
-                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        var grapes = GRAPES;
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.AGED_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
     }
 
-    /** 품종별 미숙성 와인 이름. 순서: 적, 청, 흑, 분홍, 머스캣, 황금, 서리, 야생. */
+    /** 품종별 미숙성 와인 이름. 순서는 {@link #GRAPES}: 적, 청, 흑, 분홍, 머스캣, 황금, 서리, 야생, 진홍. */
     protected void youngWines(String base, String... names) {
         add(ModItems.YOUNG_WINE.get(), base);
-        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
-                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        var grapes = GRAPES;
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.YOUNG_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
@@ -272,14 +273,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.GOLDEN_GRAPE.get()), "Golden Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.FROST_GRAPE.get()), "Frost Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WILD_GRAPE.get()), "Wild Grape Juice");
+            add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.CRIMSON_GRAPE.get()), "Crimson Grape Juice");
             youngWines("Young Wine", "Young Red Wine", "Young White Wine", "Young Black Grape Wine", "Young Rosé Wine",
-                    "Young Muscat Wine", "Young Golden Wine", "Young Ice Wine", "Young Wild Grape Wine");
+                    "Young Muscat Wine", "Young Golden Wine", "Young Ice Wine", "Young Wild Grape Wine",
+                    "Young Crimson Wine");
             add(ModItems.YEAST.get(), "Yeast");
             agedWines("Wine", "Red Wine", "White Wine", "Black Grape Wine", "Rosé Wine", "Muscat Wine", "Golden Wine",
-                    "Ice Wine", "Wild Grape Wine");
+                    "Ice Wine", "Wild Grape Wine", "Crimson Wine");
             bottledWines("Bottle of Wine", "Bottle of Red Wine", "Bottle of White Wine", "Bottle of Black Grape Wine",
                     "Bottle of Rosé Wine", "Bottle of Muscat Wine", "Bottle of Golden Wine", "Bottle of Ice Wine",
-                    "Bottle of Wild Grape Wine");
+                    "Bottle of Wild Grape Wine", "Bottle of Crimson Wine");
             add(ModItems.EMPTY_WINE_BOTTLE.get(), "Empty Wine Bottle");
             add(ModItems.CORK.get(), "Cork");
             add(ModBlocks.APPLE_LEAVES.get(), "Apple Leaves");
@@ -315,6 +318,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GOLDEN_GRAPE_BUSH.get(), "Golden Grape Bush");
             add(ModBlocks.FROST_GRAPE_BUSH.get(), "Frost Grape Bush");
             add(ModBlocks.WILD_GRAPE_BUSH.get(), "Wild Grape Bush");
+            add(ModBlocks.CRIMSON_GRAPE_BUSH.get(), "Crimson Grape Bush");
             add(ModItems.RED_GRAPE.get(), "Red Grapes");
             add(ModBlocks.RED_GRAPE_VINE.get(), "Red Grape Vine");
             add(ModItems.WHITE_GRAPE.get(), "White Grapes");
@@ -331,6 +335,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FROST_GRAPE_VINE.get(), "Frost Grape Vine");
             add(ModItems.WILD_GRAPE.get(), "Wild Grapes");
             add(ModBlocks.WILD_GRAPE_VINE.get(), "Wild Grape Vine");
+            add(ModItems.CRIMSON_GRAPE.get(), "Crimson Grapes");
+            add(ModBlocks.CRIMSON_GRAPE_VINE.get(), "Crimson Grape Vine");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
@@ -350,13 +356,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GRAPE_BASKET.get(), "Grape Basket");
             pruning("Pruning Shears", "Grape Cutting", "Red Grape Cutting", "White Grape Cutting", "Black Grape Cutting",
                     "Pink Grape Cutting", "Muscat Grape Cutting", "Golden Grape Cutting", "Frost Grape Cutting",
-                    "Wild Grape Cutting");
+                    "Wild Grape Cutting", "Crimson Grape Cutting");
             grapeBasket("Grape Basket", "%s/%s", "The basket is empty", "Holds another variety", "The basket is full",
                     "%s %s/%s");
             wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
             wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
                     "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
-                    "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine");
+                    "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine",
+                    "Glass of Crimson Wine");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "Yeast Cultivator");
             yeastCultivator("Yeast Cultivator", "Yeast: %s/%s", "Sugar: %s/%s",
                     "Add a starter (brown mushroom or yeast)", "Feed it sugar", "Growing... (%s sugar left)");
@@ -431,13 +438,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.GOLDEN_GRAPE.get()), "황금포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.FROST_GRAPE.get()), "서리포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.WILD_GRAPE.get()), "야생포도 주스");
+            add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.CRIMSON_GRAPE.get()), "진홍포도 주스");
             youngWines("미숙성 와인", "미숙성 레드 와인", "미숙성 화이트 와인", "미숙성 흑포도 와인", "미숙성 로제 와인",
-                    "미숙성 머스캣 와인", "미숙성 황금 와인", "미숙성 아이스 와인", "미숙성 야생포도 와인");
+                    "미숙성 머스캣 와인", "미숙성 황금 와인", "미숙성 아이스 와인", "미숙성 야생포도 와인",
+                    "미숙성 진홍빛 와인");
             add(ModItems.YEAST.get(), "효모");
             agedWines("와인", "레드 와인", "화이트 와인", "흑포도 와인", "로제 와인", "머스캣 와인", "황금 와인",
-                    "아이스 와인", "야생포도 와인");
+                    "아이스 와인", "야생포도 와인", "진홍빛 와인");
             bottledWines("병입 와인", "병입 레드 와인", "병입 화이트 와인", "병입 흑포도 와인", "병입 로제 와인",
-                    "병입 머스캣 와인", "병입 황금 와인", "병입 아이스 와인", "병입 야생포도 와인");
+                    "병입 머스캣 와인", "병입 황금 와인", "병입 아이스 와인", "병입 야생포도 와인",
+                    "병입 진홍빛 와인");
             add(ModItems.EMPTY_WINE_BOTTLE.get(), "빈 와인병");
             add(ModItems.CORK.get(), "코르크");
             add(ModBlocks.APPLE_LEAVES.get(), "사과나무 잎");
@@ -473,6 +483,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GOLDEN_GRAPE_BUSH.get(), "황금포도 덤불");
             add(ModBlocks.FROST_GRAPE_BUSH.get(), "서리포도 덤불");
             add(ModBlocks.WILD_GRAPE_BUSH.get(), "야생포도 덤불");
+            add(ModBlocks.CRIMSON_GRAPE_BUSH.get(), "진홍포도 덤불");
             add(ModItems.RED_GRAPE.get(), "적포도");
             add(ModBlocks.RED_GRAPE_VINE.get(), "적포도 덩굴");
             add(ModItems.WHITE_GRAPE.get(), "청포도");
@@ -489,6 +500,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.FROST_GRAPE_VINE.get(), "서리포도 덩굴");
             add(ModItems.WILD_GRAPE.get(), "야생포도");
             add(ModBlocks.WILD_GRAPE_VINE.get(), "야생포도 덩굴");
+            add(ModItems.CRIMSON_GRAPE.get(), "진홍포도");
+            add(ModBlocks.CRIMSON_GRAPE_VINE.get(), "진홍포도 덩굴");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             add(ModBlocks.MORTAR.get(), "절구");
@@ -507,13 +520,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
             add(ModBlocks.GRAPE_BASKET.get(), "포도 바구니");
             pruning("포도 수확 가위", "포도 삽목", "적포도 삽목", "청포도 삽목", "흑포도 삽목", "분홍포도 삽목",
-                    "머스캣 삽목", "황금포도 삽목", "서리포도 삽목", "야생포도 삽목");
+                    "머스캣 삽목", "황금포도 삽목", "서리포도 삽목", "야생포도 삽목", "진홍포도 삽목");
             grapeBasket("포도 바구니", "%s/%s개", "바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
                     "바구니가 가득 찼어요", "%s %s/%s개");
             wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
             wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
                     "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
-                    "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔");
+                    "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔",
+                    "진홍빛 와인 한 잔");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "효모 배양통");
             yeastCultivator("효모 배양통", "효모: %s/%s", "설탕: %s/%s",
                     "씨 효모를 넣어 주세요 (갈색 버섯이나 효모)", "설탕을 먹여 주세요", "효모가 자라는 중 (설탕 %s개 남음)");

@@ -44,8 +44,10 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlace
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.CountOnEveryLayerPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -82,9 +84,14 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
      * @param name      patch_wild_{name}, spawns_wild_{name} 이름에 쓴다
      * @param companion 야생 작물 사이에 섞여 나는 바닐라 식물
      */
-    record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity) {
+    record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity, boolean nether) {
         WildPatch(String name, Supplier<? extends Block> wild, Block companion) {
-            this(name, wild, companion, RARITY);
+            this(name, wild, companion, RARITY, false);
+        }
+
+        /** 심는 땅: 오버월드는 흙(잔디 포함), 네더는 나일리움. */
+        TagKey<Block> soil() {
+            return nether ? BlockTags.NYLIUM : BlockTags.DIRT;
         }
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeature() {
@@ -112,7 +119,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("barley", ModBlocks.WILD_BARLEY, Blocks.DANDELION),
             new WildPatch("soybean", ModBlocks.WILD_SOYBEAN, Blocks.SHORT_GRASS),
             new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY)
-    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity())))
+    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.nether())))
             .toList();
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
@@ -132,7 +139,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             // FD 야생 작물과 같은 값: 64번 시도, 가로 6칸·세로 3칸 범위.
             context.register(patch.configuredFeature(), new ConfiguredFeature<>(ModBiomeFeatures.WILD_CROP.get(),
                     new WildCropConfiguration(64, 6, 3,
-                            plantOnDirt(patch.wild().get()), plantOnDirt(patch.companion()), null)));
+                            plantOn(patch.wild().get(), patch.soil()), plantOn(patch.companion(), patch.soil()), null)));
         }
     }
 
@@ -144,9 +151,13 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                             tree.sapling().get())));
         }
         for (WildPatch patch : PATCHES) {
+            // 네더는 천장이 있어 하늘 높이(HEIGHTMAP)로는 지붕 위에 놓이므로, 바닐라 진홍빛 뿌리처럼 층마다 바닥을 찾는다.
+            List<PlacementModifier> placement = patch.nether()
+                    ? List.of(new WildCropRarityFilter(patch.rarity()), CountOnEveryLayerPlacement.of(1), BiomeFilter.biome())
+                    : List.of(new WildCropRarityFilter(patch.rarity()), InSquarePlacement.spread(),
+                            PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
             context.register(patch.placedFeature(), new PlacedFeature(configured.getOrThrow(patch.configuredFeature()),
-                    List.of(new WildCropRarityFilter(patch.rarity()), InSquarePlacement.spread(),
-                            PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
+                    placement));
         }
     }
 
@@ -201,11 +212,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         return builder.ignoreVines().build();
     }
 
-    /** 빈 칸이고 바로 아래가 흙(minecraft:dirt 태그, 잔디 포함)일 때만 블록 하나를 놓는다. */
-    private static Holder<PlacedFeature> plantOnDirt(Block block) {
+    /** 빈 칸이고 바로 아래가 그 땅(흙 태그는 잔디 포함, 네더는 나일리움)일 때만 블록 하나를 놓는다. */
+    private static Holder<PlacedFeature> plantOn(Block block, TagKey<Block> soil) {
         return PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(block)),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.DIRT)));
+                        BlockPredicate.matchesTag(new Vec3i(0, -1, 0), soil)));
     }
 }

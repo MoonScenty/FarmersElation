@@ -40,6 +40,7 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("golden_grape")).addTag(BiomeTags.IS_JUNGLE);
         tag(patch("frost_grape")).addTag(Tags.Biomes.IS_SNOWY);
         tag(patch("wild_grape")).addTag(BiomeTags.IS_TAIGA);
+        tag(patch("crimson_grape")).add(Biomes.CRIMSON_FOREST);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

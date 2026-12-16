@@ -1,0 +1,8 @@
+{
+  "parent": "farmerselation:block/grape_vine_stem_sprout",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "leaves": "farmerselation:block/crimson_grape_vine_leaves",
+    "particle": "farmerselation:block/crimson_grape_vine_leaves"
+  }
+}
