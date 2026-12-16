@@ -2,12 +2,15 @@ package me.moonscenty.farmerselation.block.entity;
 
 import java.util.Optional;
 
+import javax.annotation.Nullable;
+
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.recipe.FermentingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +19,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -23,6 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * 발효통의 액체, 발효 재료(효모), 발효 진행 상태.
@@ -33,10 +38,15 @@ import net.minecraft.world.level.block.state.BlockState;
  *   <li>액체를 더 붓거나 덜면 진행도가 처음으로 돌아간다 (새 과즙이 섞이면 처음부터 발효).</li>
  * </ul>
  * 액체와 진행도는 클라이언트에 보내 렌더러가 액체 높이와 색(발효할수록 결과 색으로 바뀜)을 그린다.
+ * <p>호퍼·파이프 ({@link #automation}): 위·옆으로 과즙 병, 효모, 빈 병을 넣는다. 부은 병의 빈 병은 통 옆 빈 병 칸에 모인다.
+ * 아래로는 발효가 끝난 액체만 빈 병 칸의 병을 하나씩 써서 따라 나오고, 통이 비었으면 남은 빈 병이 나온다.
+ * 발효 중이거나 효모를 기다리는 과즙은 빠지지 않는다. 병 수는 늘지도 줄지도 않는다.
  * 발효 중인지는 블록 상태(FERMENTING)로 알려 기포를 그린다.
  */
 public class FermentationVatBlockEntity extends BlockEntity {
     public static final int MAX_BOTTLES = 4;
+    /** 빈 병 칸에 모아 두는 빈 병 최대 수. */
+    public static final int MAX_EMPTY_BOTTLES = 16;
     /** 진행도를 클라이언트에 다시 보내는 간격 (틱). 액체 색이 천천히 바뀌는 정도면 된다. */
     private static final int SYNC_INTERVAL = 40;
     /** 발효 레시피 재료가 아닌 액체(다 된 와인 등)의 기본 색. */
@@ -48,6 +58,8 @@ public class FermentationVatBlockEntity extends BlockEntity {
     private ItemStack liquid = ItemStack.EMPTY;
     private ItemStack starter = ItemStack.EMPTY;
     private int progress;
+    /** 호퍼가 부은 병에서 나온 빈 병, 또는 옆으로 넣은 빈 병. 아래로 따를 때 쓴다. */
+    private int emptyBottles;
 
     public FermentationVatBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FERMENTATION_VAT.get(), pos, state);
@@ -197,9 +209,109 @@ public class FermentationVatBlockEntity extends BlockEntity {
                 & 0xFFFFFF;
     }
 
-    /** 부서질 때 떨굴 것: 아직 쓰지 않은 효모 (액체는 쏟아진다). */
+    /** 부서질 때 떨굴 것: 아직 쓰지 않은 효모와 빈 병 칸의 병 (액체는 쏟아진다). */
     public NonNullList<ItemStack> getDrops() {
-        return NonNullList.of(ItemStack.EMPTY, starter.copy());
+        return NonNullList.of(ItemStack.EMPTY, starter.copy(), new ItemStack(Items.GLASS_BOTTLE, emptyBottles));
+    }
+
+    public int getEmptyBottles() {
+        return emptyBottles;
+    }
+
+    /** 발효가 끝난 액체인지: 액체가 있고, 더 발효할 레시피가 없다 (효모를 기다리는 과즙은 아직이다). */
+    public boolean hasFinishedLiquid() {
+        return !liquid.isEmpty() && currentRecipe().isEmpty();
+    }
+
+    /** 호퍼·파이프가 보는 칸: 0 액체, 1 효모, 2 빈 병. 면 규칙은 {@link AutomationItemHandler}를 따른다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(new Automation(), side, slot -> true, slot -> slot != STARTER_SLOT);
+    }
+
+    private static final int LIQUID_SLOT = 0;
+    private static final int STARTER_SLOT = 1;
+    private static final int BOTTLE_SLOT = 2;
+
+    private final class Automation implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return 3;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return switch (slot) {
+                case LIQUID_SLOT -> liquid.copy();
+                case STARTER_SLOT -> starter.copy();
+                case BOTTLE_SLOT -> new ItemStack(Items.GLASS_BOTTLE, emptyBottles);
+                default -> ItemStack.EMPTY;
+            };
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (!isItemValid(slot, stack)) {
+                return stack;
+            }
+            if (!simulate) {
+                switch (slot) {
+                    case LIQUID_SLOT -> {
+                        pour(stack);
+                        emptyBottles++;
+                        changed();
+                    }
+                    case STARTER_SLOT -> addStarter(stack);
+                    default -> {
+                        emptyBottles++;
+                        changed();
+                    }
+                }
+            }
+            return stack.copyWithCount(stack.getCount() - 1);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (amount <= 0) {
+                return ItemStack.EMPTY;
+            }
+            if (slot == LIQUID_SLOT) {
+                if (!hasFinishedLiquid() || emptyBottles <= 0) {
+                    return ItemStack.EMPTY;
+                }
+                if (simulate) {
+                    return liquid.copyWithCount(1);
+                }
+                emptyBottles--;
+                return takeBottle();
+            }
+            if (slot == BOTTLE_SLOT && liquid.isEmpty() && emptyBottles > 0) {
+                int taken = Math.min(amount, emptyBottles);
+                if (!simulate) {
+                    emptyBottles -= taken;
+                    changed();
+                }
+                return new ItemStack(Items.GLASS_BOTTLE, taken);
+            }
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return slot == LIQUID_SLOT ? MAX_BOTTLES : slot == STARTER_SLOT ? 1 : MAX_EMPTY_BOTTLES;
+        }
+
+        /** 액체 칸: 빈 병이 남는 붓기만 (빈 병 칸에 자리가 있을 때). 효모 칸: 효모. 빈 병 칸: 빈 병. */
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return switch (slot) {
+                case LIQUID_SLOT -> emptyBottles < MAX_EMPTY_BOTTLES && canPour(stack)
+                        && (!stack.hasCraftingRemainingItem() || stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE));
+                case STARTER_SLOT -> canAddStarter(stack);
+                case BOTTLE_SLOT -> stack.is(Items.GLASS_BOTTLE) && emptyBottles < MAX_EMPTY_BOTTLES;
+                default -> false;
+            };
+        }
     }
 
     private void changed() {
@@ -219,6 +331,7 @@ public class FermentationVatBlockEntity extends BlockEntity {
             tag.put("starter", starter.save(registries));
         }
         tag.putInt("progress", progress);
+        tag.putInt("empty_bottles", emptyBottles);
     }
 
     @Override
@@ -227,6 +340,7 @@ public class FermentationVatBlockEntity extends BlockEntity {
         liquid = ItemStack.parseOptional(registries, tag.getCompound("liquid"));
         starter = ItemStack.parseOptional(registries, tag.getCompound("starter"));
         progress = tag.getInt("progress");
+        emptyBottles = tag.getInt("empty_bottles");
     }
 
     @Override

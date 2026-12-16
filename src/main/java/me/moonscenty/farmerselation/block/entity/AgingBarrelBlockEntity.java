@@ -9,6 +9,7 @@ import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,8 +17,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * 숙성통의 와인과 숙성 상태 (설계 문서 5.5). 숙성 속도는 통의 나무({@link BarrelWood})를 따른다: 게임 시간이 흐른 만큼
@@ -30,10 +33,14 @@ import net.minecraft.world.level.block.state.BlockState;
  *   <li>와인을 더 부으면 통 전체가 둘 중 덜 익은 쪽 숙성으로 맞춰진다 (새 술을 섞어 빨리 익히는 일은 없다).</li>
  *   <li>떠낸 병에는 그 순간의 숙성 틱이 담긴다. 일반 등급(3일) 전이면 미숙성 와인, 그 이후는 숙성 와인이다.
  *       부서지면 와인을 숙성 상태 그대로 병째 떨구고, 통은 빈 채로 떨어진다.</li>
+ *   <li>호퍼·파이프 ({@link #automation}): 위·옆으로 와인을 붓기만 한다. 언제 떠낼지(숙성 등급)는 사람이 정하므로
+ *       와인은 호퍼로 빠지지 않는다. 부은 병의 빈 병은 빈 병 칸에 모였다가 아래로 나온다.</li>
  * </ul>
  */
 public class AgingBarrelBlockEntity extends BlockEntity {
     public static final int MAX_BOTTLES = 8;
+    /** 호퍼가 부은 와인 병에서 나온 빈 병을 모아 두는 최대 수. */
+    public static final int MAX_EMPTY_BOTTLES = 16;
 
     @Nullable
     private Item grape;
@@ -42,6 +49,8 @@ public class AgingBarrelBlockEntity extends BlockEntity {
     private long ageAtFill;
     /** 마지막으로 채운 순간의 게임 시간. */
     private long fillTime;
+    /** 호퍼가 부은 병에서 나온 빈 병. 아래로 나온다. */
+    private int emptyBottles;
 
     public AgingBarrelBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AGING_BARREL.get(), pos, state);
@@ -143,9 +152,70 @@ public class AgingBarrelBlockEntity extends BlockEntity {
         return grape;
     }
 
-    /** 부서질 때 떨굴 와인 (숙성 상태 그대로). */
+    /** 부서질 때 떨굴 와인 (숙성 상태 그대로)과 빈 병 칸의 병. */
     public NonNullList<ItemStack> getDrops() {
-        return NonNullList.of(ItemStack.EMPTY, bottleNow(bottles));
+        return NonNullList.of(ItemStack.EMPTY, bottleNow(bottles), new ItemStack(Items.GLASS_BOTTLE, emptyBottles));
+    }
+
+    public int getEmptyBottles() {
+        return emptyBottles;
+    }
+
+    /** 호퍼·파이프가 보는 칸: 0 와인(붓기만), 1 빈 병(꺼내기만). 면 규칙은 {@link AutomationItemHandler}를 따른다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(new Automation(), side, slot -> slot == 0, slot -> slot == 1);
+    }
+
+    private final class Automation implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return 2;
+        }
+
+        /**
+         * 붓는 자리(0)는 늘 비어 보인다: 통 안 와인은 숙성 틱·나무가 붙어 붓는 병과 다른 아이템이라,
+         * 호퍼가 "칸에 다른 것이 있다"며 더 붓지 않는다. 부을 수 있는지는 {@link #isItemValid}가 정한다.
+         */
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return slot == 1 ? new ItemStack(Items.GLASS_BOTTLE, emptyBottles) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (!isItemValid(slot, stack)) {
+                return stack;
+            }
+            if (!simulate) {
+                pour(stack);
+                emptyBottles++;
+                setChanged();
+            }
+            return stack.copyWithCount(stack.getCount() - 1);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (slot != 1 || amount <= 0 || emptyBottles <= 0) {
+                return ItemStack.EMPTY;
+            }
+            int taken = Math.min(amount, emptyBottles);
+            if (!simulate) {
+                emptyBottles -= taken;
+                setChanged();
+            }
+            return new ItemStack(Items.GLASS_BOTTLE, taken);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return slot == 0 ? MAX_BOTTLES : MAX_EMPTY_BOTTLES;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot == 0 && emptyBottles < MAX_EMPTY_BOTTLES && canPour(stack);
+        }
     }
 
     @Override
@@ -157,6 +227,7 @@ public class AgingBarrelBlockEntity extends BlockEntity {
             tag.putLong("age_at_fill", ageAtFill);
             tag.putLong("fill_time", fillTime);
         }
+        tag.putInt("empty_bottles", emptyBottles);
     }
 
     @Override
@@ -170,5 +241,6 @@ public class AgingBarrelBlockEntity extends BlockEntity {
         }
         ageAtFill = tag.getLong("age_at_fill");
         fillTime = tag.getLong("fill_time");
+        emptyBottles = tag.getInt("empty_bottles");
     }
 }
