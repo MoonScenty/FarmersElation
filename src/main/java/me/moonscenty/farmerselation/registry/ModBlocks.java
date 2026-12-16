@@ -153,6 +153,9 @@ public final class ModBlocks {
     /** 짙은 참나무 숙성통: 진한 풍미, 0.75배로 느리게 익는다. 도끼로 캔다. */
     public static final DeferredBlock<AgingBarrelBlock> DARK_OAK_AGING_BARREL = agingBarrel("dark_oak_aging_barrel",
             BarrelWood.DARK_OAK, MapColor.COLOR_BROWN);
+    /** 진홍빛 숙성통: 네더 특산 와인. 네더에서 2배로 익는다. 네더 나무라 타지 않는다. 도끼로 캔다. */
+    public static final DeferredBlock<AgingBarrelBlock> CRIMSON_AGING_BARREL = agingBarrel("crimson_aging_barrel",
+            BarrelWood.CRIMSON, MapColor.CRIMSON_STEM, SoundType.NETHER_WOOD);
     /** 병입기: 나무 받침판 위 레버식 코르크 압입기. 도끼로 캔다. */
     public static final DeferredBlock<BottlingStationBlock> BOTTLING_STATION = BLOCKS.register("bottling_station",
             () -> new BottlingStationBlock(Block.Properties.of()
@@ -223,11 +226,16 @@ public final class ModBlocks {
     public static final DeferredBlock<GrapeVineBlock> WILD_GRAPE_VINE = grapeVine("wild_grape_vine", () -> ModItems.WILD_GRAPE.get());
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
+        return agingBarrel(name, wood, color, SoundType.WOOD);
+    }
+
+    private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color,
+                                                               SoundType sound) {
         return BLOCKS.register(name, () -> new AgingBarrelBlock(wood, Block.Properties.of()
                 .mapColor(color)
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2.5F)
-                .sound(SoundType.WOOD)
+                .sound(sound)
                 .noOcclusion()));
     }
 

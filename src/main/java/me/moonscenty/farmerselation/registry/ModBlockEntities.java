@@ -63,7 +63,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AgingBarrelBlockEntity>> AGING_BARREL =
             BLOCK_ENTITY_TYPES.register("aging_barrel",
                     () -> BlockEntityType.Builder.of(AgingBarrelBlockEntity::new, ModBlocks.OAK_AGING_BARREL.get(),
-                            ModBlocks.BIRCH_AGING_BARREL.get(), ModBlocks.DARK_OAK_AGING_BARREL.get()).build(null));
+                            ModBlocks.BIRCH_AGING_BARREL.get(), ModBlocks.DARK_OAK_AGING_BARREL.get(),
+                            ModBlocks.CRIMSON_AGING_BARREL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BottlingStationBlockEntity>> BOTTLING_STATION =
             BLOCK_ENTITY_TYPES.register("bottling_station",
                     () -> BlockEntityType.Builder.of(BottlingStationBlockEntity::new, ModBlocks.BOTTLING_STATION.get()).build(null));

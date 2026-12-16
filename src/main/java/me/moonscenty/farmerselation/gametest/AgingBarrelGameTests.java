@@ -288,4 +288,46 @@ public final class AgingBarrelGameTests {
         helper.assertTrue(result.is(ModItems.DARK_OAK_AGING_BARREL.get()), "짙은 참나무 숙성통이 나와야 한다: " + result);
         helper.succeed();
     }
+
+    /** 진홍빛 숙성통은 오버월드에서 오크처럼 1배로 익고, 네더에서는 2배로 익는다. 그 와인은 마시면 힘이 붙는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crimsonBarrelMakesNetherWine(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.CRIMSON_AGING_BARREL.get());
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+        agedFor(helper, barrel, 4 * WineGrade.TICKS_PER_DAY);
+        helper.assertTrue(!barrel.inNether(), "시험 세계는 오버월드");
+        helper.assertTrue(barrel.getAge() == 4 * WineGrade.TICKS_PER_DAY, "오버월드에서는 1배: " + barrel.getAge());
+        helper.assertTrue(BarrelWood.CRIMSON.aged(WineGrade.TICKS_PER_DAY, true) == 2 * WineGrade.TICKS_PER_DAY,
+                "네더에서는 2배로 익는다");
+        helper.assertTrue(BarrelWood.CRIMSON.gameTicksFor(2 * WineGrade.TICKS_PER_DAY, true) == WineGrade.TICKS_PER_DAY,
+                "네더에서 남은 날은 절반");
+        helper.assertTrue(BarrelWood.OAK.aged(WineGrade.TICKS_PER_DAY, true) == WineGrade.TICKS_PER_DAY,
+                "다른 나무는 네더에서도 그대로");
+
+        ItemStack wine = barrel.takeBottle();
+        helper.assertTrue(AgedWineItem.wood(wine) == BarrelWood.CRIMSON, "진홍빛 숙성이 병에 남는다");
+        Player drinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        wine.finishUsingItem(helper.getLevel(), drinker);
+        helper.assertTrue(drinker.hasEffect(MobEffects.DAMAGE_BOOST), "진홍빛 와인은 힘이 붙는다");
+        Player other = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack oak = GrapeDrinkItem.of(ModItems.AGED_WINE.get(), ModItems.RED_GRAPE.get());
+        oak.set(ModDataComponents.WINE_AGE.get(), WineGrade.COMMON.ticks());
+        oak.finishUsingItem(helper.getLevel(), other);
+        helper.assertTrue(!other.hasEffect(MobEffects.DAMAGE_BOOST), "오크 와인에는 힘이 없다");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x4x5")
+    public static void crimsonBarrelRecipe(GameTestHelper helper) {
+        ItemStack p = new ItemStack(Items.CRIMSON_PLANKS);
+        ItemStack g = new ItemStack(Items.GOLD_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(p, p, p, g, ItemStack.EMPTY, g, p, p, p));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.CRIMSON_AGING_BARREL.get()), "진홍빛 숙성통이 나와야 한다: " + result);
+        helper.succeed();
+    }
 }

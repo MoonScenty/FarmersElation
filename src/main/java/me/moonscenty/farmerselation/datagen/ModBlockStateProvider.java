@@ -99,7 +99,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
         // 숙성통: 나무마다 손으로 만든 모델(꼭지가 북쪽)을 FACING대로 돌린다.
         for (var barrel : List.of(ModBlocks.OAK_AGING_BARREL, ModBlocks.BIRCH_AGING_BARREL,
-                ModBlocks.DARK_OAK_AGING_BARREL)) {
+                ModBlocks.DARK_OAK_AGING_BARREL, ModBlocks.CRIMSON_AGING_BARREL)) {
             ModelFile barrelModel = models().getExistingFile(modLoc("block/" + barrel.getId().getPath()));
             horizontalBlock(barrel.get(), barrelModel);
             simpleBlockItem(barrel.get(), barrelModel);

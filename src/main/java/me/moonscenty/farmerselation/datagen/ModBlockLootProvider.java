@@ -78,6 +78,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.OAK_AGING_BARREL.get());
         dropSelf(ModBlocks.BIRCH_AGING_BARREL.get());
         dropSelf(ModBlocks.DARK_OAK_AGING_BARREL.get());
+        dropSelf(ModBlocks.CRIMSON_AGING_BARREL.get());
         dropSelf(ModBlocks.BOTTLING_STATION.get());
         dropSelf(ModBlocks.WINE_RACK.get());
         dropSelf(ModBlocks.WINE_COOLER.get());

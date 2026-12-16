@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "minecraft:crimson_planks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "G G",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:crimson_aging_barrel"
+  }
+}
