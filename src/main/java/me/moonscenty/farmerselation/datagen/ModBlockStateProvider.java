@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
+import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -144,6 +145,31 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.VOLCANIC_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(VolcanicSoilBlock.isHeated(state) ? heatedSoilModel : soilModel).build());
         simpleBlockItem(ModBlocks.VOLCANIC_SOIL.get(), soilModel);
+
+        lavaIrrigationChannel();
+    }
+
+    /**
+     * 용암 관개로: 손으로 만든 부품을 멀티파트로 쌓는다. 몸통은 늘, 방향마다 막혔으면 테두리·이어졌으면 열린 바닥,
+     * 찼으면 가운데 용암과 이어진 쪽 용암. 아이템은 손에 들 때 그대로 놓이는 빈 관개로 한 칸.
+     */
+    private void lavaIrrigationChannel() {
+        Block channel = ModBlocks.LAVA_IRRIGATION_CHANNEL.get();
+        String base = "block/lava_irrigation_channel";
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(channel);
+        builder.part().modelFile(models().getExistingFile(modLoc(base + "_base"))).addModel().end();
+        builder.part().modelFile(models().getExistingFile(modLoc(base + "_lava"))).addModel()
+                .condition(LavaIrrigationChannelBlock.FILLED, true).end();
+        LavaIrrigationChannelBlock.CONNECTIONS.forEach((direction, side) -> {
+            String name = direction.getSerializedName();
+            builder.part().modelFile(models().getExistingFile(modLoc(base + "_rim_" + name))).addModel()
+                    .condition(side, false).end();
+            builder.part().modelFile(models().getExistingFile(modLoc(base + "_open_" + name))).addModel()
+                    .condition(side, true).end();
+            builder.part().modelFile(models().getExistingFile(modLoc(base + "_lava_" + name))).addModel()
+                    .condition(side, true).condition(LavaIrrigationChannelBlock.FILLED, true).end();
+        });
+        simpleBlockItem(channel, models().getExistingFile(modLoc(base + "_empty")));
     }
 
     /**

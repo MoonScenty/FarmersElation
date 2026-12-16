@@ -373,6 +373,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STARLIGHT_GRAPE.get(), "Starlight Grapes");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "Starlight Grape Vine");
             add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
+            add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
@@ -563,6 +564,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STARLIGHT_GRAPE.get(), "별빛포도");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "별빛포도 덩굴");
             add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
+            add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");

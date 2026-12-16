@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/polished_blackstone_bricks",
+    "side": "minecraft:block/polished_blackstone_bricks",
+    "top": "minecraft:block/polished_blackstone",
+    "inner": "farmerselation:block/lava_irrigation_channel_inner",
+    "lava": "minecraft:block/lava_still"
+  },
+  "elements": [
+    {
+      "name": "동쪽 테두리",
+      "from": [
+        13,
+        10,
+        3
+      ],
+      "to": [
+        16,
+        15,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#inner"
+        }
+      }
+    }
+  ]
+}

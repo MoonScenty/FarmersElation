@@ -96,6 +96,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);
+        // 관개로는 빈 채로 떨어진다 (담긴 용암은 가마솥처럼 사라진다).
+        dropSelf(ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

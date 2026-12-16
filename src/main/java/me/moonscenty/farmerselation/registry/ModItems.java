@@ -241,6 +241,8 @@ public final class ModItems {
 
     // 네더 농업
     public static final DeferredItem<BlockItem> VOLCANIC_SOIL = blockItem("volcanic_soil", () -> ModBlocks.VOLCANIC_SOIL.get());
+    public static final DeferredItem<BlockItem> LAVA_IRRIGATION_CHANNEL = blockItem("lava_irrigation_channel",
+            () -> ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
     public static final DeferredItem<Item> FLAME_PEPPER = ITEMS.registerSimpleItem("flame_pepper");
     public static final DeferredItem<ItemNameBlockItem> FLAME_PEPPER_SEEDS = seed("flame_pepper_seeds", () -> ModBlocks.FLAME_PEPPER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_FLAME_PEPPER = blockItem("wild_flame_pepper", () -> ModBlocks.WILD_FLAME_PEPPER.get());

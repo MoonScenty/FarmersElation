@@ -127,6 +127,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
 
+        // 용암 관개로: 가마솥처럼 윤나는 흑암 벽돌 다섯으로 수로 둘 (밭에 길게 놓으니 둘씩).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LAVA_IRRIGATION_CHANNEL.get(), 2)
+                .pattern("B B")
+                .pattern("BBB")
+                .define('B', Items.POLISHED_BLACKSTONE_BRICKS)
+                .unlockedBy("has_polished_blackstone_bricks", has(Items.POLISHED_BLACKSTONE_BRICKS))
+                .save(output);
+
         // 건조대: 모델 모양 그대로 위에서부터 그물(실 셋), 틀(막대 셋), 다리(막대 둘).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DRYING_RACK.get())
                 .pattern("SSS")

@@ -16,6 +16,7 @@ import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
+import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
@@ -289,6 +290,11 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
+    /** 용암 관개로: 용암을 담아 두고 열만 주변 화산 토양에 전한다. 윤나는 흑암 벽돌로 만든다. */
+    public static final DeferredBlock<LavaIrrigationChannelBlock> LAVA_IRRIGATION_CHANNEL = BLOCKS.register(
+            "lava_irrigation_channel",
+            () -> new LavaIrrigationChannelBlock(Block.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE_BRICKS)
+                    .lightLevel(state -> LavaIrrigationChannelBlock.isFilled(state) ? LavaIrrigationChannelBlock.FILLED_LIGHT : 0)));
     /** 화염고추 작물: 달궈진 화산 토양에서만 자라는 네더 작물. 씨앗으로 심는다 (블록 아이템 없음). */
     public static final DeferredBlock<FlamePepperCropBlock> FLAME_PEPPER_CROP = BLOCKS.register("flame_pepper_crop",
             () -> new FlamePepperCropBlock(() -> ModItems.FLAME_PEPPER_SEEDS.get(),

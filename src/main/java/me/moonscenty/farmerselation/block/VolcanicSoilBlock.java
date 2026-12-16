@@ -49,7 +49,7 @@ public class VolcanicSoilBlock extends Block {
     public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, MAX_HEAT);
     /** 다 달궈진 땅이 내는 빛 (마그마 블록과 같다). */
     public static final int HEATED_LIGHT = 3;
-    /** 용암 말고도 땅을 달구는 블록 (마그마 블록, 나중에 용암 관개로). */
+    /** 용암 말고도 땅을 달구는 블록 (마그마 블록, 용암 관개로). 관개로는 용암이 찼을 때만 친다. */
     public static final TagKey<Block> HEAT_SOURCES = BlockTags.create(FarmersElation.id("heat_sources"));
     /** 화산 토양에서 자라는 네더 작물. 바닐라 작물 성장 계산에서 이 땅을 경작지처럼 쳐 준다. */
     public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("volcanic_soil_crops"));
@@ -135,11 +135,19 @@ public class VolcanicSoilBlock extends Block {
     /** 바닐라 경작지가 물을 찾는 범위와 같다: 가로 4칸, 같은 높이와 한 칸 위. */
     public static boolean isNearHeat(LevelReader level, BlockPos pos) {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, 0, -4), pos.offset(4, 1, 4))) {
-            if (level.getFluidState(p).is(FluidTags.LAVA) || level.getBlockState(p).is(HEAT_SOURCES)) {
+            if (level.getFluidState(p).is(FluidTags.LAVA) || givesHeat(level.getBlockState(p))) {
                 return true;
             }
         }
         return false;
+    }
+
+    /** 열원 태그에 든 블록인지. 용암 관개로는 비어 있으면 열을 주지 않는다. */
+    public static boolean givesHeat(BlockState state) {
+        if (!state.is(HEAT_SOURCES)) {
+            return false;
+        }
+        return !(state.getBlock() instanceof LavaIrrigationChannelBlock) || LavaIrrigationChannelBlock.isFilled(state);
     }
 
     /**
