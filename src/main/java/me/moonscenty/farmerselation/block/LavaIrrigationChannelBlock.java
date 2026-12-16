@@ -1,8 +1,10 @@
 package me.moonscenty.farmerselation.block;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -45,8 +47,13 @@ public class LavaIrrigationChannelBlock extends Block {
     public static final BooleanProperty EAST = PipeBlock.EAST;
     public static final BooleanProperty SOUTH = PipeBlock.SOUTH;
     public static final BooleanProperty WEST = PipeBlock.WEST;
-    public static final Map<Direction, BooleanProperty> CONNECTIONS = Map.of(
-            Direction.NORTH, NORTH, Direction.EAST, EAST, Direction.SOUTH, SOUTH, Direction.WEST, WEST);
+    /** 북·동·남·서 차례로 돈다 (데이터젠 결과가 매번 같도록 순서가 정해진 맵). */
+    public static final Map<Direction, BooleanProperty> CONNECTIONS = Util.make(new EnumMap<>(Direction.class), map -> {
+        map.put(Direction.NORTH, NORTH);
+        map.put(Direction.EAST, EAST);
+        map.put(Direction.SOUTH, SOUTH);
+        map.put(Direction.WEST, WEST);
+    });
     /** 용암이 찬 관개로의 밝기 (용암과 같다). */
     public static final int FILLED_LIGHT = 15;
 

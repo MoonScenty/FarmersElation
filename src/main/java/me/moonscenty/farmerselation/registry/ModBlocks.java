@@ -15,6 +15,7 @@ import me.moonscenty.farmerselation.block.YeastCultivatorBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
+import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
@@ -290,6 +291,13 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
+    /** 엔드 토양: 엔드 돌을 괭이로 간 엔드 경작지. 엔드 돌처럼 곡괭이로 캐고, 부수면 엔드 돌이 나온다. */
+    public static final DeferredBlock<EndSoilBlock> END_SOIL = BLOCKS.register("end_soil",
+            () -> new EndSoilBlock(Block.Properties.ofFullCopy(Blocks.END_STONE)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)
+                    .lightLevel(state -> EndSoilBlock.isEnergized(state) ? EndSoilBlock.ENERGIZED_LIGHT : 0)));
     /** 용암 관개로: 용암을 담아 두고 열만 주변 화산 토양에 전한다. 윤나는 흑암 벽돌로 만든다. */
     public static final DeferredBlock<LavaIrrigationChannelBlock> LAVA_IRRIGATION_CHANNEL = BLOCKS.register(
             "lava_irrigation_channel",

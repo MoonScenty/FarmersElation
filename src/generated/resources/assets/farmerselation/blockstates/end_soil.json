@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "energy=0": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=1": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=2": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=3": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=4": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=5": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=6": {
+      "model": "farmerselation:block/end_soil"
+    },
+    "energy=7": {
+      "model": "farmerselation:block/end_soil_energized"
+    }
+  }
+}

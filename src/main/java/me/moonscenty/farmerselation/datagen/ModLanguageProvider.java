@@ -24,9 +24,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
     }
 
     /** 설정 화면의 [farming] 항목. */
-    protected void farmingConfig(String section, String volcanicSoilTrampling) {
+    protected void farmingConfig(String section, String volcanicSoilTrampling, String endSoilTrampling) {
         add(CONFIG + ".farming", section);
         add(CONFIG + ".volcanicSoilTrampling", volcanicSoilTrampling);
+        add(CONFIG + ".endSoilTrampling", endSoilTrampling);
     }
 
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
@@ -250,7 +251,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
-            farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt");
+            farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt", "Trampling Turns End Soil to End Stone");
 
             add(ModItems.GARLIC.get(), "Garlic");
             add(ModItems.GARLIC_CLOVE.get(), "Garlic Clove");
@@ -374,6 +375,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "Starlight Grape Vine");
             add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
+            add(ModBlocks.END_SOIL.get(), "End Soil");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
@@ -441,7 +443,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
-            farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감");
+            farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감", "밟으면 엔드 토양이 엔드 돌로 돌아감");
 
             add(ModItems.GARLIC.get(), "마늘");
             add(ModItems.GARLIC_CLOVE.get(), "마늘쪽");
@@ -565,6 +567,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "별빛포도 덩굴");
             add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
+            add(ModBlocks.END_SOIL.get(), "엔드 토양");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");

@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
+import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
@@ -145,6 +146,13 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.VOLCANIC_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(VolcanicSoilBlock.isHeated(state) ? heatedSoilModel : soilModel).build());
         simpleBlockItem(ModBlocks.VOLCANIC_SOIL.get(), soilModel);
+
+        // 엔드 토양: 같은 틀. 에너지를 가득 받으면(ENERGY 7) 고랑이 보랏빛으로 빛나는 모델.
+        ModelFile endSoilModel = models().getExistingFile(modLoc("block/end_soil"));
+        ModelFile energizedEndSoilModel = models().getExistingFile(modLoc("block/end_soil_energized"));
+        getVariantBuilder(ModBlocks.END_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(EndSoilBlock.isEnergized(state) ? energizedEndSoilModel : endSoilModel).build());
+        simpleBlockItem(ModBlocks.END_SOIL.get(), endSoilModel);
 
         lavaIrrigationChannel();
     }

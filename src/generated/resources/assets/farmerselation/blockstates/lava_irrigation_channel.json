@@ -15,31 +15,6 @@
     },
     {
       "apply": {
-        "model": "farmerselation:block/lava_irrigation_channel_rim_south"
-      },
-      "when": {
-        "south": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "farmerselation:block/lava_irrigation_channel_open_south"
-      },
-      "when": {
-        "south": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "farmerselation:block/lava_irrigation_channel_lava_south"
-      },
-      "when": {
-        "filled": "true",
-        "south": "true"
-      }
-    },
-    {
-      "apply": {
         "model": "farmerselation:block/lava_irrigation_channel_rim_north"
       },
       "when": {
@@ -61,6 +36,31 @@
       "when": {
         "filled": "true",
         "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/lava_irrigation_channel_rim_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/lava_irrigation_channel_open_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/lava_irrigation_channel_lava_south"
+      },
+      "when": {
+        "filled": "true",
+        "south": "true"
       }
     },
     {

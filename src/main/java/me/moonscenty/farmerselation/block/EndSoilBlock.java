@@ -1,0 +1,85 @@
+package me.moonscenty.farmerselation.block;
+
+import com.mojang.serialization.MapCodec;
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.neoforged.neoforge.event.level.BlockEvent;
+
+/**
+ * 엔드 토양: 엔드 돌을 괭이로 간 엔드 경작지 (설계 문서 7, 8.2). 규칙은 {@link TilledSoilBlock}.
+ * 기운은 에너지(ENERGY 0~7)다. 근처에 {@link #ENERGY_SOURCES} 블록(엔드 막대, 나중에 엔드 에너지 결정)이 있으면
+ * 에너지를 받고, 없으면 빠진다. 다 빠지면 엔드 돌로 돌아간다. 엔드 작물({@link #CROPS})이 이 땅을 쓴다.
+ */
+public class EndSoilBlock extends TilledSoilBlock {
+    public static final MapCodec<EndSoilBlock> CODEC = simpleCodec(EndSoilBlock::new);
+    public static final int MAX_ENERGY = MAX_CHARGE;
+    public static final IntegerProperty ENERGY = IntegerProperty.create("energy", 0, MAX_ENERGY);
+    /** 에너지를 가득 받은 땅이 내는 빛 (화산 토양과 같다). */
+    public static final int ENERGIZED_LIGHT = 3;
+    /** 엔드 토양에 에너지를 주는 블록. */
+    public static final TagKey<Block> ENERGY_SOURCES = BlockTags.create(FarmersElation.id("energy_sources"));
+    /** 엔드 토양에서 자라는 엔드 작물. 바닐라 작물 성장 계산에서 이 땅을 경작지처럼 쳐 준다. */
+    public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("end_soil_crops"));
+
+    public EndSoilBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected MapCodec<? extends Block> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected IntegerProperty charge() {
+        return ENERGY;
+    }
+
+    @Override
+    protected BlockState untilled() {
+        return Blocks.END_STONE.defaultBlockState();
+    }
+
+    @Override
+    protected boolean isNearSource(LevelReader level, BlockPos pos) {
+        return isNearEnergy(level, pos);
+    }
+
+    @Override
+    protected TagKey<Block> crops() {
+        return CROPS;
+    }
+
+    @Override
+    protected boolean tramples() {
+        return CommonConfig.endSoilTrampling();
+    }
+
+    public static boolean isEnergized(BlockState state) {
+        return state.getValue(ENERGY) == MAX_ENERGY;
+    }
+
+    /** 근처(가로 4칸, 같은 높이와 한 칸 위)에 에너지원이 있는지. */
+    public static boolean isNearEnergy(LevelReader level, BlockPos pos) {
+        for (BlockPos p : sourceArea(pos)) {
+            if (level.getBlockState(p).is(ENERGY_SOURCES)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 괭이로 엔드 돌을 갈면 엔드 토양이 된다. */
+    public static void tillEndStone(BlockEvent.BlockToolModificationEvent event) {
+        till(event, Blocks.END_STONE, ModBlocks.END_SOIL.get().defaultBlockState());
+    }
+}

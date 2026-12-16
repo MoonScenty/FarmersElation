@@ -34,6 +34,9 @@ public final class CommonConfig {
     public static final ModConfigSpec.BooleanValue VOLCANIC_SOIL_TRAMPLING = BUILDER
             .comment("Jumping or falling onto Volcanic Soil turns it back into Basalt, like vanilla Farmland.")
             .define("volcanicSoilTrampling", true);
+    public static final ModConfigSpec.BooleanValue END_SOIL_TRAMPLING = BUILDER
+            .comment("Jumping or falling onto End Soil turns it back into End Stone, like vanilla Farmland.")
+            .define("endSoilTrampling", true);
 
     static {
         BUILDER.pop();
@@ -42,6 +45,11 @@ public final class CommonConfig {
     /** 화산 토양이 밟히면 현무암으로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
     public static boolean volcanicSoilTrampling() {
         return !SPEC.isLoaded() || VOLCANIC_SOIL_TRAMPLING.get();
+    }
+
+    /** 엔드 토양이 밟히면 엔드 돌로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
+    public static boolean endSoilTrampling() {
+        return !SPEC.isLoaded() || END_SOIL_TRAMPLING.get();
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
