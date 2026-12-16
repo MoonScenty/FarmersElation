@@ -20,11 +20,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
-public final class CrimsonGrapeGameTests {
+/** 네더 포도 품종 (진홍포도, 영혼포도): 자기 땅에 심기, 빛 없이 자라기, 덤불, 주스·와인. */
+public final class NetherGrapeGameTests {
     private static final BlockPos SOIL = new BlockPos(2, 0, 2);
     private static final BlockPos TRELLIS = new BlockPos(2, 1, 2);
 
-    private CrimsonGrapeGameTests() {
+    private NetherGrapeGameTests() {
     }
 
     private static void plant(GameTestHelper helper, Player player, net.minecraft.world.level.block.Block soil,
@@ -91,6 +92,45 @@ public final class CrimsonGrapeGameTests {
         helper.assertTrue(ModItems.GRAPE_JUICE.get().color(juice) == 0xB8203A, "진홍포도 주스 색");
         ItemStack wine = GrapeDrinkItem.of(ModItems.AGED_WINE.get(), ModItems.CRIMSON_GRAPE.get());
         helper.assertTrue(ModItems.AGED_WINE.get().color(wine) == 0x820C20, "진홍빛 와인 색");
+        helper.succeed();
+    }
+
+    /** 영혼포도는 영혼 모래·흙 위 지지대에만 심긴다. 나일리움이나 흙 위에는 안 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void soulGrapeRootsOnSoulSoil(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        plant(helper, player, Blocks.SOUL_SOIL, ModItems.SOUL_GRAPE.get());
+        helper.assertBlockPresent(ModBlocks.SOUL_GRAPE_VINE.get(), TRELLIS);
+
+        plant(helper, player, Blocks.SOUL_SAND, ModItems.SOUL_GRAPE.get());
+        helper.assertBlockPresent(ModBlocks.SOUL_GRAPE_VINE.get(), TRELLIS);
+
+        plant(helper, player, Blocks.CRIMSON_NYLIUM, ModItems.SOUL_GRAPE.get());
+        helper.assertBlockPresent(ModBlocks.GRAPE_TRELLIS.get(), TRELLIS);
+
+        plant(helper, player, Blocks.DIRT, ModItems.SOUL_GRAPE.get());
+        helper.assertBlockPresent(ModBlocks.GRAPE_TRELLIS.get(), TRELLIS);
+
+        plant(helper, player, Blocks.SOUL_SOIL, ModItems.CRIMSON_GRAPE.get());
+        helper.assertBlockPresent(ModBlocks.GRAPE_TRELLIS.get(), TRELLIS);
+        helper.assertTrue(ModBlocks.SOUL_GRAPE_VINE.get().minLight() == 0, "영혼포도도 빛 조건이 없다");
+        helper.succeed();
+    }
+
+    /** 영혼포도 덤불은 영혼 흙 위에 서고 나일리움 위에는 못 선다. 주스·와인에 품종 색이 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void soulBushAndDrinks(GameTestHelper helper) {
+        var bush = ModBlocks.SOUL_GRAPE_BUSH.get().defaultBlockState();
+        helper.setBlock(SOIL, Blocks.SOUL_SOIL);
+        helper.assertTrue(bush.canSurvive(helper.getLevel(), helper.absolutePos(TRELLIS)), "영혼 흙 위에 선다");
+        helper.setBlock(SOIL, Blocks.CRIMSON_NYLIUM);
+        helper.assertTrue(!bush.canSurvive(helper.getLevel(), helper.absolutePos(TRELLIS)), "나일리움 위에는 못 선다");
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(FarmersElation.id("pressing/soul_grape_juice")).isPresent(),
+                "영혼포도 주스 압착 레시피가 있다");
+        ItemStack juice = GrapeDrinkItem.of(ModItems.GRAPE_JUICE.get(), ModItems.SOUL_GRAPE.get());
+        helper.assertTrue(ModItems.GRAPE_JUICE.get().color(juice) == 0x429E9A, "영혼포도 주스 색");
+        ItemStack wine = GrapeDrinkItem.of(ModItems.AGED_WINE.get(), ModItems.SOUL_GRAPE.get());
+        helper.assertTrue(ModItems.AGED_WINE.get().color(wine) == 0x2A6E6A, "영혼 와인 색");
         helper.succeed();
     }
 }

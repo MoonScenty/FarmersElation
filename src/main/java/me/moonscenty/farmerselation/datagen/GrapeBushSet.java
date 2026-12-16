@@ -3,8 +3,12 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.List;
 import java.util.function.Supplier;
 
+import javax.annotation.Nullable;
+
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -15,12 +19,13 @@ import net.minecraft.world.level.block.Blocks;
  *
  * @param name   품종 이름 (red_grape → patch_wild_red_grape)
  * @param rarity 청크당 1/rarity 확률. 황금포도는 설계 문서 5.1의 "희귀"라 다른 품종의 네 배로 드물다.
- * @param nether 네더 품종: 나일리움 위에, 네더의 층층이 바닥마다 놓는다 (하늘 높이 기준이 아니라).
+ * @param netherSoil 네더 품종의 땅 (오버월드 품종은 null, 흙 위). 네더 품종은 네더의 층층이 바닥마다 놓는다
+ *                   (하늘 높이 기준이 아니라).
  */
 record GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? extends Item> grape, Block companion,
-                    int rarity, boolean nether) {
+                    int rarity, @Nullable TagKey<Block> netherSoil) {
     GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? extends Item> grape, Block companion, int rarity) {
-        this(name, bush, grape, companion, rarity, false);
+        this(name, bush, grape, companion, rarity, null);
     }
 
     static final List<GrapeBushSet> ALL = List.of(
@@ -34,6 +39,9 @@ record GrapeBushSet(String name, Supplier<? extends Block> bush, Supplier<? exte
             new GrapeBushSet("wild_grape", ModBlocks.WILD_GRAPE_BUSH, ModItems.WILD_GRAPE, Blocks.SWEET_BERRY_BUSH, ModWorldgenProvider.RARITY),
             // 네더: 진홍빛 숲 한 곳뿐이라 네 배로 자주 난다. 진홍빛 뿌리와 섞여 나일리움 위에.
             new GrapeBushSet("crimson_grape", ModBlocks.CRIMSON_GRAPE_BUSH, ModItems.CRIMSON_GRAPE, Blocks.CRIMSON_ROOTS,
-                    ModWorldgenProvider.RARITY / 4, true)
+                    ModWorldgenProvider.RARITY / 4, BlockTags.NYLIUM),
+            // 영혼 모래 골짜기도 한 곳뿐. 영혼 모래·흙 위에 네더 사마귀와 섞여 (사마귀는 영혼 모래 위에만 산다).
+            new GrapeBushSet("soul_grape", ModBlocks.SOUL_GRAPE_BUSH, ModItems.SOUL_GRAPE, Blocks.NETHER_WART,
+                    ModWorldgenProvider.RARITY / 4, BlockTags.SOUL_FIRE_BASE_BLOCKS)
     );
 }

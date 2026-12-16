@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_soul_grape",
+  "features": "farmerselation:patch_wild_soul_grape",
+  "step": "vegetal_decoration"
+}

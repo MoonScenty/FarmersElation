@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -84,14 +86,19 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
      * @param name      patch_wild_{name}, spawns_wild_{name} 이름에 쓴다
      * @param companion 야생 작물 사이에 섞여 나는 바닐라 식물
      */
-    record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity, boolean nether) {
+    record WildPatch(String name, Supplier<? extends Block> wild, Block companion, int rarity,
+                     @Nullable TagKey<Block> netherSoil) {
         WildPatch(String name, Supplier<? extends Block> wild, Block companion) {
-            this(name, wild, companion, RARITY, false);
+            this(name, wild, companion, RARITY, null);
         }
 
-        /** 심는 땅: 오버월드는 흙(잔디 포함), 네더는 나일리움. */
+        boolean nether() {
+            return netherSoil != null;
+        }
+
+        /** 심는 땅: 오버월드는 흙(잔디 포함), 네더는 그 품종의 땅. */
         TagKey<Block> soil() {
-            return nether ? BlockTags.NYLIUM : BlockTags.DIRT;
+            return netherSoil != null ? netherSoil : BlockTags.DIRT;
         }
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeature() {
@@ -119,7 +126,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("barley", ModBlocks.WILD_BARLEY, Blocks.DANDELION),
             new WildPatch("soybean", ModBlocks.WILD_SOYBEAN, Blocks.SHORT_GRASS),
             new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY)
-    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.nether())))
+    ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.netherSoil())))
             .toList();
 
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
