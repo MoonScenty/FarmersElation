@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
+import me.moonscenty.farmerselation.item.SickleItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +24,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -142,6 +145,15 @@ public final class ModItems {
     public static final DeferredItem<ShearsItem> PRUNING_SHEARS = ITEMS.register("pruning_shears",
             () -> new ShearsItem(new Item.Properties().durability(300)
                     .component(DataComponents.TOOL, ShearsItem.createToolProperties())));
+    /**
+     * 낫 ({@link SickleItem}): 다 자란 작물을 우클릭하면 둘레(3×3, 효율 레벨마다 한 칸씩 넓게)를 거두고 다시 심는다.
+     * 작물마다 30%(행운 레벨마다 10% 더) 확률로 수확물이 두 배. 재질은 내구도·인챈트 잘 붙는 정도만 다르다.
+     */
+    public static final DeferredItem<SickleItem> IRON_SICKLE = sickle("iron_sickle", Tiers.IRON, new Item.Properties());
+    public static final DeferredItem<SickleItem> GOLDEN_SICKLE = sickle("golden_sickle", Tiers.GOLD, new Item.Properties());
+    public static final DeferredItem<SickleItem> DIAMOND_SICKLE = sickle("diamond_sickle", Tiers.DIAMOND, new Item.Properties());
+    public static final DeferredItem<SickleItem> NETHERITE_SICKLE = sickle("netherite_sickle", Tiers.NETHERITE,
+            new Item.Properties().fireResistant());
     /** 포도 삽목: 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeCuttingItem}). */
     public static final DeferredItem<GrapeCuttingItem> GRAPE_CUTTING = ITEMS.register("grape_cutting",
             () -> new GrapeCuttingItem(new Item.Properties()));
@@ -334,6 +346,10 @@ public final class ModItems {
             colors.put(grape, (Integer) grapeColorPairs[i + 1]);
         }
         return Map.copyOf(colors);
+    }
+
+    private static DeferredItem<SickleItem> sickle(String name, Tier tier, Item.Properties properties) {
+        return ITEMS.register(name, () -> new SickleItem(tier, properties));
     }
 
     /** 차원 특산 요리 효과가 가는 시간 (1분). */

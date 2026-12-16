@@ -388,6 +388,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BAKED_VOID_POTATO.get(), "Baked Void Potato");
             add(ModItems.VOID_POTATO_SOUP.get(), "Void Potato Soup");
             add(ModItems.FLAME_PEPPER_STEW.get(), "Flame Pepper Stew");
+            add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
+            add(ModItems.GOLDEN_SICKLE.get(), "Golden Sickle");
+            add(ModItems.DIAMOND_SICKLE.get(), "Diamond Sickle");
+            add(ModItems.NETHERITE_SICKLE.get(), "Netherite Sickle");
             add(ModBlocks.VOID_POTATO_CROP.get(), "Void Potato Crop");
             add(ModBlocks.WILD_VOID_POTATO.get(), "Wild Void Potato");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
@@ -592,6 +596,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BAKED_VOID_POTATO.get(), "구운 공허감자");
             add(ModItems.VOID_POTATO_SOUP.get(), "공허감자 수프");
             add(ModItems.FLAME_PEPPER_STEW.get(), "화염고추 스튜");
+            add(ModItems.IRON_SICKLE.get(), "철 낫");
+            add(ModItems.GOLDEN_SICKLE.get(), "금 낫");
+            add(ModItems.DIAMOND_SICKLE.get(), "다이아몬드 낫");
+            add(ModItems.NETHERITE_SICKLE.get(), "네더라이트 낫");
             add(ModBlocks.VOID_POTATO_CROP.get(), "공허감자 작물");
             add(ModBlocks.WILD_VOID_POTATO.get(), "야생 공허감자");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");

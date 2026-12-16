@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
+import java.util.List;
+
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
@@ -50,6 +52,13 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             Item wild = set.wild().get().asItem();
             tag(ModTags.Items.WILD_CROPS).add(wild);
             tag(ItemTags.SMALL_FLOWERS).add(wild);
+        }
+
+        // 낫: 효율(범위)·행운(2배 확률)·내구성·수선·소실 저주를 인챈트 테이블과 모루에서 붙인다. 공용 도구 태그에도 넣는다.
+        for (var tag : List.of(ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE,
+                ItemTags.DURABILITY_ENCHANTABLE, ItemTags.VANISHING_ENCHANTABLE, Tags.Items.TOOLS)) {
+            tag(tag).add(ModItems.IRON_SICKLE.get(), ModItems.GOLDEN_SICKLE.get(), ModItems.DIAMOND_SICKLE.get(),
+                    ModItems.NETHERITE_SICKLE.get());
         }
 
         // 포도 수확 가위도 가위다 (공용 태그 c:tools/shear).

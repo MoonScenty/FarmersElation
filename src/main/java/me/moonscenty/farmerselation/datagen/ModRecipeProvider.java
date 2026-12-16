@@ -27,6 +27,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -45,6 +46,17 @@ import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 final class ModRecipeProvider extends RecipeProvider {
     ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries);
+    }
+
+    private static void sickle(RecipeOutput output, Item sickle, Item material) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, sickle)
+                .pattern(" MM")
+                .pattern("  M")
+                .pattern(" S ")
+                .define('M', material)
+                .define('S', Items.STICK)
+                .unlockedBy("has_material", has(material))
+                .save(output);
     }
 
     @Override
@@ -309,6 +321,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 낫: 재료 셋이 오른쪽 위로 휜 날, 막대기 하나가 자루 ("_MM/__M/_S_"). 네더라이트 낫은 다이아몬드 낫을 강화한다.
+        sickle(output, ModItems.IRON_SICKLE.get(), Items.IRON_INGOT);
+        sickle(output, ModItems.GOLDEN_SICKLE.get(), Items.GOLD_INGOT);
+        sickle(output, ModItems.DIAMOND_SICKLE.get(), Items.DIAMOND);
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ModItems.DIAMOND_SICKLE.get()), Ingredient.of(Items.NETHERITE_INGOT),
+                        RecipeCategory.TOOLS, ModItems.NETHERITE_SICKLE.get())
+                .unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+                .save(output, FarmersElation.id("netherite_sickle_smithing"));
         // 포도 수확 가위: 바닐라 가위(대각선 철 주괴 둘)와 달리 철 주괴 둘을 나란히 날로, 아래에 막대기 손잡이 둘.
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.PRUNING_SHEARS.get())
                 .pattern("II")

@@ -56,6 +56,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer1", modLoc("item/aged_wine_overlay"));
         // 포도 수확 가위: 도구처럼 손에 쥔다.
         handheldItem(ModItems.PRUNING_SHEARS.get());
+        handheldItem(ModItems.IRON_SICKLE.get());
+        handheldItem(ModItems.GOLDEN_SICKLE.get());
+        handheldItem(ModItems.DIAMOND_SICKLE.get());
+        handheldItem(ModItems.NETHERITE_SICKLE.get());
         // 포도 삽목: 가지(layer0), 품종 색 이름표(layer1).
         withExistingParent("grape_cutting", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/grape_cutting"))
