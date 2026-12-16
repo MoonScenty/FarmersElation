@@ -61,6 +61,12 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                     ModItems.NETHERITE_SICKLE.get());
         }
 
+        // 과일 수확기: 행운(열매 더)·내구성·수선·소실 저주.
+        for (var tag : List.of(ItemTags.MINING_LOOT_ENCHANTABLE, ItemTags.DURABILITY_ENCHANTABLE,
+                ItemTags.VANISHING_ENCHANTABLE, Tags.Items.TOOLS)) {
+            tag(tag).add(ModItems.FRUIT_PICKER.get());
+        }
+
         // 포도 수확 가위도 가위다 (공용 태그 c:tools/shear).
         tag(Tags.Items.TOOLS_SHEAR).add(ModItems.PRUNING_SHEARS.get());
 

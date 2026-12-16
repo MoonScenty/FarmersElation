@@ -391,6 +391,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "Wine-Braised Beef");
             add(ModItems.WINE_BRAISED_BEEF.get(), "Bowl of Wine-Braised Beef");
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
+            add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
             add(ModBlocks.GARLIC_CRATE.get(), "Garlic Crate");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "Chili Pepper Crate");
@@ -611,6 +612,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "포도주 소고기찜");
             add(ModItems.WINE_BRAISED_BEEF.get(), "포도주 소고기찜 한 그릇");
             add(ModItems.IRON_SICKLE.get(), "철 낫");
+            add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");
             add(ModBlocks.GARLIC_CRATE.get(), "마늘 상자");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "고추 상자");

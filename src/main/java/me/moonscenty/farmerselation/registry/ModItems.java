@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.item.SickleItem;
+import me.moonscenty.farmerselation.item.FruitPickerItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -151,6 +152,9 @@ public final class ModItems {
      * 낫 ({@link SickleItem}): 다 자란 작물을 우클릭하면 둘레(3×3, 효율 레벨마다 한 칸씩 넓게)를 거두고 다시 심는다.
      * 작물마다 30%(행운 레벨마다 10% 더) 확률로 수확물이 두 배. 재질은 내구도·인챈트 잘 붙는 정도만 다르다.
      */
+    /** 과일 수확기 ({@link FruitPickerItem}): 8칸 멀리, 둘레 3×3×3의 익은 과일 잎을 한꺼번에 따서 인벤토리로. */
+    public static final DeferredItem<FruitPickerItem> FRUIT_PICKER = ITEMS.register("fruit_picker",
+            () -> new FruitPickerItem(new Item.Properties().durability(FruitPickerItem.DURABILITY)));
     public static final DeferredItem<SickleItem> IRON_SICKLE = sickle("iron_sickle", Tiers.IRON, new Item.Properties());
     public static final DeferredItem<SickleItem> GOLDEN_SICKLE = sickle("golden_sickle", Tiers.GOLD, new Item.Properties());
     public static final DeferredItem<SickleItem> DIAMOND_SICKLE = sickle("diamond_sickle", Tiers.DIAMOND, new Item.Properties());

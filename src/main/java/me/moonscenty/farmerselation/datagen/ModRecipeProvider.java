@@ -359,6 +359,16 @@ final class ModRecipeProvider extends RecipeProvider {
                     .unlockedBy("has_" + BuiltInRegistries.BLOCK.getKey(block).getPath(), has(block))
                     .save(output, FarmersElation.id(set.produceName() + "_from_" + (set.crate() ? "crate" : "bag")));
         }
+        // 과일 수확기: 막대기 둘이 긴 자루, 실 둘이 바구니, 철 주괴가 갈퀴 (오른쪽 위로 뻗는다).
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FRUIT_PICKER.get())
+                .pattern(" TI")
+                .pattern(" ST")
+                .pattern("S  ")
+                .define('T', Items.STRING)
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_orange", has(ModItems.ORANGE.get()))
+                .save(output);
         // 낫: 재료 셋이 오른쪽 위로 휜 날, 막대기 하나가 자루 ("_MM/__M/_S_"). 네더라이트 낫은 다이아몬드 낫을 강화한다.
         sickle(output, ModItems.IRON_SICKLE.get(), Items.IRON_INGOT);
         sickle(output, ModItems.GOLDEN_SICKLE.get(), Items.GOLD_INGOT);

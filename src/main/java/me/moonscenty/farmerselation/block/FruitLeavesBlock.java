@@ -1,5 +1,15 @@
 package me.moonscenty.farmerselation.block;
 
+import net.minecraft.world.ItemInteractionResult;
+
+import net.minecraft.world.InteractionHand;
+
+import me.moonscenty.farmerselation.item.FruitPickerItem;
+
+import javax.annotation.Nullable;
+
+import java.util.List;
+
 import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -108,21 +118,40 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
     }
 
     private void harvest(BlockState state, ServerLevel level, BlockPos pos, Player player, Direction face) {
+        for (ItemStack stack : pick(state, level, pos, player, player.getMainHandItem())) {
+            popResourceFromFace(level, pos, face, stack);
+        }
+    }
+
+    /** 다 익은 잎이면 거둔 열매(수확 루트 테이블, 도구의 행운 적용)를 돌려주고 잎을 처음 단계로 돌린다. 아니면 빈 목록. */
+    public static List<ItemStack> pick(BlockState state, ServerLevel level, BlockPos pos, @Nullable Player player, ItemStack tool) {
+        if (!(state.getBlock() instanceof FruitLeavesBlock leaves) || state.getValue(AGE) < MAX_AGE) {
+            return List.of();
+        }
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextParams.TOOL, player.getMainHandItem())
+                .withParameter(LootContextParams.TOOL, tool)
                 .withParameter(LootContextParams.BLOCK_STATE, state)
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
                 .create(LootContextParamSets.BLOCK);
-        for (ItemStack stack : level.getServer().reloadableRegistries().getLootTable(harvestLootTable())
-                .getRandomItems(params)) {
-            popResourceFromFace(level, pos, face, stack);
-        }
+        List<ItemStack> drops = level.getServer().reloadableRegistries().getLootTable(leaves.harvestLootTable())
+                .getRandomItems(params);
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F,
                 0.8F + level.random.nextFloat() * 0.4F);
         BlockState picked = state.setValue(AGE, 0);
         level.setBlock(pos, picked, Block.UPDATE_CLIENTS);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
+        return drops;
+    }
+
+    /** 과일 수확기를 들고 누르면 잎이 아니라 수확기가 딴다 (둘레를 한꺼번에, 바구니로). */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof FruitPickerItem) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override

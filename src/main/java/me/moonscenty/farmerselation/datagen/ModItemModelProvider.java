@@ -60,6 +60,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         // 포도 수확 가위: 도구처럼 손에 쥔다.
         handheldItem(ModItems.PRUNING_SHEARS.get());
         handheldItem(ModItems.IRON_SICKLE.get());
+        handheldItem(ModItems.FRUIT_PICKER.get());
         handheldItem(ModItems.GOLDEN_SICKLE.get());
         handheldItem(ModItems.DIAMOND_SICKLE.get());
         handheldItem(ModItems.NETHERITE_SICKLE.get());
