@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:marinated_beef"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:bulgogi"
+  }
+}

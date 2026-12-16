@@ -113,6 +113,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         }
         dropSelf(ModBlocks.FERTILIZER_SPREADER.get());
         dropSelf(ModBlocks.FERMENTATION_JAR.get());
+        dropSelf(ModBlocks.GRILL.get());
         // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
         Block feast = ModBlocks.WINE_BRAISED_BEEF_BLOCK.get();
         LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)

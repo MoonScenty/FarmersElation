@@ -16,6 +16,7 @@ import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
+import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -261,6 +262,32 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.SOY_SAUCE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/soy_sauce_egg_rice"));
+        // 석쇠: 쇠창살 그물을 무쇠 화로(철 주괴 다섯) 위에 얹는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRILL.get())
+                .pattern("BBB")
+                .pattern("I I")
+                .pattern("III")
+                .define('B', Items.IRON_BARS)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_iron_bars", has(Items.IRON_BARS))
+                .save(output);
+        // 불고기: 소고기를 간장·설탕·마늘·대파에 재워 석쇠에. 제육: 돼지고기를 고추장·마늘에 재워 석쇠에.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARINATED_BEEF.get(), 2)
+                .requires(Items.BEEF, 2)
+                .requires(ModItems.SOY_SAUCE.get())
+                .requires(Items.SUGAR)
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.GREEN_ONION.get())
+                .unlockedBy("has_soy_sauce", has(ModItems.SOY_SAUCE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARINATED_PORK.get(), 2)
+                .requires(Items.PORKCHOP, 2)
+                .requires(ModItems.GOCHUJANG.get())
+                .requires(ModItems.GARLIC.get())
+                .unlockedBy("has_gochujang", has(ModItems.GOCHUJANG.get()))
+                .save(output);
+        grilling(output, "bulgogi", ModItems.MARINATED_BEEF.get(), ModItems.BULGOGI.get());
+        grilling(output, "jeyuk", ModItems.MARINATED_PORK.get(), ModItems.JEYUK.get());
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);
@@ -707,6 +734,11 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void steaming(RecipeOutput output, String name, SizedIngredient ingredient, ItemStack result) {
         output.accept(FarmersElation.id("steaming/" + name),
                 new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    private static void grilling(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {
+        output.accept(FarmersElation.id("grilling/" + name), new GrillingRecipe(Ingredient.of(ingredient),
+                new ItemStack(result), GrillingRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
     private static void jarFermenting(RecipeOutput output, String name, ItemLike ingredient, ItemLike result, int time) {

@@ -9,6 +9,7 @@ import me.moonscenty.farmerselation.block.entity.WineGlassBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineRackBlockEntity;
 import me.moonscenty.farmerselation.block.entity.YeastCultivatorBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationJarBlockEntity;
+import me.moonscenty.farmerselation.block.entity.GrillBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FertilizerSpreaderBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
@@ -86,6 +87,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FermentationJarBlockEntity>> FERMENTATION_JAR =
             BLOCK_ENTITY_TYPES.register("fermentation_jar",
                     () -> BlockEntityType.Builder.of(FermentationJarBlockEntity::new, ModBlocks.FERMENTATION_JAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrillBlockEntity>> GRILL =
+            BLOCK_ENTITY_TYPES.register("grill",
+                    () -> BlockEntityType.Builder.of(GrillBlockEntity::new, ModBlocks.GRILL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineGlassBlockEntity>> WINE_GLASS =
             BLOCK_ENTITY_TYPES.register("wine_glass",
                     () -> BlockEntityType.Builder.of(WineGlassBlockEntity::new, ModBlocks.WINE_GLASS.get()).build(null));

@@ -25,6 +25,7 @@ import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
+import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
@@ -418,6 +419,16 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(1.25F, 4.2F)
                     .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()));
+
+    /** 석쇠: 숯불 화로 위 쇠그물에서 직화로 굽는다 ({@link GrillBlock}). 불이 붙으면 모닥불만큼 밝다. */
+    public static final DeferredBlock<GrillBlock> GRILL = BLOCKS.register("grill",
+            () -> new GrillBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F)
+                    .sound(SoundType.LANTERN)
+                    .lightLevel(state -> state.getValue(GrillBlock.LIT) ? 13 : 0)
                     .noOcclusion()));
 
     private static DeferredBlock<Block> crate(String name) {

@@ -54,6 +54,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.KKAKDUGI.get());
         basicItem(ModItems.PICKLING_CUCUMBERS.get());
         basicItem(ModItems.PICKLE.get());
+        basicItem(ModItems.MARINATED_BEEF.get());
+        basicItem(ModItems.MARINATED_PORK.get());
+        basicItem(ModItems.BULGOGI.get());
+        basicItem(ModItems.JEYUK.get());
         basicItem(ModItems.FRESH_MEJU.get());
         basicItem(ModItems.MEJU.get());
         basicItem(ModItems.DOENJANG.get());

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "farmerselation:block/grill"
+    },
+    "lit=true": {
+      "model": "farmerselation:block/grill_lit"
+    }
+  }
+}

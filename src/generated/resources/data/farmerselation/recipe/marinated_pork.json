@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "farmerselation:gochujang"
+    },
+    {
+      "item": "farmerselation:garlic"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:marinated_pork"
+  }
+}

@@ -517,6 +517,15 @@ public final class ModItems {
     public static final DeferredItem<ConsumableItem> SOY_SAUCE_EGG_RICE = ITEMS.register("soy_sauce_egg_rice",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                     new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()), true));
+    // 석쇠: 숯불에 직화로 굽는다. 양념에 재운 고기는 석쇠에서만 굽는다.
+    public static final DeferredItem<BlockItem> GRILL = blockItem("grill", () -> ModBlocks.GRILL.get());
+    public static final DeferredItem<Item> MARINATED_BEEF = ITEMS.registerSimpleItem("marinated_beef");
+    public static final DeferredItem<Item> MARINATED_PORK = ITEMS.registerSimpleItem("marinated_pork");
+    /** 불고기·제육: 스테이크보다 조금 든든하다 (양념한 고기). */
+    public static final DeferredItem<Item> BULGOGI = ITEMS.registerSimpleItem("bulgogi",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> JEYUK = ITEMS.registerSimpleItem("jeyuk",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

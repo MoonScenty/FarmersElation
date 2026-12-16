@@ -26,6 +26,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
+import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -222,6 +223,13 @@ final class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/fermentation_jar" + suffix))).build();
         });
         simpleBlockItem(ModBlocks.FERMENTATION_JAR.get(), emptyJar);
+
+        // 석쇠: 숯이 꺼졌을 때와 불이 붙었을 때. 아이템은 꺼진 석쇠.
+        ModelFile grill = models().getExistingFile(modLoc("block/grill"));
+        ModelFile grillLit = models().getExistingFile(modLoc("block/grill_lit"));
+        getVariantBuilder(ModBlocks.GRILL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(GrillBlock.LIT) ? grillLit : grill).build());
+        simpleBlockItem(ModBlocks.GRILL.get(), grill);
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");
