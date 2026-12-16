@@ -123,6 +123,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.AGING_RACK.get());
         dropSelf(ModBlocks.FRESH_CHEESE_WHEEL.get());
         dropSelf(ModBlocks.PRESERVING_JAR.get());
+        dropSelf(ModBlocks.PASTA_MAKER.get());
         slicedFood(ModBlocks.AGED_CHEESE_WHEEL.get(), ModItems.CHEESE_SLICE.get());
         slicedFood(ModBlocks.CHEESE_PIZZA.get(), ModItems.CHEESE_PIZZA_SLICE.get());
         slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), ModItems.MUSHROOM_PIZZA_SLICE.get());

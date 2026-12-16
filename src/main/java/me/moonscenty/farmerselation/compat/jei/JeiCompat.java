@@ -62,7 +62,7 @@ public class JeiCompat implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
-                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new AgingCategory(guiHelper), new PreservingCategory(guiHelper),
+                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new AgingCategory(guiHelper), new PreservingCategory(guiHelper), new PastaMakingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
                 new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
     }
@@ -82,6 +82,7 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(GrillingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRILLING.get()));
         registration.addRecipes(SmokehouseCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.SMOKEHOUSE.get()));
         registration.addRecipes(AgingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.AGING.get()));
+        registration.addRecipes(PastaMakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PASTA_MAKING.get()));
         registration.addRecipes(PreservingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESERVING.get()));
         // 버터 제조기·치즈 제조대는 레시피 대신 손으로 하는 순서라 설명 쪽지로 보인다.
         registration.addItemStackInfo(new ItemStack(ModItems.BUTTER.get()), Component.translatable(INFO_BUTTER));
@@ -104,6 +105,7 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.SMOKEHOUSE.get(), SmokehouseCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.AGING_RACK.get(), AgingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.PRESERVING_JAR.get(), PreservingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.PASTA_MAKER.get(), PastaMakingCategory.TYPE);
         // 석쇠는 양념 고기 굽기와 함께 모닥불 레시피도 (절반 시간에) 굽는다.
         registration.addRecipeCatalyst(ModItems.GRILL.get(), GrillingCategory.TYPE, mezz.jei.api.constants.RecipeTypes.CAMPFIRE_COOKING);
         registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);

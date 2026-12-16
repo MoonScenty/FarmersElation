@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "cutter=thin,facing=east": {
+      "model": "farmerselation:block/pasta_maker_thin",
+      "y": 90
+    },
+    "cutter=thin,facing=north": {
+      "model": "farmerselation:block/pasta_maker_thin"
+    },
+    "cutter=thin,facing=south": {
+      "model": "farmerselation:block/pasta_maker_thin",
+      "y": 180
+    },
+    "cutter=thin,facing=west": {
+      "model": "farmerselation:block/pasta_maker_thin",
+      "y": 270
+    },
+    "cutter=wide,facing=east": {
+      "model": "farmerselation:block/pasta_maker",
+      "y": 90
+    },
+    "cutter=wide,facing=north": {
+      "model": "farmerselation:block/pasta_maker"
+    },
+    "cutter=wide,facing=south": {
+      "model": "farmerselation:block/pasta_maker",
+      "y": 180
+    },
+    "cutter=wide,facing=west": {
+      "model": "farmerselation:block/pasta_maker",
+      "y": 270
+    }
+  }
+}

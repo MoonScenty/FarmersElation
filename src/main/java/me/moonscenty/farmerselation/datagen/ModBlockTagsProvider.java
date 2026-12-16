@@ -49,7 +49,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SAPLINGS).add(tree.sapling().get());
         }
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FERMENTATION_JAR.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
                 ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get());

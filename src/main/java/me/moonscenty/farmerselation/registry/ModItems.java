@@ -550,6 +550,25 @@ public final class ModItems {
     /** 치즈 샌드위치 구이: 석쇠에 구워 버터와 치즈가 녹았다. */
     public static final DeferredItem<Item> GRILLED_CHEESE_SANDWICH = ITEMS.registerSimpleItem("grilled_cheese_sandwich",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    // 제면기: 반죽을 넓은 칼날로 뽑으면 FD 생파스타, 가는 칼날로 뽑으면 생면(국수). 면 요리는 FD 조리 냄비에서.
+    public static final DeferredItem<BlockItem> PASTA_MAKER = blockItem("pasta_maker", () -> ModBlocks.PASTA_MAKER.get());
+    public static final DeferredItem<Item> RAW_NOODLES = ITEMS.registerSimpleItem("raw_noodles");
+    /** 칼국수: 따뜻한 국물이라 FD 편안함 효과가 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> KALGUKSU = ITEMS.register("kalguksu",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 비빔국수: 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BIBIM_GUKSU = ITEMS.register("bibim_guksu",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F).build()), true));
+    /** 크림 파스타: FD 미트볼 파스타처럼 든든해 FD 영양 효과가 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CREAM_PASTA = ITEMS.register("cream_pasta",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     // 보존용 항아리: 잼과 과일청은 유리병에 떠 담아, 쓰고 나면 유리병이 남는다.
     public static final DeferredItem<BlockItem> PRESERVING_JAR = blockItem("preserving_jar", () -> ModBlocks.PRESERVING_JAR.get());
     public static final DeferredItem<Item> STRAWBERRY_JAM = ITEMS.registerSimpleItem("strawberry_jam",

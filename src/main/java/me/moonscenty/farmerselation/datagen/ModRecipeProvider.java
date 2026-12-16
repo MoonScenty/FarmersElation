@@ -19,6 +19,8 @@ import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
+import me.moonscenty.farmerselation.block.PastaMakerBlock;
+import me.moonscenty.farmerselation.recipe.PastaMakingRecipe;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.core.component.DataComponents;
@@ -348,6 +350,48 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
                 .save(output);
         grilling(output, "grilled_cheese_sandwich", ModItems.CHEESE_SANDWICH.get(), ModItems.GRILLED_CHEESE_SANDWICH.get());
+        // 제면기: 철 롤러 몸통에 막대 손잡이, 판자 받침.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PASTA_MAKER.get())
+                .pattern("III")
+                .pattern("ISI")
+                .pattern("PPP")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_wheat_dough", has(WHEAT_DOUGH))
+                .save(output);
+        // 제면: 밀 반죽 하나로 넓은 칼날은 FD 생파스타 둘, 가는 칼날은 생면 둘.
+        output.accept(FarmersElation.id("pasta_making/raw_pasta"), new PastaMakingRecipe(Ingredient.of(WHEAT_DOUGH),
+                PastaMakerBlock.Cutter.WIDE, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.RAW_PASTA.get(), 2),
+                PastaMakingRecipe.DEFAULT_CRANKS), null);
+        output.accept(FarmersElation.id("pasta_making/raw_noodles"), new PastaMakingRecipe(Ingredient.of(WHEAT_DOUGH),
+                PastaMakerBlock.Cutter.THIN, new ItemStack(ModItems.RAW_NOODLES.get(), 2), PastaMakingRecipe.DEFAULT_CRANKS), null);
+        // 면 요리 (FD 조리 냄비).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KALGUKSU.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .addIngredient(Items.POTATO)
+                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/kalguksu"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BIBIM_GUKSU.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.GOCHUJANG.get())
+                .addIngredient(ModItems.CUCUMBER.get())
+                .addIngredient(Tags.Items.EGGS)
+                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/bibim_guksu"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CREAM_PASTA.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta")))
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(Tags.Items.MUSHROOMS)
+                .unlockedByAnyIngredient(ModItems.BUTTER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cream_pasta"));
         // 보존용 항아리: 유리 병에 천(양탄자)을 덮어 실로 묶는다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRESERVING_JAR.get())
                 .pattern("SCS")

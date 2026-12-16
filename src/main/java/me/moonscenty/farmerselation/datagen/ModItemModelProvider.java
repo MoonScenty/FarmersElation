@@ -77,6 +77,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SMOKED_MEAT_PIZZA.get());
         basicItem(ModItems.SMOKED_MEAT_PIZZA_SLICE.get());
         basicItem(ModItems.BUTTER_POTATO.get());
+        basicItem(ModItems.RAW_NOODLES.get());
+        basicItem(ModItems.KALGUKSU.get());
+        basicItem(ModItems.BIBIM_GUKSU.get());
+        basicItem(ModItems.CREAM_PASTA.get());
         basicItem(ModItems.STRAWBERRY_JAM.get());
         basicItem(ModItems.CHERRY_JAM.get());
         basicItem(ModItems.PEACH_JAM.get());

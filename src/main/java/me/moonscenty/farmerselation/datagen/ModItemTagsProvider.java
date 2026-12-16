@@ -100,6 +100,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"))).add(ModItems.SMOKED_SALMON.get());
         // 치즈 제조대 응고제: 레몬즙 (다른 모드가 식초 등을 더할 수 있다).
         tag(CheeseStationBlockEntity.COAGULANTS).add(ModItems.LEMON_JUICE.get());
+        // 생면(국수)도 파스타다: FD 파스타 요리에 쓸 수 있다.
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta"))).add(ModItems.RAW_NOODLES.get());
         // 잼: 버터 잼 토스트에 바른다 (과일청은 잼이 아니라 넣지 않는다).
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
                 ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get());

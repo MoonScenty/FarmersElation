@@ -29,6 +29,7 @@ import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
 import me.moonscenty.farmerselation.block.PizzaBlock;
+import me.moonscenty.farmerselation.block.PastaMakerBlock;
 import me.moonscenty.farmerselation.block.PreservingJarBlock;
 import me.moonscenty.farmerselation.block.AgingRackBlock;
 import me.moonscenty.farmerselation.block.ButterChurnBlock;
@@ -482,6 +483,14 @@ public final class ModBlocks {
     public static final DeferredBlock<AgedCheeseWheelBlock> AGED_CHEESE_WHEEL = BLOCKS.register("aged_cheese_wheel",
             () -> new AgedCheeseWheelBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.GOLD),
                     ModItems.CHEESE_SLICE));
+    /** 제면기: 반죽을 손잡이로 돌려 면을 뽑는다 ({@link PastaMakerBlock}). */
+    public static final DeferredBlock<PastaMakerBlock> PASTA_MAKER = BLOCKS.register("pasta_maker",
+            () -> new PastaMakerBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()));
     /** 보존용 항아리: 과일과 설탕을 넣어 잼을 담그는 유리 저장병 ({@link PreservingJarBlock}). */
     public static final DeferredBlock<PreservingJarBlock> PRESERVING_JAR = BLOCKS.register("preserving_jar",
             () -> new PreservingJarBlock(Block.Properties.of()

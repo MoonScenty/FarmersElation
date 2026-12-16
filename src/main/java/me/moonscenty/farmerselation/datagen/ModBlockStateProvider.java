@@ -29,6 +29,7 @@ import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.CheeseStationBlock;
 import me.moonscenty.farmerselation.block.PreservingJarBlock;
+import me.moonscenty.farmerselation.block.PastaMakerBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -269,6 +270,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         // 치즈 덩이: 생치즈는 한 모양, 숙성 치즈는 자른 만큼(BITES) 4분의 1씩 빠진 모양을 FD 파이처럼 FACING대로 돌린다.
         simpleBlock(ModBlocks.FRESH_CHEESE_WHEEL.get(), models().getExistingFile(modLoc("block/fresh_cheese_wheel")));
         slicedFood(ModBlocks.AGED_CHEESE_WHEEL.get(), "aged_cheese_wheel");
+        // 제면기: 앞(FACING)으로 면이 나오고, 칼날(CUTTER)에 따라 앞면이 다르다. 손잡이는 렌더러가 따로 그린다.
+        ModelFile pastaWide = models().getExistingFile(modLoc("block/pasta_maker"));
+        ModelFile pastaThin = models().getExistingFile(modLoc("block/pasta_maker_thin"));
+        horizontalBlock(ModBlocks.PASTA_MAKER.get(),
+                state -> state.getValue(PastaMakerBlock.CUTTER) == PastaMakerBlock.Cutter.THIN ? pastaThin : pastaWide);
+        simpleBlockItem(ModBlocks.PASTA_MAKER.get(), pastaWide);
         // 보존용 항아리: 빈 병, 잼마다 익는 중(_raw)과 다 된 모습.
         getVariantBuilder(ModBlocks.PRESERVING_JAR.get()).forAllStates(state -> {
             PreservingJarBlock.Contents contents = state.getValue(PreservingJarBlock.CONTENTS);
