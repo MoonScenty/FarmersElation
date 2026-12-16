@@ -386,6 +386,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "End Energy Crystal");
             add(ModItems.VOID_POTATO.get(), "Void Potato");
             add(ModItems.BAKED_VOID_POTATO.get(), "Baked Void Potato");
+            add(ModItems.VOID_POTATO_SOUP.get(), "Void Potato Soup");
+            add(ModItems.FLAME_PEPPER_STEW.get(), "Flame Pepper Stew");
             add(ModBlocks.VOID_POTATO_CROP.get(), "Void Potato Crop");
             add(ModBlocks.WILD_VOID_POTATO.get(), "Wild Void Potato");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
@@ -588,6 +590,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "엔드 에너지 결정");
             add(ModItems.VOID_POTATO.get(), "공허감자");
             add(ModItems.BAKED_VOID_POTATO.get(), "구운 공허감자");
+            add(ModItems.VOID_POTATO_SOUP.get(), "공허감자 수프");
+            add(ModItems.FLAME_PEPPER_STEW.get(), "화염고추 스튜");
             add(ModBlocks.VOID_POTATO_CROP.get(), "공허감자 작물");
             add(ModBlocks.WILD_VOID_POTATO.get(), "야생 공허감자");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");

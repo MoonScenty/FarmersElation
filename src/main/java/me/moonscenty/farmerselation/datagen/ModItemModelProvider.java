@@ -35,6 +35,8 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FLAME_CHILI_POWDER.get());
         basicItem(ModItems.BAKED_VOID_POTATO.get());
         basicItem(ModItems.MAGMA_FERTILIZER.get());
+        basicItem(ModItems.FLAME_PEPPER_STEW.get());
+        basicItem(ModItems.VOID_POTATO_SOUP.get());
         basicItem(ModItems.VOID_FERTILIZER.get());
         basicItem(ModItems.ORANGE_JUICE.get());
         basicItem(ModItems.APPLE_JUICE.get());

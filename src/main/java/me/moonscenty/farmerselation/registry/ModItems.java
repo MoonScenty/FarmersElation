@@ -18,11 +18,16 @@ import me.moonscenty.farmerselation.item.GrapeCuttingItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
 
 public final class ModItems {
@@ -269,9 +274,19 @@ public final class ModItems {
     /** 구운 공허감자: 엔드의 기본 식량 (설계 문서 7.3). 수치는 바닐라 구운 감자와 같다. */
     public static final DeferredItem<Item> BAKED_VOID_POTATO = ITEMS.registerSimpleItem("baked_void_potato",
             new Item.Properties().food(Foods.BAKED_POTATO));
+    /**
+     * 공허감자 수프 (엔드 특산 요리): FD 조리 냄비에 공허감자 둘, 우유, 튀긴 코러스 열매. FD 수프만큼 든든하고(12, 0.8)
+     * 1분 동안 느린 낙하가 붙어 엔드 섬 사이를 건널 때 쓴다. 다 먹으면 그릇이 남는다.
+     */
+    public static final DeferredItem<ConsumableItem> VOID_POTATO_SOUP = dimensionMeal("void_potato_soup", MobEffects.SLOW_FALLING);
     public static final DeferredItem<Item> FLAME_PEPPER = ITEMS.registerSimpleItem("flame_pepper");
     public static final DeferredItem<ItemNameBlockItem> FLAME_PEPPER_SEEDS = seed("flame_pepper_seeds", () -> ModBlocks.FLAME_PEPPER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_FLAME_PEPPER = blockItem("wild_flame_pepper", () -> ModBlocks.WILD_FLAME_PEPPER.get());
+    /**
+     * 화염고추 스튜 (네더 특산 요리): FD 조리 냄비에 화염고추 둘, 구운 감자, 진홍 버섯. FD 스튜만큼 든든하고(12, 0.8)
+     * 1분 동안 화염 저항이 붙어 네더를 다닐 때 쓴다. 다 먹으면 그릇이 남는다.
+     */
+    public static final DeferredItem<ConsumableItem> FLAME_PEPPER_STEW = dimensionMeal("flame_pepper_stew", MobEffects.FIRE_RESISTANCE);
     /** 화염고추를 절구에 빻은 가루. */
     public static final DeferredItem<Item> FLAME_CHILI_POWDER = ITEMS.registerSimpleItem("flame_chili_powder");
 
@@ -319,6 +334,16 @@ public final class ModItems {
             colors.put(grape, (Integer) grapeColorPairs[i + 1]);
         }
         return Map.copyOf(colors);
+    }
+
+    /** 차원 특산 요리 효과가 가는 시간 (1분). */
+    public static final int DIMENSION_MEAL_EFFECT_TICKS = 1200;
+
+    /** 차원 특산 요리: FD 그릇 요리(그릇이 남고 16개씩 쌓인다)에 그 차원에서 쓸 효과 하나. 툴팁에 효과가 보인다. */
+    private static DeferredItem<ConsumableItem> dimensionMeal(String name, Holder<MobEffect> effect) {
+        return ITEMS.register(name, () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                        .effect(() -> new MobEffectInstance(effect, DIMENSION_MEAL_EFFECT_TICKS), 1.0F).build()), true));
     }
 
     private static DeferredItem<DrinkableItem> juice(String name) {

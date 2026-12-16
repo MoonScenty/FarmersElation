@@ -38,6 +38,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
+import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 
 final class ModRecipeProvider extends RecipeProvider {
@@ -132,6 +134,22 @@ final class ModRecipeProvider extends RecipeProvider {
         // 그 차원에 가야 얻는 재료라 차원에 가지 않고 특산물을 키우는 길은 막힌다 (설계 문서 8.3).
         greenhouseGlass(output, ModItems.NETHER_GREENHOUSE_GLASS.get(), Items.MAGMA_CREAM);
         greenhouseGlass(output, ModItems.END_GREENHOUSE_GLASS.get(), Items.POPPED_CHORUS_FRUIT);
+
+        // 차원 특산 요리: FD 조리 냄비에서 끓여 그릇에 담는다 (FD 스튜처럼 200틱, 경험치 1).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.FLAME_PEPPER_STEW.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.FLAME_PEPPER.get(), 2)
+                .addIngredient(Items.BAKED_POTATO)
+                .addIngredient(Items.CRIMSON_FUNGUS)
+                .unlockedByAnyIngredient(ModItems.FLAME_PEPPER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/flame_pepper_stew"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_POTATO_SOUP.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.VOID_POTATO.get(), 2)
+                .addIngredient(Tags.Items.DRINKS_MILK)
+                .addIngredient(Items.POPPED_CHORUS_FRUIT)
+                .unlockedByAnyIngredient(ModItems.VOID_POTATO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/void_potato_soup"));
 
         // 차원 비료: 그 차원 재료 하나와 뼛가루 하나로 둘 (네더는 블레이즈 가루, 엔드는 엔더 진주).
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MAGMA_FERTILIZER.get(), 2)
