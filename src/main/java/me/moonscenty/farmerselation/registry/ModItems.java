@@ -241,6 +241,11 @@ public final class ModItems {
 
     // 네더 농업
     public static final DeferredItem<BlockItem> VOLCANIC_SOIL = blockItem("volcanic_soil", () -> ModBlocks.VOLCANIC_SOIL.get());
+    public static final DeferredItem<Item> FLAME_PEPPER = ITEMS.registerSimpleItem("flame_pepper");
+    public static final DeferredItem<ItemNameBlockItem> FLAME_PEPPER_SEEDS = seed("flame_pepper_seeds", () -> ModBlocks.FLAME_PEPPER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_FLAME_PEPPER = blockItem("wild_flame_pepper", () -> ModBlocks.WILD_FLAME_PEPPER.get());
+    /** 화염고추를 절구에 빻은 가루. */
+    public static final DeferredItem<Item> FLAME_CHILI_POWDER = ITEMS.registerSimpleItem("flame_chili_powder");
 
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());

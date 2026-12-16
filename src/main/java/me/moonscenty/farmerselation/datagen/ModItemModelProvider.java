@@ -18,7 +18,7 @@ final class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             basicItem(set.product().get());
             if (!set.seedIsProduct()) {
                 basicItem(set.seed().get());
@@ -32,6 +32,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RAISINS.get());
         basicItem(ModItems.JERKY.get());
         basicItem(ModItems.CHILI_POWDER.get());
+        basicItem(ModItems.FLAME_CHILI_POWDER.get());
         basicItem(ModItems.ORANGE_JUICE.get());
         basicItem(ModItems.APPLE_JUICE.get());
         // 포도즙: 병은 그대로, 과즙(layer1)은 품종 색을 입힌다.

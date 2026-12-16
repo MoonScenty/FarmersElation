@@ -37,7 +37,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             Block crop = set.crop().get();
             if (crop instanceof TallCropBlock) {
                 tallCrop(crop);

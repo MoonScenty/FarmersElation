@@ -42,6 +42,7 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("wild_grape")).addTag(BiomeTags.IS_TAIGA);
         tag(patch("crimson_grape")).add(Biomes.CRIMSON_FOREST);
         tag(patch("soul_grape")).add(Biomes.SOUL_SAND_VALLEY);
+        tag(patch("flame_pepper")).add(Biomes.NETHER_WASTES);
         // 엔드 바깥 섬: 공허포도는 중부·불모지, 별빛포도는 고지 (설계 문서 5.1).
         tag(patch("void_grape")).add(Biomes.END_MIDLANDS, Biomes.END_BARRENS);
         tag(patch("starlight_grape")).add(Biomes.END_HIGHLANDS);

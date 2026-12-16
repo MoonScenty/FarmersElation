@@ -23,7 +23,7 @@ final class ModDataMapProvider extends DataMapProvider {
     @Override
     protected void gather() {
         Builder<Compostable, Item> compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             add(compostables, set.product().get(), CROP_CHANCE);
             if (!set.seedIsProduct()) {
                 add(compostables, set.seed().get(), SEED_CHANCE);

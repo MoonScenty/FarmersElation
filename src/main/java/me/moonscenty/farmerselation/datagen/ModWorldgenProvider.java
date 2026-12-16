@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.world.WildCropRarityFilter;
@@ -121,7 +122,10 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("corn", ModBlocks.WILD_CORN, Blocks.SHORT_GRASS),
             new WildPatch("barley", ModBlocks.WILD_BARLEY, Blocks.DANDELION),
             new WildPatch("soybean", ModBlocks.WILD_SOYBEAN, Blocks.SHORT_GRASS),
-            new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY)
+            new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY),
+            // 네더 황무지 한 곳뿐이라 네 배로 자주. 바닐라처럼 네더랙 위 버섯과 섞여, 층마다 바닥에.
+            new WildPatch("flame_pepper", ModBlocks.WILD_FLAME_PEPPER, Blocks.RED_MUSHROOM, RARITY / 4,
+                    FlamePepperCropBlock.WILD_SOIL, true)
     ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();
 

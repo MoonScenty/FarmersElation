@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -21,7 +22,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             // crops: 벌이 키워 주고, 주민·여우 등 바닐라 AI가 작물로 인식한다.
             tag(BlockTags.CROPS).add(set.crop().get());
             // 위에 작물이 있으면 경작지가 마르지 않는다.
@@ -62,5 +63,10 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(GrapeVineBlock.END_SOIL).add(Blocks.END_STONE);
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK);
+        // 화산 토양을 경작지처럼 쓰는 네더 작물, 야생 화염고추가 나는 네더 황무지 땅.
+        for (CropSet set : CropSet.NETHER) {
+            tag(VolcanicSoilBlock.CROPS).add(set.crop().get());
+        }
+        tag(FlamePepperCropBlock.WILD_SOIL).add(Blocks.NETHERRACK);
     }
 }

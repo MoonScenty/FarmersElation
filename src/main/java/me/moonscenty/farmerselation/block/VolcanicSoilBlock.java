@@ -33,6 +33,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
@@ -50,6 +51,8 @@ public class VolcanicSoilBlock extends Block {
     public static final int HEATED_LIGHT = 3;
     /** 용암 말고도 땅을 달구는 블록 (마그마 블록, 나중에 용암 관개로). */
     public static final TagKey<Block> HEAT_SOURCES = BlockTags.create(FarmersElation.id("heat_sources"));
+    /** 화산 토양에서 자라는 네더 작물. 바닐라 작물 성장 계산에서 이 땅을 경작지처럼 쳐 준다. */
+    public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("volcanic_soil_crops"));
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
 
     public VolcanicSoilBlock(Properties properties) {
@@ -137,6 +140,16 @@ public class VolcanicSoilBlock extends Block {
             }
         }
         return false;
+    }
+
+    /**
+     * 네더 작물({@link #CROPS})에게는 경작지처럼 보인다: 바닐라 작물 성장 계산이 이 땅을 경작지로 세고,
+     * 빛 조건 없이 살 수 있다. 나머지 식물은 원래 규칙대로 (바닐라 작물은 경작지가 아니라 못 심는다).
+     */
+    @Override
+    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing,
+                                    BlockState plant) {
+        return facing == Direction.UP && plant.is(CROPS) ? TriState.TRUE : TriState.DEFAULT;
     }
 
     /** 네더 작물의 성장 속도 계산에서 "젖은 경작지"처럼 쳐 주는 조건. */

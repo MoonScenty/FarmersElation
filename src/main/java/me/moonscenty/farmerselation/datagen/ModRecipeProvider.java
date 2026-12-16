@@ -339,6 +339,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 new GrindingRecipe(SizedIngredient.of(ModItems.CHILI_PEPPER.get(), 1),
                         new ItemStack(ModItems.CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
                 null);
+        // 설계 문서 6.4: 화염고추를 빻아 화염고춧가루. 고추와 같다.
+        output.accept(FarmersElation.id("grinding/flame_chili_powder"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.FLAME_PEPPER.get(), 1),
+                        new ItemStack(ModItems.FLAME_CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
+                null);
 
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
@@ -465,10 +470,11 @@ final class ModRecipeProvider extends RecipeProvider {
         Map<String, Integer> counts = Map.of(
                 "garlic", 4,
                 "chili_pepper", 2,
+                "flame_pepper", 2,
                 "corn", 2,
                 "barley", 1,
                 "strawberry", 1);
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             if (set.seedIsProduct()) {
                 continue;
             }

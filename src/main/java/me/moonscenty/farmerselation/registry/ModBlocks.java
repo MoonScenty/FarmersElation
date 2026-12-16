@@ -13,6 +13,7 @@ import me.moonscenty.farmerselation.block.WineGlassBlock;
 import me.moonscenty.farmerselation.block.WineRackBlock;
 import me.moonscenty.farmerselation.block.YeastCultivatorBlock;
 import me.moonscenty.farmerselation.block.DeepFryerBlock;
+import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
@@ -288,6 +289,14 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
+    /** 화염고추 작물: 달궈진 화산 토양에서만 자라는 네더 작물. 씨앗으로 심는다 (블록 아이템 없음). */
+    public static final DeferredBlock<FlamePepperCropBlock> FLAME_PEPPER_CROP = BLOCKS.register("flame_pepper_crop",
+            () -> new FlamePepperCropBlock(() -> ModItems.FLAME_PEPPER_SEEDS.get(),
+                    Block.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.NETHER)));
+    /** 야생 화염고추: 네더 황무지의 네더랙 위에 난다 (설계 문서 6.3). 수상한 스튜는 화염 저항. */
+    public static final DeferredBlock<WildCropBlock> WILD_FLAME_PEPPER = BLOCKS.register("wild_flame_pepper",
+            () -> new DimensionWildCropBlock(FlamePepperCropBlock.WILD_SOIL, MobEffects.FIRE_RESISTANCE, 8,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_ORANGE)));
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);

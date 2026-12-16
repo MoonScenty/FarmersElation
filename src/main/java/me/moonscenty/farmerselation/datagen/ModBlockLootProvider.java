@@ -44,7 +44,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             Block crop = set.crop().get();
             if (crop instanceof TallCropBlock) {
                 add(crop, tallCropDrops(crop, set.product().get(), set.seed().get()));

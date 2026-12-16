@@ -373,6 +373,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STARLIGHT_GRAPE.get(), "Starlight Grapes");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "Starlight Grape Vine");
             add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
+            add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
+            add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
+            add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
+            add(ModBlocks.WILD_FLAME_PEPPER.get(), "Wild Flame Pepper");
+            add(ModItems.FLAME_CHILI_POWDER.get(), "Flame Chili Powder");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
             dryingRack("Drying Rack", "Raisins", "Jerky", "%s%%", "Dried", "Rained on, not drying", "Drying",
@@ -558,6 +563,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.STARLIGHT_GRAPE.get(), "별빛포도");
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "별빛포도 덩굴");
             add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
+            add(ModItems.FLAME_PEPPER.get(), "화염고추");
+            add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
+            add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");
+            add(ModBlocks.WILD_FLAME_PEPPER.get(), "야생 화염고추");
+            add(ModItems.FLAME_CHILI_POWDER.get(), "화염고춧가루");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
             dryingRack("건조대", "건포도", "육포", "%s%%", "다 말랐음", "비를 맞아 마르지 않음", "건조대 말리기",

@@ -25,6 +25,13 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("strawberry", ModBlocks.STRAWBERRY_CROP, ModItems.STRAWBERRY, ModItems.STRAWBERRY_SEEDS, ModBlocks.WILD_STRAWBERRY)
     );
 
+    /** 네더 작물: 화산 토양에 심는다. 야생 작물은 네더 황무지에 난다. */
+    static final List<CropSet> NETHER = List.of(
+            new CropSet("flame_pepper", ModBlocks.FLAME_PEPPER_CROP, ModItems.FLAME_PEPPER, ModItems.FLAME_PEPPER_SEEDS, ModBlocks.WILD_FLAME_PEPPER)
+    );
+
+    static final List<CropSet> ALL = java.util.stream.Stream.concat(OVERWORLD.stream(), NETHER.stream()).toList();
+
     /** 수확물을 그대로 심는 작물인지 (대두). */
     boolean seedIsProduct() {
         return seed.get() == product.get();

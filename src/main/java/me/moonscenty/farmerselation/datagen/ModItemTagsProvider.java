@@ -26,7 +26,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        for (CropSet set : CropSet.OVERWORLD) {
+        for (CropSet set : CropSet.ALL) {
             Item product = set.product().get();
             Item seed = set.seed().get();
 
@@ -40,8 +40,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 tag(Tags.Items.SEEDS).addTag(seedTag);
             }
 
-            // 주민이 심고, 닭·앵무새가 먹는다.
-            tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seed);
+            // 주민이 심고(경작지에 심는 오버월드 작물만), 닭·앵무새가 먹는다.
+            if (CropSet.OVERWORLD.contains(set)) {
+                tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(seed);
+            }
             tag(ItemTags.CHICKEN_FOOD).add(seed);
             tag(ItemTags.PARROT_FOOD).add(seed);
 
