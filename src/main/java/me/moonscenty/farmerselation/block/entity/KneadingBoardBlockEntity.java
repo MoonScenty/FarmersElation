@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraft.core.Direction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -229,6 +231,11 @@ public class KneadingBoardBlockEntity extends BlockEntity {
 
     public ItemStack getIngredient(int slot) {
         return inventory.getStackInSlot(slot);
+    }
+
+    /** 호퍼·파이프가 보는 칸 ({@link AutomationItemHandler}): 위·옆으로 반죽 재료를 넣고, 아래로 다 된 반죽을 꺼낸다. 치대는 건 사람이 한다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(inventory, side, slot -> slot < OUTPUT, slot -> slot == OUTPUT);
     }
 
     public ItemStack getOutput() {

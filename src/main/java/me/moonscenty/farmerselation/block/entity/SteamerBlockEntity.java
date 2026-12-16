@@ -1,5 +1,8 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import javax.annotation.Nullable;
+import net.minecraft.core.Direction;
 import java.util.Optional;
 
 import me.moonscenty.farmerselation.block.SteamerBlock;
@@ -158,6 +161,11 @@ public class SteamerBlockEntity extends BlockEntity implements HeatableBlockEnti
 
     public ItemStack getInput() {
         return inventory.getStackInSlot(INPUT);
+    }
+
+    /** 호퍼·파이프가 보는 칸 ({@link AutomationItemHandler}): 위·옆으로 찔 재료를 넣고, 아래로 다 찐 것을 꺼낸다. 물은 사람이 붓는다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(inventory, side, slot -> slot == INPUT, slot -> slot == OUTPUT);
     }
 
     public ItemStack getOutput() {

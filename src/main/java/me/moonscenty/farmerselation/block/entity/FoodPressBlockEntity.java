@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import javax.annotation.Nullable;
 import java.util.Optional;
 
 import me.moonscenty.farmerselation.block.FoodPressBlock;
@@ -217,6 +219,11 @@ public class FoodPressBlockEntity extends BlockEntity {
 
     public ItemStack getContainer() {
         return inventory.getStackInSlot(CONTAINER);
+    }
+
+    /** 호퍼·파이프가 보는 칸 ({@link AutomationItemHandler}): 위·옆으로 재료와 받을 용기(병 등)를 넣고, 아래로 짠 것을 꺼낸다. 손잡이는 사람이 돌린다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(inventory, side, slot -> slot == INPUT || slot == CONTAINER, slot -> slot == OUTPUT);
     }
 
     public ItemStack getOutput() {

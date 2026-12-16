@@ -48,6 +48,18 @@ public class BakingOvenBlockEntity extends AbstractFurnaceBlockEntity {
         }
     }
 
+    /**
+     * 호퍼가 넣을 수 있는지 (바닐라 화로 규칙 위에): 굽는 칸에는 구울 것만, 아궁이에는 연료만.
+     * 화로처럼 위로는 굽는 칸, 옆으로는 아궁이, 아래로는 다 구운 것이 나온다.
+     */
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == INPUT) {
+            return isBakeable(stack);
+        }
+        return super.canPlaceItem(slot, stack);
+    }
+
     /** 굽기 레시피의 재료인지. */
     public boolean isBakeable(ItemStack stack) {
         return level != null && !stack.isEmpty() && level.getRecipeManager()

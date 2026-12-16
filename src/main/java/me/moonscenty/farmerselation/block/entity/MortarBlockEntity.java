@@ -1,5 +1,8 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import javax.annotation.Nullable;
+import net.minecraft.core.Direction;
 import java.util.Optional;
 
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
@@ -146,6 +149,11 @@ public class MortarBlockEntity extends BlockEntity {
 
     public ItemStack getInput() {
         return inventory.getStackInSlot(INPUT);
+    }
+
+    /** 호퍼·파이프가 보는 칸 ({@link AutomationItemHandler}): 위·옆으로 빻을 재료를 넣고, 아래로 빻은 것을 꺼낸다. 빻는 건 사람이 한다. */
+    public IItemHandler automation(@Nullable Direction side) {
+        return AutomationItemHandler.of(inventory, side, slot -> slot == INPUT, slot -> slot == OUTPUT);
     }
 
     public ItemStack getOutput() {

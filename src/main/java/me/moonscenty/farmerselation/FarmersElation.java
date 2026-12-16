@@ -7,6 +7,7 @@ import me.moonscenty.farmerselation.config.CommonConfig;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModCapabilities;
 import me.moonscenty.farmerselation.registry.ModCreativeTabs;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -36,6 +37,7 @@ public final class FarmersElation {
         ModPlacementModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
+        modEventBus.addListener(ModCapabilities::register);
         // 차원 비료도 뼛가루처럼 발사기로 뿌린다.
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.MAGMA_FERTILIZER.get());
