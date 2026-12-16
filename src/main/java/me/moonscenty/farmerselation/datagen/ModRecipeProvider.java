@@ -228,6 +228,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 포도 수확 가위: 바닐라 가위(대각선 철 주괴 둘)와 달리 철 주괴 둘을 나란히 날로, 아래에 막대기 손잡이 둘.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.PRUNING_SHEARS.get())
+                .pattern("II")
+                .pattern("SS")
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_red_grape", has(ModItems.RED_GRAPE.get()))
+                .save(output);
         // 포도 바구니: 막대기로 엮은 낮은 바구니 (사다리 "S S/SSS/S S"와 다른 모양).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRAPE_BASKET.get())
                 .pattern("S S")

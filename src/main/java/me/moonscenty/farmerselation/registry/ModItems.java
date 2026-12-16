@@ -11,6 +11,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import me.moonscenty.farmerselation.item.GrapeCuttingItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -111,6 +114,17 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
     public static final DeferredItem<Item> WILD_GRAPE = ITEMS.registerSimpleItem("wild_grape",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+
+    /**
+     * 포도 수확 가위 (설계 문서 5.3: 포도, 삽목 수확). 전정가위. 익은 덩굴을 거두면 포도가 하나 더 나오고 가끔 삽목이 나온다.
+     * 바닐라 가위처럼 양털 깎기·거미줄 자르기도 한다.
+     */
+    public static final DeferredItem<ShearsItem> PRUNING_SHEARS = ITEMS.register("pruning_shears",
+            () -> new ShearsItem(new Item.Properties().durability(300)
+                    .component(DataComponents.TOOL, ShearsItem.createToolProperties())));
+    /** 포도 삽목: 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeCuttingItem}). */
+    public static final DeferredItem<GrapeCuttingItem> GRAPE_CUTTING = ITEMS.register("grape_cutting",
+            () -> new GrapeCuttingItem(new Item.Properties()));
 
     public static final DeferredItem<BlockItem> RED_GRAPE_BUSH = blockItem("red_grape_bush", () -> ModBlocks.RED_GRAPE_BUSH.get());
     public static final DeferredItem<BlockItem> WHITE_GRAPE_BUSH = blockItem("white_grape_bush", () -> ModBlocks.WHITE_GRAPE_BUSH.get());

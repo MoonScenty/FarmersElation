@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "farmerselation:item/grape_cutting",
+    "layer1": "farmerselation:item/grape_cutting_tag"
+  }
+}

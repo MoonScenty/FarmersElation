@@ -125,6 +125,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 포도 수확 가위와 품종별 삽목. 품종 순서는 {@link #wineGlass}와 같다. */
+    protected void pruning(String shears, String base, String... names) {
+        add(ModItems.PRUNING_SHEARS.get(), shears);
+        add(ModItems.GRAPE_CUTTING.get(), base);
+        var grapes = java.util.List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
+                ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE);
+        for (int i = 0; i < grapes.size(); i++) {
+            add(ModItems.GRAPE_CUTTING.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
+        }
+    }
+
     /** 포도 바구니: Jade, 우클릭 안내, 아이템 설명. */
     protected void grapeBasket(String config, String count, String empty, String other, String full, String contents) {
         add("config.jade.plugin_" + FarmersElation.MOD_ID + ".grape_basket", config);
@@ -337,6 +348,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
             add(ModBlocks.GRAPE_BASKET.get(), "Grape Basket");
+            pruning("Pruning Shears", "Grape Cutting", "Red Grape Cutting", "White Grape Cutting", "Black Grape Cutting",
+                    "Pink Grape Cutting", "Muscat Grape Cutting", "Golden Grape Cutting", "Frost Grape Cutting",
+                    "Wild Grape Cutting");
             grapeBasket("Grape Basket", "%s/%s", "The basket is empty", "Holds another variety", "The basket is full",
                     "%s %s/%s");
             wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
@@ -492,6 +506,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
             add(ModBlocks.GRAPE_BASKET.get(), "포도 바구니");
+            pruning("포도 수확 가위", "포도 삽목", "적포도 삽목", "청포도 삽목", "흑포도 삽목", "분홍포도 삽목",
+                    "머스캣 삽목", "황금포도 삽목", "서리포도 삽목", "야생포도 삽목");
             grapeBasket("포도 바구니", "%s/%s개", "바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
                     "바구니가 가득 찼어요", "%s %s/%s개");
             wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");

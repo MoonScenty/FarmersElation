@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.item.AgedWineItem;
+import me.moonscenty.farmerselation.item.GrapeCuttingItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.item.WineGrade;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +32,9 @@ public final class ModCreativeTabs {
                                 }
                                 output.accept(drink);
                             });
+                        } else if (item.get() instanceof GrapeCuttingItem) {
+                            // 삽목도 품종마다 하나씩.
+                            ModBlocks.GRAPE_VINES.forEach(vine -> output.accept(GrapeCuttingItem.of(vine.get().getGrape())));
                         } else {
                             output.accept(item.get());
                         }

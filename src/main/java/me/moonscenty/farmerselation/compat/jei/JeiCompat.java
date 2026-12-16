@@ -52,6 +52,7 @@ public class JeiCompat implements IModPlugin {
         registration.registerSubtypeInterpreter(ModItems.AGED_WINE.get(), variety);
         registration.registerSubtypeInterpreter(ModItems.BOTTLED_WINE.get(), variety);
         registration.registerSubtypeInterpreter(ModItems.GLASS_OF_WINE.get(), variety);
+        registration.registerSubtypeInterpreter(ModItems.GRAPE_CUTTING.get(), variety);
     }
 
     @Override

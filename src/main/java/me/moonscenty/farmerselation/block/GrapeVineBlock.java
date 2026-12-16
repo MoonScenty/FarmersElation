@@ -9,6 +9,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModDataComponents;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,7 +25,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
@@ -49,13 +53,15 @@ import net.neoforged.neoforge.common.CommonHooks;
 /**
  * 포도 덩굴 (설계 문서 5.2). 포도가 감긴 지지대로, 지지대처럼 이웃 지지대·덩굴과 가로대로 이어진다.
  * <ul>
- *   <li>심기: 흙·경작지 바로 위 지지대를 포도로 우클릭하면 그 품종 덩굴(뿌리, DISTANCE 0)이 된다.</li>
+ *   <li>심기: 흙·경작지 바로 위 지지대를 포도로 우클릭하면 그 품종 덩굴(뿌리, DISTANCE 0)이 된다.
+ *       삽목으로 심으면 한 단계 자란 덩굴(AGE 1)로 시작한다.</li>
  *   <li>자라기: 밝은 곳(빛 9 이상)에서 무작위 틱마다 AGE 0 새순 → 1 기둥을 덮음 → 2 가로대까지 잎 → 3 송이.
  *       뼛가루로 한 단계씩 키울 수 있다.</li>
  *   <li>뻗기: AGE 2 이상이면 이어진 이웃 지지대나 바로 위 지지대로 같은 품종 새순을 낸다.
  *       새 덩굴의 DISTANCE는 하나씩 늘고, {@link #MAX_DISTANCE}에서 멈춘다 (덩굴 길이 제한).</li>
  *   <li>수확: 익은 덩굴(AGE 3)을 우클릭하면 수확 루트 테이블(farmerselation:harvest/&lt;덩굴 이름&gt;)대로
- *       포도가 떨어지고 AGE 2로 돌아간다. 덩굴은 남는다.</li>
+ *       포도가 떨어지고 AGE 2로 돌아간다. 덩굴은 남는다. 포도 수확 가위로 거두면 포도가 하나 더 나오고
+ *       1/4 확률로 그 품종 삽목이 나온다.</li>
  *   <li>부수기: 지지대와 (익었으면) 포도가 떨어진다.</li>
  * </ul>
  * 모양은 지지대 멀티파트 위에 덩굴 조각(models/block/grape_vine_*)과 품종별 송이 모델을 덧붙인다.
@@ -100,14 +106,23 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return grape.get();
     }
 
-    /** 이 포도를 심으면 나는 덩굴. 포도가 아니면 null. */
+    /** 이 포도(또는 그 품종 삽목)를 심으면 나는 덩굴. 포도나 품종 있는 삽목이 아니면 null. */
     public static GrapeVineBlock forGrape(ItemStack stack) {
+        Item grape = stack.is(ModItems.GRAPE_CUTTING.get()) ? stack.get(ModDataComponents.GRAPE.get()) : stack.getItem();
+        if (grape == null) {
+            return null;
+        }
         for (var vine : ModBlocks.GRAPE_VINES) {
-            if (stack.is(vine.get().getGrape().asItem())) {
+            if (vine.get().getGrape().asItem() == grape) {
                 return vine.get();
             }
         }
         return null;
+    }
+
+    /** 심은 덩굴이 시작하는 단계: 삽목은 기둥을 덮은 AGE 1, 포도알은 새순 AGE 0. */
+    public static int plantedAge(ItemStack stack) {
+        return stack.is(ModItems.GRAPE_CUTTING.get()) ? 1 : 0;
     }
 
     /** 뿌리를 내릴 수 있는 땅: 흙 종류(흙, 잔디, 거친 흙, FD 비옥한 흙 등)와 경작지. */
@@ -174,11 +189,23 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return state.is(ModBlocks.GRAPE_TRELLIS.get()) && !state.getValue(WATERLOGGED);
     }
 
-    /** 덩굴에는 다시 심지 않는다. 익지 않았을 때 뼛가루는 뼛가루대로 쓰고, 나머지는 빈손 우클릭(수확)으로 넘긴다. */
+    /**
+     * 포도 수확 가위로 익은 덩굴을 거두면 가위를 도구로 쳐서 수확한다 (수확 루트 테이블이 포도 하나를 더 주고 가끔 삽목을 준다).
+     * 가위는 한 번 쓸 때마다 닳는다. 덩굴에는 다시 심지 않는다. 그 밖에는 뼛가루는 뼛가루대로 쓰고,
+     * 나머지는 빈손 우클릭(손 수확)으로 넘긴다.
+     */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!stack.is(ModItems.PRUNING_SHEARS.get()) || state.getValue(AGE) < MAX_AGE) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            harvest(state, serverLevel, pos, player, stack, hit.getDirection());
+            level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6F, 1.4F);
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
@@ -188,15 +215,17 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel serverLevel) {
-            harvest(state, serverLevel, pos, player, hit.getDirection());
+            harvest(state, serverLevel, pos, player, ItemStack.EMPTY, hit.getDirection());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private void harvest(BlockState state, ServerLevel level, BlockPos pos, Player player, Direction face) {
+    /** @param tool 수확 루트 테이블이 보는 도구 (가위로 거두면 가위, 손으로 따면 빈 스택) */
+    private void harvest(BlockState state, ServerLevel level, BlockPos pos, Player player, ItemStack tool,
+                         Direction face) {
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextParams.TOOL, player.getMainHandItem())
+                .withParameter(LootContextParams.TOOL, tool)
                 .withParameter(LootContextParams.BLOCK_STATE, state)
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
                 .create(LootContextParamSets.BLOCK);

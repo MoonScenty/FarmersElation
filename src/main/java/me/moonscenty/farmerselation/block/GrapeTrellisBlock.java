@@ -76,7 +76,7 @@ public class GrapeTrellisBlock extends CrossCollisionBlock {
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    /** 포도 심기: 물에 잠기지 않은 지지대가 흙·경작지 바로 위에 있어야 한다. */
+    /** 포도·삽목 심기: 물에 잠기지 않은 지지대가 흙·경작지 바로 위에 있어야 한다. 삽목은 한 단계 자란 덩굴로 시작한다. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
@@ -85,7 +85,7 @@ public class GrapeTrellisBlock extends CrossCollisionBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
-            BlockState planted = vine.fromTrellis(state, 0);
+            BlockState planted = vine.fromTrellis(state, 0).setValue(GrapeVineBlock.AGE, GrapeVineBlock.plantedAge(stack));
             level.setBlock(pos, planted, Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.CROP_PLANTED, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, planted));

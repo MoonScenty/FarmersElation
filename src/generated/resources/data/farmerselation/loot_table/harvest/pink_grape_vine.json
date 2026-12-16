@@ -29,6 +29,54 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "farmerselation:pruning_shears"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmerselation:pink_grape"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "farmerselation:pruning_shears"
+          }
+        },
+        {
+          "chance": 0.25,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "farmerselation:grape": "farmerselation:pink_grape"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "farmerselation:grape_cutting"
+        }
+      ],
+      "rolls": 1.0
     }
   ],
   "random_sequence": "farmerselation:harvest/pink_grape_vine"

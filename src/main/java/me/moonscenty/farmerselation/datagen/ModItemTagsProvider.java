@@ -50,6 +50,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.SMALL_FLOWERS).add(wild);
         }
 
+        // 포도 수확 가위도 가위다 (공용 태그 c:tools/shear).
+        tag(Tags.Items.TOOLS_SHEAR).add(ModItems.PRUNING_SHEARS.get());
+
         // 포도 바구니에 담는 포도: 품종 포도 여덟 가지.
         tag(GrapeBasketBlockEntity.GRAPES).add(ModItems.RED_GRAPE.get(), ModItems.WHITE_GRAPE.get(),
                 ModItems.BLACK_GRAPE.get(), ModItems.PINK_GRAPE.get(), ModItems.MUSCAT_GRAPE.get(),

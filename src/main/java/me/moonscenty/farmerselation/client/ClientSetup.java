@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.client;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.GrapeCuttingItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -80,5 +81,8 @@ public final class ClientSetup {
                         ? FastColor.ARGB32.opaque(((GrapeDrinkItem) stack.getItem()).color(stack)) : -1,
                 ModItems.GRAPE_JUICE.get(), ModItems.YOUNG_WINE.get(), ModItems.AGED_WINE.get(),
                 ModItems.BOTTLED_WINE.get(), ModItems.GLASS_OF_WINE.get());
+        // 포도 삽목: 이름표(layer1)에 품종 색.
+        event.register((stack, tintIndex) -> tintIndex == 1 ? FastColor.ARGB32.opaque(GrapeCuttingItem.tagColor(stack)) : -1,
+                ModItems.GRAPE_CUTTING.get());
     }
 }
