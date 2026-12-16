@@ -233,10 +233,17 @@ public final class ModItems {
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 
+    /** 건조대에서 말린 것. 건포도는 어느 품종 포도를 말려도 같고, 육포는 날고기를 말린다. */
+    public static final DeferredItem<Item> RAISINS = ITEMS.registerSimpleItem("raisins",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).fast().build()));
+    public static final DeferredItem<Item> JERKY = ITEMS.registerSimpleItem("jerky",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build()));
+
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
     public static final DeferredItem<BlockItem> BAKING_OVEN = blockItem("baking_oven", () -> ModBlocks.BAKING_OVEN.get());
     public static final DeferredItem<BlockItem> STEAMER = blockItem("steamer", () -> ModBlocks.STEAMER.get());
+    public static final DeferredItem<BlockItem> DRYING_RACK = blockItem("drying_rack", () -> ModBlocks.DRYING_RACK.get());
     public static final DeferredItem<BlockItem> MORTAR = blockItem("mortar", () -> ModBlocks.MORTAR.get());
     public static final DeferredItem<BlockItem> FOOD_PRESS = blockItem("food_press", () -> ModBlocks.FOOD_PRESS.get());
     public static final DeferredItem<BlockItem> DEEP_FRYER = blockItem("deep_fryer", () -> ModBlocks.DEEP_FRYER.get());

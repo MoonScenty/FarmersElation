@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "processing_time": 2000,
+  "result": {
+    "count": 1,
+    "id": "minecraft:dried_kelp"
+  }
+}

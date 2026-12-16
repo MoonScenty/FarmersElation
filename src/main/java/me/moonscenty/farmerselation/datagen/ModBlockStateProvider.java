@@ -65,6 +65,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(steamer, steamerModel);
         simpleBlockItem(steamer, steamerModel);
 
+        // 건조대: 손으로 만든 모델 하나. 대칭이라 돌리지 않는다. 그물 위 재료는 렌더러가 그린다.
+        Block dryingRack = ModBlocks.DRYING_RACK.get();
+        ModelFile dryingRackModel = models().getExistingFile(modLoc("block/drying_rack"));
+        simpleBlock(dryingRack, dryingRackModel);
+        simpleBlockItem(dryingRack, dryingRackModel);
+
         // 절구: 손으로 만든 모델(공이가 비스듬히 꽂힌 돌 그릇)을 FACING대로 돌린다.
         Block mortar = ModBlocks.MORTAR.get();
         ModelFile mortarModel = models().getExistingFile(modLoc("block/mortar"));

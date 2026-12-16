@@ -26,6 +26,7 @@ import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.block.SteamerBlock;
+import me.moonscenty.farmerselation.block.DryingRackBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.world.ModTreeFeatures;
 import net.minecraft.core.Holder;
@@ -104,6 +105,15 @@ public final class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(1.0F)
                     .sound(SoundType.BAMBOO_WOOD)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<DryingRackBlock> DRYING_RACK = BLOCKS.register("drying_rack",
+            () -> new DryingRackBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<MortarBlock> MORTAR = BLOCKS.register("mortar",

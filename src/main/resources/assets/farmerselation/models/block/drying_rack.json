@@ -1,0 +1,441 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "farmerselation:block/drying_rack_leg",
+    "leg": "farmerselation:block/drying_rack_leg",
+    "end": "farmerselation:block/drying_rack_end",
+    "rail": "farmerselation:block/drying_rack_rail",
+    "rail_top": "farmerselation:block/drying_rack_rail_top",
+    "mesh": "farmerselation:block/drying_rack_mesh"
+  },
+  "elements": [
+    {
+      "name": "서북 다리",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        2.5,
+        10.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leg"
+        },
+        "south": {
+          "texture": "#leg"
+        },
+        "east": {
+          "texture": "#leg"
+        },
+        "west": {
+          "texture": "#leg"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "서남 다리",
+      "from": [
+        1,
+        0,
+        13.5
+      ],
+      "to": [
+        2.5,
+        10.5,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leg"
+        },
+        "south": {
+          "texture": "#leg"
+        },
+        "east": {
+          "texture": "#leg"
+        },
+        "west": {
+          "texture": "#leg"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "동북 다리",
+      "from": [
+        13.5,
+        0,
+        1
+      ],
+      "to": [
+        15.0,
+        10.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leg"
+        },
+        "south": {
+          "texture": "#leg"
+        },
+        "east": {
+          "texture": "#leg"
+        },
+        "west": {
+          "texture": "#leg"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "동남 다리",
+      "from": [
+        13.5,
+        0,
+        13.5
+      ],
+      "to": [
+        15.0,
+        10.5,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leg"
+        },
+        "south": {
+          "texture": "#leg"
+        },
+        "east": {
+          "texture": "#leg"
+        },
+        "west": {
+          "texture": "#leg"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "북 아래 가로대",
+      "from": [
+        2.5,
+        2.5,
+        1.25
+      ],
+      "to": [
+        13.5,
+        3.5,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "남 아래 가로대",
+      "from": [
+        2.5,
+        2.5,
+        13.75
+      ],
+      "to": [
+        13.5,
+        3.5,
+        14.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "서 아래 가로대",
+      "from": [
+        1.25,
+        2.5,
+        2.5
+      ],
+      "to": [
+        2.25,
+        3.5,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "동 아래 가로대",
+      "from": [
+        13.75,
+        2.5,
+        2.5
+      ],
+      "to": [
+        14.75,
+        3.5,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "북 틀",
+      "from": [
+        2.5,
+        9,
+        1
+      ],
+      "to": [
+        13.5,
+        10.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail_top"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "남 틀",
+      "from": [
+        2.5,
+        9,
+        13.5
+      ],
+      "to": [
+        13.5,
+        10.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail_top"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "서 틀",
+      "from": [
+        1,
+        9,
+        2.5
+      ],
+      "to": [
+        2.5,
+        10.5,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail_top"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "동 틀",
+      "from": [
+        13.5,
+        9,
+        2.5
+      ],
+      "to": [
+        15,
+        10.5,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#rail"
+        },
+        "west": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail_top"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "받침 막대 1",
+      "from": [
+        2.5,
+        8.5,
+        5.5
+      ],
+      "to": [
+        13.5,
+        9.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "받침 막대 2",
+      "from": [
+        2.5,
+        8.5,
+        9.75
+      ],
+      "to": [
+        13.5,
+        9.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rail"
+        },
+        "south": {
+          "texture": "#rail"
+        },
+        "up": {
+          "texture": "#rail"
+        },
+        "down": {
+          "texture": "#rail"
+        }
+      }
+    },
+    {
+      "name": "그물",
+      "from": [
+        2.5,
+        9.5,
+        2.5
+      ],
+      "to": [
+        13.5,
+        9.75,
+        13.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mesh"
+        },
+        "down": {
+          "texture": "#mesh"
+        }
+      }
+    }
+  ]
+}

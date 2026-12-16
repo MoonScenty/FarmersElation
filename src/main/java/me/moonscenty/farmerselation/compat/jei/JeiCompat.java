@@ -59,7 +59,7 @@ public class JeiCompat implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
-                new BakingCategory(guiHelper), new SteamingCategory(guiHelper),
+                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
                 new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
     }
@@ -74,19 +74,21 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(KneadingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.KNEADING.get()));
         registration.addRecipes(BakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.BAKING.get()));
         registration.addRecipes(SteamingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.STEAMING.get()));
+        registration.addRecipes(DryingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.DRYING.get()));
         registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));
         registration.addRecipes(PressingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESSING.get()));
         registration.addRecipes(FryingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FRYING.get()));
         registration.addRecipes(FermentingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.FERMENTING.get()));
     }
 
-    /** 맷돌·반죽대·화덕·찜기·절구·압착기·튀김솥·발효통을 U(용도)로 보면 각자의 레시피가 나온다. */
+    /** 맷돌·반죽대·화덕·찜기·건조대·절구·압착기·튀김솥·발효통을 U(용도)로 보면 각자의 레시피가 나온다. */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModItems.MILLSTONE.get(), MillingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.KNEADING_BOARD.get(), KneadingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.BAKING_OVEN.get(), BakingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.STEAMER.get(), SteamingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.DRYING_RACK.get(), DryingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.MORTAR.get(), GrindingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FOOD_PRESS.get(), PressingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.DEEP_FRYER.get(), FryingCategory.TYPE);

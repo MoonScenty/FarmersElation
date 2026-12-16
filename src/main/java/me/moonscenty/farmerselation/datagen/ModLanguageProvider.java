@@ -192,6 +192,20 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 건조대와 말린 것, 건조대의 Jade 정보 창과 JEI 화면. */
+    protected void dryingRack(String rack, String raisins, String jerky, String progress, String dried,
+                              String rained, String dryingTitle, String rainNote) {
+        add(ModBlocks.DRYING_RACK.get(), rack);
+        add(ModItems.RAISINS.get(), raisins);
+        add(ModItems.JERKY.get(), jerky);
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".drying_rack", rack);
+        add("jade." + FarmersElation.MOD_ID + ".drying_rack.progress", progress);
+        add("jade." + FarmersElation.MOD_ID + ".drying_rack.dried", dried);
+        add("jade." + FarmersElation.MOD_ID + ".drying_rack.rained", rained);
+        add("jei." + FarmersElation.MOD_ID + ".drying", dryingTitle);
+        add("jei." + FarmersElation.MOD_ID + ".drying.rain", rainNote);
+    }
+
     /** JEI 레시피 화면. 분류마다 제목과 덧붙이는 글 (처리 시간, 반죽 횟수, 경험치, 물, 빻는 횟수). */
     protected void jei(String millingTitle, String seconds, String kneadingTitle, String kneads,
                        String bakingTitle, String experience, String steamingTitle, String water,
@@ -353,6 +367,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "Starlight Grape Vine");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
+            dryingRack("Drying Rack", "Raisins", "Jerky", "%s%%", "Dried", "Rained on, not drying", "Drying",
+                    "Stops in the rain");
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
             add(ModBlocks.FOOD_PRESS.get(), "Food Press");
             add(ModBlocks.DEEP_FRYER.get(), "Deep Fryer");
@@ -534,6 +550,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.STARLIGHT_GRAPE_VINE.get(), "별빛포도 덩굴");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
+            dryingRack("건조대", "건포도", "육포", "%s%%", "다 말랐음", "비를 맞아 마르지 않음", "건조대 말리기",
+                    "비를 맞으면 멈춤");
             add(ModBlocks.MORTAR.get(), "절구");
             add(ModBlocks.FOOD_PRESS.get(), "압착기");
             add(ModBlocks.DEEP_FRYER.get(), "튀김솥");

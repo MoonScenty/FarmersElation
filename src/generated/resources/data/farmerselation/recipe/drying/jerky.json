@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": [
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "minecraft:rabbit"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:jerky"
+  }
+}

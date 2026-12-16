@@ -14,6 +14,8 @@ import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.PressingRecipe;
 import me.moonscenty.farmerselation.recipe.MillingRecipe;
 import me.moonscenty.farmerselation.recipe.SteamingRecipe;
+import me.moonscenty.farmerselation.recipe.DryingRecipe;
+import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -123,6 +125,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.BAMBOO_SLAB)
                 .define('B', Items.BAMBOO)
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
+                .save(output);
+
+        // 건조대: 모델 모양 그대로 위에서부터 그물(실 셋), 틀(막대 셋), 다리(막대 둘).
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DRYING_RACK.get())
+                .pattern("SSS")
+                .pattern("|||")
+                .pattern("| |")
+                .define('S', Items.STRING)
+                .define('|', Items.STICK)
+                .unlockedBy("has_string", has(Items.STRING))
                 .save(output);
 
         // 압착기: 모델 모양 그대로 위에서부터 손잡이(막대)와 쇠 나사(철 주괴), 기둥(판자) 사이의 통(나무통),
@@ -313,6 +325,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModItems.STEAMED_CORN.get()));
         steaming(output, "rice_cake", SizedIngredient.of(RICE, 2), new ItemStack(ModItems.RICE_CAKE.get()));
 
+        // 건조대: 설계 문서 3.4 포도 → 건포도, 3.2 육포. 반나절(12000틱) 비를 맞지 않으면 마른다.
+        // 건포도는 어느 품종을 말려도 같다. 육포는 소·돼지·양·토끼 날고기 한 덩이로 하나.
+        drying(output, "raisins", Ingredient.of(GrapeBasketBlockEntity.GRAPES), ModItems.RAISINS.get(),
+                DryingRecipe.DEFAULT_PROCESSING_TIME);
+        drying(output, "jerky", Ingredient.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.RABBIT),
+                ModItems.JERKY.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        // 다시마는 얇아 빨리 마른다 (화로의 열 배쯤 걸린다).
+        drying(output, "dried_kelp", Ingredient.of(Items.KELP), Items.DRIED_KELP, 2000);
+
         // 절구: 설계 문서 10장의 조미료 - 고추를 빻아 고춧가루. 4번 빻는다.
         output.accept(FarmersElation.id("grinding/chili_powder"),
                 new GrindingRecipe(SizedIngredient.of(ModItems.CHILI_PEPPER.get(), 1),
@@ -405,6 +426,11 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void steaming(RecipeOutput output, String name, SizedIngredient ingredient, ItemStack result) {
         output.accept(FarmersElation.id("steaming/" + name),
                 new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    private static void drying(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int time) {
+        output.accept(FarmersElation.id("drying/" + name), new DryingRecipe(ingredient, new ItemStack(result), time),
+                null);
     }
 
     private static void frying(RecipeOutput output, String name, SizedIngredient ingredient, ItemLike result,

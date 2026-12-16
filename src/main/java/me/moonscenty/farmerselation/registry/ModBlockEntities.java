@@ -16,6 +16,7 @@ import me.moonscenty.farmerselation.block.entity.MillstoneBlockEntity;
 import me.moonscenty.farmerselation.block.entity.MortarBlockEntity;
 import me.moonscenty.farmerselation.block.entity.AgingBarrelBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SteamerBlockEntity;
+import me.moonscenty.farmerselation.block.entity.DryingRackBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -44,6 +45,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamerBlockEntity>> STEAMER =
             BLOCK_ENTITY_TYPES.register("steamer",
                     () -> BlockEntityType.Builder.of(SteamerBlockEntity::new, ModBlocks.STEAMER.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DryingRackBlockEntity>> DRYING_RACK =
+            BLOCK_ENTITY_TYPES.register("drying_rack",
+                    () -> BlockEntityType.Builder.of(DryingRackBlockEntity::new, ModBlocks.DRYING_RACK.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MortarBlockEntity>> MORTAR =

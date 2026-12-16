@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "tag": "farmerselation:grapes"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raisins"
+  }
+}
