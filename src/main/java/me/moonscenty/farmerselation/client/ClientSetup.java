@@ -28,6 +28,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.KNEADING_BOARD.get(), KneadingBoardRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DRYING_RACK.get(), DryingRackRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRILL.get(), GrillRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SMOKEHOUSE.get(), SmokehouseRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_OVEN.get(), BakingOvenRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MORTAR.get(), MortarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FOOD_PRESS.get(), FoodPressRenderer::new);

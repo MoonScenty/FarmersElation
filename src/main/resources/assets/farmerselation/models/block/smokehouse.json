@@ -1,0 +1,537 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "farmerselation:block/smokehouse_side",
+    "side": "farmerselation:block/smokehouse_side",
+    "top": "farmerselation:block/smokehouse_top",
+    "inner": "farmerselation:block/smokehouse_inner",
+    "floor": "farmerselation:block/smokehouse_floor",
+    "chimney": "farmerselation:block/smokehouse_chimney",
+    "chimney_top": "farmerselation:block/smokehouse_chimney_top",
+    "rod": "farmerselation:block/smokehouse_rod"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -1.5,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "살 바닥",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#floor"
+        },
+        "down": {
+          "texture": "#floor",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "뒷벽",
+      "from": [
+        1,
+        1,
+        14
+      ],
+      "to": [
+        15,
+        13,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#inner"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "서벽",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        13,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "동벽",
+      "from": [
+        14,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "앞 턱",
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        14,
+        3,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "앞 인방",
+      "from": [
+        2,
+        12,
+        1
+      ],
+      "to": [
+        14,
+        13,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inner"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "지붕",
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "굴뚝",
+      "from": [
+        9,
+        15,
+        9
+      ],
+      "to": [
+        14,
+        21,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            4,
+            5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            4,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            4,
+            5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            4,
+            5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "굴뚝 머리",
+      "from": [
+        8.5,
+        21,
+        8.5
+      ],
+      "to": [
+        14.5,
+        22,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#chimney_top",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#chimney"
+        },
+        "north": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            3,
+            6,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            3,
+            6,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            3,
+            6,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#chimney",
+          "uv": [
+            0,
+            3,
+            6,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "막대",
+      "from": [
+        2,
+        10.5,
+        5.25
+      ],
+      "to": [
+        14,
+        11,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "up": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    },
+    {
+      "name": "갈고리",
+      "from": [
+        4.75,
+        9.5,
+        5.25
+      ],
+      "to": [
+        5.25,
+        10.5,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "east": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    },
+    {
+      "name": "갈고리",
+      "from": [
+        10.75,
+        9.5,
+        5.25
+      ],
+      "to": [
+        11.25,
+        10.5,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "east": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    },
+    {
+      "name": "막대",
+      "from": [
+        2,
+        10.5,
+        10.25
+      ],
+      "to": [
+        14,
+        11,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "up": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    },
+    {
+      "name": "갈고리",
+      "from": [
+        4.75,
+        9.5,
+        10.25
+      ],
+      "to": [
+        5.25,
+        10.5,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "east": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    },
+    {
+      "name": "갈고리",
+      "from": [
+        10.75,
+        9.5,
+        10.25
+      ],
+      "to": [
+        11.25,
+        10.5,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod"
+        },
+        "south": {
+          "texture": "#rod"
+        },
+        "east": {
+          "texture": "#rod"
+        },
+        "west": {
+          "texture": "#rod"
+        },
+        "down": {
+          "texture": "#rod"
+        }
+      }
+    }
+  ]
+}

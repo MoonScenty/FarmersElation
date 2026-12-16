@@ -26,6 +26,7 @@ import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
+import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
@@ -429,6 +430,16 @@ public final class ModBlocks {
                     .strength(3.5F)
                     .sound(SoundType.LANTERN)
                     .lightLevel(state -> state.getValue(GrillBlock.LIT) ? 13 : 0)
+                    .noOcclusion()));
+
+    /** 훈연실: 불 붙은 모닥불 위에 놓고 안에 매단 고기·생선을 훈연한다 ({@link SmokehouseBlock}). */
+    public static final DeferredBlock<SmokehouseBlock> SMOKEHOUSE = BLOCKS.register("smokehouse",
+            () -> new SmokehouseBlock(Block.Properties.of()
+                    .mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
                     .noOcclusion()));
 
     private static DeferredBlock<Block> crate(String name) {

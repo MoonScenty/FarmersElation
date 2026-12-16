@@ -231,6 +231,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(state.getValue(GrillBlock.LIT) ? grillLit : grill).build());
         simpleBlockItem(ModBlocks.GRILL.get(), grill);
 
+        // 훈연실: 손으로 만든 모델(앞이 트인 쪽이 북쪽)을 FACING대로 돌린다.
+        ModelFile smokehouse = models().getExistingFile(modLoc("block/smokehouse"));
+        horizontalBlock(ModBlocks.SMOKEHOUSE.get(), smokehouse);
+        simpleBlockItem(ModBlocks.SMOKEHOUSE.get(), smokehouse);
+
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");
         for (StorageBlockSet set : StorageBlockSet.ALL) {

@@ -17,6 +17,7 @@ import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
+import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -288,6 +289,22 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         grilling(output, "bulgogi", ModItems.MARINATED_BEEF.get(), ModItems.BULGOGI.get());
         grilling(output, "jeyuk", ModItems.MARINATED_PORK.get(), ModItems.JEYUK.get());
+        // 훈연실: 판자 상자에 벽돌 굴뚝, 안에 쇠창살 갈고리.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SMOKEHOUSE.get())
+                .pattern("PBP")
+                .pattern("PIP")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BRICK)
+                .define('I', Items.IRON_BARS)
+                .unlockedBy("has_campfire", has(Items.CAMPFIRE))
+                .save(output);
+        // 훈연은 2분. FD 햄도 훈연실에서 훈제 햄이 된다.
+        smoking(output, "smoked_salmon", Items.SALMON, ModItems.SMOKED_SALMON.get());
+        smoking(output, "smoked_chicken", Items.CHICKEN, ModItems.SMOKED_CHICKEN.get());
+        smoking(output, "smoked_beef", Items.BEEF, ModItems.SMOKED_BEEF.get());
+        smoking(output, "smoked_ham", vectorwing.farmersdelight.common.registry.ModItems.HAM.get(),
+                vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get());
         // 김치는 반나절, 깍두기는 무가 빨리 익어 조금 짧다.
         jarFermenting(output, "kimchi", ModItems.SEASONED_NAPA_CABBAGE.get(), ModItems.KIMCHI.get(),
                 JarFermentingRecipe.DEFAULT_PROCESSING_TIME);
@@ -734,6 +751,11 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void steaming(RecipeOutput output, String name, SizedIngredient ingredient, ItemStack result) {
         output.accept(FarmersElation.id("steaming/" + name),
                 new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    private static void smoking(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {
+        output.accept(FarmersElation.id("smoking/" + name), new SmokehouseRecipe(Ingredient.of(ingredient),
+                new ItemStack(result), SmokehouseRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
     private static void grilling(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {

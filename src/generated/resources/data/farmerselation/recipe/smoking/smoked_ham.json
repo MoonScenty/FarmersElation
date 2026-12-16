@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:smoking",
+  "ingredient": {
+    "item": "farmersdelight:ham"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:smoked_ham"
+  }
+}

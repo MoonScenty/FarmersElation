@@ -31,6 +31,8 @@ public final class ModCapabilities {
         event.registerBlockEntity(item, ModBlockEntities.FERMENTATION_JAR.get(), (be, side) -> be.automation(side));
         // 석쇠: 위·옆에서 구울 재료와 숯을 넣고, 아래로 다 구운 것만 꺼낸다.
         event.registerBlockEntity(item, ModBlockEntities.GRILL.get(), (be, side) -> be.automation(side));
+        // 훈연실: 위·옆에서 재료를 걸고, 옆으로 다 훈연된 것만 꺼낸다 (아래는 모닥불 자리).
+        event.registerBlockEntity(item, ModBlockEntities.SMOKEHOUSE.get(), (be, side) -> be.automation(side));
         // 화덕은 바닐라 화로 칸 규칙(위: 굽는 칸, 옆: 아궁이, 아래: 결과·빈 양동이)을 파이프에도 그대로 보인다.
         event.registerBlockEntity(item, ModBlockEntities.BAKING_OVEN.get(),
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));

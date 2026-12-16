@@ -12,6 +12,7 @@ import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
+import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -68,6 +69,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("grilling", () -> RecipeType.simple(FarmersElation.id("grilling")));
     public static final DeferredHolder<RecipeSerializer<?>, GrillingRecipe.Serializer> GRILLING_SERIALIZER =
             RECIPE_SERIALIZERS.register("grilling", GrillingRecipe.Serializer::new);
+
+    /** 훈연실 훈연 (훈제 연어·닭·소고기, FD 햄). 모닥불 위에서만 익는다. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<SmokehouseRecipe>> SMOKEHOUSE =
+            RECIPE_TYPES.register("smoking", () -> RecipeType.simple(FarmersElation.id("smoking")));
+    public static final DeferredHolder<RecipeSerializer<?>, SmokehouseRecipe.Serializer> SMOKEHOUSE_SERIALIZER =
+            RECIPE_SERIALIZERS.register("smoking", SmokehouseRecipe.Serializer::new);
 
     /** 절구 빻기. */
     public static final DeferredHolder<RecipeType<?>, RecipeType<GrindingRecipe>> GRINDING =

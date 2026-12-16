@@ -23,7 +23,7 @@ public class GrillingCategory extends AbstractRecipeCategory<RecipeHolder<Grilli
     public static final RecipeType<RecipeHolder<GrillingRecipe>> TYPE =
             RecipeType.createRecipeHolderType(FarmersElation.id("grilling"));
 
-    static final String TITLE_KEY = "jei." + FarmersElation.MOD_ID + ".jar_fermenting";
+    static final String TITLE_KEY = "jei." + FarmersElation.MOD_ID + ".grilling";
 
     private static final int WIDTH = 82;
     private static final int HEIGHT = 32;

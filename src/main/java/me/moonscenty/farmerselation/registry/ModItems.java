@@ -526,6 +526,14 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
     public static final DeferredItem<Item> JEYUK = ITEMS.registerSimpleItem("jeyuk",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
+    // 훈연실: 모닥불 연기로 천천히 익혀, 그냥 구운 것보다 조금 더 든든하다.
+    public static final DeferredItem<BlockItem> SMOKEHOUSE = blockItem("smokehouse", () -> ModBlocks.SMOKEHOUSE.get());
+    public static final DeferredItem<Item> SMOKED_SALMON = ITEMS.registerSimpleItem("smoked_salmon",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.9F).build()));
+    public static final DeferredItem<Item> SMOKED_CHICKEN = ITEMS.registerSimpleItem("smoked_chicken",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> SMOKED_BEEF = ITEMS.registerSimpleItem("smoked_beef",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.9F).build()));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:smoking",
+  "ingredient": {
+    "item": "minecraft:chicken"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:smoked_chicken"
+  }
+}
