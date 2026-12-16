@@ -388,6 +388,8 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
 
+    public static final DeferredItem<BlockItem> FERTILIZER_SPREADER = blockItem("fertilizer_spreader",
+            () -> ModBlocks.FERTILIZER_SPREADER.get());
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */
     public static final DeferredItem<BlockItem> GARLIC_CRATE = blockItem("garlic_crate", () -> ModBlocks.GARLIC_CRATE.get());
     public static final DeferredItem<BlockItem> CHILI_PEPPER_CRATE = blockItem("chili_pepper_crate", () -> ModBlocks.CHILI_PEPPER_CRATE.get());

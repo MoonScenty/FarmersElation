@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
+import me.moonscenty.farmerselation.block.entity.AutomationItemHandler;
+
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
@@ -22,6 +24,9 @@ public final class ModCapabilities {
         // 양조: 발효통은 병 수를 맞춰 붓고 따르고, 숙성통은 붓기만 한다 (언제 떠낼지는 사람이 정한다).
         event.registerBlockEntity(item, ModBlockEntities.FERMENTATION_VAT.get(), (be, side) -> be.automation(side));
         event.registerBlockEntity(item, ModBlockEntities.AGING_BARREL.get(), (be, side) -> be.automation(side));
+        // 비료 살포기: 위·옆에서 비료를 채운다. 꺼내지는 않는다 (뿌려서 쓴다).
+        event.registerBlockEntity(item, ModBlockEntities.FERTILIZER_SPREADER.get(),
+                (be, side) -> AutomationItemHandler.of(be.getInventory(), side, slot -> true, slot -> false));
         // 화덕은 바닐라 화로 칸 규칙(위: 굽는 칸, 옆: 아궁이, 아래: 결과·빈 양동이)을 파이프에도 그대로 보인다.
         event.registerBlockEntity(item, ModBlockEntities.BAKING_OVEN.get(),
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));

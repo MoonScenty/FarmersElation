@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "fill=bone_meal,level=0": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=bone_meal,level=1": {
+      "model": "farmerselation:block/fertilizer_spreader_bone_meal_1"
+    },
+    "fill=bone_meal,level=2": {
+      "model": "farmerselation:block/fertilizer_spreader_bone_meal_2"
+    },
+    "fill=bone_meal,level=3": {
+      "model": "farmerselation:block/fertilizer_spreader_bone_meal_3"
+    },
+    "fill=magma,level=0": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=magma,level=1": {
+      "model": "farmerselation:block/fertilizer_spreader_magma_1"
+    },
+    "fill=magma,level=2": {
+      "model": "farmerselation:block/fertilizer_spreader_magma_2"
+    },
+    "fill=magma,level=3": {
+      "model": "farmerselation:block/fertilizer_spreader_magma_3"
+    },
+    "fill=none,level=0": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=none,level=1": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=none,level=2": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=none,level=3": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=void,level=0": {
+      "model": "farmerselation:block/fertilizer_spreader"
+    },
+    "fill=void,level=1": {
+      "model": "farmerselation:block/fertilizer_spreader_void_1"
+    },
+    "fill=void,level=2": {
+      "model": "farmerselation:block/fertilizer_spreader_void_2"
+    },
+    "fill=void,level=3": {
+      "model": "farmerselation:block/fertilizer_spreader_void_3"
+    }
+  }
+}

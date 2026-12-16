@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import vectorwing.farmersdelight.common.block.FeastBlock;
+import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -164,6 +165,17 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.END_ENERGY_CRYSTAL.get(), crystalModel);
 
         lavaIrrigationChannel();
+
+        // 비료 살포기: 통에 든 비료 종류와 양(3단계)마다 모델. 아이템은 빈 통.
+        ModelFile emptySpreader = models().getExistingFile(modLoc("block/fertilizer_spreader"));
+        getVariantBuilder(ModBlocks.FERTILIZER_SPREADER.get()).forAllStates(state -> {
+            FertilizerSpreaderBlock.Fill fill = state.getValue(FertilizerSpreaderBlock.FILL);
+            int level = state.getValue(FertilizerSpreaderBlock.LEVEL);
+            ModelFile model = fill == FertilizerSpreaderBlock.Fill.NONE || level == 0 ? emptySpreader
+                    : models().getExistingFile(modLoc("block/fertilizer_spreader_" + fill.getSerializedName() + "_" + level));
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+        simpleBlockItem(ModBlocks.FERTILIZER_SPREADER.get(), emptySpreader);
 
         // 연회 음식: 남은 인분(4 → 단계 0, 1 → 단계 3, 0 → 빈 냄비)과 놓은 방향.
         getVariantBuilder(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get()).forAllStates(state -> {

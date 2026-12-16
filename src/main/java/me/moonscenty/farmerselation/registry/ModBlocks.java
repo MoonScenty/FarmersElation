@@ -24,6 +24,7 @@ import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
+import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
@@ -362,6 +363,15 @@ public final class ModBlocks {
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.WINE_BRAISED_BEEF.get(), true));
+
+    /** 비료 살포기: 통에 든 비료를 둘레 작물에 2초마다 하나씩 뿌린다 ({@link FertilizerSpreaderBlock}). */
+    public static final DeferredBlock<FertilizerSpreaderBlock> FERTILIZER_SPREADER = BLOCKS.register("fertilizer_spreader",
+            () -> new FertilizerSpreaderBlock(Block.Properties.of()
+                    .mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
 
     private static DeferredBlock<Block> crate(String name) {
         return BLOCKS.register(name, () -> new Block(Block.Properties.of()

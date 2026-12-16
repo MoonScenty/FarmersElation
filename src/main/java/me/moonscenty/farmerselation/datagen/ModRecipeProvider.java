@@ -333,6 +333,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 비료 살포기: 위가 열린 판자 통, 가운데 쇠 주괴(깔때기와 원판), 막대기 다리 둘.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FERTILIZER_SPREADER.get())
+                .pattern("P P")
+                .pattern("PIP")
+                .pattern("S S")
+                .define('P', ItemTags.PLANKS)
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                .save(output);
         // 농산물 상자·곡물 자루: FD 상자처럼 농산물 아홉 개로 짜고, 다시 아홉 개로 푼다.
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             Item produce = set.produce().get();
