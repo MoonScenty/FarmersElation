@@ -1,0 +1,42 @@
+package me.moonscenty.farmerselation.datagen;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * 농산물 상자·곡물 자루 하나: 블록과 그 안에 든 농산물. 공용 태그 이름(c:storage_blocks/&lt;농산물&gt;)에 쓰는 이름.
+ *
+ * @param crate 상자(나무 상자)면 true, 자루면 false
+ */
+record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supplier<? extends Item> produce, boolean crate) {
+    static final List<StorageBlockSet> ALL = List.of(
+            new StorageBlockSet("garlic", ModBlocks.GARLIC_CRATE, ModItems.GARLIC, true),
+            new StorageBlockSet("chili_pepper", ModBlocks.CHILI_PEPPER_CRATE, ModItems.CHILI_PEPPER, true),
+            new StorageBlockSet("corn", ModBlocks.CORN_CRATE, ModItems.CORN, true),
+            new StorageBlockSet("strawberry", ModBlocks.STRAWBERRY_CRATE, ModItems.STRAWBERRY, true),
+            new StorageBlockSet("orange", ModBlocks.ORANGE_CRATE, ModItems.ORANGE, true),
+            new StorageBlockSet("olive", ModBlocks.OLIVE_CRATE, ModItems.OLIVE, true),
+            new StorageBlockSet("flame_pepper", ModBlocks.FLAME_PEPPER_CRATE, ModItems.FLAME_PEPPER, true),
+            new StorageBlockSet("void_potato", ModBlocks.VOID_POTATO_CRATE, ModItems.VOID_POTATO, true),
+            new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false));
+
+    private ResourceLocation tagId() {
+        return ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + produceName);
+    }
+
+    TagKey<Item> itemTag() {
+        return TagKey.create(Registries.ITEM, tagId());
+    }
+
+    TagKey<Block> blockTag() {
+        return TagKey.create(Registries.BLOCK, tagId());
+    }
+}

@@ -12,6 +12,7 @@ import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -61,6 +62,14 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.WINE_RACK.get(), ModBlocks.GRAPE_BASKET.get());
         for (var vine : ModBlocks.GRAPE_VINES) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
+        }
+        // 농산물 상자는 나무 상자라 도끼로 (자루는 양털처럼 아무 도구로나). 공용 저장 블록 태그.
+        for (StorageBlockSet set : StorageBlockSet.ALL) {
+            if (set.crate()) {
+                tag(BlockTags.MINEABLE_WITH_AXE).add(set.block().get());
+            }
+            tag(set.blockTag()).add(set.block().get());
+            tag(Tags.Blocks.STORAGE_BLOCKS).addTag(set.blockTag());
         }
         // 공허포도가 뿌리내리는 엔드 땅.
         tag(GrapeVineBlock.END_SOIL).add(Blocks.END_STONE);

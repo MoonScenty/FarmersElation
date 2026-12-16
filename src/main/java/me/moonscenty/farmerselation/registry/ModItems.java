@@ -373,6 +373,17 @@ public final class ModItems {
                 .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible().build());
     }
 
+    /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */
+    public static final DeferredItem<BlockItem> GARLIC_CRATE = blockItem("garlic_crate", () -> ModBlocks.GARLIC_CRATE.get());
+    public static final DeferredItem<BlockItem> CHILI_PEPPER_CRATE = blockItem("chili_pepper_crate", () -> ModBlocks.CHILI_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> CORN_CRATE = blockItem("corn_crate", () -> ModBlocks.CORN_CRATE.get());
+    public static final DeferredItem<BlockItem> STRAWBERRY_CRATE = blockItem("strawberry_crate", () -> ModBlocks.STRAWBERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> ORANGE_CRATE = blockItem("orange_crate", () -> ModBlocks.ORANGE_CRATE.get());
+    public static final DeferredItem<BlockItem> OLIVE_CRATE = blockItem("olive_crate", () -> ModBlocks.OLIVE_CRATE.get());
+    public static final DeferredItem<BlockItem> FLAME_PEPPER_CRATE = blockItem("flame_pepper_crate", () -> ModBlocks.FLAME_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> VOID_POTATO_CRATE = blockItem("void_potato_crate", () -> ModBlocks.VOID_POTATO_CRATE.get());
+    public static final DeferredItem<BlockItem> BARLEY_BAG = blockItem("barley_bag", () -> ModBlocks.BARLEY_BAG.get());
+
     private static DeferredItem<BlockItem> blockItem(String name, Supplier<? extends Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }

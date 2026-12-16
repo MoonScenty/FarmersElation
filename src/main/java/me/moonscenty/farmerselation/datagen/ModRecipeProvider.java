@@ -32,6 +32,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -321,6 +322,22 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_yeast", has(ModItems.YEAST.get()))
                 .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
                 .save(output);
+        // 농산물 상자·곡물 자루: FD 상자처럼 농산물 아홉 개로 짜고, 다시 아홉 개로 푼다.
+        for (StorageBlockSet set : StorageBlockSet.ALL) {
+            Item produce = set.produce().get();
+            Block block = set.block().get();
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, block)
+                    .pattern("###")
+                    .pattern("###")
+                    .pattern("###")
+                    .define('#', produce)
+                    .unlockedBy("has_" + set.produceName(), has(produce))
+                    .save(output);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, produce, 9)
+                    .requires(block)
+                    .unlockedBy("has_" + BuiltInRegistries.BLOCK.getKey(block).getPath(), has(block))
+                    .save(output, FarmersElation.id(set.produceName() + "_from_" + (set.crate() ? "crate" : "bag")));
+        }
         // 낫: 재료 셋이 오른쪽 위로 휜 날, 막대기 하나가 자루 ("_MM/__M/_S_"). 네더라이트 낫은 다이아몬드 낫을 강화한다.
         sickle(output, ModItems.IRON_SICKLE.get(), Items.IRON_INGOT);
         sickle(output, ModItems.GOLDEN_SICKLE.get(), Items.GOLD_INGOT);

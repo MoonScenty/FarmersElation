@@ -338,6 +338,30 @@ public final class ModBlocks {
             () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 6,
                     Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_PURPLE)));
 
+    /**
+     * 농산물 상자: 농산물 아홉 개를 담는 저장 블록 (설계 문서 9장). FD 상자와 같은 나무 상자이고 같은 제작 방식이다
+     * (농산물 아홉 개로 짜고, 다시 아홉 개로 푼다). 도끼로 빨리 부순다.
+     */
+    public static final DeferredBlock<Block> GARLIC_CRATE = crate("garlic_crate");
+    public static final DeferredBlock<Block> CHILI_PEPPER_CRATE = crate("chili_pepper_crate");
+    public static final DeferredBlock<Block> CORN_CRATE = crate("corn_crate");
+    public static final DeferredBlock<Block> STRAWBERRY_CRATE = crate("strawberry_crate");
+    public static final DeferredBlock<Block> ORANGE_CRATE = crate("orange_crate");
+    public static final DeferredBlock<Block> OLIVE_CRATE = crate("olive_crate");
+    public static final DeferredBlock<Block> FLAME_PEPPER_CRATE = crate("flame_pepper_crate");
+    public static final DeferredBlock<Block> VOID_POTATO_CRATE = crate("void_potato_crate");
+    /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
+    public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
+
+    private static DeferredBlock<Block> crate(String name) {
+        return BLOCKS.register(name, () -> new Block(Block.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .instrument(NoteBlockInstrument.BASS)
+                .strength(2.0F, 3.0F)
+                .sound(SoundType.WOOD)));
+    }
+
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);
     }

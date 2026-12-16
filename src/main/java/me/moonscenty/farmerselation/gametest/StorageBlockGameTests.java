@@ -1,0 +1,87 @@
+package me.moonscenty.farmerselation.gametest;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** 농산물 상자·곡물 자루: 아홉 개로 짜고 아홉 개로 풀며, 부수면 그대로 나오고, 공용 저장 블록 태그에 든다. */
+@GameTestHolder(FarmersElation.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class StorageBlockGameTests {
+    private StorageBlockGameTests() {
+    }
+
+    private static Map<Block, Item> storage() {
+        return Map.of(ModBlocks.GARLIC_CRATE.get(), ModItems.GARLIC.get(),
+                ModBlocks.CHILI_PEPPER_CRATE.get(), ModItems.CHILI_PEPPER.get(),
+                ModBlocks.CORN_CRATE.get(), ModItems.CORN.get(),
+                ModBlocks.STRAWBERRY_CRATE.get(), ModItems.STRAWBERRY.get(),
+                ModBlocks.ORANGE_CRATE.get(), ModItems.ORANGE.get(),
+                ModBlocks.OLIVE_CRATE.get(), ModItems.OLIVE.get(),
+                ModBlocks.FLAME_PEPPER_CRATE.get(), ModItems.FLAME_PEPPER.get(),
+                ModBlocks.VOID_POTATO_CRATE.get(), ModItems.VOID_POTATO.get(),
+                ModBlocks.BARLEY_BAG.get(), ModItems.BARLEY.get());
+    }
+
+    private static ItemStack craft(ServerLevel level, CraftingInput grid) {
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
+                .map(recipe -> recipe.value().assemble(grid, level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    /** 농산물 아홉 개 → 상자 하나, 상자 하나 → 농산물 아홉 개. */
+    @GameTest(template = "empty_5x4x5")
+    public static void storageBlocksPackAndUnpackNine(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        storage().forEach((block, produce) -> {
+            ItemStack packed = craft(level, CraftingInput.of(3, 3, Collections.nCopies(9, new ItemStack(produce))));
+            helper.assertTrue(packed.is(block.asItem()) && packed.getCount() == 1, "아홉 개로 짠다: " + block + " -> " + packed);
+            ItemStack unpacked = craft(level, CraftingInput.of(1, 1, List.of(new ItemStack(block))));
+            helper.assertTrue(unpacked.is(produce) && unpacked.getCount() == 9, "아홉 개로 푼다: " + block + " -> " + unpacked);
+        });
+        helper.succeed();
+    }
+
+    /** 부수면 그대로 나온다. 상자는 도끼로 빨리 부순다. 공용 저장 블록 태그(c:storage_blocks/&lt;농산물&gt;)에 든다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void storageBlocksDropSelfAndAreTagged(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(2, 1, 2);
+        storage().forEach((block, produce) -> {
+            BlockState state = block.defaultBlockState();
+            helper.setBlock(pos, state);
+            List<ItemStack> drops = Block.getDrops(state, level, helper.absolutePos(pos), null);
+            helper.assertTrue(drops.size() == 1 && drops.get(0).is(block.asItem()), "그대로 나온다: " + block + " " + drops);
+            String name = level.registryAccess().registryOrThrow(Registries.ITEM).getKey(produce).getPath();
+            TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + name));
+            helper.assertTrue(new ItemStack(block).is(tag) && new ItemStack(block).is(Tags.Items.STORAGE_BLOCKS),
+                    "저장 블록 태그: " + block);
+            helper.assertTrue(state.is(Tags.Blocks.STORAGE_BLOCKS), "저장 블록 태그(블록): " + block);
+        });
+        helper.assertTrue(ModBlocks.GARLIC_CRATE.get().defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE), "상자는 도끼로");
+        helper.assertTrue(new ItemStack(Items.IRON_AXE).getDestroySpeed(ModBlocks.CORN_CRATE.get().defaultBlockState()) > 1.0F,
+                "도끼가 빠르다");
+        helper.succeed();
+    }
+}

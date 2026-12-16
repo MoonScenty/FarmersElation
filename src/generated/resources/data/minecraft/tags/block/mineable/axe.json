@@ -25,6 +25,14 @@
     "farmerselation:crimson_grape_vine",
     "farmerselation:soul_grape_vine",
     "farmerselation:void_grape_vine",
-    "farmerselation:starlight_grape_vine"
+    "farmerselation:starlight_grape_vine",
+    "farmerselation:garlic_crate",
+    "farmerselation:chili_pepper_crate",
+    "farmerselation:corn_crate",
+    "farmerselation:strawberry_crate",
+    "farmerselation:orange_crate",
+    "farmerselation:olive_crate",
+    "farmerselation:flame_pepper_crate",
+    "farmerselation:void_potato_crate"
   ]
 }

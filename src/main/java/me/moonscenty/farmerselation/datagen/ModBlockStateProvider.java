@@ -164,6 +164,24 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
         lavaIrrigationChannel();
 
+        // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
+        ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");
+        for (StorageBlockSet set : StorageBlockSet.ALL) {
+            Block block = set.block().get();
+            String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+            ModelFile model;
+            if (set.crate()) {
+                model = models().cubeBottomTop(name, modLoc("block/" + name + "_side"), crateBottom, modLoc("block/" + name + "_top"));
+            } else {
+                ResourceLocation side = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/rice_bag_side");
+                ResourceLocation tied = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/rice_bag_side_tied");
+                model = models().cube(name, ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/rice_bag_bottom"),
+                        modLoc("block/" + name + "_top"), tied, tied, side, side).texture("particle", modLoc("block/" + name + "_top"));
+            }
+            simpleBlock(block, model);
+            simpleBlockItem(block, model);
+        }
+
         // 온실 유리: 반투명 큐브 (물든 판이 겹쳐 보이도록 translucent).
         for (Block glass : new Block[] {ModBlocks.NETHER_GREENHOUSE_GLASS.get(), ModBlocks.END_GREENHOUSE_GLASS.get()}) {
             String name = BuiltInRegistries.BLOCK.getKey(glass).getPath();

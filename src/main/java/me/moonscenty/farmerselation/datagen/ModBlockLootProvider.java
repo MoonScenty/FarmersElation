@@ -104,6 +104,9 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.END_GREENHOUSE_GLASS.get());
         // 관개로는 빈 채로 떨어진다 (담긴 용암은 가마솥처럼 사라진다).
         dropSelf(ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
+        for (StorageBlockSet set : StorageBlockSet.ALL) {
+            dropSelf(set.block().get());
+        }
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */
