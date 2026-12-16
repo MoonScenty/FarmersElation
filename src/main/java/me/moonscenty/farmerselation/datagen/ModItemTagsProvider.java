@@ -83,7 +83,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         }
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get());
         // 차원 특산 요리는 그릇 요리다.
-        tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get());
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get(),
+                ModItems.WINE_BRAISED_BEEF.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             tag(set.itemTag()).add(set.block().get().asItem());

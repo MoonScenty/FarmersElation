@@ -30,7 +30,9 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
+import vectorwing.farmersdelight.common.registry.ModEffects;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
 
 public final class ModItems {
@@ -372,6 +374,19 @@ public final class ModItems {
                 .stacksTo(16)
                 .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible().build());
     }
+
+    /**
+     * 포도주 소고기찜 연회 블록 (FD 조리 냄비에 날소고기 둘, 양파, 마늘, 갈색 버섯, 와인 한 잔, 그릇에 담아).
+     * FD 연회 블록처럼 하나씩만 든다.
+     */
+    public static final DeferredItem<BlockItem> WINE_BRAISED_BEEF_BLOCK = ITEMS.register("wine_braised_beef_block",
+            () -> new BlockItem(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    /** 포도주 소고기찜 한 그릇: FD 연회 1인분(통닭 구이 한 접시)과 같은 14, 0.75에 영양 5분. 다 먹으면 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> WINE_BRAISED_BEEF = ITEMS.register("wine_braised_beef",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
 
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */
     public static final DeferredItem<BlockItem> GARLIC_CRATE = blockItem("garlic_crate", () -> ModBlocks.GARLIC_CRATE.get());

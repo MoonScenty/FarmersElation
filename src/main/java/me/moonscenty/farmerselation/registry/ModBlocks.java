@@ -50,6 +50,7 @@ import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import vectorwing.farmersdelight.common.block.FeastBlock;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -353,6 +354,14 @@ public final class ModBlocks {
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
+
+    /**
+     * 포도주 소고기찜 (연회 음식, 설계 문서 11.3): 나무 냄비에 담긴 4인분. FD 연회 블록이라 그릇을 들고 우클릭하면
+     * 1인분씩 떠 가고, 남은 인분은 블록 상태(servings)에 남는다. 다 먹은 빈 냄비를 우클릭하면 치워지며 그릇이 나온다.
+     */
+    public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
+            () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
+                    () -> ModItems.WINE_BRAISED_BEEF.get(), true));
 
     private static DeferredBlock<Block> crate(String name) {
         return BLOCKS.register(name, () -> new Block(Block.Properties.of()

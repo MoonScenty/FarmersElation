@@ -15,6 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.ItemAbilities;
+import vectorwing.farmersdelight.common.block.FeastBlock;
 import net.neoforged.neoforge.common.loot.CanItemPerformAbility;
 
 /**
@@ -107,6 +109,14 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             dropSelf(set.block().get());
         }
+        // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
+        Block feast = ModBlocks.WINE_BRAISED_BEEF_BLOCK.get();
+        LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FeastBlock.SERVINGS, 4));
+        add(feast, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full).add(LootItem.lootTableItem(feast)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full.invert())
+                        .add(LootItem.lootTableItem(Items.BOWL))));
     }
 
     /** createCropDrops와 같은 드롭을 아랫칸에서만. */

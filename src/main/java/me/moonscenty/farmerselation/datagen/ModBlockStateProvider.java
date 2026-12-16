@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import vectorwing.farmersdelight.common.block.FeastBlock;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -163,6 +164,16 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.END_ENERGY_CRYSTAL.get(), crystalModel);
 
         lavaIrrigationChannel();
+
+        // 연회 음식: 남은 인분(4 → 단계 0, 1 → 단계 3, 0 → 빈 냄비)과 놓은 방향.
+        getVariantBuilder(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get()).forAllStates(state -> {
+            int servings = state.getValue(FeastBlock.SERVINGS);
+            String suffix = servings == 0 ? "leftovers" : "stage" + (4 - servings);
+            return ConfiguredModel.builder()
+                    .modelFile(models().getExistingFile(modLoc("block/wine_braised_beef_block_" + suffix)))
+                    .rotationY(((int) state.getValue(FeastBlock.FACING).toYRot() + 180) % 360)
+                    .build();
+        });
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.
         ResourceLocation crateBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/crate_bottom");

@@ -388,6 +388,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BAKED_VOID_POTATO.get(), "Baked Void Potato");
             add(ModItems.VOID_POTATO_SOUP.get(), "Void Potato Soup");
             add(ModItems.FLAME_PEPPER_STEW.get(), "Flame Pepper Stew");
+            add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "Wine-Braised Beef");
+            add(ModItems.WINE_BRAISED_BEEF.get(), "Bowl of Wine-Braised Beef");
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModBlocks.GARLIC_CRATE.get(), "Garlic Crate");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "Chili Pepper Crate");
@@ -605,6 +607,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BAKED_VOID_POTATO.get(), "구운 공허감자");
             add(ModItems.VOID_POTATO_SOUP.get(), "공허감자 수프");
             add(ModItems.FLAME_PEPPER_STEW.get(), "화염고추 스튜");
+            add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "포도주 소고기찜");
+            add(ModItems.WINE_BRAISED_BEEF.get(), "포도주 소고기찜 한 그릇");
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModBlocks.GARLIC_CRATE.get(), "마늘 상자");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "고추 상자");

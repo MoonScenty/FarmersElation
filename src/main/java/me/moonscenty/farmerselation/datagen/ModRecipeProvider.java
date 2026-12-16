@@ -20,6 +20,7 @@ import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -156,6 +157,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.FLAME_PEPPER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/flame_pepper_stew"));
+        // 연회 음식: 포도주 소고기찜. FD 연회 요리(속을 채운 호박)처럼 400틱, 경험치 2. 그릇에 담아 낸다 (와인 잔은 돌려받는다).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), 1, 400, 2.0F, Items.BOWL)
+                .addIngredient(Items.BEEF, 2)
+                .addIngredient(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops/onion")))
+                .addIngredient(ModItems.GARLIC.get())
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(ModItems.GLASS_OF_WINE.get())
+                .unlockedByAnyIngredient(ModItems.GLASS_OF_WINE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/wine_braised_beef_block"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_POTATO_SOUP.get(), 1, 200, 1.0F)
                 .addIngredient(ModItems.VOID_POTATO.get(), 2)
                 .addIngredient(Tags.Items.DRINKS_MILK)
