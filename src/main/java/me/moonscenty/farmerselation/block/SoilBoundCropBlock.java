@@ -1,0 +1,76 @@
+package me.moonscenty.farmerselation.block;
+
+import java.util.function.Supplier;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.CommonHooks;
+
+/**
+ * 차원 경작지({@link TilledSoilBlock})에만 심는 4단계 작물 (설계 문서 8.2). 화염고추(화산 토양), 공허감자(엔드 토양).
+ * <ul>
+ *   <li>그 땅 위에만 심는다. 바닐라 작물과 달리 빛이 없어도 산다 (차원 포도와 같다).</li>
+ *   <li>땅에 기운이 남았을 때(1 이상)만 자란다. 다 빠지면 성장이 멈추지만 작물은 그대로 남는다.
+ *       기운이 있는 땅은 젖은 경작지처럼 성장 속도를 계산한다 ({@link TilledSoilBlock#canSustainPlant}).</li>
+ *   <li>뼛가루도 기운이 있는 땅에서만 듣는다.</li>
+ * </ul>
+ */
+public class SoilBoundCropBlock extends FourStageCropBlock {
+    private final Supplier<? extends TilledSoilBlock> soil;
+
+    public SoilBoundCropBlock(Supplier<? extends ItemLike> seed, Supplier<? extends TilledSoilBlock> soil,
+                              Properties properties) {
+        super(seed, properties);
+        this.soil = soil;
+    }
+
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.is(soil.get());
+    }
+
+    /** 바닐라 작물은 빛 8 이상(또는 하늘)이 있어야 살지만, 차원 작물은 땅만 맞으면 산다. */
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return mayPlaceOn(level.getBlockState(below), level, below);
+    }
+
+    /** 아래 땅에 기운(열, 에너지)이 남았는지. */
+    public boolean isSoilCharged(BlockGetter level, BlockPos pos) {
+        BlockState below = level.getBlockState(pos.below());
+        return below.is(soil.get()) && soil.get().isCharged(below);
+    }
+
+    /** 바닐라 작물 성장과 같되 빛 조건 대신 땅의 기운을 본다. 단계가 절반이라 틱의 1/3을 건너뛴다 (사탕무와 같다). */
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(3) == 0 || !level.isAreaLoaded(pos, 1) || !isSoilCharged(level, pos)) {
+            return;
+        }
+        int age = getAge(state);
+        if (age < getMaxAge()) {
+            float speed = getGrowthSpeed(state, level, pos);
+            if (CommonHooks.canCropGrow(level, pos, state, random.nextInt((int) (25.0F / speed) + 1) == 0)) {
+                level.setBlock(pos, getStateForAge(age + 1), UPDATE_CLIENTS);
+                CommonHooks.fireCropGrowPost(level, pos, state);
+            }
+        }
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return isSoilCharged(level, pos) && super.isValidBonemealTarget(level, pos, state);
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return isSoilCharged(level, pos);
+    }
+}

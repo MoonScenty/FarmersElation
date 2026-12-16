@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_void_potato",
+  "features": "farmerselation:patch_wild_void_potato",
+  "step": "vegetal_decoration"
+}

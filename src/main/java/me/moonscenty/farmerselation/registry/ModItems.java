@@ -9,6 +9,7 @@ import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import me.moonscenty.farmerselation.item.GrapeCuttingItem;
@@ -248,6 +249,14 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
     public static final DeferredItem<BlockItem> END_ENERGY_CRYSTAL = blockItem("end_energy_crystal",
             () -> ModBlocks.END_ENERGY_CRYSTAL.get());
+    /** 공허감자: 감자처럼 그대로 심고, 날로 먹을 수 있다 (수치는 바닐라 감자와 같다). */
+    public static final DeferredItem<ItemNameBlockItem> VOID_POTATO = ITEMS.register("void_potato",
+            () -> new ItemNameBlockItem(ModBlocks.VOID_POTATO_CROP.get(), new Item.Properties().food(Foods.POTATO)));
+    public static final DeferredItem<BlockItem> WILD_VOID_POTATO = blockItem("wild_void_potato",
+            () -> ModBlocks.WILD_VOID_POTATO.get());
+    /** 구운 공허감자: 엔드의 기본 식량 (설계 문서 7.3). 수치는 바닐라 구운 감자와 같다. */
+    public static final DeferredItem<Item> BAKED_VOID_POTATO = ITEMS.registerSimpleItem("baked_void_potato",
+            new Item.Properties().food(Foods.BAKED_POTATO));
     public static final DeferredItem<Item> FLAME_PEPPER = ITEMS.registerSimpleItem("flame_pepper");
     public static final DeferredItem<ItemNameBlockItem> FLAME_PEPPER_SEEDS = seed("flame_pepper_seeds", () -> ModBlocks.FLAME_PEPPER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_FLAME_PEPPER = blockItem("wild_flame_pepper", () -> ModBlocks.WILD_FLAME_PEPPER.get());

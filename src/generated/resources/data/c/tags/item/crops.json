@@ -6,6 +6,7 @@
     "#c:crops/barley",
     "#c:crops/soybean",
     "#c:crops/strawberry",
-    "#c:crops/flame_pepper"
+    "#c:crops/flame_pepper",
+    "#c:crops/void_potato"
   ]
 }

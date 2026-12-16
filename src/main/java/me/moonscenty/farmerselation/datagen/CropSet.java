@@ -30,9 +30,14 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("flame_pepper", ModBlocks.FLAME_PEPPER_CROP, ModItems.FLAME_PEPPER, ModItems.FLAME_PEPPER_SEEDS, ModBlocks.WILD_FLAME_PEPPER)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.concat(OVERWORLD.stream(), NETHER.stream()).toList();
+    /** 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다. 공허감자는 감자처럼 수확물을 그대로 심는다. */
+    static final List<CropSet> END = List.of(
+            new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO)
+    );
 
-    /** 수확물을 그대로 심는 작물인지 (대두). */
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, END).flatMap(List::stream).toList();
+
+    /** 수확물을 그대로 심는 작물인지 (대두, 공허감자). */
     boolean seedIsProduct() {
         return seed.get() == product.get();
     }

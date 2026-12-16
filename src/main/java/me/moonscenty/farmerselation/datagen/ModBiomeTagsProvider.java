@@ -46,6 +46,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 엔드 바깥 섬: 공허포도는 중부·불모지, 별빛포도는 고지 (설계 문서 5.1).
         tag(patch("void_grape")).add(Biomes.END_MIDLANDS, Biomes.END_BARRENS);
         tag(patch("starlight_grape")).add(Biomes.END_HIGHLANDS);
+        // 공허감자: 바깥 섬의 고지·중부 (설계 문서 7.3).
+        tag(patch("void_potato")).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

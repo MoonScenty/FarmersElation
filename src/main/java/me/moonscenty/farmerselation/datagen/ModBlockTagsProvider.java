@@ -66,11 +66,13 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
         tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get());
-        tag(EndSoilBlock.CROPS);
         // 화산 토양을 경작지처럼 쓰는 네더 작물, 야생 화염고추가 나는 네더 황무지 땅.
         for (CropSet set : CropSet.NETHER) {
             tag(VolcanicSoilBlock.CROPS).add(set.crop().get());
         }
         tag(FlamePepperCropBlock.WILD_SOIL).add(Blocks.NETHERRACK);
+        for (CropSet set : CropSet.END) {
+            tag(EndSoilBlock.CROPS).add(set.crop().get());
+        }
     }
 }

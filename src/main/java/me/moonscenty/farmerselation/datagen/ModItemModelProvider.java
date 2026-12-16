@@ -33,6 +33,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.JERKY.get());
         basicItem(ModItems.CHILI_POWDER.get());
         basicItem(ModItems.FLAME_CHILI_POWDER.get());
+        basicItem(ModItems.BAKED_VOID_POTATO.get());
         basicItem(ModItems.ORANGE_JUICE.get());
         basicItem(ModItems.APPLE_JUICE.get());
         // 포도즙: 병은 그대로, 과즙(layer1)은 품종 색을 입힌다.

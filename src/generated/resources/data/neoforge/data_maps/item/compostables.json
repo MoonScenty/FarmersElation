@@ -63,6 +63,9 @@
     "farmerselation:strawberry_seeds": {
       "chance": 0.3
     },
+    "farmerselation:void_potato": {
+      "chance": 0.65
+    },
     "farmerselation:wild_barley": {
       "chance": 0.65
     },
@@ -82,6 +85,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_strawberry": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_void_potato": {
       "chance": 0.65
     }
   }

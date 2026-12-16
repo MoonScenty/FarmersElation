@@ -377,6 +377,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
             add(ModBlocks.END_SOIL.get(), "End Soil");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "End Energy Crystal");
+            add(ModItems.VOID_POTATO.get(), "Void Potato");
+            add(ModItems.BAKED_VOID_POTATO.get(), "Baked Void Potato");
+            add(ModBlocks.VOID_POTATO_CROP.get(), "Void Potato Crop");
+            add(ModBlocks.WILD_VOID_POTATO.get(), "Wild Void Potato");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
@@ -570,6 +574,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
             add(ModBlocks.END_SOIL.get(), "엔드 토양");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "엔드 에너지 결정");
+            add(ModItems.VOID_POTATO.get(), "공허감자");
+            add(ModItems.BAKED_VOID_POTATO.get(), "구운 공허감자");
+            add(ModBlocks.VOID_POTATO_CROP.get(), "공허감자 작물");
+            add(ModBlocks.WILD_VOID_POTATO.get(), "야생 공허감자");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");

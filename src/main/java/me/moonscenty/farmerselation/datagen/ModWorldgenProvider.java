@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.world.WildCropRarityFilter;
@@ -125,7 +126,10 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("strawberry", ModBlocks.WILD_STRAWBERRY, Blocks.OXEYE_DAISY),
             // 네더 황무지 한 곳뿐이라 네 배로 자주. 바닐라처럼 네더랙 위 버섯과 섞여, 층마다 바닥에.
             new WildPatch("flame_pepper", ModBlocks.WILD_FLAME_PEPPER, Blocks.RED_MUSHROOM, RARITY / 4,
-                    FlamePepperCropBlock.WILD_SOIL, true)
+                    FlamePepperCropBlock.WILD_SOIL, true),
+            // 엔드 바깥 섬은 넓어 오버월드 작물과 같은 빈도. 공허포도처럼 엔드 돌 위에 후렴 꽃과 섞여.
+            new WildPatch("void_potato", ModBlocks.WILD_VOID_POTATO, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false)
     ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();
 

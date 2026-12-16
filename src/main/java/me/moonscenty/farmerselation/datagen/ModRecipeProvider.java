@@ -26,6 +26,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -126,6 +127,20 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.BAMBOO)
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
+
+        // 구운 공허감자: 바닐라 감자처럼 화로·훈연기·모닥불에서 (경험치·시간도 같다).
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_VOID_POTATO.get(), 0.35F, 200)
+                .unlockedBy("has_void_potato", has(ModItems.VOID_POTATO.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_VOID_POTATO.get(), 0.35F, 100)
+                .unlockedBy("has_void_potato", has(ModItems.VOID_POTATO.get()))
+                .save(output, FarmersElation.id("baked_void_potato_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_VOID_POTATO.get(), 0.35F, 600)
+                .unlockedBy("has_void_potato", has(ModItems.VOID_POTATO.get()))
+                .save(output, FarmersElation.id("baked_void_potato_from_campfire_cooking"));
 
         // 엔드 에너지 결정: 모델 모양 그대로 위에서부터 수정(튀긴 코러스 열매 셋), 단(퍼퍼 블록), 받침(엔드 돌 벽돌 셋).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.END_ENERGY_CRYSTAL.get())

@@ -18,6 +18,7 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
+import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.FoodPressBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
@@ -319,6 +320,15 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_FLAME_PEPPER = BLOCKS.register("wild_flame_pepper",
             () -> new DimensionWildCropBlock(FlamePepperCropBlock.WILD_SOIL, MobEffects.FIRE_RESISTANCE, 8,
                     Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_ORANGE)));
+
+    /** 공허감자 작물: 에너지가 남은 엔드 토양에서만 자라는 엔드 작물. 감자처럼 공허감자를 그대로 심는다. */
+    public static final DeferredBlock<SoilBoundCropBlock> VOID_POTATO_CROP = BLOCKS.register("void_potato_crop",
+            () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), END_SOIL,
+                    Block.Properties.ofFullCopy(Blocks.POTATOES).mapColor(MapColor.COLOR_PURPLE)));
+    /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
+    public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",
+            () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 6,
+                    Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_PURPLE)));
 
     private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
         return agingBarrel(name, wood, color, SoundType.WOOD);

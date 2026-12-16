@@ -6,6 +6,7 @@
     "farmerselation:barley_crop",
     "farmerselation:soybean_crop",
     "farmerselation:strawberry_crop",
-    "farmerselation:flame_pepper_crop"
+    "farmerselation:flame_pepper_crop",
+    "farmerselation:void_potato_crop"
   ]
 }
