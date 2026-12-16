@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
+import java.util.List;
+
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
@@ -95,10 +97,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.FERMENTATION_VAT.get(), vatModel);
         simpleBlockItem(ModBlocks.FERMENTATION_VAT.get(), vatModel);
 
-        // 오크 숙성통: 손으로 만든 모델(꼭지가 북쪽)을 FACING대로 돌린다.
-        ModelFile barrelModel = models().getExistingFile(modLoc("block/oak_aging_barrel"));
-        horizontalBlock(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
-        simpleBlockItem(ModBlocks.OAK_AGING_BARREL.get(), barrelModel);
+        // 숙성통: 나무마다 손으로 만든 모델(꼭지가 북쪽)을 FACING대로 돌린다.
+        for (var barrel : List.of(ModBlocks.OAK_AGING_BARREL, ModBlocks.BIRCH_AGING_BARREL)) {
+            ModelFile barrelModel = models().getExistingFile(modLoc("block/" + barrel.getId().getPath()));
+            horizontalBlock(barrel.get(), barrelModel);
+            simpleBlockItem(barrel.get(), barrelModel);
+        }
 
         bottlingStation();
 

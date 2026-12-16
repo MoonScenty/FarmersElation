@@ -209,6 +209,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
     public static final DeferredItem<BlockItem> FERMENTATION_VAT = blockItem("fermentation_vat", () -> ModBlocks.FERMENTATION_VAT.get());
     public static final DeferredItem<BlockItem> OAK_AGING_BARREL = blockItem("oak_aging_barrel", () -> ModBlocks.OAK_AGING_BARREL.get());
+    public static final DeferredItem<BlockItem> BIRCH_AGING_BARREL = blockItem("birch_aging_barrel", () -> ModBlocks.BIRCH_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> YEAST_CULTIVATOR = blockItem("yeast_cultivator", () -> ModBlocks.YEAST_CULTIVATOR.get());
     public static final DeferredItem<BlockItem> BOTTLING_STATION = blockItem("bottling_station", () -> ModBlocks.BOTTLING_STATION.get());
     public static final DeferredItem<BlockItem> WINE_COOLER = blockItem("wine_cooler", () -> ModBlocks.WINE_COOLER.get());

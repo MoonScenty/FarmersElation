@@ -1,7 +1,7 @@
 package me.moonscenty.farmerselation.compat.jade;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.block.entity.OakAgingBarrelBlockEntity;
+import me.moonscenty.farmerselation.block.entity.AgingBarrelBlockEntity;
 import me.moonscenty.farmerselation.item.WineGrade;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -19,26 +19,28 @@ import snownee.jade.api.ui.IElementHelper;
 /**
  * Jade 정보 창: [지금 떠내면 나올 와인 n병], 등급과 숙성일, 다음 등급까지의 진행 막대와 남은 날.
  */
-public enum OakAgingBarrelProvider
-        implements IBlockComponentProvider, StreamServerDataProvider<BlockAccessor, OakAgingBarrelProvider.Data> {
+public enum AgingBarrelProvider
+        implements IBlockComponentProvider, StreamServerDataProvider<BlockAccessor, AgingBarrelProvider.Data> {
     INSTANCE;
 
-    /** Jade 설정 항목 키는 config.jade.plugin_farmerselation.oak_aging_barrel. */
-    public static final ResourceLocation UID = FarmersElation.id("oak_aging_barrel");
-    private static final String GRADE_KEY = "jade." + FarmersElation.MOD_ID + ".oak_aging_barrel.grade";
-    private static final String NEXT_KEY = "jade." + FarmersElation.MOD_ID + ".oak_aging_barrel.next";
+    /** Jade 설정 항목 키는 config.jade.plugin_farmerselation.aging_barrel. 나무마다 따로 두지 않는다. */
+    public static final ResourceLocation UID = FarmersElation.id("aging_barrel");
+    private static final String GRADE_KEY = "jade." + FarmersElation.MOD_ID + ".aging_barrel.grade";
+    private static final String NEXT_KEY = "jade." + FarmersElation.MOD_ID + ".aging_barrel.next";
 
-    public record Data(ItemStack wine, long age) {
+    /** @param wine 지금 떠내면 나올 와인, @param age 숙성 틱, @param toNext 다음 등급까지 남은 게임 시간 틱 */
+    public record Data(ItemStack wine, long age, long toNext) {
         static final StreamCodec<RegistryFriendlyByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
                 ItemStack.OPTIONAL_STREAM_CODEC, Data::wine,
                 ByteBufCodecs.VAR_LONG, Data::age,
+                ByteBufCodecs.VAR_LONG, Data::toNext,
                 Data::new);
     }
 
     @Override
     public Data streamData(BlockAccessor accessor) {
-        OakAgingBarrelBlockEntity barrel = (OakAgingBarrelBlockEntity) accessor.getBlockEntity();
-        return new Data(barrel.bottleNow(barrel.getBottles()), barrel.getAge());
+        AgingBarrelBlockEntity barrel = (AgingBarrelBlockEntity) accessor.getBlockEntity();
+        return new Data(barrel.bottleNow(barrel.getBottles()), barrel.getAge(), barrel.ticksToNextGrade());
     }
 
     @Override
@@ -60,7 +62,7 @@ public enum OakAgingBarrelProvider
         WineGrade next = grade.next();
         if (next != null) {
             float ratio = (data.age() - grade.ticks()) / (float) (next.ticks() - grade.ticks());
-            long left = (next.ticks() - data.age() + WineGrade.TICKS_PER_DAY - 1) / WineGrade.TICKS_PER_DAY;
+            long left = (data.toNext() + WineGrade.TICKS_PER_DAY - 1) / WineGrade.TICKS_PER_DAY;
             tooltip.add(helper.progress(Math.min(1.0F, ratio)));
             tooltip.append(helper.text(Component.translatable(NEXT_KEY, next.displayName(), left)));
         }

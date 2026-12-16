@@ -47,7 +47,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.WINE_COOLER.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
                 ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get(), ModBlocks.FERMENTATION_VAT.get(),
-                ModBlocks.OAK_AGING_BARREL.get(), ModBlocks.BOTTLING_STATION.get(),
+                ModBlocks.OAK_AGING_BARREL.get(), ModBlocks.BIRCH_AGING_BARREL.get(), ModBlocks.BOTTLING_STATION.get(),
                 ModBlocks.WINE_RACK.get());
         for (var vine : ModBlocks.GRAPE_VINES) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());

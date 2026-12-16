@@ -21,7 +21,8 @@ import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
-import me.moonscenty.farmerselation.block.OakAgingBarrelBlock;
+import me.moonscenty.farmerselation.block.AgingBarrelBlock;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.world.ModTreeFeatures;
@@ -144,13 +145,11 @@ public final class ModBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
     /** 오크 숙성통: 받침대에 눕힌 쇠테 오크 통. 도끼로 캔다. */
-    public static final DeferredBlock<OakAgingBarrelBlock> OAK_AGING_BARREL = BLOCKS.register("oak_aging_barrel",
-            () -> new OakAgingBarrelBlock(Block.Properties.of()
-                    .mapColor(MapColor.WOOD)
-                    .instrument(NoteBlockInstrument.BASS)
-                    .strength(2.5F)
-                    .sound(SoundType.WOOD)
-                    .noOcclusion()));
+    public static final DeferredBlock<AgingBarrelBlock> OAK_AGING_BARREL = agingBarrel("oak_aging_barrel",
+            BarrelWood.OAK, MapColor.WOOD);
+    /** 자작나무 숙성통: 가벼운 풍미, 1.5배 빨리 익는다. 도끼로 캔다. */
+    public static final DeferredBlock<AgingBarrelBlock> BIRCH_AGING_BARREL = agingBarrel("birch_aging_barrel",
+            BarrelWood.BIRCH, MapColor.SAND);
     /** 병입기: 나무 받침판 위 레버식 코르크 압입기. 도끼로 캔다. */
     public static final DeferredBlock<BottlingStationBlock> BOTTLING_STATION = BLOCKS.register("bottling_station",
             () -> new BottlingStationBlock(Block.Properties.of()
@@ -219,6 +218,15 @@ public final class ModBlocks {
     public static final DeferredBlock<GrapeVineBlock> GOLDEN_GRAPE_VINE = grapeVine("golden_grape_vine", () -> ModItems.GOLDEN_GRAPE.get());
     public static final DeferredBlock<GrapeVineBlock> FROST_GRAPE_VINE = grapeVine("frost_grape_vine", () -> ModItems.FROST_GRAPE.get());
     public static final DeferredBlock<GrapeVineBlock> WILD_GRAPE_VINE = grapeVine("wild_grape_vine", () -> ModItems.WILD_GRAPE.get());
+
+    private static DeferredBlock<AgingBarrelBlock> agingBarrel(String name, BarrelWood wood, MapColor color) {
+        return BLOCKS.register(name, () -> new AgingBarrelBlock(wood, Block.Properties.of()
+                .mapColor(color)
+                .instrument(NoteBlockInstrument.BASS)
+                .strength(2.5F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()));
+    }
 
     private ModBlocks() {
     }

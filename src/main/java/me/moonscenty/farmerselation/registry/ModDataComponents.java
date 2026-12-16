@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.mojang.serialization.Codec;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,13 @@ public final class ModDataComponents {
     /** 와인 냉각통에서 차갑게 식힌 와인 (설계 문서 5.3: 냉각 와인). 잔에 따라도 이어진다. */
     public static final Supplier<DataComponentType<Unit>> CHILLED = COMPONENTS.registerComponentType("chilled",
             builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+
+    /**
+     * 와인을 마지막으로 익힌 숙성통의 나무 (설계 문서 5.3: 나무마다 다른 풍미). 숙성통에서 떠낼 때 붙고,
+     * 병입·잔에 따라도 이어진다. 없으면 오크로 친다 ({@link me.moonscenty.farmerselation.item.BarrelWood}).
+     */
+    public static final Supplier<DataComponentType<BarrelWood>> BARREL_WOOD = COMPONENTS.registerComponentType("barrel_wood",
+            builder -> builder.persistent(BarrelWood.CODEC).networkSynchronized(BarrelWood.STREAM_CODEC));
 
     private ModDataComponents() {
     }

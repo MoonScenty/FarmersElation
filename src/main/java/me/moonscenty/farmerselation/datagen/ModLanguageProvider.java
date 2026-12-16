@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -63,15 +64,23 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add("jei." + FarmersElation.MOD_ID + ".fermenting.bottles", maxBottles);
     }
 
-    /** 오크 숙성통: Jade, 빈손 우클릭 안내, 숙성 등급 6개, 와인 툴팁. */
+    /** 숙성통 나무: 와인 설명의 풍미 줄 (오크, 자작나무 순). */
+    protected void barrelWoods(String... flavors) {
+        BarrelWood[] values = BarrelWood.values();
+        for (int i = 0; i < values.length; i++) {
+            add(values[i].flavorKey(), flavors[i]);
+        }
+    }
+
+    /** 숙성통: Jade, 빈손 우클릭 안내, 숙성 등급 6개, 와인 툴팁. */
     protected void aging(String barrelConfig, String grade, String next, String empty, String status, String nextShort,
                          String gradeTooltip, String ageTooltip, String... grades) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".oak_aging_barrel", barrelConfig);
-        add("jade." + FarmersElation.MOD_ID + ".oak_aging_barrel.grade", grade);
-        add("jade." + FarmersElation.MOD_ID + ".oak_aging_barrel.next", next);
-        add("message." + FarmersElation.MOD_ID + ".oak_aging_barrel.empty", empty);
-        add("message." + FarmersElation.MOD_ID + ".oak_aging_barrel.status", status);
-        add("message." + FarmersElation.MOD_ID + ".oak_aging_barrel.next", nextShort);
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".aging_barrel", barrelConfig);
+        add("jade." + FarmersElation.MOD_ID + ".aging_barrel.grade", grade);
+        add("jade." + FarmersElation.MOD_ID + ".aging_barrel.next", next);
+        add("message." + FarmersElation.MOD_ID + ".aging_barrel.empty", empty);
+        add("message." + FarmersElation.MOD_ID + ".aging_barrel.status", status);
+        add("message." + FarmersElation.MOD_ID + ".aging_barrel.next", nextShort);
         add("tooltip." + FarmersElation.MOD_ID + ".wine_grade", gradeTooltip);
         add("tooltip." + FarmersElation.MOD_ID + ".wine_age", ageTooltip);
         WineGrade[] values = WineGrade.values();
@@ -308,6 +317,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.DEEP_FRYER.get(), "Deep Fryer");
             add(ModBlocks.FERMENTATION_VAT.get(), "Fermentation Vat");
             add(ModBlocks.OAK_AGING_BARREL.get(), "Oak Aging Barrel");
+            add(ModBlocks.BIRCH_AGING_BARREL.get(), "Birch Aging Barrel");
+            barrelWoods("Oak aged · Rich", "Birch aged · Light");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
@@ -321,7 +332,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             wineRack("Wine Rack", "Wine: %s/%s");
             bottling("Bottling Station", "Wine: %s/%s · %s", "Corks: %s/%s", "Place an empty wine bottle",
                     "Pour aged wine (%s/%s)", "Needs a cork");
-            aging("Oak Aging Barrel", "%s · aged %s days", "%s in %s days", "The barrel is empty",
+            aging("Aging Barrel", "%s · aged %s days", "%s in %s days", "The barrel is empty",
                     "%s %s/%s · %s · %s days", "(%s in %s days)", "Grade: %s", "Aged %s days",
                     "Young", "Common", "Aged", "Fine", "Vintage", "Legendary");
             brewing("Fermentation Vat", "Fermenting: %s%%", "Bottles: %s/%s", "Needs yeast", "Fermenting",
@@ -454,6 +465,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.DEEP_FRYER.get(), "튀김솥");
             add(ModBlocks.FERMENTATION_VAT.get(), "발효통");
             add(ModBlocks.OAK_AGING_BARREL.get(), "오크 숙성통");
+            add(ModBlocks.BIRCH_AGING_BARREL.get(), "자작나무 숙성통");
+            barrelWoods("오크 숙성 · 깊은 풍미", "자작나무 숙성 · 가벼운 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
@@ -467,7 +480,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             wineRack("와인 보관대", "와인: %s/%s병");
             bottling("병입기", "와인: %s/%s · %s", "코르크: %s/%s", "빈 와인병을 세워 주세요",
                     "숙성 와인을 부어 주세요 (%s/%s)", "코르크가 필요해요");
-            aging("오크 숙성통", "%s · %s일 숙성", "%s까지 %s일", "통이 비어 있어요",
+            aging("숙성통", "%s · %s일 숙성", "%s까지 %s일", "통이 비어 있어요",
                     "%s %s/%s병 · %s · %s일", "(%s까지 %s일)", "숙성 등급: %s", "%s일 숙성",
                     "미숙성", "일반", "숙성", "고급", "빈티지", "전설");
             brewing("발효통", "발효: %s%%", "병: %s/%s", "효모가 필요해요", "발효통 발효", "최대 %s병");

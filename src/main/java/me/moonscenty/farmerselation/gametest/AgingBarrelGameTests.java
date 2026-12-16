@@ -3,9 +3,11 @@ package me.moonscenty.farmerselation.gametest;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.block.OakAgingBarrelBlock;
-import me.moonscenty.farmerselation.block.entity.OakAgingBarrelBlockEntity;
+import me.moonscenty.farmerselation.block.AgingBarrelBlock;
+import me.moonscenty.farmerselation.block.entity.AgingBarrelBlockEntity;
+import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
 import me.moonscenty.farmerselation.item.AgedWineItem;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -16,6 +18,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -30,10 +33,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
-public final class OakAgingBarrelGameTests {
+public final class AgingBarrelGameTests {
     private static final BlockPos POS = new BlockPos(2, 1, 2);
 
-    private OakAgingBarrelGameTests() {
+    private AgingBarrelGameTests() {
     }
 
     private static ItemStack youngWine(Item grape, int count) {
@@ -41,7 +44,7 @@ public final class OakAgingBarrelGameTests {
     }
 
     /** 게임 시간을 앞당기지 않고, 저장된 채운 시간을 과거로 옮겨 그만큼 익은 것으로 만든다. */
-    private static void agedFor(GameTestHelper helper, OakAgingBarrelBlockEntity barrel, long ticks) {
+    private static void agedFor(GameTestHelper helper, AgingBarrelBlockEntity barrel, long ticks) {
         var registries = helper.getLevel().registryAccess();
         CompoundTag tag = barrel.saveWithoutMetadata(registries);
         tag.putLong("fill_time", helper.getLevel().getGameTime() - ticks);
@@ -65,7 +68,7 @@ public final class OakAgingBarrelGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void agesYoungWineIntoGradedWine(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
-        OakAgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
         player.setItemInHand(InteractionHand.MAIN_HAND, youngWine(ModItems.RED_GRAPE.get(), 2));
@@ -94,7 +97,7 @@ public final class OakAgingBarrelGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void partialAgeIsKeptInBottle(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
-        OakAgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         barrel.pour(youngWine(ModItems.WHITE_GRAPE.get(), 1));
         agedFor(helper, barrel, 2 * WineGrade.TICKS_PER_DAY);
         ItemStack taken = barrel.takeBottle();
@@ -112,7 +115,7 @@ public final class OakAgingBarrelGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void sameVarietyAndYoungestAgeWins(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
-        OakAgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         helper.assertTrue(!barrel.canPour(new ItemStack(ModItems.YOUNG_WINE.get())), "품종 없는 와인은 안 된다");
         helper.assertTrue(!barrel.canPour(GrapeDrinkItem.of(ModItems.GRAPE_JUICE.get(), ModItems.RED_GRAPE.get())),
                 "주스는 숙성하지 않는다");
@@ -125,7 +128,7 @@ public final class OakAgingBarrelGameTests {
 
         barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
         helper.assertTrue(barrel.getGrade() == WineGrade.YOUNG, "미숙성을 섞으면 미숙성으로 맞춰진다");
-        for (int i = barrel.getBottles(); i < OakAgingBarrelBlockEntity.MAX_BOTTLES; i++) {
+        for (int i = barrel.getBottles(); i < AgingBarrelBlockEntity.MAX_BOTTLES; i++) {
             barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
         }
         helper.assertTrue(!barrel.canPour(youngWine(ModItems.RED_GRAPE.get(), 1)), "8병이면 가득 찬다");
@@ -136,7 +139,7 @@ public final class OakAgingBarrelGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void breakingKeepsWineAge(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
-        OakAgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         barrel.pour(youngWine(ModItems.PINK_GRAPE.get(), 1));
         barrel.pour(youngWine(ModItems.PINK_GRAPE.get(), 1));
         barrel.pour(youngWine(ModItems.PINK_GRAPE.get(), 1));
@@ -163,12 +166,12 @@ public final class OakAgingBarrelGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void emptyHandOnlyShowsStatus(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
-        OakAgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
         barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         helper.useBlock(POS, player);
         helper.assertTrue(barrel.getBottles() == 1 && player.getInventory().isEmpty(), "빈손으로는 꺼내지 않는다");
-        String status = OakAgingBarrelBlock.status(barrel).getString();
+        String status = AgingBarrelBlock.status(barrel).getString();
         helper.assertTrue(status.contains("1/8"), "병 수를 알려야 한다: " + status);
         helper.succeed();
     }
@@ -184,6 +187,64 @@ public final class OakAgingBarrelGameTests {
                 .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
         helper.assertTrue(result.is(ModItems.OAK_AGING_BARREL.get()), "오크 숙성통이 나와야 한다: " + result);
+        helper.succeed();
+    }
+
+    /** 자작나무 숙성통은 1.5배 빨리 익는다: 게임 시간 6일이면 와인은 9일 익어 숙성 등급. 떠낸 병에 나무가 남는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void birchBarrelAgesFaster(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.BIRCH_AGING_BARREL.get());
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        barrel.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+        agedFor(helper, barrel, 6 * WineGrade.TICKS_PER_DAY);
+        helper.assertTrue(barrel.getAge() == 9 * WineGrade.TICKS_PER_DAY, "6일이면 9일 익는다: " + barrel.getAge());
+        helper.assertTrue(barrel.getGrade() == WineGrade.AGED, "숙성 등급: " + barrel.getGrade());
+        // 고급(15일)까지 와인으로 6일 = 게임 시간 4일.
+        helper.assertTrue(barrel.ticksToNextGrade() == 4 * WineGrade.TICKS_PER_DAY,
+                "고급까지 게임 시간 4일: " + barrel.ticksToNextGrade());
+        ItemStack wine = barrel.takeBottle();
+        helper.assertTrue(AgedWineItem.wood(wine) == BarrelWood.BIRCH, "자작나무 숙성이 병에 남는다");
+        helper.succeed();
+    }
+
+    /** 자작나무 와인은 효과 시간이 3/4이고, 병입해도 나무가 이어진다. 다른 나무의 와인은 한 병에 섞지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void birchWineIsLighter(GameTestHelper helper) {
+        ItemStack oak = GrapeDrinkItem.of(ModItems.AGED_WINE.get(), ModItems.RED_GRAPE.get());
+        oak.set(ModDataComponents.WINE_AGE.get(), WineGrade.AGED.ticks());
+        ItemStack birch = oak.copy();
+        birch.set(ModDataComponents.BARREL_WOOD.get(), BarrelWood.BIRCH);
+
+        Player oakDrinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player birchDrinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        oak.copy().finishUsingItem(helper.getLevel(), oakDrinker);
+        birch.copy().finishUsingItem(helper.getLevel(), birchDrinker);
+        int oakTicks = oakDrinker.getEffect(MobEffects.REGENERATION).getDuration();
+        int birchTicks = birchDrinker.getEffect(MobEffects.REGENERATION).getDuration();
+        helper.assertTrue(birchTicks * 4 == oakTicks * 3, "자작나무는 3/4: " + birchTicks + " / " + oakTicks);
+
+        helper.setBlock(POS, ModBlocks.BOTTLING_STATION.get());
+        BottlingStationBlockEntity station = helper.getBlockEntity(POS);
+        station.placeBottle();
+        station.pour(birch);
+        helper.assertTrue(!station.canPour(oak), "오크 와인은 자작나무 와인과 섞지 않는다");
+        station.pour(birch);
+        station.addCorks(1);
+        station.cork();
+        helper.assertTrue(AgedWineItem.wood(station.getBottle()) == BarrelWood.BIRCH, "병입 와인에도 나무가 이어진다");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x4x5")
+    public static void birchBarrelRecipe(GameTestHelper helper) {
+        ItemStack p = new ItemStack(Items.BIRCH_PLANKS);
+        ItemStack i = new ItemStack(Items.IRON_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(p, p, p, i, ItemStack.EMPTY, i, p, p, p));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.BIRCH_AGING_BARREL.get()), "자작나무 숙성통이 나와야 한다: " + result);
         helper.succeed();
     }
 }

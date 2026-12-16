@@ -2,6 +2,8 @@ package me.moonscenty.farmerselation.block.entity;
 
 import javax.annotation.Nullable;
 
+import me.moonscenty.farmerselation.item.AgedWineItem;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -44,6 +46,8 @@ public class BottlingStationBlockEntity extends BlockEntity {
     private Item grape;
     private int servings;
     private long wineAge;
+    /** 부은 와인을 익힌 숙성통 나무. 다른 나무의 와인은 섞지 않는다. */
+    private BarrelWood wood = BarrelWood.OAK;
     private int corks;
 
     private int pressTicks;
@@ -84,7 +88,8 @@ public class BottlingStationBlockEntity extends BlockEntity {
 
     public boolean canPour(ItemStack stack) {
         return hasEmptyBottle() && isAgedWine(stack) && servings < SERVINGS
-                && (servings == 0 || stack.get(ModDataComponents.GRAPE.get()) == grape);
+                && (servings == 0 || stack.get(ModDataComponents.GRAPE.get()) == grape
+                        && AgedWineItem.wood(stack) == wood);
     }
 
     /** 와인 한 병을 붓는다. {@link #canPour}가 참일 때만 부른다. */
@@ -92,6 +97,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
         long age = stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L);
         wineAge = servings == 0 ? age : Math.min(wineAge, age);
         grape = stack.get(ModDataComponents.GRAPE.get());
+        wood = AgedWineItem.wood(stack);
         servings++;
         changed();
     }
@@ -118,6 +124,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
         ItemStack wine = new ItemStack(ModItems.BOTTLED_WINE.get());
         wine.set(ModDataComponents.GRAPE.get(), grape);
         wine.set(ModDataComponents.WINE_AGE.get(), wineAge);
+        wine.set(ModDataComponents.BARREL_WOOD.get(), wood);
         bottle = wine;
         corks--;
         clearWine();
@@ -157,6 +164,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
         grape = null;
         servings = 0;
         wineAge = 0;
+        wood = BarrelWood.OAK;
     }
 
     /** 담긴 와인을 숙성 와인 병으로 돌려준 모양 (부서질 때 떨군다). */
@@ -167,6 +175,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
         ItemStack wine = new ItemStack(ModItems.AGED_WINE.get(), servings);
         wine.set(ModDataComponents.GRAPE.get(), grape);
         wine.set(ModDataComponents.WINE_AGE.get(), wineAge);
+        wine.set(ModDataComponents.BARREL_WOOD.get(), wood);
         return wine;
     }
 
@@ -223,6 +232,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
             tag.putString("grape", BuiltInRegistries.ITEM.getKey(grape).toString());
             tag.putInt("servings", servings);
             tag.putLong("wine_age", wineAge);
+            tag.putString("wood", wood.getSerializedName());
         }
         tag.putInt("corks", corks);
     }
@@ -238,6 +248,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
             servings = 0;
         }
         wineAge = tag.getLong("wine_age");
+        wood = BarrelWood.CODEC.byName(tag.getString("wood"), BarrelWood.OAK);
         corks = tag.getInt("corks");
     }
 

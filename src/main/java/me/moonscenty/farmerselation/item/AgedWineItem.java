@@ -16,12 +16,13 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
- * 숙성 와인: 오크 숙성통에서 일반 등급 이상 익힌 와인. 품종({@link ModDataComponents#GRAPE})과
+ * 숙성 와인: 숙성통에서 일반 등급 이상 익힌 와인. 품종({@link ModDataComponents#GRAPE})과
  * 누적 숙성 틱({@link ModDataComponents#WINE_AGE})을 갖고, 등급은 숙성 틱에서 정해진다 ({@link WineGrade}).
  * 마시면 등급만큼 재생 효과가 길어지고(등급 × 10초), 빈티지부터는 흡수도 준다. 효과에는 상한이 있다 (설계 문서 5.5).
  * 병입 와인은 유리병 두 병 분량이라 효과 시간이 두 배다 ({@code servings}). 와인잔에 한 잔 따른 병은
  * 남은 양만큼만 효과가 난다 ({@link ModDataComponents#SERVINGS}). 냉각통에서 식힌 와인({@link ModDataComponents#CHILLED})은
- * 잔마다 화염 저항 30초가 더 붙는다.
+ * 잔마다 화염 저항 30초가 더 붙는다. 자작나무 숙성통에서 익힌 와인({@link ModDataComponents#BARREL_WOOD})은 효과 시간이
+ * 3/4이다 ({@link BarrelWood}).
  */
 public class AgedWineItem extends GrapeDrinkItem {
     private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
@@ -57,6 +58,21 @@ public class AgedWineItem extends GrapeDrinkItem {
         return stack.has(ModDataComponents.CHILLED.get());
     }
 
+    /** 와인을 익힌 숙성통 나무. 기록이 없으면 오크. */
+    public static BarrelWood wood(ItemStack stack) {
+        return stack.getOrDefault(ModDataComponents.BARREL_WOOD.get(), BarrelWood.OAK);
+    }
+
+    /** 다른 그릇에 옮겨 담을 때 이어지는 풍미(숙성통 나무, 차가움)를 from에서 to로 옮긴다. */
+    public static void copyFlavor(ItemStack from, ItemStack to) {
+        if (from.has(ModDataComponents.BARREL_WOOD.get())) {
+            to.set(ModDataComponents.BARREL_WOOD.get(), from.get(ModDataComponents.BARREL_WOOD.get()));
+        }
+        if (from.has(ModDataComponents.CHILLED.get())) {
+            to.set(ModDataComponents.CHILLED.get(), from.get(ModDataComponents.CHILLED.get()));
+        }
+    }
+
     public static WineGrade grade(ItemStack stack) {
         return WineGrade.of(stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L));
     }
@@ -65,14 +81,15 @@ public class AgedWineItem extends GrapeDrinkItem {
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
         WineGrade grade = grade(stack);
         int level0 = Math.max(1, grade.level());
-        int servings = servings(stack);
-        consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20 * servings));
+        // 잔 수만큼 길어지고, 숙성통 나무의 풍미만큼 줄어든다 (자작나무 3/4).
+        int servings = servings(stack) * wood(stack).effectPercent();
+        consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20 * servings / 100));
         if (isChilled(stack)) {
             // 차가운 와인: 열기를 식혀 잔마다 화염 저항 30초.
-            consumer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20 * servings));
+            consumer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20 * servings / 100));
         }
         if (grade.level() >= WineGrade.VINTAGE.level()) {
-            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings,
+            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings / 100,
                     grade == WineGrade.LEGENDARY ? 1 : 0));
         }
     }
@@ -83,6 +100,9 @@ public class AgedWineItem extends GrapeDrinkItem {
             tooltip.add(Component.translatable(CHILLED_KEY).withStyle(ChatFormatting.AQUA));
         }
         tooltip.add(Component.translatable(GRADE_KEY, grade(stack).displayName()).withStyle(ChatFormatting.GRAY));
+        if (wood(stack) != BarrelWood.OAK) {
+            tooltip.add(wood(stack).flavor());
+        }
         long days = stack.getOrDefault(ModDataComponents.WINE_AGE.get(), 0L) / WineGrade.TICKS_PER_DAY;
         tooltip.add(Component.translatable(AGE_KEY, days).withStyle(ChatFormatting.DARK_GRAY));
         if (servings(stack) < servings) {

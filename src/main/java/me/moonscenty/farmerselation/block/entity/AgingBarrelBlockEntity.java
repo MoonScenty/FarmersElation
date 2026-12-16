@@ -2,6 +2,8 @@ package me.moonscenty.farmerselation.block.entity;
 
 import javax.annotation.Nullable;
 
+import me.moonscenty.farmerselation.block.AgingBarrelBlock;
+import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
@@ -18,7 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * 오크 숙성통의 와인과 숙성 상태 (설계 문서 5.5).
+ * 숙성통의 와인과 숙성 상태 (설계 문서 5.5). 숙성 속도는 통의 나무({@link BarrelWood})를 따른다: 게임 시간이 흐른 만큼
+ * {@link BarrelWood#aged}틱 익는다 (오크 1배, 자작나무 1.5배). 떠낸 병에는 그 나무가 기록된다.
  * <ul>
  *   <li>한 품종의 와인을 {@link #MAX_BOTTLES}병까지 담는다. 미숙성 와인이든 이미 익힌 와인이든 품종만 같으면 함께 담긴다.</li>
  *   <li>숙성은 지연 계산한다: 채운 순간의 숙성 틱과 그때의 게임 시간만 저장하고, 볼 때마다
@@ -29,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *       부서지면 와인을 숙성 상태 그대로 병째 떨구고, 통은 빈 채로 떨어진다.</li>
  * </ul>
  */
-public class OakAgingBarrelBlockEntity extends BlockEntity {
+public class AgingBarrelBlockEntity extends BlockEntity {
     public static final int MAX_BOTTLES = 8;
 
     @Nullable
@@ -40,8 +43,8 @@ public class OakAgingBarrelBlockEntity extends BlockEntity {
     /** 마지막으로 채운 순간의 게임 시간. */
     private long fillTime;
 
-    public OakAgingBarrelBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.OAK_AGING_BARREL.get(), pos, state);
+    public AgingBarrelBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.AGING_BARREL.get(), pos, state);
     }
 
     /** 숙성통에 넣을 수 있는 와인인지 (품종이 있는 미숙성·숙성 와인). */
@@ -87,6 +90,11 @@ public class OakAgingBarrelBlockEntity extends BlockEntity {
         return bottle;
     }
 
+    /** 이 통의 나무. 블록에서 읽는다. */
+    public BarrelWood getWood() {
+        return getBlockState().getBlock() instanceof AgingBarrelBlock barrel ? barrel.wood() : BarrelWood.OAK;
+    }
+
     /** 지금 떠내면 나올 와인 count병. 비어 있으면 빈 스택. */
     public ItemStack bottleNow(int count) {
         if (bottles == 0 || grape == null) {
@@ -97,6 +105,7 @@ public class OakAgingBarrelBlockEntity extends BlockEntity {
         ItemStack stack = new ItemStack(wine, count);
         stack.set(ModDataComponents.GRAPE.get(), grape);
         stack.set(ModDataComponents.WINE_AGE.get(), age);
+        stack.set(ModDataComponents.BARREL_WOOD.get(), getWood());
         return stack;
     }
 
@@ -106,17 +115,17 @@ public class OakAgingBarrelBlockEntity extends BlockEntity {
 
     /** 지금의 누적 숙성 틱. 비어 있으면 0. */
     public long getAge() {
-        return bottles == 0 ? 0 : ageAtFill + Math.max(0, now() - fillTime);
+        return bottles == 0 ? 0 : ageAtFill + getWood().aged(Math.max(0, now() - fillTime));
     }
 
     public WineGrade getGrade() {
         return WineGrade.of(getAge());
     }
 
-    /** 다음 등급까지 남은 틱. 전설이거나 비어 있으면 0. */
+    /** 다음 등급까지 남은 게임 시간 틱 (통의 숙성 속도를 반영). 전설이거나 비어 있으면 0. */
     public long ticksToNextGrade() {
         WineGrade next = getGrade().next();
-        return bottles == 0 || next == null ? 0 : next.ticks() - getAge();
+        return bottles == 0 || next == null ? 0 : getWood().gameTicksFor(next.ticks() - getAge());
     }
 
     public int getBottles() {
