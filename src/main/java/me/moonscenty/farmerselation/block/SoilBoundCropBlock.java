@@ -19,15 +19,28 @@ import net.neoforged.neoforge.common.CommonHooks;
  *   <li>땅에 기운이 남았을 때(1 이상)만 자란다. 다 빠지면 성장이 멈추지만 작물은 그대로 남는다.
  *       기운이 있는 땅은 젖은 경작지처럼 성장 속도를 계산한다 ({@link TilledSoilBlock#canSustainPlant}).</li>
  *   <li>뼛가루도 기운이 있는 땅에서만 듣는다.</li>
+ *   <li>고향 차원에서만 자란다. 다른 차원에서는 위 16칸 안에 그 차원의 온실 유리가 있어야 한다 ({@link Greenhouse}).</li>
  * </ul>
  */
 public class SoilBoundCropBlock extends FourStageCropBlock {
     private final Supplier<? extends TilledSoilBlock> soil;
+    private final Greenhouse.Climate climate;
 
     public SoilBoundCropBlock(Supplier<? extends ItemLike> seed, Supplier<? extends TilledSoilBlock> soil,
-                              Properties properties) {
+                              Greenhouse.Climate climate, Properties properties) {
         super(seed, properties);
         this.soil = soil;
+        this.climate = climate;
+    }
+
+    /** 이 작물의 고향 차원. */
+    public Greenhouse.Climate climate() {
+        return climate;
+    }
+
+    /** 땅에 기운이 있고, 고향 차원이거나 온실 유리 아래인지. 자라기와 뼛가루의 조건. */
+    public boolean canGrowHere(BlockGetter level, BlockPos pos) {
+        return isSoilCharged(level, pos) && Greenhouse.allowsGrowth(climate, level, pos);
     }
 
     @Override
@@ -51,7 +64,7 @@ public class SoilBoundCropBlock extends FourStageCropBlock {
     /** 바닐라 작물 성장과 같되 빛 조건 대신 땅의 기운을 본다. 단계가 절반이라 틱의 1/3을 건너뛴다 (사탕무와 같다). */
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(3) == 0 || !level.isAreaLoaded(pos, 1) || !isSoilCharged(level, pos)) {
+        if (random.nextInt(3) == 0 || !level.isAreaLoaded(pos, 1) || !canGrowHere(level, pos)) {
             return;
         }
         int age = getAge(state);
@@ -66,11 +79,11 @@ public class SoilBoundCropBlock extends FourStageCropBlock {
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return isSoilCharged(level, pos) && super.isValidBonemealTarget(level, pos, state);
+        return canGrowHere(level, pos) && super.isValidBonemealTarget(level, pos, state);
     }
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
-        return isSoilCharged(level, pos);
+        return canGrowHere(level, pos);
     }
 }

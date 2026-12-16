@@ -73,6 +73,8 @@ public final class FlamePepperGameTests {
     /** 식은 땅에서는 자라지 않고, 달궈진 땅에서는 자란다. 식은 땅에서도 작물은 살아 있다. */
     @GameTest(template = "empty_5x4x5")
     public static void flamePepperGrowsOnlyOnHeatedSoil(GameTestHelper helper) {
+        // 게임 테스트는 오버월드에서 돈다: 네더 작물은 네더 온실 유리 아래에서 키운다.
+        helper.setBlock(CROP.above(), ModBlocks.NETHER_GREENHOUSE_GLASS.get());
         helper.setBlock(SOIL, soil(0));
         helper.setBlock(CROP, ModBlocks.FLAME_PEPPER_CROP.get());
         randomTicks(helper, CROP, 600);
@@ -88,6 +90,8 @@ public final class FlamePepperGameTests {
     /** 뼛가루도 달궈진 땅에서만 듣고, 한 번에 한 단계씩 자란다. */
     @GameTest(template = "empty_5x4x5")
     public static void bonemealNeedsHeatedSoil(GameTestHelper helper) {
+        // 게임 테스트는 오버월드에서 돈다: 네더 작물은 네더 온실 유리 아래에서 키운다.
+        helper.setBlock(CROP.above(), ModBlocks.NETHER_GREENHOUSE_GLASS.get());
         helper.setBlock(SOIL, soil(0));
         helper.setBlock(CROP, ModBlocks.FLAME_PEPPER_CROP.get());
         ServerLevel level = helper.getLevel();

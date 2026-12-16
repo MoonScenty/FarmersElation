@@ -6,6 +6,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -66,6 +67,10 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
         tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get());
+        // 온실 유리: 그 차원 작물이 다른 차원에서도 자라게 하는 유리. 바닐라 유리처럼 물이 스며들지 않는다.
+        tag(Greenhouse.Climate.NETHER.glass()).add(ModBlocks.NETHER_GREENHOUSE_GLASS.get());
+        tag(Greenhouse.Climate.END.glass()).add(ModBlocks.END_GREENHOUSE_GLASS.get());
+        tag(BlockTags.IMPERMEABLE).add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), ModBlocks.END_GREENHOUSE_GLASS.get());
         // 화산 토양을 경작지처럼 쓰는 네더 작물, 야생 화염고추가 나는 네더 황무지 땅.
         for (CropSet set : CropSet.NETHER) {
             tag(VolcanicSoilBlock.CROPS).add(set.crop().get());

@@ -17,6 +17,7 @@ import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
@@ -43,6 +44,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.SoundType;
@@ -321,9 +323,15 @@ public final class ModBlocks {
             () -> new DimensionWildCropBlock(FlamePepperCropBlock.WILD_SOIL, MobEffects.FIRE_RESISTANCE, 8,
                     Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_ORANGE)));
 
+    /** 네더 온실 유리: 네더 밖에서도 아래(16칸 안)의 네더 작물이 자라게 한다 ({@link Greenhouse}). 부숴도 그대로 나온다. */
+    public static final DeferredBlock<TransparentBlock> NETHER_GREENHOUSE_GLASS = BLOCKS.register("nether_greenhouse_glass",
+            () -> new TransparentBlock(Block.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_ORANGE)));
+    /** 엔드 온실 유리: 엔드 밖에서도 아래(16칸 안)의 엔드 작물이 자라게 한다. 부숴도 그대로 나온다. */
+    public static final DeferredBlock<TransparentBlock> END_GREENHOUSE_GLASS = BLOCKS.register("end_greenhouse_glass",
+            () -> new TransparentBlock(Block.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_PURPLE)));
     /** 공허감자 작물: 에너지가 남은 엔드 토양에서만 자라는 엔드 작물. 감자처럼 공허감자를 그대로 심는다. */
     public static final DeferredBlock<SoilBoundCropBlock> VOID_POTATO_CROP = BLOCKS.register("void_potato_crop",
-            () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), END_SOIL,
+            () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), END_SOIL, Greenhouse.Climate.END,
                     Block.Properties.ofFullCopy(Blocks.POTATOES).mapColor(MapColor.COLOR_PURPLE)));
     /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
     public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",

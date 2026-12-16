@@ -160,6 +160,21 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return dimensionSoil != null ? soil.is(dimensionSoil) : soil.is(BlockTags.DIRT) || soil.getBlock() instanceof FarmBlock;
     }
 
+    /** 차원 품종의 고향 차원 (엔드 돌에 뿌리내리면 엔드, 나머지 차원 품종은 네더). 오버월드 품종은 null. */
+    @Nullable
+    public Greenhouse.Climate climate() {
+        if (dimensionSoil == null) {
+            return null;
+        }
+        return dimensionSoil.equals(END_SOIL) ? Greenhouse.Climate.END : Greenhouse.Climate.NETHER;
+    }
+
+    /** 차원 품종은 고향 차원이거나 그 차원의 온실 유리 아래에서만 자라고 뻗는다 ({@link Greenhouse}). */
+    public boolean canGrowHere(BlockGetter level, BlockPos pos) {
+        Greenhouse.Climate climate = climate();
+        return climate == null || Greenhouse.allowsGrowth(climate, level, pos);
+    }
+
     /** 자라는 데 필요한 밝기. 차원 품종은 빛이 없어도 자란다. */
     public int minLight() {
         return isDimensional() ? 0 : MIN_LIGHT;
@@ -187,6 +202,9 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!canGrowHere(level, pos)) {
+            return;
+        }
         int age = state.getValue(AGE);
         if (age < MAX_AGE && level.getRawBrightness(pos, 0) >= minLight()
                 && CommonHooks.canCropGrow(level, pos, state, random.nextInt(GROWTH_CHANCE) == 0)) {
@@ -277,7 +295,7 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < MAX_AGE;
+        return state.getValue(AGE) < MAX_AGE && canGrowHere(level, pos);
     }
 
     @Override

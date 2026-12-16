@@ -128,6 +128,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
 
+        // 온실 유리: 유리 여덟로 그 차원 재료 하나를 둘러 여덟 장 (네더는 마그마 크림, 엔드는 튀긴 코러스 열매).
+        // 그 차원에 가야 얻는 재료라 차원에 가지 않고 특산물을 키우는 길은 막힌다 (설계 문서 8.3).
+        greenhouseGlass(output, ModItems.NETHER_GREENHOUSE_GLASS.get(), Items.MAGMA_CREAM);
+        greenhouseGlass(output, ModItems.END_GREENHOUSE_GLASS.get(), Items.POPPED_CHORUS_FRUIT);
+
         // 구운 공허감자: 바닐라 감자처럼 화로·훈연기·모닥불에서 (경험치·시간도 같다).
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,
                         ModItems.BAKED_VOID_POTATO.get(), 0.35F, 200)
@@ -521,6 +526,17 @@ final class ModRecipeProvider extends RecipeProvider {
                     .unlockedBy("has_" + set.name(), has(set.product().get()))
                     .save(output);
         }
+    }
+
+    private static void greenhouseGlass(RecipeOutput output, ItemLike glass, ItemLike core) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, glass, 8)
+                .pattern("GGG")
+                .pattern("GCG")
+                .pattern("GGG")
+                .define('G', Items.GLASS)
+                .define('C', core)
+                .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(core.asItem()).getPath(), has(core))
+                .save(output);
     }
 
     private static void milling(RecipeOutput output, String name, SizedIngredient input, ItemLike result, int count) {

@@ -163,6 +163,14 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.END_ENERGY_CRYSTAL.get(), crystalModel);
 
         lavaIrrigationChannel();
+
+        // 온실 유리: 반투명 큐브 (물든 판이 겹쳐 보이도록 translucent).
+        for (Block glass : new Block[] {ModBlocks.NETHER_GREENHOUSE_GLASS.get(), ModBlocks.END_GREENHOUSE_GLASS.get()}) {
+            String name = BuiltInRegistries.BLOCK.getKey(glass).getPath();
+            ModelFile model = models().cubeAll(name, modLoc("block/" + name)).renderType("translucent");
+            simpleBlock(glass, model);
+            simpleBlockItem(glass, model);
+        }
     }
 
     /**

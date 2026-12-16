@@ -78,6 +78,8 @@ public final class VoidPotatoGameTests {
     /** 에너지 없는 땅에서는 자라지 않고 (작물은 살아 있다), 에너지를 받은 땅에서는 자란다. 뼛가루도 그때만. */
     @GameTest(template = "empty_5x4x5")
     public static void voidPotatoNeedsEnergizedSoil(GameTestHelper helper) {
+        // 게임 테스트는 오버월드에서 돈다: 엔드 작물은 엔드 온실 유리 아래에서 키운다.
+        helper.setBlock(CROP.above(), ModBlocks.END_GREENHOUSE_GLASS.get());
         ServerLevel level = helper.getLevel();
         BlockPos crop = helper.absolutePos(CROP);
         helper.setBlock(SOIL, soil(0));

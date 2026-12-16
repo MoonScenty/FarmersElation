@@ -244,11 +244,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> VOLCANIC_SOIL = blockItem("volcanic_soil", () -> ModBlocks.VOLCANIC_SOIL.get());
     public static final DeferredItem<BlockItem> LAVA_IRRIGATION_CHANNEL = blockItem("lava_irrigation_channel",
             () -> ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
+    public static final DeferredItem<BlockItem> NETHER_GREENHOUSE_GLASS = blockItem("nether_greenhouse_glass",
+            () -> ModBlocks.NETHER_GREENHOUSE_GLASS.get());
 
     // 엔드 농업
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
     public static final DeferredItem<BlockItem> END_ENERGY_CRYSTAL = blockItem("end_energy_crystal",
             () -> ModBlocks.END_ENERGY_CRYSTAL.get());
+    public static final DeferredItem<BlockItem> END_GREENHOUSE_GLASS = blockItem("end_greenhouse_glass",
+            () -> ModBlocks.END_GREENHOUSE_GLASS.get());
     /** 공허감자: 감자처럼 그대로 심고, 날로 먹을 수 있다 (수치는 바닐라 감자와 같다). */
     public static final DeferredItem<ItemNameBlockItem> VOID_POTATO = ITEMS.register("void_potato",
             () -> new ItemNameBlockItem(ModBlocks.VOID_POTATO_CROP.get(), new Item.Properties().food(Foods.POTATO)));

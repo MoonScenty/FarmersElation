@@ -99,6 +99,9 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropOther(ModBlocks.END_SOIL.get(), Blocks.END_STONE);
         // 결정은 빈 채로 떨어진다 (충전은 사라진다).
         dropSelf(ModBlocks.END_ENERGY_CRYSTAL.get());
+        // 온실 유리는 바닐라 유리와 달리 그냥 부숴도 나온다 (차원 재료로 만든 것이라).
+        dropSelf(ModBlocks.NETHER_GREENHOUSE_GLASS.get());
+        dropSelf(ModBlocks.END_GREENHOUSE_GLASS.get());
         // 관개로는 빈 채로 떨어진다 (담긴 용암은 가마솥처럼 사라진다).
         dropSelf(ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
     }
