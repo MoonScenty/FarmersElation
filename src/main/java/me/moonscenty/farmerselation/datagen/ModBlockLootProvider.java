@@ -109,6 +109,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // FD 파이처럼 부수면 남는 것이 없다 (떠먹거나 칼로 잘라 가져간다).
         add(ModBlocks.CHERRY_PIE.get(), noDrop());
         add(ModBlocks.SOUL_BERRY_PIE.get(), noDrop());
+        add(ModBlocks.STARLIGHT_BERRY_PIE.get(), noDrop());
+        add(ModBlocks.GALAXY_CAKE.get(), noDrop());
         add(ModBlocks.CRIMSON_APPLE_PIE.get(), noDrop());
         // 줄기 작물: 바닐라 호박·수박과 같다. 지옥호박은 그대로, 용암멜론은 조각 3~7 (행운, 9개까지), 줄기는 씨앗.
         dropSelf(ModBlocks.INFERNAL_PUMPKIN.get());

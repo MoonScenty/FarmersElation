@@ -18,6 +18,7 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.EnderHiveBlock;
+import me.moonscenty.farmerselation.block.GalaxyCakeBlock;
 import me.moonscenty.farmerselation.block.EndSaplingBlock;
 import me.moonscenty.farmerselation.block.EndFruitLeavesBlock;
 import me.moonscenty.farmerselation.block.CrystalLotusRootCropBlock;
@@ -748,6 +749,10 @@ public final class ModBlocks {
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.CRIMSON_HYPHAE), ModItems.CRIMSON_APPLE_PIE_SLICE));
     public static final DeferredBlock<PieBlock> SOUL_BERRY_PIE = BLOCKS.register("soul_berry_pie",
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_CYAN), ModItems.SOUL_BERRY_PIE_SLICE));
+    public static final DeferredBlock<PieBlock> STARLIGHT_BERRY_PIE = BLOCKS.register("starlight_berry_pie",
+            () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_LIGHT_BLUE), ModItems.STARLIGHT_BERRY_PIE_SLICE));
+    public static final DeferredBlock<GalaxyCakeBlock> GALAXY_CAKE = BLOCKS.register("galaxy_cake",
+            () -> new GalaxyCakeBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_PURPLE), ModItems.GALAXY_CAKE_SLICE));
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.WINE_BRAISED_BEEF.get(), true));

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_starlight_cream": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:starlight_cream"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:galaxy_cake"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_starlight_cream"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:galaxy_cake"
+    ]
+  }
+}

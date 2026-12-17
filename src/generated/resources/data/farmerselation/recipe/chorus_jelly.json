@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:chorus_syrup"
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+      "item": "farmerselation:void_sugar"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:chorus_jelly"
+  }
+}

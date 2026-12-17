@@ -306,6 +306,8 @@ final class ModBlockStateProvider extends BlockStateProvider {
         pie("cherry_pie", ModBlocks.CHERRY_PIE.get(), pieBottom, pieSide);
         pie("soul_berry_pie", ModBlocks.SOUL_BERRY_PIE.get(), pieBottom, pieSide);
         pie("crimson_apple_pie", ModBlocks.CRIMSON_APPLE_PIE.get(), pieBottom, pieSide);
+        pie("starlight_berry_pie", ModBlocks.STARLIGHT_BERRY_PIE.get(), pieBottom, pieSide);
+        galaxyCake();
 
         // 발효 항아리: 비었으면 열린 입, 익는 중에는 뚜껑, 다 익으면 열린 입에 김치·깍두기. 아이템은 빈 항아리.
         ModelFile emptyJar = models().getExistingFile(modLoc("block/fermentation_jar"));
@@ -685,6 +687,27 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
     private static String name(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block).getPath();
+    }
+
+    /**
+     * 은하 케이크: 바닐라 케이크 모델(통 케이크, 조각 먹은 모양)에 은하 케이크 면. 파이처럼 네 조각이라 바닐라 일곱 조각 중
+     * 0, 2, 4, 6조각 먹은 모양을 쓴다. 방향은 파이와 같다.
+     */
+    private void galaxyCake() {
+        String[] parents = {"block/cake", "block/cake_slice2", "block/cake_slice4", "block/cake_slice6"};
+        ModelFile[] models = new ModelFile[4];
+        for (int bites = 0; bites < 4; bites++) {
+            models[bites] = models().withExistingParent(bites == 0 ? "galaxy_cake" : "galaxy_cake_slice" + bites, mcLoc(parents[bites]))
+                    .texture("particle", modLoc("block/galaxy_cake_side"))
+                    .texture("bottom", modLoc("block/galaxy_cake_bottom"))
+                    .texture("top", modLoc("block/galaxy_cake_top"))
+                    .texture("side", modLoc("block/galaxy_cake_side"))
+                    .texture("inside", modLoc("block/galaxy_cake_inner"));
+        }
+        getVariantBuilder(ModBlocks.GALAXY_CAKE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(PieBlock.BITES)])
+                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
+                .build());
     }
 
     /** FD 파이 틀 모델 넷(통 파이, 먹은 조각 1~3)과 방향 상태. 윗면은 block/&lt;name&gt;_top, 단면은 block/&lt;name&gt;_inner. */

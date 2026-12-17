@@ -1,0 +1,9 @@
+{
+  "parent": "farmersdelight:block/template_pie_slice3",
+  "textures": {
+    "bottom": "farmersdelight:block/pie_bottom",
+    "inner": "farmerselation:block/starlight_berry_pie_inner",
+    "side": "farmersdelight:block/pie_side",
+    "top": "farmerselation:block/starlight_berry_pie_top"
+  }
+}

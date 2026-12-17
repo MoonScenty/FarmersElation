@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:gravity_pumpkin_slice"
+    },
+    {
+      "item": "farmerselation:gravity_pumpkin_slice"
+    },
+    {
+      "item": "farmerselation:void_potato"
+    },
+    {
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:gravity_pumpkin_soup"
+  }
+}

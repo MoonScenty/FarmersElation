@@ -97,6 +97,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get(),
                 ModItems.MAGMA_TOMATO_PASTA.get(), ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(),
                 ModItems.SOUL_MUSHROOM_STEW.get(), ModItems.INFERNAL_PUMPKIN_SOUP.get(),
+                ModItems.VOID_MUSHROOM_STEW.get(), ModItems.GRAVITY_PUMPKIN_SOUP.get(), ModItems.ENDER_PEPPER_FRIED_RICE.get(),
+                ModItems.END_SPECIAL_MEAL.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
@@ -130,7 +132,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
-                ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get());
+                ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
+                ModItems.STARLIGHT_BERRY_PIE.get(), ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), ModItems.DRAGON_BERRY_TART.get());
+        tag(Tags.Items.FOODS_BREAD).add(ModItems.STARLIGHT_CROISSANT.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cake"))).add(ModItems.GALAXY_CAKE.get(), ModItems.GALAXY_CAKE_SLICE.get());
         tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get(), ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(),
                 ModItems.STARLIGHT_STRAWBERRY.get(), ModItems.DRAGON_BERRY.get());
         // 네더 몹 드롭: 공용 날고기·익힌 고기 태그.

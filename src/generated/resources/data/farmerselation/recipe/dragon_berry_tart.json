@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:pie_crust"
+    },
+    {
+      "item": "farmerselation:dragon_berry"
+    },
+    {
+      "item": "farmerselation:dragon_berry"
+    },
+    {
+      "item": "farmerselation:void_sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:dragon_berry_tart"
+  }
+}

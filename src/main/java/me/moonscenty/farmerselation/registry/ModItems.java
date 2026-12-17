@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.item.AgedWineItem;
+import me.moonscenty.farmerselation.item.ChorusJellyItem;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.item.SickleItem;
 import me.moonscenty.farmerselation.item.FruitPickerItem;
@@ -570,6 +571,72 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200), 1.0F).build())));
     /** 별빛 크림: 우유에 별빛딸기와 공허 설탕을 넣어 거품 낸 크림. 별빛 디저트 재료. */
     public static final DeferredItem<Item> STARLIGHT_CREAM = ITEMS.registerSimpleItem("starlight_cream");
+
+    // 엔드 특산 요리 (설계 문서 7.5). 그릇 요리는 네더 특산 요리와 같은 값(12, 0.8)에 효과 1분.
+    /** 공허버섯 스튜: FD 조리 냄비에 공허버섯 둘과 달빛당근. 야간 투시 1분. */
+    public static final DeferredItem<ConsumableItem> VOID_MUSHROOM_STEW = dimensionMeal("void_mushroom_stew", MobEffects.NIGHT_VISION);
+    /** 중력호박 수프: FD 조리 냄비에 중력호박 조각 둘, 공허감자, FD 우유병. 느린 낙하 1분. */
+    public static final DeferredItem<ConsumableItem> GRAVITY_PUMPKIN_SOUP = dimensionMeal("gravity_pumpkin_soup", MobEffects.SLOW_FALLING);
+    /** 엔더고추 볶음밥: FD 조리 냄비에 공허쌀, 엔더고추, 달빛당근, 달걀. 신속 1분. */
+    public static final DeferredItem<ConsumableItem> ENDER_PEPPER_FRIED_RICE = dimensionMeal("ender_pepper_fried_rice", MobEffects.MOVEMENT_SPEED);
+    /** 코러스 과일 샐러드: 그릇에 코러스 열매, 공허사과, 별빛멜론 조각. FD 혼합 샐러드 값(6, 0.6)에 FD 영양 공급 1분. */
+    public static final DeferredItem<ConsumableItem> CHORUS_FRUIT_SALAD = ITEMS.register("chorus_fruit_salad",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 공허 감자튀김: 튀김솥에 공허감자 하나. 감자튀김과 같은 기본 식량 (7, 0.5). */
+    public static final DeferredItem<Item> VOID_POTATO_FRIES = ITEMS.registerSimpleItem("void_potato_fries",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).build()));
+    /** 별빛 크루아상 반죽: 밀가루 반죽, 버터, 별빛 밀가루를 접은 것. 화덕에 굽는다. */
+    public static final DeferredItem<Item> RAW_STARLIGHT_CROISSANT = ITEMS.registerSimpleItem("raw_starlight_croissant");
+    /** 별빛 크루아상: 화덕에 구운 버터 빵. 빵보다 든든하고(6, 0.6) FD 영양 공급 1분. */
+    public static final DeferredItem<Item> STARLIGHT_CROISSANT = ITEMS.registerSimpleItem("starlight_croissant",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.SHORT_DURATION), 1.0F).build()));
+    /** 별빛 베리 파이: 체리 파이와 같은 틀에 별빛딸기 셋, 공허 설탕 둘. 한 조각은 FD 파이 조각 값에 발광 30초. */
+    public static final DeferredItem<BlockItem> STARLIGHT_BERRY_PIE = blockItem("starlight_berry_pie", () -> ModBlocks.STARLIGHT_BERRY_PIE.get());
+    public static final DeferredItem<Item> STARLIGHT_BERRY_PIE_SLICE = ITEMS.registerSimpleItem("starlight_berry_pie_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.GLOWING, FoodValues.BRIEF_DURATION), 1.0F).build()));
+    /** 은하 케이크: 별빛 크림 셋, 공허 설탕 둘, 달걀, 별빛 밀가루 셋. 파이처럼 네 조각, 한 조각은 재생 10초. */
+    public static final DeferredItem<BlockItem> GALAXY_CAKE = blockItem("galaxy_cake", () -> ModBlocks.GALAXY_CAKE.get());
+    public static final DeferredItem<Item> GALAXY_CAKE_SLICE = ITEMS.registerSimpleItem("galaxy_cake_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200), 1.0F).build()));
+    /** 드래곤베리 타르트: FD 파이 껍질에 드래곤베리 둘과 공허 설탕. 흡수 1분. */
+    public static final DeferredItem<Item> DRAGON_BERRY_TART = ITEMS.registerSimpleItem("dragon_berry_tart",
+            new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, FoodValues.SHORT_DURATION), 1.0F).build()));
+    /** 별빛 아이스크림: 그릇에 별빛 크림, 별빛딸기, 얼음. FD 편안함 1분. */
+    public static final DeferredItem<ConsumableItem> STARLIGHT_ICE_CREAM = ITEMS.register("starlight_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 공허 아이스크림: 그릇에 별빛 크림, 공허베리, 얼음. 야간 투시 1분. */
+    public static final DeferredItem<ConsumableItem> VOID_ICE_CREAM = ITEMS.register("void_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 코러스 젤리: 코러스 시럽, 튀긴 코러스 열매, 공허 설탕으로 둘. 먹으면 코러스 열매의 절반 범위 안으로 순간이동한다. */
+    public static final DeferredItem<ChorusJellyItem> CHORUS_JELLY = ITEMS.register("chorus_jelly",
+            () -> new ChorusJellyItem(new Item.Properties()
+                    .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast().alwaysEdible().build())));
+    /**
+     * 엔드 특선 정식: FD 조리 냄비에 엔드 작물 여섯 (공허쌀, 공허감자, 달빛당근, 엔더고추, 중력호박 조각, 공허버섯).
+     * 가장 든든하고(16, 0.9) 엔드 요리 효과를 모아 3분 간다: 느린 낙하, 야간 투시, 신속, FD 영양 공급.
+     */
+    public static final DeferredItem<ConsumableItem> END_SPECIAL_MEAL = ITEMS.register("end_special_meal",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(16).saturationModifier(0.9F)
+                            .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 불꽃옥수수: 옥수수처럼 알갱이를 심는다. 날로는 못 먹는다. */
     public static final DeferredItem<Item> BLAZE_CORN = ITEMS.registerSimpleItem("blaze_corn");
     public static final DeferredItem<ItemNameBlockItem> BLAZE_CORN_KERNELS = seed("blaze_corn_kernels", () -> ModBlocks.BLAZE_CORN_CROP.get());

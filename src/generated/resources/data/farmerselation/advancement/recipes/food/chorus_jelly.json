@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chorus_syrup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:chorus_syrup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:chorus_jelly"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chorus_syrup"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:chorus_jelly"
+    ]
+  }
+}

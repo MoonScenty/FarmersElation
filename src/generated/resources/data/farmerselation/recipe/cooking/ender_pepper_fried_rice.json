@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:void_rice"
+    },
+    {
+      "item": "farmerselation:ender_pepper"
+    },
+    {
+      "item": "farmerselation:moonlight_carrot"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:ender_pepper_fried_rice"
+  }
+}

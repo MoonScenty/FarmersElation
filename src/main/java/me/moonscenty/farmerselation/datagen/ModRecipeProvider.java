@@ -788,6 +788,134 @@ final class ModRecipeProvider extends RecipeProvider {
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/void_potato_soup"));
 
+        // 엔드 특산 요리 (설계 문서 7.5). 그릇 요리는 네더 특산 요리처럼 FD 조리 냄비에서 끓인다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_MUSHROOM_STEW.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.VOID_MUSHROOM.get(), 2)
+                .addIngredient(ModItems.MOONLIGHT_CARROT.get())
+                .unlockedByAnyIngredient(ModItems.VOID_MUSHROOM.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/void_mushroom_stew"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.GRAVITY_PUMPKIN_SOUP.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.GRAVITY_PUMPKIN_SLICE.get(), 2)
+                .addIngredient(ModItems.VOID_POTATO.get())
+                .addIngredient(Tags.Items.DRINKS_MILK)
+                .unlockedByAnyIngredient(ModItems.GRAVITY_PUMPKIN_SLICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/gravity_pumpkin_soup"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.ENDER_PEPPER_FRIED_RICE.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.VOID_RICE.get())
+                .addIngredient(ModItems.ENDER_PEPPER.get())
+                .addIngredient(ModItems.MOONLIGHT_CARROT.get())
+                .addIngredient(Tags.Items.EGGS)
+                .unlockedByAnyIngredient(ModItems.ENDER_PEPPER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/ender_pepper_fried_rice"));
+        // 엔드 특선 정식: 엔드 작물 여섯을 한 냄비에.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.END_SPECIAL_MEAL.get(), 1, 200, 2.0F)
+                .addIngredient(ModItems.VOID_RICE.get())
+                .addIngredient(ModItems.VOID_POTATO.get())
+                .addIngredient(ModItems.MOONLIGHT_CARROT.get())
+                .addIngredient(ModItems.ENDER_PEPPER.get())
+                .addIngredient(ModItems.GRAVITY_PUMPKIN_SLICE.get())
+                .addIngredient(ModItems.VOID_MUSHROOM.get())
+                .unlockedByAnyIngredient(ModItems.VOID_RICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/end_special_meal"));
+        // 코러스 과일 샐러드: 뒤틀린 채소 샐러드처럼 그릇에 담는 무형 제작.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHORUS_FRUIT_SALAD.get())
+                .requires(Items.CHORUS_FRUIT)
+                .requires(ModItems.VOID_APPLE.get())
+                .requires(ModItems.STARLIGHT_MELON_SLICE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_void_apple", has(ModItems.VOID_APPLE.get()))
+                .save(output);
+        // 공허 감자튀김: 튀김솥에 공허감자 하나 (감자튀김은 감자 조각 둘, 곧 감자 하나).
+        output.accept(FarmersElation.id("frying/void_potato_fries"),
+                new FryingRecipe(SizedIngredient.of(ModItems.VOID_POTATO.get(), 1),
+                        new ItemStack(ModItems.VOID_POTATO_FRIES.get()), FryingRecipe.DEFAULT_PROCESSING_TIME,
+                        FryingRecipe.DEFAULT_OIL),
+                null);
+        // 별빛 크루아상: 반죽에 버터와 별빛 밀가루를 접어 둘, 화덕에 굽는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_STARLIGHT_CROISSANT.get(), 2)
+                .requires(WHEAT_DOUGH)
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.STARLIGHT_FLOUR.get())
+                .unlockedBy("has_starlight_flour", has(ModItems.STARLIGHT_FLOUR.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/starlight_croissant"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_STARLIGHT_CROISSANT.get()),
+                        new ItemStack(ModItems.STARLIGHT_CROISSANT.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        // 별빛 베리 파이: 체리 파이와 같은 틀에 별빛딸기 셋, 공허 설탕 둘.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.STARLIGHT_BERRY_PIE.get())
+                .pattern("###")
+                .pattern("ccc")
+                .pattern("xOx")
+                .define('#', TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops/wheat")))
+                .define('c', ModItems.STARLIGHT_STRAWBERRY.get())
+                .define('x', ModItems.VOID_SUGAR.get())
+                .define('O', vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .unlockedBy("has_starlight_strawberry", has(ModItems.STARLIGHT_STRAWBERRY.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.STARLIGHT_BERRY_PIE.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.STARLIGHT_BERRY_PIE_SLICE.get())
+                .unlockedBy("has_starlight_berry_pie_slice", has(ModItems.STARLIGHT_BERRY_PIE_SLICE.get()))
+                .save(output, FarmersElation.id("starlight_berry_pie_from_slices"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.STARLIGHT_BERRY_PIE.get()), Ingredient.of(KNIVES),
+                        ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/starlight_berry_pie"));
+        // 은하 케이크: 바닐라 케이크 틀 (우유 셋 -> 별빛 크림 셋, 설탕 둘 -> 공허 설탕 둘, 달걀, 밀 셋 -> 별빛 밀가루 셋).
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.GALAXY_CAKE.get())
+                .pattern("CCC")
+                .pattern("SES")
+                .pattern("FFF")
+                .define('C', ModItems.STARLIGHT_CREAM.get())
+                .define('S', ModItems.VOID_SUGAR.get())
+                .define('E', Tags.Items.EGGS)
+                .define('F', ModItems.STARLIGHT_FLOUR.get())
+                .unlockedBy("has_starlight_cream", has(ModItems.STARLIGHT_CREAM.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.GALAXY_CAKE.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.GALAXY_CAKE_SLICE.get())
+                .unlockedBy("has_galaxy_cake_slice", has(ModItems.GALAXY_CAKE_SLICE.get()))
+                .save(output, FarmersElation.id("galaxy_cake_from_slices"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.GALAXY_CAKE.get()), Ingredient.of(KNIVES),
+                        ModItems.GALAXY_CAKE_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/galaxy_cake"));
+        // 드래곤베리 타르트: FD 파이 껍질에 드래곤베리 둘과 공허 설탕.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DRAGON_BERRY_TART.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .requires(ModItems.DRAGON_BERRY.get(), 2)
+                .requires(ModItems.VOID_SUGAR.get())
+                .unlockedBy("has_dragon_berry", has(ModItems.DRAGON_BERRY.get()))
+                .save(output);
+        // 아이스크림: 그릇에 별빛 크림, 과일, 얼음.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STARLIGHT_ICE_CREAM.get())
+                .requires(ModItems.STARLIGHT_CREAM.get())
+                .requires(ModItems.STARLIGHT_STRAWBERRY.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_starlight_cream", has(ModItems.STARLIGHT_CREAM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VOID_ICE_CREAM.get())
+                .requires(ModItems.STARLIGHT_CREAM.get())
+                .requires(ModItems.VOID_BERRY.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_starlight_cream", has(ModItems.STARLIGHT_CREAM.get()))
+                .save(output);
+        // 코러스 젤리: 코러스 시럽(병이 남는다), 튀긴 코러스 열매, 공허 설탕으로 둘.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHORUS_JELLY.get(), 2)
+                .requires(ModItems.CHORUS_SYRUP.get())
+                .requires(Items.POPPED_CHORUS_FRUIT)
+                .requires(ModItems.VOID_SUGAR.get())
+                .unlockedBy("has_chorus_syrup", has(ModItems.CHORUS_SYRUP.get()))
+                .save(output);
+
         // 재 퇴비: FD 유기 퇴비(흙, 썩은 살점, 짚, 뼛가루 아홉 칸)의 네더판. 영혼 흙에 숯·네더 사마귀·뼛가루를 섞는다.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ASH_COMPOST.get())
                 .requires(Items.SOUL_SOIL)

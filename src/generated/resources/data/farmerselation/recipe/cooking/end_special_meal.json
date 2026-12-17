@@ -1,0 +1,29 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:void_rice"
+    },
+    {
+      "item": "farmerselation:void_potato"
+    },
+    {
+      "item": "farmerselation:moonlight_carrot"
+    },
+    {
+      "item": "farmerselation:ender_pepper"
+    },
+    {
+      "item": "farmerselation:gravity_pumpkin_slice"
+    },
+    {
+      "item": "farmerselation:void_mushroom"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:end_special_meal"
+  }
+}

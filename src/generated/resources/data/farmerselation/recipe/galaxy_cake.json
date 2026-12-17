@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "farmerselation:starlight_cream"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "F": {
+      "item": "farmerselation:starlight_flour"
+    },
+    "S": {
+      "item": "farmerselation:void_sugar"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "SES",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:galaxy_cake"
+  }
+}
