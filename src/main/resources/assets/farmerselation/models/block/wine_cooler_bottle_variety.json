@@ -1,0 +1,257 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#bottle"
+  },
+  "elements": [
+    {
+      "name": "병 몸통",
+      "from": [
+        6.5,
+        3,
+        6.5
+      ],
+      "to": [
+        9.5,
+        12,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            5,
+            9.5,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#bottle",
+          "uv": [
+            6.5,
+            15,
+            9.5,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "병 어깨",
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bottle",
+          "uv": [
+            7,
+            4,
+            9,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#bottle",
+          "uv": [
+            7,
+            4,
+            9,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#bottle",
+          "uv": [
+            7,
+            4,
+            9,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#bottle",
+          "uv": [
+            7,
+            4,
+            9,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#bottle",
+          "uv": [
+            7,
+            4,
+            9,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "병 목",
+      "from": [
+        7.5,
+        13,
+        7.5
+      ],
+      "to": [
+        8.5,
+        15.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "마개",
+      "from": [
+        7.5,
+        15.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#bottle",
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

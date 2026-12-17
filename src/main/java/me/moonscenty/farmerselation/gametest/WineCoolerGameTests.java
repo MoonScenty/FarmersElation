@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.gametest;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.WineBottleShape;
 import me.moonscenty.farmerselation.block.entity.WineCoolerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineGlassBlockEntity;
 import me.moonscenty.farmerselation.item.AgedWineItem;
@@ -143,6 +144,18 @@ public final class WineCoolerGameTests {
                 .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
         helper.assertTrue(result.is(ModItems.WINE_COOLER.get()), "와인 냉각통이 나와야 한다: " + result);
+        helper.succeed();
+    }
+
+    /** 냉각통에 꽂힌 품종 병은 품종마다 병 모델이 있다 (병입 와인 아이템 그림을 입힘). */
+    @GameTest(template = "empty_5x4x5")
+    public static void eachVarietyHasItsOwnCoolerBottle(GameTestHelper helper) {
+        helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/models/block/wine_cooler_bottle_variety.json") != null,
+                "품종 병 바탕 모델이 있어야 함");
+        for (String name : WineBottleShape.grapeNames()) {
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/models/block/wine_cooler_bottle_" + name + ".json") != null,
+                    "냉각통 병 모델이 있어야 함: " + name);
+        }
         helper.succeed();
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "farmerselation:block/wine_cooler_bottle_variety",
+  "textures": {
+    "bottle": "farmerselation:item/bottled_wine_crimson"
+  }
+}
