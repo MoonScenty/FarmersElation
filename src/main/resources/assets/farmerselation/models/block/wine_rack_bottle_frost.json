@@ -1,0 +1,7 @@
+{
+  "parent": "farmerselation:block/wine_rack_bottle_variety",
+  "textures": {
+    "side": "farmerselation:block/wine_rack_bottle_frost",
+    "top": "farmerselation:item/bottled_wine_frost"
+  }
+}

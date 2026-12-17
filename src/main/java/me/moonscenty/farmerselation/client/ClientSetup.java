@@ -67,6 +67,7 @@ public final class ClientSetup {
         event.register(BottlingStationRenderer.LEVER_MODEL);
         event.register(WineRackRenderer.BOTTLE_MODEL);
         event.register(WineGlassRenderer.WINE_MODEL);
+        WineRackRenderer.VARIETY_BOTTLE_MODELS.forEach(event::register);
         event.register(WineCoolerRenderer.ICE_MODEL);
         event.register(WineCoolerRenderer.BOTTLE_MODEL);
         event.register(GrapeBasketRenderer.GRAPES_MODEL);

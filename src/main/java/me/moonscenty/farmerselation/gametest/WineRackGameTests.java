@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.gametest;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.WineBottleShape;
 import me.moonscenty.farmerselation.block.WineRackBlock;
 import me.moonscenty.farmerselation.block.entity.WineRackBlockEntity;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
@@ -125,6 +126,20 @@ public final class WineRackGameTests {
                 .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
         helper.assertTrue(result.is(ModItems.WINE_RACK.get()), "와인 보관대가 나와야 한다: " + result);
+        helper.succeed();
+    }
+
+    /** 보관대에 누운 품종 병은 품종마다 병 모델과 옆면 그림이 있다 (병입 와인 아이템 그림을 입힘). */
+    @GameTest(template = "empty_5x4x5")
+    public static void eachVarietyHasItsOwnRackBottle(GameTestHelper helper) {
+        helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/models/block/wine_rack_bottle_variety.json") != null,
+                "품종 병 바탕 모델이 있어야 함");
+        for (String name : WineBottleShape.grapeNames()) {
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/models/block/wine_rack_bottle_" + name + ".json") != null,
+                    "보관대 병 모델이 있어야 함: " + name);
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/textures/block/wine_rack_bottle_" + name + ".png") != null,
+                    "보관대 병 옆면 그림이 있어야 함: " + name);
+        }
         helper.succeed();
     }
 }

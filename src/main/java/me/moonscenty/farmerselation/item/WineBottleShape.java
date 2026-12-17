@@ -35,21 +35,32 @@ public final class WineBottleShape {
         return (index + 1) / 16F;
     }
 
-    /** 이 병의 속성 값. 품종이 없거나 모양이 없는 품종이면 0. */
-    public static float value(ItemStack stack) {
+    /** 이 병의 품종 번호 ({@link #grapes()} 순서). 품종이 없거나 모양이 없는 품종이면 -1. */
+    public static int index(ItemStack stack) {
         Item grape = stack.get(ModDataComponents.GRAPE.get());
         if (grape != null) {
             List<DeferredItem<Item>> grapes = grapes();
             for (int i = 0; i < grapes.size(); i++) {
                 if (grapes.get(i).get() == grape) {
-                    return threshold(i);
+                    return i;
                 }
             }
         }
-        return 0F;
+        return -1;
     }
 
-    /** 품종 모델·텍스처 이름: bottled_wine_&lt;포도 이름에서 _grape를 뗀 것&gt; (예: bottled_wine_red). */
+    /** 이 병의 속성 값. 품종이 없거나 모양이 없는 품종이면 0. */
+    public static float value(ItemStack stack) {
+        int index = index(stack);
+        return index < 0 ? 0F : threshold(index);
+    }
+
+    /** 품종 이름: 포도 이름에서 _grape를 뗀 것 (예: red). 레지스트리 전에도 쓸 수 있게 id에서 뗀다. */
+    public static List<String> grapeNames() {
+        return grapes().stream().map(grape -> grape.getId().getPath().replace("_grape", "")).toList();
+    }
+
+    /** 품종 모델·텍스처 이름: bottled_wine_&lt;품종 이름&gt; (예: bottled_wine_red). */
     public static String modelName(Item grape) {
         return "bottled_wine_" + BuiltInRegistries.ITEM.getKey(grape).getPath().replace("_grape", "");
     }
