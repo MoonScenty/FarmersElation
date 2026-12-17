@@ -292,6 +292,46 @@ final class ModRecipeProvider extends RecipeProvider {
         // 네더 가공품 (설계 문서 6.4).
         milling(output, "volcanic_salt", SizedIngredient.of(Items.MAGMA_BLOCK, 1), ModItems.VOLCANIC_SALT.get(), 4);
         milling(output, "ash_flour", SizedIngredient.of(ModItems.ASH_WHEAT.get(), 2), ModItems.ASH_FLOUR.get(), 2);
+        // 엔드 가공품 (설계 문서 7.4). 네더 가공품과 같은 기계·수량.
+        milling(output, "starlight_flour", SizedIngredient.of(ModItems.STARLIGHT_WHEAT.get(), 2), ModItems.STARLIGHT_FLOUR.get(), 2);
+        output.accept(FarmersElation.id("kneading/starlight_flour_dough"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.STARLIGHT_FLOUR.get(), 2), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
+                        new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get(), 2),
+                        KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        // 수정 소금: 엔드 돌은 흔하니 둘을 갈아 하나.
+        milling(output, "crystal_salt", SizedIngredient.of(Items.END_STONE, 2), ModItems.CRYSTAL_SALT.get(), 1);
+        preserving(output, "chorus_syrup", Ingredient.of(Items.CHORUS_FRUIT), ModItems.CHORUS_SYRUP.get());
+        preserving(output, "moonlight_jam", Ingredient.of(ModItems.MOONLIGHT_BERRY.get()), ModItems.MOONLIGHT_JAM.get());
+        // 공허 식초: 공허포도 주스만.
+        output.accept(FarmersElation.id("jar_fermenting/void_vinegar"),
+                new JarFermentingRecipe(DataComponentIngredient.of(false, me.moonscenty.farmerselation.registry.ModDataComponents.GRAPE.get(),
+                        ModItems.VOID_GRAPE.get(), ModItems.GRAPE_JUICE.get()),
+                        new ItemStack(ModItems.VOID_VINEGAR.get()), 12000),
+                null);
+        output.accept(FarmersElation.id("pressing/starlight_cooking_oil"),
+                new PressingRecipe(new SizedIngredient(Ingredient.of(ModItems.STARLIGHT_MELON_SEEDS.get(), ModItems.STARLIGHT_WHEAT_SEEDS.get()), 4),
+                        Ingredient.of(Items.GLASS_BOTTLE), new ItemStack(ModItems.STARLIGHT_COOKING_OIL.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.ENDER_SPICE.get(), 2)
+                .requires(ModItems.ENDER_PEPPER.get())
+                .requires(ModItems.STARFLOWER_HERB.get())
+                .unlockedBy("has_ender_pepper", has(ModItems.ENDER_PEPPER.get()))
+                .save(output);
+        // 공허 효모: 효모처럼 버섯 + 단맛 + 곡물, 엔드 재료로 (공허버섯, 공허 설탕, 별빛밀).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VOID_YEAST.get(), 2)
+                .requires(ModItems.VOID_MUSHROOM.get())
+                .requires(ModItems.VOID_SUGAR.get())
+                .requires(ModItems.STARLIGHT_WHEAT.get())
+                .unlockedBy("has_void_mushroom", has(ModItems.VOID_MUSHROOM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STARLIGHT_CREAM.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
+                .requires(ModItems.STARLIGHT_STRAWBERRY.get())
+                .requires(ModItems.VOID_SUGAR.get())
+                .unlockedBy("has_starlight_strawberry", has(ModItems.STARLIGHT_STRAWBERRY.get()))
+                .save(output);
         output.accept(FarmersElation.id("kneading/ash_flour_dough"),
                 new KneadingRecipe(
                         List.of(SizedIngredient.of(ModItems.ASH_FLOUR.get(), 2), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
@@ -1090,6 +1130,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 new GrindingRecipe(SizedIngredient.of(ModItems.BLUE_FLAME_PEPPER.get(), 1),
                         new ItemStack(ModItems.BLUE_FLAME_CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
                 null);
+        // 설계 문서 7.4: 공허베리를 빻아 공허 설탕 (영혼 설탕과 같다).
+        output.accept(FarmersElation.id("grinding/void_sugar"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.VOID_BERRY.get(), 1),
+                        new ItemStack(ModItems.VOID_SUGAR.get(), 1), GrindingRecipe.DEFAULT_POUNDS),
+                null);
 
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
@@ -1097,6 +1142,7 @@ final class ModRecipeProvider extends RecipeProvider {
         pressing(output, "lemon_juice", ModItems.LEMON.get(), ModItems.LEMON_JUICE.get());
         pressing(output, "peach_juice", ModItems.PEACH.get(), ModItems.PEACH_JUICE.get());
         pressing(output, "lava_melon_juice", ModItems.LAVA_MELON_SLICE.get(), ModItems.LAVA_MELON_JUICE.get());
+        pressing(output, "dragon_juice", ModItems.DRAGON_BERRY.get(), ModItems.DRAGON_JUICE.get());
         // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
         for (var vine : ModBlocks.GRAPE_VINES) {
             Item grape = vine.get().getGrape().asItem();
@@ -1107,7 +1153,7 @@ final class ModRecipeProvider extends RecipeProvider {
         }
         // 설계 문서 5.4: 발효통 - 포도 주스 + 효모 -> 미숙성 와인. 품종은 레시피가 주스에서 와인으로 옮긴다.
         output.accept(FarmersElation.id("fermenting/young_wine"),
-                new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get()),
+                new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get(), ModItems.VOID_YEAST.get()),
                         new ItemStack(ModItems.YOUNG_WINE.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME),
                 null);
         // 효모: 효모 배양통(설계 문서 5.3)이 생기기 전까지는 갈색 버섯 + 설탕 + 밀로 띄운다.

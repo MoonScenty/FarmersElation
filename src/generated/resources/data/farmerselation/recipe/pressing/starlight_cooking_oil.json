@@ -1,0 +1,24 @@
+{
+  "type": "farmerselation:pressing",
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "farmerselation:starlight_melon_seeds"
+        },
+        {
+          "item": "farmerselation:starlight_wheat_seeds"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:starlight_cooking_oil"
+  }
+}

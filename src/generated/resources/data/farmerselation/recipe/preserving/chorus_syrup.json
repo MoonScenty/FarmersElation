@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "minecraft:chorus_fruit"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:chorus_syrup"
+  }
+}

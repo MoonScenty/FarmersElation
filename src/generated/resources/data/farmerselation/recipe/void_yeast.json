@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:void_mushroom"
+    },
+    {
+      "item": "farmerselation:void_sugar"
+    },
+    {
+      "item": "farmerselation:starlight_wheat"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:void_yeast"
+  }
+}

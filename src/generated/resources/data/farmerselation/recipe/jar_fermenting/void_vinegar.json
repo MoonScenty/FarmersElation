@@ -1,0 +1,14 @@
+{
+  "type": "farmerselation:jar_fermenting",
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "farmerselation:grape": "farmerselation:void_grape"
+    },
+    "items": "farmerselation:grape_juice"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:void_vinegar"
+  }
+}

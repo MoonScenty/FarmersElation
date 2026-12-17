@@ -528,6 +528,39 @@ public final class ModItems {
     /** 뒤틀린 오이 절임 (설계 문서 6.3 뒤틀린 오이의 절임): 진홍빛 식초와 화산 소금에 바로 절인다. 피클처럼 빨리 먹는다. */
     public static final DeferredItem<Item> WARPED_PICKLE = ITEMS.registerSimpleItem("warped_pickle",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).fast().build()));
+
+    // 엔드 가공품 (설계 문서 7.4). 네더 가공품과 같은 틀: 병·항아리에 담긴 것은 쓰고 나면 유리병이 남는다.
+    /** 별빛 밀가루: 맷돌에 별빛밀을 간다. 밀가루처럼 반죽대에서 FD 밀가루 반죽이 된다. */
+    public static final DeferredItem<Item> STARLIGHT_FLOUR = ITEMS.registerSimpleItem("starlight_flour");
+    /** 공허 설탕: 공허베리를 절구에 빻은 것. */
+    public static final DeferredItem<Item> VOID_SUGAR = ITEMS.registerSimpleItem("void_sugar");
+    /** 코러스 시럽: 보존용 항아리에 코러스 열매를 졸인다. 잼처럼 토스트에 바른다. */
+    public static final DeferredItem<Item> CHORUS_SYRUP = ITEMS.registerSimpleItem("chorus_syrup",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 공허 식초: 발효 항아리에서 공허포도 주스를 오래 삭힌다. */
+    public static final DeferredItem<Item> VOID_VINEGAR = ITEMS.registerSimpleItem("void_vinegar",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 별빛 식용유: 압착기로 별빛멜론씨·별빛밀 씨앗을 짠다. 올리브유처럼 튀김솥 기름이다. */
+    public static final DeferredItem<Item> STARLIGHT_COOKING_OIL = ITEMS.registerSimpleItem("starlight_cooking_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 엔더 향신료: 엔더고추와 별꽃허브를 섞은 엔드 양념. */
+    public static final DeferredItem<Item> ENDER_SPICE = ITEMS.registerSimpleItem("ender_spice");
+    /** 수정 소금: 맷돌에 엔드 돌을 갈아 얻는 결정성 양념. */
+    public static final DeferredItem<Item> CRYSTAL_SALT = ITEMS.registerSimpleItem("crystal_salt");
+    /** 공허 효모: 공허버섯으로 띄운 효모. 효모처럼 발효통에서 와인 발효를 시작한다. */
+    public static final DeferredItem<Item> VOID_YEAST = ITEMS.registerSimpleItem("void_yeast");
+    /** 달빛 잼: 보존용 항아리에 달빛베리를 졸인다. */
+    public static final DeferredItem<Item> MOONLIGHT_JAM = ITEMS.registerSimpleItem("moonlight_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 드래곤 과즙: 압착기에 드래곤베리 둘. 주스 값에 재생 10초, 흡수 1분. */
+    public static final DeferredItem<DrinkableItem> DRAGON_JUICE = ITEMS.register("dragon_juice",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200), 1.0F).build())));
+    /** 별빛 크림: 우유에 별빛딸기와 공허 설탕을 넣어 거품 낸 크림. 별빛 디저트 재료. */
+    public static final DeferredItem<Item> STARLIGHT_CREAM = ITEMS.registerSimpleItem("starlight_cream");
     /** 불꽃옥수수: 옥수수처럼 알갱이를 심는다. 날로는 못 먹는다. */
     public static final DeferredItem<Item> BLAZE_CORN = ITEMS.registerSimpleItem("blaze_corn");
     public static final DeferredItem<ItemNameBlockItem> BLAZE_CORN_KERNELS = seed("blaze_corn_kernels", () -> ModBlocks.BLAZE_CORN_CROP.get());

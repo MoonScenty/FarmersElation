@@ -1,0 +1,17 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:starlight_flour"
+    },
+    {
+      "count": 1,
+      "tag": "c:buckets/water"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmersdelight:wheat_dough"
+  }
+}

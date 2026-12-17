@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:starlight_wheat"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:starlight_flour"
+  }
+}

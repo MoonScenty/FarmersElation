@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:milk_bottle"
+    },
+    {
+      "item": "farmerselation:starlight_strawberry"
+    },
+    {
+      "item": "farmerselation:void_sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:starlight_cream"
+  }
+}

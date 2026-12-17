@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:moonlight_berry"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:moonlight_jam"
+  }
+}

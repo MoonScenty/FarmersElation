@@ -57,7 +57,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.INFERNAL_PUMPKIN_SLICE, ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.INFERNAL_PUMPKIN_SOUP,
                 ModItems.LAVA_MELON_SLICE, ModItems.LAVA_MELON_SEEDS, ModItems.LAVA_MELON_JUICE,
                 ModItems.GRAVITY_PUMPKIN_SLICE, ModItems.GRAVITY_PUMPKIN_SEEDS, ModItems.STARLIGHT_MELON_SLICE, ModItems.STARLIGHT_MELON_SEEDS,
-                ModItems.VOID_APPLE, ModItems.STARLIGHT_APPLE)) {
+                ModItems.VOID_APPLE, ModItems.STARLIGHT_APPLE,
+                ModItems.STARLIGHT_FLOUR, ModItems.VOID_SUGAR, ModItems.CHORUS_SYRUP, ModItems.VOID_VINEGAR, ModItems.STARLIGHT_COOKING_OIL,
+                ModItems.ENDER_SPICE, ModItems.CRYSTAL_SALT, ModItems.VOID_YEAST, ModItems.MOONLIGHT_JAM, ModItems.DRAGON_JUICE,
+                ModItems.STARLIGHT_CREAM)) {
             basicItem(item.get());
         }
         basicItem(ModItems.SOUL_SUGAR.get());

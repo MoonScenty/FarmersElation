@@ -108,7 +108,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 생면(국수)도 파스타다: FD 파스타 요리에 쓸 수 있다.
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta"))).add(ModItems.RAW_NOODLES.get());
         // 잼: 버터 잼 토스트에 바른다 (과일청은 잼이 아니라 넣지 않는다).
-        tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.MAGMA_SYRUP.get(), ModItems.CRIMSON_JAM.get());
+        tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.MAGMA_SYRUP.get(), ModItems.CRIMSON_JAM.get(),
+                ModItems.CHORUS_SYRUP.get(), ModItems.MOONLIGHT_JAM.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
                 ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
@@ -148,10 +149,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.STARLIGHT_MELON_SLICE.get(), ModItems.DRAGON_BERRY.get());
         tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.INFERNAL_PUMPKIN_SLICE.get(), ModItems.GRAVITY_PUMPKIN_SLICE.get(),
                 ModItems.CRYSTAL_LOTUS_ROOT.get());
-        tag(Tags.Items.DRINKS_JUICE).add(ModItems.LAVA_MELON_JUICE.get());
+        tag(Tags.Items.DRINKS_JUICE).add(ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get());
 
         // 튀김솥에 부을 수 있는 식용유.
-        tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get());
+        tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
+                ModItems.STARLIGHT_COOKING_OIL.get());
 
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
