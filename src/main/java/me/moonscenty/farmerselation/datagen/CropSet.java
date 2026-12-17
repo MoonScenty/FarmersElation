@@ -89,7 +89,18 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("starflower_herb", ModBlocks.STARFLOWER_HERB_CROP, ModItems.STARFLOWER_HERB, ModItems.STARFLOWER_HERB, ModBlocks.WILD_STARFLOWER_HERB)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();
+    /**
+     * 엔드 경작지 작물 (엔드 작물 3차): 수정연근은 별빛 경작지, 드래곤베리는 공허 경작지에 심는다. 둘 다 그대로 심는다.
+     * 줄기 작물(중력호박·별빛멜론)은 따로 다룬다.
+     */
+    static final List<CropSet> END_FARMLAND = List.of(
+            new CropSet("crystal_lotus_root", ModBlocks.CRYSTAL_LOTUS_ROOT_CROP, ModItems.CRYSTAL_LOTUS_ROOT, ModItems.CRYSTAL_LOTUS_ROOT,
+                    ModBlocks.WILD_CRYSTAL_LOTUS_ROOT),
+            new CropSet("dragon_berry", ModBlocks.DRAGON_BERRY_CROP, ModItems.DRAGON_BERRY, ModItems.DRAGON_BERRY, ModBlocks.WILD_DRAGON_BERRY)
+    );
+
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END,
+            END_FARMLAND).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */
     boolean seedIsProduct() {

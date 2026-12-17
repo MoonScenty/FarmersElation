@@ -202,6 +202,15 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("galaxy_mushroom", ModBlocks.WILD_GALAXY_MUSHROOM, Blocks.CHORUS_FLOWER, RARITY * 3,
                     GrapeVineBlock.END_SOIL, false),
             new WildPatch("starflower_herb", ModBlocks.WILD_STARFLOWER_HERB, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            // 엔드 작물 3차. 중력호박·별빛멜론은 네더 줄기 작물처럼 열매 블록이 그대로 난다. 드래곤베리는 아주 드물다.
+            new WildPatch("gravity_pumpkin", ModBlocks.GRAVITY_PUMPKIN, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("starlight_melon", ModBlocks.STARLIGHT_MELON, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("crystal_lotus_root", ModBlocks.WILD_CRYSTAL_LOTUS_ROOT, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("dragon_berry", ModBlocks.WILD_DRAGON_BERRY, Blocks.CHORUS_FLOWER, RARITY * 4,
                     GrapeVineBlock.END_SOIL, false)
     ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();

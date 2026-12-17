@@ -395,6 +395,27 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WILD_GALAXY_MUSHROOM = blockItem("wild_galaxy_mushroom", () -> ModBlocks.WILD_GALAXY_MUSHROOM.get());
     public static final DeferredItem<ItemNameBlockItem> STARFLOWER_HERB = seed("starflower_herb", () -> ModBlocks.STARFLOWER_HERB_CROP.get());
     public static final DeferredItem<BlockItem> WILD_STARFLOWER_HERB = blockItem("wild_starflower_herb", () -> ModBlocks.WILD_STARFLOWER_HERB.get());
+    /**
+     * 엔드 작물 3차 묶음 (설계 문서 7.3). 중력호박·별빛멜론은 지옥호박·용암멜론과 같은 수치와 씨앗 수
+     * (호박 하나에 씨앗 넷, 조각 하나에 씨앗 하나). 수정연근·드래곤베리는 그대로 심는다.
+     */
+    public static final DeferredItem<BlockItem> GRAVITY_PUMPKIN = blockItem("gravity_pumpkin", () -> ModBlocks.GRAVITY_PUMPKIN.get());
+    public static final DeferredItem<Item> GRAVITY_PUMPKIN_SLICE = ITEMS.registerSimpleItem("gravity_pumpkin_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<ItemNameBlockItem> GRAVITY_PUMPKIN_SEEDS = seed("gravity_pumpkin_seeds", () -> ModBlocks.GRAVITY_PUMPKIN_STEM.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_MELON = blockItem("starlight_melon", () -> ModBlocks.STARLIGHT_MELON.get());
+    public static final DeferredItem<Item> STARLIGHT_MELON_SLICE = ITEMS.registerSimpleItem("starlight_melon_slice",
+            new Item.Properties().food(Foods.MELON_SLICE));
+    public static final DeferredItem<ItemNameBlockItem> STARLIGHT_MELON_SEEDS = seed("starlight_melon_seeds", () -> ModBlocks.STARLIGHT_MELON_STEM.get());
+    /** 수정연근: 결정 곁에서 자라는 뿌리채소. 날로는 못 먹고 요리에 쓴다. */
+    public static final DeferredItem<ItemNameBlockItem> CRYSTAL_LOTUS_ROOT = seed("crystal_lotus_root", () -> ModBlocks.CRYSTAL_LOTUS_ROOT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CRYSTAL_LOTUS_ROOT = blockItem("wild_crystal_lotus_root", () -> ModBlocks.WILD_CRYSTAL_LOTUS_ROOT.get());
+    /** 드래곤베리: 최상급 희귀 과일. 언제든 먹을 수 있고 배고픔 4, 재생 5초. */
+    public static final DeferredItem<ItemNameBlockItem> DRAGON_BERRY = ITEMS.register("dragon_berry",
+            () -> new ItemNameBlockItem(ModBlocks.DRAGON_BERRY_CROP.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build())));
+    public static final DeferredItem<BlockItem> WILD_DRAGON_BERRY = blockItem("wild_dragon_berry", () -> ModBlocks.WILD_DRAGON_BERRY.get());
     public static final DeferredItem<Item> BAKED_VOID_POTATO = ITEMS.registerSimpleItem("baked_void_potato",
             new Item.Properties().food(Foods.BAKED_POTATO));
     /**
@@ -725,6 +746,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> VOID_BERRY_CRATE = blockItem("void_berry_crate", () -> ModBlocks.VOID_BERRY_CRATE.get());
     public static final DeferredItem<BlockItem> STARLIGHT_STRAWBERRY_CRATE = blockItem("starlight_strawberry_crate",
             () -> ModBlocks.STARLIGHT_STRAWBERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_LOTUS_ROOT_CRATE = blockItem("crystal_lotus_root_crate",
+            () -> ModBlocks.CRYSTAL_LOTUS_ROOT_CRATE.get());
+    public static final DeferredItem<BlockItem> DRAGON_BERRY_CRATE = blockItem("dragon_berry_crate", () -> ModBlocks.DRAGON_BERRY_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());

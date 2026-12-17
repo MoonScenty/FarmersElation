@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:crystal_lotus_root_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:crystal_lotus_root"
+  }
+}

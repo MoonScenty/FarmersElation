@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_starlight_melon",
+  "features": "farmerselation:patch_wild_starlight_melon",
+  "step": "vegetal_decoration"
+}

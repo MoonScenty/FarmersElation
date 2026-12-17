@@ -94,9 +94,16 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(EndFarmlandBlock.Starlight.SOURCES).add(ModBlocks.STARLIGHT_LANTERN.get());
         tag(EndFarmlandBlock.Void.SOILS).add(ModBlocks.VOID_FARMLAND.get());
         tag(EndFarmlandBlock.Starlight.SOILS).add(ModBlocks.STARLIGHT_FARMLAND.get());
-        // 공허·별빛 계열 작물은 엔드 작물 3차 묶음에서 채운다. 빈 태그도 파일은 만든다.
-        tag(EndFarmlandBlock.Void.CROPS);
-        tag(EndFarmlandBlock.Starlight.CROPS);
+        // 공허 경작지 작물: 중력호박 줄기·드래곤베리, 별빛 경작지 작물: 별빛멜론 줄기·수정연근.
+        tag(EndFarmlandBlock.Void.CROPS).add(ModBlocks.GRAVITY_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_GRAVITY_PUMPKIN_STEM.get(),
+                ModBlocks.DRAGON_BERRY_CROP.get());
+        tag(EndFarmlandBlock.Starlight.CROPS).add(ModBlocks.STARLIGHT_MELON_STEM.get(), ModBlocks.ATTACHED_STARLIGHT_MELON_STEM.get(),
+                ModBlocks.CRYSTAL_LOTUS_ROOT_CROP.get());
+        tag(BlockTags.CROPS).add(ModBlocks.GRAVITY_PUMPKIN_STEM.get(), ModBlocks.STARLIGHT_MELON_STEM.get());
+        // 엔드 줄기 작물 열매는 엔드 돌과 엔드 땅 위에 맺힌다.
+        tag(me.moonscenty.farmerselation.block.DimensionStemBlock.END_FRUIT_GROUND).add(Blocks.END_STONE, ModBlocks.RICH_END_STONE.get())
+                .addTag(EndSoilBlock.SOILS).addTag(EndFarmlandBlock.Void.SOILS).addTag(EndFarmlandBlock.Starlight.SOILS);
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.GRAVITY_PUMPKIN.get(), ModBlocks.STARLIGHT_MELON.get());
         // 차원 작물을 심는 땅 (비옥한 땅 포함).
         tag(VolcanicSoilBlock.SOILS).add(ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.RICH_VOLCANIC_SOIL.get());
         tag(EndSoilBlock.SOILS).add(ModBlocks.END_SOIL.get(), ModBlocks.RICH_END_SOIL.get());
@@ -123,7 +130,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(VolcanicSoilBlock.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(),
                 ModBlocks.LAVA_MELON_STEM.get(), ModBlocks.ATTACHED_LAVA_MELON_STEM.get());
         tag(BlockTags.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.LAVA_MELON_STEM.get());
-        tag(me.moonscenty.farmerselation.block.NetherStemBlock.FRUIT_GROUND).addTag(VolcanicSoilBlock.SOILS)
+        tag(me.moonscenty.farmerselation.block.DimensionStemBlock.NETHER_FRUIT_GROUND).addTag(VolcanicSoilBlock.SOILS)
                 .addTag(BlockTags.BASE_STONE_NETHER);
         // 바닐라 호박·수박처럼 도끼로 캔다.
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.INFERNAL_PUMPKIN.get(), ModBlocks.LAVA_MELON.get());

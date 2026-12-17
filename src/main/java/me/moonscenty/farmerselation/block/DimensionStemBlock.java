@@ -19,30 +19,39 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.CommonHooks;
 
 /**
- * 네더 줄기 작물 (지옥호박, 용암멜론): 바닐라 호박·수박 줄기처럼 다 자라면 옆 빈칸에 열매 블록을 맺는다 (설계 문서 6.3 대형 작물).
- * 규칙은 {@link SoilBoundCropBlock}과 같다: 화산 토양 위에만 심고, 빛 대신 땅이 달궈져 있을 때만 자라고, 뼛가루 대신 마그마 비료만 듣는다.
- * 네더 밖에서는 네더 온실 유리 아래에서만 자란다. 열매는 옆 칸 아래가 {@link #FRUIT_GROUND}(화산 토양, 네더랙, 현무암 등)일 때 맺힌다.
+ * 차원 줄기 작물: 바닐라 호박·수박 줄기처럼 다 자라면 옆 빈칸에 열매 블록을 맺는다 (설계 문서 6.3·7.3 대형 작물).
+ * 네더는 지옥호박·용암멜론(화산 토양), 엔드는 중력호박(공허 경작지)·별빛멜론(별빛 경작지).
+ * 규칙은 {@link SoilBoundCropBlock}과 같다: 그 땅 위에만 심고, 빛 대신 땅에 기운이 있을 때만 자라고, 뼛가루 대신 고향 차원 비료만 듣는다.
+ * 고향 차원 밖에서는 그 차원의 온실 유리 아래에서만 자란다. 열매는 옆 칸 아래가 열매 바닥 태그
+ * ({@link #NETHER_FRUIT_GROUND}: 화산 토양·네더 돌, {@link #END_FRUIT_GROUND}: 엔드 돌·엔드 땅)일 때 맺힌다.
  */
-public class NetherStemBlock extends StemBlock implements DimensionFertilizable {
+public class DimensionStemBlock extends StemBlock implements DimensionFertilizable {
     /** 네더 줄기 작물의 열매가 맺힐 수 있는 바닥. */
-    public static final TagKey<Block> FRUIT_GROUND = net.minecraft.tags.BlockTags.create(
+    public static final TagKey<Block> NETHER_FRUIT_GROUND = net.minecraft.tags.BlockTags.create(
             me.moonscenty.farmerselation.FarmersElation.id("nether_fruit_ground"));
+    /** 엔드 줄기 작물의 열매가 맺힐 수 있는 바닥. */
+    public static final TagKey<Block> END_FRUIT_GROUND = net.minecraft.tags.BlockTags.create(
+            me.moonscenty.farmerselation.FarmersElation.id("end_fruit_ground"));
 
     private final ResourceKey<Block> fruit;
     private final ResourceKey<Block> attachedStem;
     private final TagKey<Block> soils;
+    private final Greenhouse.Climate climate;
+    private final TagKey<Block> fruitGround;
 
-    public NetherStemBlock(ResourceKey<Block> fruit, ResourceKey<Block> attachedStem, ResourceKey<Item> seed,
-                           TagKey<Block> soils, Properties properties) {
+    public DimensionStemBlock(ResourceKey<Block> fruit, ResourceKey<Block> attachedStem, ResourceKey<Item> seed,
+                              TagKey<Block> soils, Greenhouse.Climate climate, Properties properties) {
         super(fruit, attachedStem, seed, properties);
         this.fruit = fruit;
         this.attachedStem = attachedStem;
         this.soils = soils;
+        this.climate = climate;
+        this.fruitGround = climate == Greenhouse.Climate.NETHER ? NETHER_FRUIT_GROUND : END_FRUIT_GROUND;
     }
 
     @Override
     public Greenhouse.Climate climate() {
-        return Greenhouse.Climate.NETHER;
+        return climate;
     }
 
     @Override
@@ -57,14 +66,14 @@ public class NetherStemBlock extends StemBlock implements DimensionFertilizable 
         return mayPlaceOn(level.getBlockState(below), level, below);
     }
 
-    /** 땅이 달궈져 있고, 네더이거나 네더 온실 유리 아래인지. */
+    /** 땅에 기운이 있고, 고향 차원이거나 그 차원의 온실 유리 아래인지. */
     public boolean canGrowHere(LevelReader level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
         return below.is(soils) && below.getBlock() instanceof TilledSoilBlock tilled && tilled.isCharged(below)
                 && Greenhouse.allowsGrowth(climate(), level, pos);
     }
 
-    /** 바닐라 줄기와 같되 빛 대신 땅의 기운을 보고, 열매는 네더 바닥에 맺는다. 비옥한 땅에서는 두 번 자란다. */
+    /** 바닐라 줄기와 같되 빛 대신 땅의 기운을 보고, 열매는 그 차원의 바닥에 맺는다. 비옥한 땅에서는 두 번 자란다. */
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!level.isAreaLoaded(pos, 1) || !canGrowHere(level, pos)) {
@@ -90,7 +99,7 @@ public class NetherStemBlock extends StemBlock implements DimensionFertilizable 
         }
         Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos spot = pos.relative(direction);
-        if (!level.isEmptyBlock(spot) || !level.getBlockState(spot.below()).is(FRUIT_GROUND)) {
+        if (!level.isEmptyBlock(spot) || !level.getBlockState(spot.below()).is(fruitGround)) {
             return;
         }
         var blocks = level.registryAccess().registryOrThrow(Registries.BLOCK);

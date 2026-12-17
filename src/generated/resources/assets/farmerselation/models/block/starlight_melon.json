@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "farmerselation:block/starlight_melon_top",
+    "side": "farmerselation:block/starlight_melon_side"
+  }
+}

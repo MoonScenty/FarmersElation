@@ -1,0 +1,19 @@
+{
+  "feature": "farmerselation:patch_wild_dragon_berry",
+  "placement": [
+    {
+      "type": "farmerselation:wild_crop_rarity",
+      "chance": 480
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

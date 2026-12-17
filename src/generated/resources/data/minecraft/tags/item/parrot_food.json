@@ -39,7 +39,11 @@
     "farmerselation:void_mushroom",
     "farmerselation:galaxy_mushroom",
     "farmerselation:starflower_herb",
+    "farmerselation:crystal_lotus_root",
+    "farmerselation:dragon_berry",
     "farmerselation:infernal_pumpkin_seeds",
-    "farmerselation:lava_melon_seeds"
+    "farmerselation:lava_melon_seeds",
+    "farmerselation:gravity_pumpkin_seeds",
+    "farmerselation:starlight_melon_seeds"
   ]
 }

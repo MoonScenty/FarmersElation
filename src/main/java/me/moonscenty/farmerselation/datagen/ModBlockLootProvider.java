@@ -114,6 +114,18 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(), block -> createAttachedStemDrops(block, ModItems.INFERNAL_PUMPKIN_SEEDS.get()));
         add(ModBlocks.LAVA_MELON_STEM.get(), block -> createStemDrops(block, ModItems.LAVA_MELON_SEEDS.get()));
         add(ModBlocks.ATTACHED_LAVA_MELON_STEM.get(), block -> createAttachedStemDrops(block, ModItems.LAVA_MELON_SEEDS.get()));
+        // 엔드 줄기 작물: 중력호박은 그대로, 별빛멜론은 조각 3~7.
+        dropSelf(ModBlocks.GRAVITY_PUMPKIN.get());
+        add(ModBlocks.STARLIGHT_MELON.get(), block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block,
+                LootItem.lootTableItem(ModItems.STARLIGHT_MELON_SLICE.get())
+                        .apply(SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(3.0F, 7.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
+                        .apply(net.minecraft.world.level.storage.loot.functions.LimitCount.limitCount(
+                                net.minecraft.world.level.storage.loot.IntRange.upperBound(9))))));
+        add(ModBlocks.GRAVITY_PUMPKIN_STEM.get(), block -> createStemDrops(block, ModItems.GRAVITY_PUMPKIN_SEEDS.get()));
+        add(ModBlocks.ATTACHED_GRAVITY_PUMPKIN_STEM.get(), block -> createAttachedStemDrops(block, ModItems.GRAVITY_PUMPKIN_SEEDS.get()));
+        add(ModBlocks.STARLIGHT_MELON_STEM.get(), block -> createStemDrops(block, ModItems.STARLIGHT_MELON_SEEDS.get()));
+        add(ModBlocks.ATTACHED_STARLIGHT_MELON_STEM.get(), block -> createAttachedStemDrops(block, ModItems.STARLIGHT_MELON_SEEDS.get()));
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);

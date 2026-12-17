@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:end_stone",
+    "farmerselation:rich_end_stone",
+    "#farmerselation:end_soils",
+    "#farmerselation:void_farmlands",
+    "#farmerselation:starlight_farmlands"
+  ]
+}

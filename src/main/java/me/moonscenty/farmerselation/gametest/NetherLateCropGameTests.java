@@ -4,7 +4,7 @@ import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
-import me.moonscenty.farmerselation.block.NetherStemBlock;
+import me.moonscenty.farmerselation.block.DimensionStemBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
@@ -176,7 +176,7 @@ public final class NetherLateCropGameTests {
                     block + ": 영혼 비료는 안 듣는다");
             helper.assertTrue(DimensionFertilizerItem.fertilize(new ItemStack(ModItems.MAGMA_FERTILIZER.get()), level, crop),
                     block + ": 마그마 비료는 듣는다");
-            var age = block instanceof NetherStemBlock ? StemBlock.AGE : TallCropBlock.AGE;
+            var age = block instanceof DimensionStemBlock ? StemBlock.AGE : TallCropBlock.AGE;
             helper.assertTrue(helper.getBlockState(CROP).getValue(age) >= 1, block + " 자랐다");
         }
         helper.succeed();

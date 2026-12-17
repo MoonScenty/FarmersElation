@@ -10,11 +10,11 @@ import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** 열매를 맺은 네더 줄기 ({@link NetherStemBlock}). 바닐라와 같되 화산 토양 위에서 빛 없이 산다. */
-public class NetherAttachedStemBlock extends AttachedStemBlock {
+/** 열매를 맺은 차원 줄기 ({@link DimensionStemBlock}). 바닐라와 같되 그 땅 위에서 빛 없이 산다. */
+public class DimensionAttachedStemBlock extends AttachedStemBlock {
     private final TagKey<Block> soils;
 
-    public NetherAttachedStemBlock(ResourceKey<Block> stem, ResourceKey<Block> fruit, ResourceKey<Item> seed,
+    public DimensionAttachedStemBlock(ResourceKey<Block> stem, ResourceKey<Block> fruit, ResourceKey<Item> seed,
                                    TagKey<Block> soils, Properties properties) {
         super(stem, fruit, seed, properties);
         this.soils = soils;

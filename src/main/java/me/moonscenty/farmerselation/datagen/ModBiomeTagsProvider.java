@@ -90,6 +90,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("moonlight_berry")).add(Biomes.END_MIDLANDS);
         tag(patch("void_berry")).add(Biomes.END_BARRENS);
         tag(patch("void_mushroom")).add(Biomes.END_BARRENS);
+        // 엔드 작물 3차: 중력호박·수정연근은 중부, 별빛멜론·드래곤베리는 고지.
+        tag(patch("gravity_pumpkin")).add(Biomes.END_MIDLANDS);
+        tag(patch("crystal_lotus_root")).add(Biomes.END_MIDLANDS);
+        tag(patch("starlight_melon")).add(Biomes.END_HIGHLANDS);
+        tag(patch("dragon_berry")).add(Biomes.END_HIGHLANDS);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

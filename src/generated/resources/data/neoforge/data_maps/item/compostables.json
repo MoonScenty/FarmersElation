@@ -72,11 +72,17 @@
     "farmerselation:crimson_apple_seeds": {
       "chance": 0.3
     },
+    "farmerselation:crystal_lotus_root": {
+      "chance": 0.65
+    },
     "farmerselation:cucumber": {
       "chance": 0.65
     },
     "farmerselation:cucumber_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:dragon_berry": {
+      "chance": 0.65
     },
     "farmerselation:ender_pepper": {
       "chance": 0.65
@@ -107,6 +113,15 @@
     },
     "farmerselation:golden_root": {
       "chance": 0.65
+    },
+    "farmerselation:gravity_pumpkin": {
+      "chance": 0.65
+    },
+    "farmerselation:gravity_pumpkin_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:gravity_pumpkin_slice": {
+      "chance": 0.5
     },
     "farmerselation:green_onion": {
       "chance": 0.65
@@ -216,6 +231,15 @@
     "farmerselation:starflower_herb": {
       "chance": 0.65
     },
+    "farmerselation:starlight_melon": {
+      "chance": 0.65
+    },
+    "farmerselation:starlight_melon_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:starlight_melon_slice": {
+      "chance": 0.5
+    },
     "farmerselation:starlight_strawberry": {
       "chance": 0.65
     },
@@ -291,7 +315,13 @@
     "farmerselation:wild_crimson_apple": {
       "chance": 0.65
     },
+    "farmerselation:wild_crystal_lotus_root": {
+      "chance": 0.65
+    },
     "farmerselation:wild_cucumber": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_dragon_berry": {
       "chance": 0.65
     },
     "farmerselation:wild_ender_pepper": {

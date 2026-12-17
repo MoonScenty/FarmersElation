@@ -1,3 +1,7 @@
 {
-  "values": []
+  "values": [
+    "farmerselation:gravity_pumpkin_stem",
+    "farmerselation:attached_gravity_pumpkin_stem",
+    "farmerselation:dragon_berry_crop"
+  ]
 }

@@ -110,6 +110,12 @@ public final class WorldgenGameTests {
             helper.assertTrue(hasFeature(helper, Biomes.END_HIGHLANDS, feature), "엔드 고지에 " + feature + "가 없다");
         }
         helper.assertTrue(hasFeature(helper, Biomes.END_MIDLANDS, "patch_wild_moonlight_berry"), "엔드 중부에 달빛베리가 없다");
+        for (String feature : List.of("patch_wild_gravity_pumpkin", "patch_wild_crystal_lotus_root")) {
+            helper.assertTrue(hasFeature(helper, Biomes.END_MIDLANDS, feature), "엔드 중부에 " + feature + "가 없다");
+        }
+        for (String feature : List.of("patch_wild_starlight_melon", "patch_wild_dragon_berry")) {
+            helper.assertTrue(hasFeature(helper, Biomes.END_HIGHLANDS, feature), "엔드 고지에 " + feature + "가 없다");
+        }
         helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_corn"), "사막에 옥수수가 들어가면 안 된다");
         helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_red_grape"), "사막에 포도가 들어가면 안 된다");
         helper.succeed();

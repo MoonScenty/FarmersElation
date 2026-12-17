@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/attached_gravity_pumpkin_stem",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "farmerselation:block/attached_gravity_pumpkin_stem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "farmerselation:block/attached_gravity_pumpkin_stem",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "farmerselation:block/attached_gravity_pumpkin_stem"
+    }
+  }
+}

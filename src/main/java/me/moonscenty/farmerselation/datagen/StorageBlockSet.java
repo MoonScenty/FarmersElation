@@ -53,6 +53,8 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("moonlight_berry", ModBlocks.MOONLIGHT_BERRY_CRATE, ModItems.MOONLIGHT_BERRY, true),
             new StorageBlockSet("void_berry", ModBlocks.VOID_BERRY_CRATE, ModItems.VOID_BERRY, true),
             new StorageBlockSet("starlight_strawberry", ModBlocks.STARLIGHT_STRAWBERRY_CRATE, ModItems.STARLIGHT_STRAWBERRY, true),
+            new StorageBlockSet("crystal_lotus_root", ModBlocks.CRYSTAL_LOTUS_ROOT_CRATE, ModItems.CRYSTAL_LOTUS_ROOT, true),
+            new StorageBlockSet("dragon_berry", ModBlocks.DRAGON_BERRY_CRATE, ModItems.DRAGON_BERRY, true),
             new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false),
             new StorageBlockSet("void_rice", ModBlocks.VOID_RICE_BAG, ModItems.VOID_RICE, false));
 

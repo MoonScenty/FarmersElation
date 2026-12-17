@@ -229,6 +229,23 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.INFERNAL_PUMPKIN.get()), Ingredient.of(KNIVES),
                         ModItems.INFERNAL_PUMPKIN_SLICE.get(), 4)
                 .build(output, FarmersElation.id("cutting/infernal_pumpkin"));
+        // 엔드 줄기 작물: 네더와 같다. 중력호박 하나에 씨앗 넷·조각 넷, 별빛멜론 조각 하나에 씨앗 하나, 조각 아홉이면 별빛멜론.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.GRAVITY_PUMPKIN_SEEDS.get(), 4)
+                .requires(ModItems.GRAVITY_PUMPKIN.get())
+                .unlockedBy("has_gravity_pumpkin", has(ModItems.GRAVITY_PUMPKIN.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.STARLIGHT_MELON_SEEDS.get())
+                .requires(ModItems.STARLIGHT_MELON_SLICE.get())
+                .unlockedBy("has_starlight_melon_slice", has(ModItems.STARLIGHT_MELON_SLICE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.STARLIGHT_MELON.get())
+                .pattern("###").pattern("###").pattern("###")
+                .define('#', ModItems.STARLIGHT_MELON_SLICE.get())
+                .unlockedBy("has_starlight_melon_slice", has(ModItems.STARLIGHT_MELON_SLICE.get()))
+                .save(output);
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.GRAVITY_PUMPKIN.get()), Ingredient.of(KNIVES),
+                        ModItems.GRAVITY_PUMPKIN_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/gravity_pumpkin"));
         // 구운 잿빛 버섯: 구운 잿빛 감자처럼 화로·훈연기·모닥불에서.
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ASH_MUSHROOM.get()), RecipeCategory.FOOD,
                         ModItems.ROASTED_ASH_MUSHROOM.get(), 0.35F, 200)

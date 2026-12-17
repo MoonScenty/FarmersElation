@@ -17,6 +17,8 @@ import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.CrystalLotusRootCropBlock;
+import me.moonscenty.farmerselation.block.GravityPumpkinBlock;
 import me.moonscenty.farmerselation.block.TilledSoilBlock;
 import me.moonscenty.farmerselation.block.RichEndSoilBlock;
 import me.moonscenty.farmerselation.block.EndFarmlandBlock;
@@ -46,8 +48,8 @@ import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
-import me.moonscenty.farmerselation.block.NetherAttachedStemBlock;
-import me.moonscenty.farmerselation.block.NetherStemBlock;
+import me.moonscenty.farmerselation.block.DimensionAttachedStemBlock;
+import me.moonscenty.farmerselation.block.DimensionStemBlock;
 import me.moonscenty.farmerselation.block.SoilBoundTallCropBlock;
 import me.moonscenty.farmerselation.block.RichVolcanicSoilBlock;
 import me.moonscenty.farmerselation.block.AshCompostBlock;
@@ -466,29 +468,29 @@ public final class ModBlocks {
     public static final DeferredBlock<SoilBoundCropBlock> ASH_MUSHROOM_CROP = volcanicCrop("ash_mushroom_crop",
             () -> ModItems.ASH_MUSHROOM.get(), Blocks.CARROTS);
     /**
-     * 네더 대형 작물 (설계 문서 6.3): 바닐라 호박·수박처럼 줄기가 다 자라면 옆에 열매 블록을 맺는다 ({@link NetherStemBlock}).
+     * 네더 대형 작물 (설계 문서 6.3): 바닐라 호박·수박처럼 줄기가 다 자라면 옆에 열매 블록을 맺는다 ({@link DimensionStemBlock}).
      * 지옥호박은 칼로 썰어 조각, 용암멜론은 깨면 조각이 나온다. 용암멜론은 은은하게 빛난다.
      */
     public static final DeferredBlock<Block> INFERNAL_PUMPKIN = BLOCKS.register("infernal_pumpkin",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_RED)));
     public static final DeferredBlock<Block> LAVA_MELON = BLOCKS.register("lava_melon",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.MELON).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 6)));
-    public static final DeferredBlock<NetherStemBlock> INFERNAL_PUMPKIN_STEM = BLOCKS.register("infernal_pumpkin_stem",
-            () -> new NetherStemBlock(blockKey("infernal_pumpkin"), blockKey("attached_infernal_pumpkin_stem"),
-                    itemKey("infernal_pumpkin_seeds"), VolcanicSoilBlock.SOILS,
+    public static final DeferredBlock<DimensionStemBlock> INFERNAL_PUMPKIN_STEM = BLOCKS.register("infernal_pumpkin_stem",
+            () -> new DimensionStemBlock(blockKey("infernal_pumpkin"), blockKey("attached_infernal_pumpkin_stem"),
+                    itemKey("infernal_pumpkin_seeds"), VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER,
                     Block.Properties.ofFullCopy(Blocks.PUMPKIN_STEM).mapColor(MapColor.NETHER)));
-    public static final DeferredBlock<NetherAttachedStemBlock> ATTACHED_INFERNAL_PUMPKIN_STEM = BLOCKS.register(
+    public static final DeferredBlock<DimensionAttachedStemBlock> ATTACHED_INFERNAL_PUMPKIN_STEM = BLOCKS.register(
             "attached_infernal_pumpkin_stem",
-            () -> new NetherAttachedStemBlock(blockKey("infernal_pumpkin_stem"), blockKey("infernal_pumpkin"),
+            () -> new DimensionAttachedStemBlock(blockKey("infernal_pumpkin_stem"), blockKey("infernal_pumpkin"),
                     itemKey("infernal_pumpkin_seeds"), VolcanicSoilBlock.SOILS,
                     Block.Properties.ofFullCopy(Blocks.ATTACHED_PUMPKIN_STEM).mapColor(MapColor.NETHER)));
-    public static final DeferredBlock<NetherStemBlock> LAVA_MELON_STEM = BLOCKS.register("lava_melon_stem",
-            () -> new NetherStemBlock(blockKey("lava_melon"), blockKey("attached_lava_melon_stem"),
-                    itemKey("lava_melon_seeds"), VolcanicSoilBlock.SOILS,
+    public static final DeferredBlock<DimensionStemBlock> LAVA_MELON_STEM = BLOCKS.register("lava_melon_stem",
+            () -> new DimensionStemBlock(blockKey("lava_melon"), blockKey("attached_lava_melon_stem"),
+                    itemKey("lava_melon_seeds"), VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER,
                     Block.Properties.ofFullCopy(Blocks.MELON_STEM).mapColor(MapColor.NETHER)));
-    public static final DeferredBlock<NetherAttachedStemBlock> ATTACHED_LAVA_MELON_STEM = BLOCKS.register(
+    public static final DeferredBlock<DimensionAttachedStemBlock> ATTACHED_LAVA_MELON_STEM = BLOCKS.register(
             "attached_lava_melon_stem",
-            () -> new NetherAttachedStemBlock(blockKey("lava_melon_stem"), blockKey("lava_melon"),
+            () -> new DimensionAttachedStemBlock(blockKey("lava_melon_stem"), blockKey("lava_melon"),
                     itemKey("lava_melon_seeds"), VolcanicSoilBlock.SOILS,
                     Block.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM).mapColor(MapColor.NETHER)));
     /** 야생 불꽃옥수수·지옥대추: 네더 황무지, 야생 잿빛 버섯: 현무암 삼각주. 수상한 스튜는 화염 저항·재생·실명. */
@@ -620,6 +622,42 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_VOID_MUSHROOM = endWildCrop("wild_void_mushroom", MobEffects.INVISIBILITY, 8);
     public static final DeferredBlock<WildCropBlock> WILD_GALAXY_MUSHROOM = endWildCrop("wild_galaxy_mushroom", MobEffects.LEVITATION, 4);
     public static final DeferredBlock<WildCropBlock> WILD_STARFLOWER_HERB = endWildCrop("wild_starflower_herb", MobEffects.LUCK, 8);
+    /**
+     * 엔드 작물 3차 묶음 (설계 문서 7.3): 공허·별빛 경작지 작물. 규칙은 엔드 토양 작물과 같되 땅이 다르다.
+     * 공허 경작지: 중력호박(줄기, 열매는 모래처럼 떨어진다), 드래곤베리(덤불, 밝기 3).
+     * 별빛 경작지: 별빛멜론(줄기, 열매가 빛난다), 수정연근(근처에 충전된 엔드 에너지 결정이 있어야 자란다, 밝기 5).
+     */
+    public static final DeferredBlock<GravityPumpkinBlock> GRAVITY_PUMPKIN = BLOCKS.register("gravity_pumpkin",
+            () -> new GravityPumpkinBlock(Block.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<Block> STARLIGHT_MELON = BLOCKS.register("starlight_melon",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.MELON).mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 6)));
+    public static final DeferredBlock<DimensionStemBlock> GRAVITY_PUMPKIN_STEM = BLOCKS.register("gravity_pumpkin_stem",
+            () -> new DimensionStemBlock(blockKey("gravity_pumpkin"), blockKey("attached_gravity_pumpkin_stem"),
+                    itemKey("gravity_pumpkin_seeds"), EndFarmlandBlock.Void.SOILS, Greenhouse.Climate.END,
+                    Block.Properties.ofFullCopy(Blocks.PUMPKIN_STEM).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<DimensionAttachedStemBlock> ATTACHED_GRAVITY_PUMPKIN_STEM = BLOCKS.register(
+            "attached_gravity_pumpkin_stem",
+            () -> new DimensionAttachedStemBlock(blockKey("gravity_pumpkin_stem"), blockKey("gravity_pumpkin"),
+                    itemKey("gravity_pumpkin_seeds"), EndFarmlandBlock.Void.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.ATTACHED_PUMPKIN_STEM).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<DimensionStemBlock> STARLIGHT_MELON_STEM = BLOCKS.register("starlight_melon_stem",
+            () -> new DimensionStemBlock(blockKey("starlight_melon"), blockKey("attached_starlight_melon_stem"),
+                    itemKey("starlight_melon_seeds"), EndFarmlandBlock.Starlight.SOILS, Greenhouse.Climate.END,
+                    Block.Properties.ofFullCopy(Blocks.MELON_STEM).mapColor(MapColor.COLOR_LIGHT_BLUE)));
+    public static final DeferredBlock<DimensionAttachedStemBlock> ATTACHED_STARLIGHT_MELON_STEM = BLOCKS.register(
+            "attached_starlight_melon_stem",
+            () -> new DimensionAttachedStemBlock(blockKey("starlight_melon_stem"), blockKey("starlight_melon"),
+                    itemKey("starlight_melon_seeds"), EndFarmlandBlock.Starlight.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM).mapColor(MapColor.COLOR_LIGHT_BLUE)));
+    public static final DeferredBlock<SoilBoundCropBlock> CRYSTAL_LOTUS_ROOT_CROP = BLOCKS.register("crystal_lotus_root_crop",
+            () -> new CrystalLotusRootCropBlock(() -> ModItems.CRYSTAL_LOTUS_ROOT.get(), EndFarmlandBlock.Starlight.SOILS,
+                    endCropProperties(Blocks.CARROTS, 5)));
+    public static final DeferredBlock<SoilBoundCropBlock> DRAGON_BERRY_CROP = BLOCKS.register("dragon_berry_crop",
+            () -> new SoilBoundCropBlock(() -> ModItems.DRAGON_BERRY.get(), EndFarmlandBlock.Void.SOILS, Greenhouse.Climate.END,
+                    endCropProperties(Blocks.SWEET_BERRY_BUSH, 3)));
+    /** 야생 수정연근·드래곤베리. 수상한 스튜는 저항·체력 증진. 드래곤베리는 아주 드물다. */
+    public static final DeferredBlock<WildCropBlock> WILD_CRYSTAL_LOTUS_ROOT = endWildCrop("wild_crystal_lotus_root", MobEffects.DAMAGE_RESISTANCE, 7);
+    public static final DeferredBlock<WildCropBlock> WILD_DRAGON_BERRY = endWildCrop("wild_dragon_berry", MobEffects.HEALTH_BOOST, 8);
     /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
     public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",
             () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 6,
@@ -664,6 +702,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MOONLIGHT_BERRY_CRATE = crate("moonlight_berry_crate");
     public static final DeferredBlock<Block> VOID_BERRY_CRATE = crate("void_berry_crate");
     public static final DeferredBlock<Block> STARLIGHT_STRAWBERRY_CRATE = crate("starlight_strawberry_crate");
+    public static final DeferredBlock<Block> CRYSTAL_LOTUS_ROOT_CRATE = crate("crystal_lotus_root_crate");
+    public static final DeferredBlock<Block> DRAGON_BERRY_CRATE = crate("dragon_berry_crate");
     /** 공허쌀 자루: 공허쌀 아홉 개를 담는 곡물 자루 (보리 자루와 같다). */
     public static final DeferredBlock<Block> VOID_RICE_BAG = BLOCKS.register("void_rice_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_PURPLE)));
@@ -816,8 +856,12 @@ public final class ModBlocks {
     /** 엔드 작물: 에너지가 남은 엔드 토양에 심는다. 다 자랐을 때 밝기 light까지 단계마다 밝아진다. */
     private static DeferredBlock<SoilBoundCropBlock> endCrop(String name, Supplier<? extends ItemLike> seed, Block base, int light) {
         return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, EndSoilBlock.SOILS, Greenhouse.Climate.END,
-                Block.Properties.ofFullCopy(base).mapColor(MapColor.COLOR_PURPLE).noCollission()
-                        .lightLevel(state -> state.getValue(FourStageCropBlock.AGE) * light / FourStageCropBlock.MAX_AGE)));
+                endCropProperties(base, light)));
+    }
+
+    private static Block.Properties endCropProperties(Block base, int light) {
+        return Block.Properties.ofFullCopy(base).mapColor(MapColor.COLOR_PURPLE).noCollission()
+                .lightLevel(state -> state.getValue(FourStageCropBlock.AGE) * light / FourStageCropBlock.MAX_AGE);
     }
 
     /** 야생 엔드 작물: 엔드 돌 위에 선다. */

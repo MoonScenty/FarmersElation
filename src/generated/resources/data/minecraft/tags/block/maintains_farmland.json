@@ -38,6 +38,8 @@
     "farmerselation:starlight_strawberry_crop",
     "farmerselation:void_mushroom_crop",
     "farmerselation:galaxy_mushroom_crop",
-    "farmerselation:starflower_herb_crop"
+    "farmerselation:starflower_herb_crop",
+    "farmerselation:crystal_lotus_root_crop",
+    "farmerselation:dragon_berry_crop"
   ]
 }

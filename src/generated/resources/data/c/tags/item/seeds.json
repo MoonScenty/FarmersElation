@@ -22,6 +22,8 @@
     "#c:seeds/ender_pepper",
     "#c:seeds/starlight_strawberry",
     "#c:seeds/infernal_pumpkin",
-    "#c:seeds/lava_melon"
+    "#c:seeds/lava_melon",
+    "#c:seeds/gravity_pumpkin",
+    "#c:seeds/starlight_melon"
   ]
 }
