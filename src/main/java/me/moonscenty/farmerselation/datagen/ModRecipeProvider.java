@@ -250,6 +250,28 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BOWL)
                 .unlockedBy("has_warped_cabbage", has(ModItems.WARPED_CABBAGE.get()))
                 .save(output);
+        // 네더 몹 드롭 (설계 문서 6.4): 스트라이더 고기는 화로·훈연기·모닥불, 호글린 갈비는 양념해 석쇠에.
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_STRIDER.get()), RecipeCategory.FOOD,
+                        ModItems.COOKED_STRIDER.get(), 0.35F, 200)
+                .unlockedBy("has_raw_strider", has(ModItems.RAW_STRIDER.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_STRIDER.get()), RecipeCategory.FOOD,
+                        ModItems.COOKED_STRIDER.get(), 0.35F, 100)
+                .unlockedBy("has_raw_strider", has(ModItems.RAW_STRIDER.get()))
+                .save(output, FarmersElation.id("cooked_strider_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_STRIDER.get()), RecipeCategory.FOOD,
+                        ModItems.COOKED_STRIDER.get(), 0.35F, 600)
+                .unlockedBy("has_raw_strider", has(ModItems.RAW_STRIDER.get()))
+                .save(output, FarmersElation.id("cooked_strider_from_campfire_cooking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MARINATED_HOGLIN_RIBS.get())
+                .requires(ModItems.HOGLIN_RIBS.get())
+                .requires(ModItems.MAGMA_SYRUP.get())
+                .requires(ModItems.FLAME_CHILI_POWDER.get())
+                .requires(ModItems.VOLCANIC_SALT.get())
+                .unlockedBy("has_hoglin_ribs", has(ModItems.HOGLIN_RIBS.get()))
+                .save(output);
+        grilling(output, "hoglin_barbecue", ModItems.MARINATED_HOGLIN_RIBS.get(), ModItems.HOGLIN_BARBECUE.get());
+
         // 네더 가공품 (설계 문서 6.4).
         milling(output, "volcanic_salt", SizedIngredient.of(Items.MAGMA_BLOCK, 1), ModItems.VOLCANIC_SALT.get(), 4);
         milling(output, "ash_flour", SizedIngredient.of(ModItems.ASH_WHEAT.get(), 2), ModItems.ASH_FLOUR.get(), 2);

@@ -49,6 +49,24 @@ public final class CommonConfig {
         BUILDER.pop();
     }
 
+    // [compatibility]
+    static {
+        BUILDER.push("compatibility");
+    }
+
+    public static final ModConfigSpec.BooleanValue ENABLE_OPTIONAL_MOB_DROPS = BUILDER
+            .comment("Striders and Hoglins also drop Strider Meat and Hoglin Ribs. Vanilla drops are kept either way.")
+            .define("enableOptionalMobDrops", true);
+
+    static {
+        BUILDER.pop();
+    }
+
+    /** 스트라이더·호글린이 이 모드의 고기를 더 떨어뜨리는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
+    public static boolean optionalMobDrops() {
+        return !SPEC.isLoaded() || ENABLE_OPTIONAL_MOB_DROPS.get();
+    }
+
     /** 화산 토양이 밟히면 현무암으로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
     public static boolean volcanicSoilTrampling() {
         return !SPEC.isLoaded() || VOLCANIC_SOIL_TRAMPLING.get();

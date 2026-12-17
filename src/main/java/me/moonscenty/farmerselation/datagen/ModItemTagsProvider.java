@@ -127,6 +127,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get());
         tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get());
+        // 네더 몹 드롭: 공용 날고기·익힌 고기 태그.
+        tag(Tags.Items.FOODS_RAW_MEAT).add(ModItems.RAW_STRIDER.get(), ModItems.HOGLIN_RIBS.get());
+        tag(Tags.Items.FOODS_COOKED_MEAT).add(ModItems.COOKED_STRIDER.get(), ModItems.HOGLIN_BARBECUE.get());
         // 줄기 작물 씨앗: 공용 씨앗 태그, 닭·앵무새 먹이 (바닐라 호박·수박 씨와 같다).
         for (var seed : List.of(ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.LAVA_MELON_SEEDS)) {
             TagKey<Item> seedTag = common("seeds/" + seed.getId().getPath().replace("_seeds", ""));

@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:optional_mob_drop",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:entities/strider"
+    }
+  ],
+  "table": "farmerselation:entities/strider_meat"
+}

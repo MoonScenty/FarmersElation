@@ -25,11 +25,18 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
     /** 설정 화면의 [farming] 항목. */
     protected void farmingConfig(String section, String volcanicSoilTrampling, String endSoilTrampling,
-                                 String dimensionalCropsNeedGreenhouse) {
+                                 String netherFarmlandTrampling, String dimensionalCropsNeedGreenhouse) {
         add(CONFIG + ".farming", section);
         add(CONFIG + ".volcanicSoilTrampling", volcanicSoilTrampling);
         add(CONFIG + ".endSoilTrampling", endSoilTrampling);
+        add(CONFIG + ".netherFarmlandTrampling", netherFarmlandTrampling);
         add(CONFIG + ".dimensionalCropsNeedGreenhouse", dimensionalCropsNeedGreenhouse);
+    }
+
+    /** 설정 화면의 [compatibility] 항목. */
+    protected void compatibilityConfig(String section, String optionalMobDrops) {
+        add(CONFIG + ".compatibility", section);
+        add(CONFIG + ".enableOptionalMobDrops", optionalMobDrops);
     }
 
     /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
@@ -254,7 +261,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             general("Farmer's Elation", "Farmer's Elation Configs");
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
             farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt", "Trampling Turns End Soil to End Stone",
-                    "Dimensional Crops Need Their Dimension or a Greenhouse");
+                    "Trampling Turns Nether Farmland to Nylium", "Dimensional Crops Need Their Dimension or a Greenhouse");
+            compatibilityConfig("Compatibility", "Extra Strider and Hoglin Drops");
 
             add(ModItems.GARLIC.get(), "Garlic");
             add(ModItems.GARLIC_CLOVE.get(), "Garlic Clove");
@@ -594,6 +602,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GOLDEN_ROOT.get(), "Golden Root");
             add(ModBlocks.GOLDEN_ROOT_CROP.get(), "Golden Root Crop");
             add(ModBlocks.WILD_GOLDEN_ROOT.get(), "Wild Golden Root");
+            add(ModItems.RAW_STRIDER.get(), "Raw Strider");
+            add(ModItems.COOKED_STRIDER.get(), "Cooked Strider");
+            add(ModItems.HOGLIN_RIBS.get(), "Hoglin Ribs");
+            add(ModItems.MARINATED_HOGLIN_RIBS.get(), "Marinated Hoglin Ribs");
+            add(ModItems.HOGLIN_BARBECUE.get(), "Hoglin Barbecue");
             add(ModItems.VOLCANIC_SALT.get(), "Volcanic Salt");
             add(ModItems.ASH_FLOUR.get(), "Ash Flour");
             add(ModItems.MAGMA_SYRUP.get(), "Magma Syrup");
@@ -739,7 +752,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             general("파머스 일레이션", "파머스 일레이션 설정");
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
             farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감", "밟으면 엔드 토양이 엔드 돌로 돌아감",
-                    "차원 작물은 제 차원이나 온실 유리 아래에서만 자람");
+                    "밟으면 네더 경작지가 나일리움으로 돌아감", "차원 작물은 제 차원이나 온실 유리 아래에서만 자람");
+            compatibilityConfig("호환성", "스트라이더·호글린 추가 드롭");
 
             add(ModItems.GARLIC.get(), "마늘");
             add(ModItems.GARLIC_CLOVE.get(), "마늘쪽");
@@ -1078,6 +1092,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GOLDEN_ROOT.get(), "황금뿌리");
             add(ModBlocks.GOLDEN_ROOT_CROP.get(), "황금뿌리 작물");
             add(ModBlocks.WILD_GOLDEN_ROOT.get(), "야생 황금뿌리");
+            add(ModItems.RAW_STRIDER.get(), "스트라이더 고기");
+            add(ModItems.COOKED_STRIDER.get(), "구운 스트라이더 고기");
+            add(ModItems.HOGLIN_RIBS.get(), "호글린 갈비");
+            add(ModItems.MARINATED_HOGLIN_RIBS.get(), "양념한 호글린 갈비");
+            add(ModItems.HOGLIN_BARBECUE.get(), "호글린 바비큐");
             add(ModItems.VOLCANIC_SALT.get(), "화산 소금");
             add(ModItems.ASH_FLOUR.get(), "재밀가루");
             add(ModItems.MAGMA_SYRUP.get(), "마그마 시럽");

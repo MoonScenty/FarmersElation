@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_strider": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raw_strider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:cooked_strider"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_strider"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:cooked_strider"
+    ]
+  }
+}

@@ -37,7 +37,8 @@ public final class DataGenerators {
         // 서버 데이터
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK),
-                        new LootTableProvider.SubProviderEntry(ModHarvestLootProvider::new, LootContextParamSets.BLOCK)),
+                        new LootTableProvider.SubProviderEntry(ModHarvestLootProvider::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(ModMobDropLootProvider::new, LootContextParamSets.ENTITY)),
                 lookup));
         ModBlockTagsProvider blockTags = generator.addProvider(event.includeServer(),
                 new ModBlockTagsProvider(output, lookup, fileHelper));
@@ -45,6 +46,7 @@ public final class DataGenerators {
                 new ModItemTagsProvider(output, lookup, blockTags.contentsGetter(), fileHelper));
         generator.addProvider(event.includeServer(), new ModDataMapProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookup));
+        generator.addProvider(event.includeServer(), new ModLootModifierProvider(output, lookup));
 
         // 월드 생성: 기능·배치·바이옴 수정자를 등록하고, 그 결과가 담긴 lookup으로 바이옴 태그를 만든다.
         ModWorldgenProvider worldgen = generator.addProvider(event.includeServer(), new ModWorldgenProvider(output, lookup));

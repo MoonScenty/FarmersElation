@@ -12,6 +12,7 @@ import me.moonscenty.farmerselation.registry.ModCapabilities;
 import me.moonscenty.farmerselation.registry.ModCreativeTabs;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModLootModifiers;
 import me.moonscenty.farmerselation.registry.ModPlacementModifiers;
 import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +37,7 @@ public final class FarmersElation {
         ModRecipes.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModPlacementModifiers.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
         modEventBus.addListener(ModCapabilities::register);

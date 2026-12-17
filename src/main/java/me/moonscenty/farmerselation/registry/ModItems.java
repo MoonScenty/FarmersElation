@@ -399,6 +399,23 @@ public final class ModItems {
      */
     public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
     // 네더 숲 작물 (설계 문서 6.3, 6.4, 6.5).
+    // 네더 몹 드롭 (설계 문서 6.4): 바닐라 드롭에 더해지고, 설정 enableOptionalMobDrops로 끈다.
+    /** 스트라이더 고기: 날로 먹으면 조금, 구우면 든든하다. */
+    public static final DeferredItem<Item> RAW_STRIDER = ITEMS.registerSimpleItem("raw_strider",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    /** 구운 스트라이더 고기: 용암을 걷던 고기라 먹으면 화염 저항 10초. */
+    public static final DeferredItem<Item> COOKED_STRIDER = ITEMS.registerSimpleItem("cooked_strider",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200), 1.0F).build()));
+    /** 호글린 갈비 (호글린 특수 부위): 양념해서 석쇠에 구우면 호글린 바비큐. */
+    public static final DeferredItem<Item> HOGLIN_RIBS = ITEMS.registerSimpleItem("hoglin_ribs",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    /** 마그마 시럽·화염고춧가루·화산 소금으로 양념한 호글린 갈비. */
+    public static final DeferredItem<Item> MARINATED_HOGLIN_RIBS = ITEMS.registerSimpleItem("marinated_hoglin_ribs");
+    /** 호글린 바비큐 (설계 문서 6.5 높은 포만감): 불고기보다 든든하다. */
+    public static final DeferredItem<Item> HOGLIN_BARBECUE = ITEMS.registerSimpleItem("hoglin_barbecue",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).build()));
+
     // 네더 가공품 (설계 문서 6.4). 병·항아리에 담긴 것은 쓰고 나면 유리병이 남는다.
     /** 화산 소금: 맷돌에 마그마 블록을 갈아 얻는 네더 광물성 양념. */
     public static final DeferredItem<Item> VOLCANIC_SALT = ITEMS.registerSimpleItem("volcanic_salt");

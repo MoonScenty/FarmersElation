@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:marinated_hoglin_ribs"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:hoglin_barbecue"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:hoglin_ribs"
+    },
+    {
+      "item": "farmerselation:magma_syrup"
+    },
+    {
+      "item": "farmerselation:flame_chili_powder"
+    },
+    {
+      "item": "farmerselation:volcanic_salt"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:marinated_hoglin_ribs"
+  }
+}
