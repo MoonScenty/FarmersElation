@@ -39,6 +39,7 @@ import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
+import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
@@ -359,6 +360,32 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_FLAME_PEPPER = BLOCKS.register("wild_flame_pepper",
             () -> new DimensionWildCropBlock(FlamePepperCropBlock.WILD_SOIL, MobEffects.FIRE_RESISTANCE, 8,
                     Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_ORANGE)));
+    /**
+     * 화산 토양 작물 2차 묶음 (설계 문서 6.3): 화염고추처럼 달궈진 화산 토양에서만 자란다. 규칙은 {@link SoilBoundCropBlock}.
+     * 마그마 토마토·재밀은 씨앗으로, 잿빛 감자·황금뿌리는 수확물을 그대로 심는다.
+     */
+    public static final DeferredBlock<SoilBoundCropBlock> MAGMA_TOMATO_CROP = volcanicCrop("magma_tomato_crop",
+            () -> ModItems.MAGMA_TOMATO_SEEDS.get(), Blocks.WHEAT);
+    public static final DeferredBlock<SoilBoundCropBlock> ASH_POTATO_CROP = volcanicCrop("ash_potato_crop",
+            () -> ModItems.ASH_POTATO.get(), Blocks.POTATOES);
+    public static final DeferredBlock<SoilBoundCropBlock> ASH_WHEAT_CROP = volcanicCrop("ash_wheat_crop",
+            () -> ModItems.ASH_WHEAT_SEEDS.get(), Blocks.WHEAT);
+    public static final DeferredBlock<SoilBoundCropBlock> GOLDEN_ROOT_CROP = volcanicCrop("golden_root_crop",
+            () -> ModItems.GOLDEN_ROOT.get(), Blocks.CARROTS);
+    /** 야생 마그마 토마토·잿빛 감자: 현무암 삼각주의 현무암·흑암 위. 수상한 스튜는 화염 저항·저항. */
+    public static final DeferredBlock<WildCropBlock> WILD_MAGMA_TOMATO = BLOCKS.register("wild_magma_tomato",
+            () -> new DimensionWildCropBlock(NetherWildSoils.BASALT_DELTAS, MobEffects.FIRE_RESISTANCE, 6,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<WildCropBlock> WILD_ASH_POTATO = BLOCKS.register("wild_ash_potato",
+            () -> new DimensionWildCropBlock(NetherWildSoils.BASALT_DELTAS, MobEffects.DAMAGE_RESISTANCE, 6,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_GRAY)));
+    /** 야생 재밀·황금뿌리: 네더 황무지의 네더랙 위. 수상한 스튜는 포화·재생. */
+    public static final DeferredBlock<WildCropBlock> WILD_ASH_WHEAT = BLOCKS.register("wild_ash_wheat",
+            () -> new DimensionWildCropBlock(NetherWildSoils.WASTES, MobEffects.SATURATION, 7,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_LIGHT_GRAY)));
+    public static final DeferredBlock<WildCropBlock> WILD_GOLDEN_ROOT = BLOCKS.register("wild_golden_root",
+            () -> new DimensionWildCropBlock(NetherWildSoils.WASTES, MobEffects.REGENERATION, 8,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.GOLD)));
 
     /** 네더 온실 유리: 네더 밖에서도 아래(16칸 안)의 네더 작물이 자라게 한다 ({@link Greenhouse}). 부숴도 그대로 나온다. */
     public static final DeferredBlock<TransparentBlock> NETHER_GREENHOUSE_GLASS = BLOCKS.register("nether_greenhouse_glass",
@@ -396,6 +423,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GREEN_ONION_CRATE = crate("green_onion_crate");
     public static final DeferredBlock<Block> GINGER_CRATE = crate("ginger_crate");
     public static final DeferredBlock<Block> CUCUMBER_CRATE = crate("cucumber_crate");
+    public static final DeferredBlock<Block> MAGMA_TOMATO_CRATE = crate("magma_tomato_crate");
+    public static final DeferredBlock<Block> ASH_POTATO_CRATE = crate("ash_potato_crate");
+    public static final DeferredBlock<Block> GOLDEN_ROOT_CRATE = crate("golden_root_crate");
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
@@ -509,6 +539,12 @@ public final class ModBlocks {
     public static final DeferredBlock<PizzaBlock> SMOKED_MEAT_PIZZA = BLOCKS.register("smoked_meat_pizza",
             () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
                     ModItems.SMOKED_MEAT_PIZZA_SLICE));
+
+    /** 화산 토양 작물: 화염고추와 같은 규칙 ({@link SoilBoundCropBlock}). 모양·소리는 바탕 바닐라 작물을 따른다. */
+    private static DeferredBlock<SoilBoundCropBlock> volcanicCrop(String name, Supplier<? extends ItemLike> seed, Block base) {
+        return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, VOLCANIC_SOIL, Greenhouse.Climate.NETHER,
+                Block.Properties.ofFullCopy(base).mapColor(MapColor.NETHER)));
+    }
 
     private static DeferredBlock<Block> crate(String name) {
         return BLOCKS.register(name, () -> new Block(Block.Properties.of()

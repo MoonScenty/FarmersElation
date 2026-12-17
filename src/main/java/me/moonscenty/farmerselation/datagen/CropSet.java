@@ -30,9 +30,16 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("cucumber", ModBlocks.CUCUMBER_CROP, ModItems.CUCUMBER, ModItems.CUCUMBER_SEEDS, ModBlocks.WILD_CUCUMBER)
     );
 
-    /** 네더 작물: 화산 토양에 심는다. 야생 작물은 네더 황무지에 난다. */
+    /**
+     * 네더 작물: 화산 토양에 심는다. 야생 작물은 네더 황무지(화염고추·재밀·황금뿌리)와 현무암 삼각주(마그마 토마토·잿빛 감자)에 난다.
+     * 잿빛 감자·황금뿌리는 수확물을 그대로 심는다.
+     */
     static final List<CropSet> NETHER = List.of(
-            new CropSet("flame_pepper", ModBlocks.FLAME_PEPPER_CROP, ModItems.FLAME_PEPPER, ModItems.FLAME_PEPPER_SEEDS, ModBlocks.WILD_FLAME_PEPPER)
+            new CropSet("flame_pepper", ModBlocks.FLAME_PEPPER_CROP, ModItems.FLAME_PEPPER, ModItems.FLAME_PEPPER_SEEDS, ModBlocks.WILD_FLAME_PEPPER),
+            new CropSet("magma_tomato", ModBlocks.MAGMA_TOMATO_CROP, ModItems.MAGMA_TOMATO, ModItems.MAGMA_TOMATO_SEEDS, ModBlocks.WILD_MAGMA_TOMATO),
+            new CropSet("ash_potato", ModBlocks.ASH_POTATO_CROP, ModItems.ASH_POTATO, ModItems.ASH_POTATO, ModBlocks.WILD_ASH_POTATO),
+            new CropSet("ash_wheat", ModBlocks.ASH_WHEAT_CROP, ModItems.ASH_WHEAT, ModItems.ASH_WHEAT_SEEDS, ModBlocks.WILD_ASH_WHEAT),
+            new CropSet("golden_root", ModBlocks.GOLDEN_ROOT_CROP, ModItems.GOLDEN_ROOT, ModItems.GOLDEN_ROOT, ModBlocks.WILD_GOLDEN_ROOT)
     );
 
     /** 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다. 공허감자는 감자처럼 수확물을 그대로 심는다. */
@@ -42,7 +49,7 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
 
     static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, END).flatMap(List::stream).toList();
 
-    /** 수확물을 그대로 심는 작물인지 (대두, 공허감자). */
+    /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */
     boolean seedIsProduct() {
         return seed.get() == product.get();
     }

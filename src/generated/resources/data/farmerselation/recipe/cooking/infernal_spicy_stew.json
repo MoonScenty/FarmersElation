@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:flame_pepper"
+    },
+    {
+      "item": "farmerselation:magma_tomato"
+    },
+    {
+      "item": "farmerselation:ash_potato"
+    },
+    {
+      "item": "farmerselation:golden_root"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:infernal_spicy_stew"
+  }
+}

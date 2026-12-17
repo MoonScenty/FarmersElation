@@ -169,6 +169,42 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.FLAME_PEPPER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/flame_pepper_stew"));
+        // 네더 특산 요리 (설계 문서 6.5). 마그마 토마토 파스타: 생면과 마그마 토마토 둘, 마늘.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MAGMA_TOMATO_PASTA.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.MAGMA_TOMATO.get(), 2)
+                .addIngredient(ModItems.GARLIC.get())
+                .unlockedByAnyIngredient(ModItems.MAGMA_TOMATO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/magma_tomato_pasta"));
+        // 지옥의 매운 스튜: 네더 작물 넷 (화염고추, 마그마 토마토, 잿빛 감자, 황금뿌리). 효과가 세 배 길다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.INFERNAL_SPICY_STEW.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.FLAME_PEPPER.get())
+                .addIngredient(ModItems.MAGMA_TOMATO.get())
+                .addIngredient(ModItems.ASH_POTATO.get())
+                .addIngredient(ModItems.GOLDEN_ROOT.get())
+                .unlockedByAnyIngredient(ModItems.GOLDEN_ROOT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/infernal_spicy_stew"));
+        // 재밀빵: 바닐라 빵처럼 재밀 셋을 가로로.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ASH_BREAD.get())
+                .pattern("WWW")
+                .define('W', ModItems.ASH_WHEAT.get())
+                .unlockedBy("has_ash_wheat", has(ModItems.ASH_WHEAT.get()))
+                .save(output);
+        // 잿빛 감자구이: 바닐라 감자처럼 화로·훈연기·모닥불에서.
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ASH_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_ASH_POTATO.get(), 0.35F, 200)
+                .unlockedBy("has_ash_potato", has(ModItems.ASH_POTATO.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.ASH_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_ASH_POTATO.get(), 0.35F, 100)
+                .unlockedBy("has_ash_potato", has(ModItems.ASH_POTATO.get()))
+                .save(output, FarmersElation.id("baked_ash_potato_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.ASH_POTATO.get()), RecipeCategory.FOOD,
+                        ModItems.BAKED_ASH_POTATO.get(), 0.35F, 600)
+                .unlockedBy("has_ash_potato", has(ModItems.ASH_POTATO.get()))
+                .save(output, FarmersElation.id("baked_ash_potato_from_campfire_cooking"));
         // 연회 음식: 포도주 소고기찜. FD 연회 요리(속을 채운 호박)처럼 400틱, 경험치 2. 그릇에 담아 낸다 (와인 잔은 돌려받는다).
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), 1, 400, 2.0F, Items.BOWL)
                 .addIngredient(Items.BEEF, 2)
@@ -969,20 +1005,22 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /**
      * 수확물 1개 -> 씨앗 (바닐라 호박 -> 호박씨와 같은 무형 제작). 대두는 수확물을 그대로 심으므로 없다.
-     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·옥수수·대파·오이는 2, 보리·딸기·배추·무는 1.
+     * 개수: 마늘 한 통은 여러 쪽으로 쪼개지니 4, 고추·화염고추·마그마 토마토·옥수수·대파·오이는 2, 보리·재밀·딸기·배추·무는 1.
      */
     private static void seeds(RecipeOutput output) {
-        Map<String, Integer> counts = Map.of(
-                "garlic", 4,
-                "chili_pepper", 2,
-                "flame_pepper", 2,
-                "corn", 2,
-                "barley", 1,
-                "strawberry", 1,
-                "napa_cabbage", 1,
-                "radish", 1,
-                "green_onion", 2,
-                "cucumber", 2);
+        Map<String, Integer> counts = Map.ofEntries(
+                Map.entry("garlic", 4),
+                Map.entry("chili_pepper", 2),
+                Map.entry("flame_pepper", 2),
+                Map.entry("magma_tomato", 2),
+                Map.entry("ash_wheat", 1),
+                Map.entry("corn", 2),
+                Map.entry("barley", 1),
+                Map.entry("strawberry", 1),
+                Map.entry("napa_cabbage", 1),
+                Map.entry("radish", 1),
+                Map.entry("green_onion", 2),
+                Map.entry("cucumber", 2));
         for (CropSet set : CropSet.ALL) {
             if (set.seedIsProduct()) {
                 continue;

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:ash_potato_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:ash_potato"
+  }
+}

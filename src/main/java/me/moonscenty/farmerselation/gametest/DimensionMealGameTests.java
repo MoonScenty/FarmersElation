@@ -61,23 +61,43 @@ public final class DimensionMealGameTests {
                 new ItemStack(Items.POPPED_CHORUS_FRUIT));
     }
 
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void magmaTomatoPastaCooksInPot(GameTestHelper helper) {
+        cooks(helper, ModItems.MAGMA_TOMATO_PASTA.get(), new ItemStack(ModItems.RAW_NOODLES.get()),
+                new ItemStack(ModItems.MAGMA_TOMATO.get()), new ItemStack(ModItems.MAGMA_TOMATO.get()),
+                new ItemStack(ModItems.GARLIC.get()));
+    }
+
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void infernalSpicyStewCooksInPot(GameTestHelper helper) {
+        cooks(helper, ModItems.INFERNAL_SPICY_STEW.get(), new ItemStack(ModItems.FLAME_PEPPER.get()),
+                new ItemStack(ModItems.MAGMA_TOMATO.get()), new ItemStack(ModItems.ASH_POTATO.get()),
+                new ItemStack(ModItems.GOLDEN_ROOT.get()));
+    }
+
     private static void eats(GameTestHelper helper, Item meal, Holder<MobEffect> effect) {
+        eats(helper, meal, effect, ModItems.DIMENSION_MEAL_EFFECT_TICKS);
+    }
+
+    private static void eats(GameTestHelper helper, Item meal, Holder<MobEffect> effect, int ticks) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.getFoodData().setFoodLevel(2);
         ItemStack left = new ItemStack(meal).finishUsingItem(helper.getLevel(), player);
         helper.assertTrue(left.is(Items.BOWL), "빈 그릇이 남는다: " + left);
         helper.assertTrue(player.getFoodData().getFoodLevel() == 14, "배부름 12: " + player.getFoodData().getFoodLevel());
         var instance = player.getEffect(effect);
-        helper.assertTrue(instance != null && instance.getDuration() == ModItems.DIMENSION_MEAL_EFFECT_TICKS, "효과 1분: " + instance);
+        helper.assertTrue(instance != null && instance.getDuration() == ticks, "효과 시간 " + ticks + ": " + instance);
         helper.assertTrue(new ItemStack(meal).getMaxStackSize() == 16, "FD 그릇 요리처럼 16개씩 쌓인다");
         helper.assertTrue(new ItemStack(meal).is(Tags.Items.FOODS_SOUP), "수프 태그");
     }
 
-    /** 화염고추 스튜를 먹으면 화염 저항 1분, 공허감자 수프는 느린 낙하 1분. */
+    /** 화염고추 스튜·마그마 토마토 파스타는 화염 저항 1분, 지옥의 매운 스튜는 3분, 공허감자 수프는 느린 낙하 1분. */
     @GameTest(template = "empty_5x4x5")
     public static void dimensionMealsGiveEffectAndBowl(GameTestHelper helper) {
         eats(helper, ModItems.FLAME_PEPPER_STEW.get(), MobEffects.FIRE_RESISTANCE);
         eats(helper, ModItems.VOID_POTATO_SOUP.get(), MobEffects.SLOW_FALLING);
+        eats(helper, ModItems.MAGMA_TOMATO_PASTA.get(), MobEffects.FIRE_RESISTANCE);
+        eats(helper, ModItems.INFERNAL_SPICY_STEW.get(), MobEffects.FIRE_RESISTANCE, ModItems.DIMENSION_MEAL_EFFECT_TICKS * 3);
         helper.succeed();
     }
 }

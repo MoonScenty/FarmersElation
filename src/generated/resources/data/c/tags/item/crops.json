@@ -12,6 +12,10 @@
     "#c:crops/ginger",
     "#c:crops/cucumber",
     "#c:crops/flame_pepper",
+    "#c:crops/magma_tomato",
+    "#c:crops/ash_potato",
+    "#c:crops/ash_wheat",
+    "#c:crops/golden_root",
     "#c:crops/void_potato"
   ]
 }

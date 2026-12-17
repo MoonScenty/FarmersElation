@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
+import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
@@ -88,6 +89,8 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(VolcanicSoilBlock.CROPS).add(set.crop().get());
         }
         tag(FlamePepperCropBlock.WILD_SOIL).add(Blocks.NETHERRACK);
+        // 현무암 삼각주 바닥: 현무암과 흑암 (야생 마그마 토마토·잿빛 감자).
+        tag(NetherWildSoils.BASALT_DELTAS).add(Blocks.BASALT, Blocks.BLACKSTONE);
         for (CropSet set : CropSet.END) {
             tag(EndSoilBlock.CROPS).add(set.crop().get());
         }

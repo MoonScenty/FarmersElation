@@ -48,6 +48,9 @@
     "farmerselation:radish_crate",
     "farmerselation:green_onion_crate",
     "farmerselation:ginger_crate",
-    "farmerselation:cucumber_crate"
+    "farmerselation:cucumber_crate",
+    "farmerselation:magma_tomato_crate",
+    "farmerselation:ash_potato_crate",
+    "farmerselation:golden_root_crate"
   ]
 }

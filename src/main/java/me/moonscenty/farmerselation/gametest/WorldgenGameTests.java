@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.gametest;
 
+import java.util.List;
 import java.util.Map;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -74,6 +75,13 @@ public final class WorldgenGameTests {
                 Biomes.TAIGA, "patch_wild_wild_grape");
         grapes.forEach((biome, feature) -> helper.assertTrue(hasFeature(helper, biome, feature),
                 biome.location() + " 바이옴에 " + feature + "가 없다"));
+        // 네더 작물: 네더 황무지와 현무암 삼각주.
+        for (String feature : List.of("patch_wild_flame_pepper", "patch_wild_ash_wheat", "patch_wild_golden_root")) {
+            helper.assertTrue(hasFeature(helper, Biomes.NETHER_WASTES, feature), "네더 황무지에 " + feature + "가 없다");
+        }
+        for (String feature : List.of("patch_wild_magma_tomato", "patch_wild_ash_potato")) {
+            helper.assertTrue(hasFeature(helper, Biomes.BASALT_DELTAS, feature), "현무암 삼각주에 " + feature + "가 없다");
+        }
         helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_corn"), "사막에 옥수수가 들어가면 안 된다");
         helper.assertFalse(hasFeature(helper, Biomes.DESERT, "patch_wild_red_grape"), "사막에 포도가 들어가면 안 된다");
         helper.succeed();

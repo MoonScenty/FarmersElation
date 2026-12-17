@@ -50,6 +50,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("crimson_grape")).add(Biomes.CRIMSON_FOREST);
         tag(patch("soul_grape")).add(Biomes.SOUL_SAND_VALLEY);
         tag(patch("flame_pepper")).add(Biomes.NETHER_WASTES);
+        // 네더 작물 2차 묶음 (설계 문서 6.3): 재밀·황금뿌리는 네더 황무지, 마그마 토마토·잿빛 감자는 현무암 삼각주.
+        tag(patch("ash_wheat")).add(Biomes.NETHER_WASTES);
+        tag(patch("golden_root")).add(Biomes.NETHER_WASTES);
+        tag(patch("magma_tomato")).add(Biomes.BASALT_DELTAS);
+        tag(patch("ash_potato")).add(Biomes.BASALT_DELTAS);
         // 엔드 바깥 섬: 공허포도는 중부·불모지, 별빛포도는 고지 (설계 문서 5.1).
         tag(patch("void_grape")).add(Biomes.END_MIDLANDS, Biomes.END_BARRENS);
         tag(patch("starlight_grape")).add(Biomes.END_HIGHLANDS);

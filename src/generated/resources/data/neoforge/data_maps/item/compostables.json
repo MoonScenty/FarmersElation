@@ -6,6 +6,15 @@
     "farmerselation:apple_sapling": {
       "chance": 0.3
     },
+    "farmerselation:ash_potato": {
+      "chance": 0.65
+    },
+    "farmerselation:ash_wheat": {
+      "chance": 0.65
+    },
+    "farmerselation:ash_wheat_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:barley": {
       "chance": 0.65
     },
@@ -54,6 +63,9 @@
     "farmerselation:ginger": {
       "chance": 0.65
     },
+    "farmerselation:golden_root": {
+      "chance": 0.65
+    },
     "farmerselation:green_onion": {
       "chance": 0.65
     },
@@ -67,6 +79,12 @@
       "chance": 0.3
     },
     "farmerselation:lemon_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:magma_tomato": {
+      "chance": 0.65
+    },
+    "farmerselation:magma_tomato_seeds": {
       "chance": 0.3
     },
     "farmerselation:napa_cabbage": {
@@ -129,6 +147,12 @@
     "farmerselation:void_potato": {
       "chance": 0.65
     },
+    "farmerselation:wild_ash_potato": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_ash_wheat": {
+      "chance": 0.65
+    },
     "farmerselation:wild_barley": {
       "chance": 0.65
     },
@@ -150,7 +174,13 @@
     "farmerselation:wild_ginger": {
       "chance": 0.65
     },
+    "farmerselation:wild_golden_root": {
+      "chance": 0.65
+    },
     "farmerselation:wild_green_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_magma_tomato": {
       "chance": 0.65
     },
     "farmerselation:wild_napa_cabbage": {

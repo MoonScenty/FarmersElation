@@ -38,6 +38,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BAKED_VOID_POTATO.get());
         basicItem(ModItems.MAGMA_FERTILIZER.get());
         basicItem(ModItems.FLAME_PEPPER_STEW.get());
+        basicItem(ModItems.BAKED_ASH_POTATO.get());
+        basicItem(ModItems.ASH_BREAD.get());
+        basicItem(ModItems.MAGMA_TOMATO_PASTA.get());
+        basicItem(ModItems.INFERNAL_SPICY_STEW.get());
         // 연회 음식: FD처럼 블록 아이템도 평면 그림.
         basicItem(ModItems.WINE_BRAISED_BEEF_BLOCK.get());
         basicItem(ModItems.WINE_BRAISED_BEEF.get());

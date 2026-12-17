@@ -12,6 +12,10 @@
     "farmerselation:ginger_crop",
     "farmerselation:cucumber_crop",
     "farmerselation:flame_pepper_crop",
+    "farmerselation:magma_tomato_crop",
+    "farmerselation:ash_potato_crop",
+    "farmerselation:ash_wheat_crop",
+    "farmerselation:golden_root_crop",
     "farmerselation:void_potato_crop"
   ]
 }

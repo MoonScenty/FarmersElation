@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
+import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -137,6 +138,16 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             // 네더 황무지 한 곳뿐이라 네 배로 자주. 바닐라처럼 네더랙 위 버섯과 섞여, 층마다 바닥에.
             new WildPatch("flame_pepper", ModBlocks.WILD_FLAME_PEPPER, Blocks.RED_MUSHROOM, RARITY / 4,
                     FlamePepperCropBlock.WILD_SOIL, true),
+            // 네더 작물 2차 묶음: 바이옴 한 곳씩이라 화염고추처럼 네 배로 자주. 황금뿌리만 고급 식재료라 오버월드 작물만큼 드물다.
+            new WildPatch("ash_wheat", ModBlocks.WILD_ASH_WHEAT, Blocks.BROWN_MUSHROOM, RARITY / 4,
+                    NetherWildSoils.WASTES, true),
+            new WildPatch("golden_root", ModBlocks.WILD_GOLDEN_ROOT, Blocks.RED_MUSHROOM, RARITY,
+                    NetherWildSoils.WASTES, true),
+            // 현무암 삼각주: 현무암·흑암 위에 갈색 버섯과 섞여.
+            new WildPatch("magma_tomato", ModBlocks.WILD_MAGMA_TOMATO, Blocks.BROWN_MUSHROOM, RARITY / 4,
+                    NetherWildSoils.BASALT_DELTAS, true),
+            new WildPatch("ash_potato", ModBlocks.WILD_ASH_POTATO, Blocks.BROWN_MUSHROOM, RARITY / 4,
+                    NetherWildSoils.BASALT_DELTAS, true),
             // 엔드 바깥 섬은 넓어 오버월드 작물과 같은 빈도. 공허포도처럼 엔드 돌 위에 후렴 꽃과 섞여.
             new WildPatch("void_potato", ModBlocks.WILD_VOID_POTATO, Blocks.CHORUS_FLOWER, RARITY,
                     GrapeVineBlock.END_SOIL, false)

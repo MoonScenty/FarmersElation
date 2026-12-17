@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ash_potato": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:ash_potato"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:ash_potato_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ash_potato"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:ash_potato_crate"
+    ]
+  }
+}

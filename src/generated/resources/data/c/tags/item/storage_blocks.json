@@ -17,6 +17,9 @@
     "#c:storage_blocks/green_onion",
     "#c:storage_blocks/ginger",
     "#c:storage_blocks/cucumber",
+    "#c:storage_blocks/magma_tomato",
+    "#c:storage_blocks/ash_potato",
+    "#c:storage_blocks/golden_root",
     "#c:storage_blocks/barley"
   ]
 }

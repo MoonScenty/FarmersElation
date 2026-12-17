@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_noodles"
+    },
+    {
+      "item": "farmerselation:magma_tomato"
+    },
+    {
+      "item": "farmerselation:magma_tomato"
+    },
+    {
+      "item": "farmerselation:garlic"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:magma_tomato_pasta"
+  }
+}

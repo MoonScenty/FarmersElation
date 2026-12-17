@@ -354,6 +354,41 @@ public final class ModItems {
     /** 화염고추를 절구에 빻은 가루. */
     public static final DeferredItem<Item> FLAME_CHILI_POWDER = ITEMS.registerSimpleItem("flame_chili_powder");
 
+    // 화산 토양 작물 2차 묶음 (설계 문서 6.3, 6.5).
+    /** 마그마 토마토: 현무암 삼각주에서 나는 뜨거운 토마토. 날로는 먹지 못하고 요리에 쓴다. */
+    public static final DeferredItem<Item> MAGMA_TOMATO = ITEMS.registerSimpleItem("magma_tomato");
+    public static final DeferredItem<ItemNameBlockItem> MAGMA_TOMATO_SEEDS = seed("magma_tomato_seeds", () -> ModBlocks.MAGMA_TOMATO_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_MAGMA_TOMATO = blockItem("wild_magma_tomato", () -> ModBlocks.WILD_MAGMA_TOMATO.get());
+    /** 잿빛 감자: 감자처럼 그대로 심고, 날로 먹을 수 있다 (수치는 바닐라 감자와 같다). */
+    public static final DeferredItem<ItemNameBlockItem> ASH_POTATO = ITEMS.register("ash_potato",
+            () -> new ItemNameBlockItem(ModBlocks.ASH_POTATO_CROP.get(), new Item.Properties().food(Foods.POTATO)));
+    public static final DeferredItem<BlockItem> WILD_ASH_POTATO = blockItem("wild_ash_potato", () -> ModBlocks.WILD_ASH_POTATO.get());
+    /** 잿빛 감자구이: 네더의 기본 식량 (설계 문서 6.5). 수치는 바닐라 구운 감자와 같다. */
+    public static final DeferredItem<Item> BAKED_ASH_POTATO = ITEMS.registerSimpleItem("baked_ash_potato",
+            new Item.Properties().food(Foods.BAKED_POTATO));
+    /** 재밀: 네더 황무지의 잿빛 밀. 세 개로 재밀빵을 굽는다. */
+    public static final DeferredItem<Item> ASH_WHEAT = ITEMS.registerSimpleItem("ash_wheat");
+    public static final DeferredItem<ItemNameBlockItem> ASH_WHEAT_SEEDS = seed("ash_wheat_seeds", () -> ModBlocks.ASH_WHEAT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_ASH_WHEAT = blockItem("wild_ash_wheat", () -> ModBlocks.WILD_ASH_WHEAT.get());
+    /** 재밀빵: 재밀 셋을 가로로 놓아 굽는다 (바닐라 빵과 같은 제작, 같은 수치). */
+    public static final DeferredItem<Item> ASH_BREAD = ITEMS.registerSimpleItem("ash_bread",
+            new Item.Properties().food(Foods.BREAD));
+    /** 황금뿌리: 네더 황무지에서 드물게 나는 고급 식재료. 생강처럼 뿌리를 그대로 심는다. */
+    public static final DeferredItem<ItemNameBlockItem> GOLDEN_ROOT = ITEMS.register("golden_root",
+            () -> new ItemNameBlockItem(ModBlocks.GOLDEN_ROOT_CROP.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> WILD_GOLDEN_ROOT = blockItem("wild_golden_root", () -> ModBlocks.WILD_GOLDEN_ROOT.get());
+    /**
+     * 마그마 토마토 파스타 (네더 특산 요리): FD 조리 냄비에 생면, 마그마 토마토 둘, 마늘. 화염고추 스튜처럼 12, 0.8에
+     * 1분 동안 화염 저항. 다 먹으면 그릇이 남는다.
+     */
+    public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
+    /**
+     * 지옥의 매운 스튜 (네더 특산 요리): FD 조리 냄비에 화염고추, 마그마 토마토, 잿빛 감자, 황금뿌리. 네더 작물 넷을 모은 만큼
+     * 화염 저항이 3분 간다.
+     */
+    public static final DeferredItem<ConsumableItem> INFERNAL_SPICY_STEW = dimensionMeal("infernal_spicy_stew",
+            MobEffects.FIRE_RESISTANCE, ModItems.DIMENSION_MEAL_EFFECT_TICKS * 3);
+
     // 조리 도구
     public static final DeferredItem<BlockItem> MILLSTONE = blockItem("millstone", () -> ModBlocks.MILLSTONE.get());
     public static final DeferredItem<BlockItem> BAKING_OVEN = blockItem("baking_oven", () -> ModBlocks.BAKING_OVEN.get());
@@ -409,9 +444,14 @@ public final class ModItems {
 
     /** 차원 특산 요리: FD 그릇 요리(그릇이 남고 16개씩 쌓인다)에 그 차원에서 쓸 효과 하나. 툴팁에 효과가 보인다. */
     private static DeferredItem<ConsumableItem> dimensionMeal(String name, Holder<MobEffect> effect) {
+        return dimensionMeal(name, effect, DIMENSION_MEAL_EFFECT_TICKS);
+    }
+
+    /** 효과 시간이 다른 차원 특산 요리 (재료를 더 많이 드는 요리). */
+    private static DeferredItem<ConsumableItem> dimensionMeal(String name, Holder<MobEffect> effect, int ticks) {
         return ITEMS.register(name, () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                 new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
-                        .effect(() -> new MobEffectInstance(effect, DIMENSION_MEAL_EFFECT_TICKS), 1.0F).build()), true));
+                        .effect(() -> new MobEffectInstance(effect, ticks), 1.0F).build()), true));
     }
 
     private static DeferredItem<DrinkableItem> juice(String name) {
@@ -459,6 +499,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GREEN_ONION_CRATE = blockItem("green_onion_crate", () -> ModBlocks.GREEN_ONION_CRATE.get());
     public static final DeferredItem<BlockItem> GINGER_CRATE = blockItem("ginger_crate", () -> ModBlocks.GINGER_CRATE.get());
     public static final DeferredItem<BlockItem> CUCUMBER_CRATE = blockItem("cucumber_crate", () -> ModBlocks.CUCUMBER_CRATE.get());
+    public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
+    public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
+    public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());
