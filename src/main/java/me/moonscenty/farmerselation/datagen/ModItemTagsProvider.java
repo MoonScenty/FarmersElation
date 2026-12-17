@@ -124,7 +124,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
-                ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get());
+                ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
+                ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get());
         tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get());
         // 줄기 작물 씨앗: 공용 씨앗 태그, 닭·앵무새 먹이 (바닐라 호박·수박 씨와 같다).
         for (var seed : List.of(ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.LAVA_MELON_SEEDS)) {

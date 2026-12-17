@@ -359,6 +359,13 @@ public final class ModItems {
      * 화염고추 스튜 (네더 특산 요리): FD 조리 냄비에 화염고추 둘, 구운 감자, 진홍 버섯. FD 스튜만큼 든든하고(12, 0.8)
      * 1분 동안 화염 저항이 붙어 네더를 다닐 때 쓴다. 다 먹으면 그릇이 남는다.
      */
+    /** 화염고추에 재밀가루 튀김옷을 입혔다. 튀김솥에 넣어 화염고추 튀김을 만든다. */
+    public static final DeferredItem<Item> BATTERED_FLAME_PEPPER = ITEMS.registerSimpleItem("battered_flame_pepper");
+    /** 화염고추 튀김 (설계 문서 6.5): 양파링보다 조금 든든하고 신속 1분. */
+    public static final DeferredItem<Item> FLAME_PEPPER_FRITTERS = ITEMS.registerSimpleItem("flame_pepper_fritters",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.MOVEMENT_SPEED, ModItems.DIMENSION_MEAL_EFFECT_TICKS), 1.0F)
+                    .build()));
     public static final DeferredItem<ConsumableItem> FLAME_PEPPER_STEW = dimensionMeal("flame_pepper_stew", MobEffects.FIRE_RESISTANCE);
     /** 화염고추를 절구에 빻은 가루. */
     public static final DeferredItem<Item> FLAME_CHILI_POWDER = ITEMS.registerSimpleItem("flame_chili_powder");
@@ -478,6 +485,11 @@ public final class ModItems {
     public static final DeferredItem<Item> SOUL_BERRY_PIE_SLICE = ITEMS.registerSimpleItem("soul_berry_pie_slice",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast()
                     .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600), 1.0F).build()));
+    /** 진홍사과 파이: 체리 파이와 같은 틀. 한 조각은 FD 파이 조각 값에 FD 영양 공급 30초 (설계 문서 6.5 포만감). */
+    public static final DeferredItem<BlockItem> CRIMSON_APPLE_PIE = blockItem("crimson_apple_pie", () -> ModBlocks.CRIMSON_APPLE_PIE.get());
+    public static final DeferredItem<Item> CRIMSON_APPLE_PIE_SLICE = ITEMS.registerSimpleItem("crimson_apple_pie_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast()
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(ModEffects.NOURISHMENT, 600), 1.0F).build()));
     /** 진홍사과: 진홍빛 숲 덤불의 열매. 사과처럼 날로 먹는다. */
     public static final DeferredItem<Item> CRIMSON_APPLE = ITEMS.registerSimpleItem("crimson_apple",
             new Item.Properties().food(Foods.APPLE));

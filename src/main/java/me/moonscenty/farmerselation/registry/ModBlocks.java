@@ -583,6 +583,8 @@ public final class ModBlocks {
     /** 체리 파이: FD 파이처럼 땅에 놓고 네 번 떠먹거나 칼로 한 조각씩 자른다. 부수면 아무것도 남지 않는다. */
     public static final DeferredBlock<PieBlock> CHERRY_PIE = BLOCKS.register("cherry_pie",
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.CHERRY_PIE_SLICE));
+    public static final DeferredBlock<PieBlock> CRIMSON_APPLE_PIE = BLOCKS.register("crimson_apple_pie",
+            () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.CRIMSON_HYPHAE), ModItems.CRIMSON_APPLE_PIE_SLICE));
     public static final DeferredBlock<PieBlock> SOUL_BERRY_PIE = BLOCKS.register("soul_berry_pie",
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_CYAN), ModItems.SOUL_BERRY_PIE_SLICE));
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",

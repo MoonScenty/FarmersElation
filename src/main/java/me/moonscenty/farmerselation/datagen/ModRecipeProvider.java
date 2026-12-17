@@ -665,6 +665,26 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.SOUL_BERRY_PIE.get()), Ingredient.of(KNIVES),
                         ModItems.SOUL_BERRY_PIE_SLICE.get(), 4)
                 .build(output, FarmersElation.id("cutting/soul_berry_pie"));
+        // 진홍사과 파이: 체리 파이와 같은 틀에 진홍사과 셋, 설탕 둘.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CRIMSON_APPLE_PIE.get())
+                .pattern("###")
+                .pattern("ccc")
+                .pattern("xOx")
+                .define('#', TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops/wheat")))
+                .define('c', ModItems.CRIMSON_APPLE.get())
+                .define('x', Items.SUGAR)
+                .define('O', vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .unlockedBy("has_crimson_apple", has(ModItems.CRIMSON_APPLE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CRIMSON_APPLE_PIE.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.CRIMSON_APPLE_PIE_SLICE.get())
+                .unlockedBy("has_crimson_apple_pie_slice", has(ModItems.CRIMSON_APPLE_PIE_SLICE.get()))
+                .save(output, FarmersElation.id("crimson_apple_pie_from_slices"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.CRIMSON_APPLE_PIE.get()), Ingredient.of(KNIVES),
+                        ModItems.CRIMSON_APPLE_PIE_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/crimson_apple_pie"));
 
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_POTATO_SOUP.get(), 1, 200, 1.0F)
                 .addIngredient(ModItems.VOID_POTATO.get(), 2)
@@ -1064,6 +1084,14 @@ final class ModRecipeProvider extends RecipeProvider {
         frying(output, "donut", SizedIngredient.of(WHEAT_DOUGH, 1), ModItems.DONUT.get(),
                 FryingRecipe.DEFAULT_PROCESSING_TIME);
         frying(output, "popcorn", SizedIngredient.of(ModItems.CORN_KERNELS.get(), 2), ModItems.POPCORN.get(), 100);
+        // 화염고추 튀김 (설계 문서 6.5): 화염고추에 재밀가루 튀김옷을 입혀 튀긴다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_FLAME_PEPPER.get())
+                .requires(ModItems.FLAME_PEPPER.get())
+                .requires(ModItems.ASH_FLOUR.get())
+                .unlockedBy("has_ash_flour", has(ModItems.ASH_FLOUR.get()))
+                .save(output);
+        frying(output, "flame_pepper_fritters", SizedIngredient.of(ModItems.BATTERED_FLAME_PEPPER.get(), 1),
+                ModItems.FLAME_PEPPER_FRITTERS.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
         frying(output, "blaze_popcorn", SizedIngredient.of(ModItems.BLAZE_CORN_KERNELS.get(), 2), ModItems.BLAZE_POPCORN.get(), 100);
 
         seeds(output);

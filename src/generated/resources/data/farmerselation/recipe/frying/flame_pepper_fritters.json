@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:battered_flame_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:flame_pepper_fritters"
+  }
+}

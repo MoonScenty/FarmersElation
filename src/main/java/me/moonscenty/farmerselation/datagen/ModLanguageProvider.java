@@ -640,6 +640,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WILD_GHOST_MUSHROOM.get(), "Wild Ghost Mushroom");
             add(ModItems.SOUL_SUGAR.get(), "Soul Sugar");
             add(ModItems.SOUL_MUSHROOM_STEW.get(), "Soul Mushroom Stew");
+            add(ModItems.CRIMSON_APPLE_PIE.get(), "Crimson Apple Pie");
+            add(ModItems.CRIMSON_APPLE_PIE_SLICE.get(), "Slice of Crimson Apple Pie");
+            add(ModItems.BATTERED_FLAME_PEPPER.get(), "Battered Flame Pepper");
+            add(ModItems.FLAME_PEPPER_FRITTERS.get(), "Flame Pepper Fritters");
             add(ModItems.SOUL_BERRY_PIE.get(), "Soul Berry Pie");
             add(ModItems.SOUL_BERRY_PIE_SLICE.get(), "Slice of Soul Berry Pie");
             add(ModBlocks.SOUL_CARROT_CRATE.get(), "Soul Carrot Crate");
@@ -1120,6 +1124,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.WILD_GHOST_MUSHROOM.get(), "야생 유령버섯");
             add(ModItems.SOUL_SUGAR.get(), "영혼 설탕");
             add(ModItems.SOUL_MUSHROOM_STEW.get(), "영혼버섯 스튜");
+            add(ModItems.CRIMSON_APPLE_PIE.get(), "진홍사과 파이");
+            add(ModItems.CRIMSON_APPLE_PIE_SLICE.get(), "진홍사과 파이 조각");
+            add(ModItems.BATTERED_FLAME_PEPPER.get(), "튀김옷 입힌 화염고추");
+            add(ModItems.FLAME_PEPPER_FRITTERS.get(), "화염고추 튀김");
             add(ModItems.SOUL_BERRY_PIE.get(), "영혼베리 파이");
             add(ModItems.SOUL_BERRY_PIE_SLICE.get(), "영혼베리 파이 조각");
             add(ModBlocks.SOUL_CARROT_CRATE.get(), "영혼당근 상자");

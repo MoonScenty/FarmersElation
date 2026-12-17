@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.registry.ModDataComponents;
+import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -94,6 +95,14 @@ public class AgedWineItem extends GrapeDrinkItem {
         } else if (wood(stack) == BarrelWood.WARPED) {
             // 뒤틀린 숙성 (특수 숙성): 잔마다 느린 낙하 30초.
             consumer.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30 * 20 * servings / 100));
+        }
+        Item grape = stack.get(ModDataComponents.GRAPE.get());
+        if (grape == ModItems.CRIMSON_GRAPE.get()) {
+            // 진홍빛 와인 (설계 문서 6.5): 진홍포도 와인은 잔마다 화염 저항 1분.
+            consumer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60 * 20 * servings / 100));
+        } else if (grape == ModItems.SOUL_GRAPE.get()) {
+            // 영혼 와인 (설계 문서 6.5): 영혼포도 와인은 잔마다 야간 투시 1분.
+            consumer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60 * 20 * servings / 100));
         }
         if (grade.level() >= WineGrade.VINTAGE.level()) {
             consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings / 100,

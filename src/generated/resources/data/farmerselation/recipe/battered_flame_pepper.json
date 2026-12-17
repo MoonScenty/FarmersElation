@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:flame_pepper"
+    },
+    {
+      "item": "farmerselation:ash_flour"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:battered_flame_pepper"
+  }
+}

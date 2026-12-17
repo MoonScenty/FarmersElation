@@ -254,6 +254,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation pieSide = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_side");
         pie("cherry_pie", ModBlocks.CHERRY_PIE.get(), pieBottom, pieSide);
         pie("soul_berry_pie", ModBlocks.SOUL_BERRY_PIE.get(), pieBottom, pieSide);
+        pie("crimson_apple_pie", ModBlocks.CRIMSON_APPLE_PIE.get(), pieBottom, pieSide);
 
         // 발효 항아리: 비었으면 열린 입, 익는 중에는 뚜껑, 다 익으면 열린 입에 김치·깍두기. 아이템은 빈 항아리.
         ModelFile emptyJar = models().getExistingFile(modLoc("block/fermentation_jar"));
