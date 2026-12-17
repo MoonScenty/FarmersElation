@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/title.png" alt="Farmer's Elation" width="816"></p>
+
 # Farmer's Elation
 
 > Beyond Delight, Beyond Dimensions.

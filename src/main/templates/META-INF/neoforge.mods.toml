@@ -13,7 +13,9 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 #displayURL=""
-#logoFile="${mod_id}.png"
+# 모드 목록 로고: 나무판 앞에 맷돌을 얹은 타이틀 (src/main/resources/farmerselation.png). 픽셀 그림이라 흐리게 하지 않는다.
+logoFile="${mod_id}.png"
+logoBlur=false
 
 #[[mixins]]
 #config="${mod_id}.mixins.json"
