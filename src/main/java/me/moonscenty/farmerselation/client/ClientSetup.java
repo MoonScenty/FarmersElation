@@ -3,15 +3,18 @@ package me.moonscenty.farmerselation.client;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.item.GrapeCuttingItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
+import me.moonscenty.farmerselation.item.WineBottleShape;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.level.FoliageColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -20,6 +23,13 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 @EventBusSubscriber(modid = FarmersElation.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
+    }
+
+    /** 병입 와인: 품종 번호로 품종별 병 모양 모델을 고른다 ({@link WineBottleShape}). */
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(ModItems.BOTTLED_WINE.get(), WineBottleShape.PROPERTY,
+                (stack, level, entity, seed) -> WineBottleShape.value(stack)));
     }
 
     @SubscribeEvent

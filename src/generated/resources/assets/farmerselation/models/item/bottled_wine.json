@@ -1,5 +1,79 @@
 {
   "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "farmerselation:item/bottled_wine_red",
+      "predicate": {
+        "farmerselation:variety": 0.0625
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_white",
+      "predicate": {
+        "farmerselation:variety": 0.125
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_black",
+      "predicate": {
+        "farmerselation:variety": 0.1875
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_pink",
+      "predicate": {
+        "farmerselation:variety": 0.25
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_muscat",
+      "predicate": {
+        "farmerselation:variety": 0.3125
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_golden",
+      "predicate": {
+        "farmerselation:variety": 0.375
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_frost",
+      "predicate": {
+        "farmerselation:variety": 0.4375
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_wild",
+      "predicate": {
+        "farmerselation:variety": 0.5
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_crimson",
+      "predicate": {
+        "farmerselation:variety": 0.5625
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_soul",
+      "predicate": {
+        "farmerselation:variety": 0.625
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_void",
+      "predicate": {
+        "farmerselation:variety": 0.6875
+      }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_starlight",
+      "predicate": {
+        "farmerselation:variety": 0.75
+      }
+    }
+  ],
   "textures": {
     "layer0": "farmerselation:item/bottled_wine",
     "layer1": "farmerselation:item/bottled_wine_label"

@@ -2,12 +2,14 @@ package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
+import me.moonscenty.farmerselation.item.WineBottleShape;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** 수확물·씨앗은 item/ 텍스처, 야생 작물 아이템은 block/ 텍스처를 그대로 쓴다. */
@@ -136,10 +138,17 @@ final class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("glass_of_wine", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/glass_of_wine"))
                 .texture("layer1", modLoc("item/glass_of_wine_wine"));
-        // 병입 와인: 코르크 막은 초록 병(layer0), 품종 색 상표(layer1).
-        withExistingParent("bottled_wine", mcLoc("item/generated"))
+        // 병입 와인: 품종마다 병 모양이 다른 그림 한 장(색 입히지 않음). 품종이 없으면 초록 병(layer0)에 품종 색 상표(layer1).
+        var bottledWine = withExistingParent("bottled_wine", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/bottled_wine"))
                 .texture("layer1", modLoc("item/bottled_wine_label"));
+        var wineGrapes = WineBottleShape.grapes();
+        for (int i = 0; i < wineGrapes.size(); i++) {
+            String name = WineBottleShape.modelName(wineGrapes.get(i).get());
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
+            bottledWine.override().predicate(WineBottleShape.PROPERTY, WineBottleShape.threshold(i))
+                    .model(new ModelFile.UncheckedModelFile(modLoc("item/" + name))).end();
+        }
 
         // 과일나무: 묘목은 block/ 텍스처, 열매 잎은 다 익은 잎 모델.
         basicItem(ModItems.ORANGE.get());

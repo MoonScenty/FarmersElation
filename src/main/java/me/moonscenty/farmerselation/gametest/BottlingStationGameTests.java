@@ -6,6 +6,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
+import me.moonscenty.farmerselation.item.WineBottleShape;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
@@ -172,5 +173,22 @@ public final class BottlingStationGameTests {
                 .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
                 .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
+    }
+
+    /** 병입 와인은 품종마다 다른 병 모양 번호를 갖고, 품종마다 병 그림과 모델이 있다. 품종이 없으면 기본 병(0). */
+    @GameTest(template = "empty_5x4x5")
+    public static void eachVarietyHasItsOwnBottleShape(GameTestHelper helper) {
+        helper.assertTrue(WineBottleShape.value(new ItemStack(ModItems.BOTTLED_WINE.get())) == 0F, "품종 없는 병은 기본 병");
+        java.util.Set<Float> seen = new java.util.HashSet<>();
+        for (var grape : WineBottleShape.grapes()) {
+            float value = WineBottleShape.value(GrapeDrinkItem.of(ModItems.BOTTLED_WINE.get(), grape.get()));
+            helper.assertTrue(value > 0F && value <= 1F && seen.add(value), "품종마다 다른 병 번호: " + grape.getId());
+            String name = WineBottleShape.modelName(grape.get());
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/textures/item/" + name + ".png") != null,
+                    "병 그림이 있어야 함: " + name);
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/models/item/" + name + ".json") != null,
+                    "병 모델이 있어야 함: " + name);
+        }
+        helper.succeed();
     }
 }
