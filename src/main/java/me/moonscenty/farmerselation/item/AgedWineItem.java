@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level;
  * 잔마다 화염 저항 30초가 더 붙는다. 자작나무 숙성통에서 익힌 와인({@link ModDataComponents#BARREL_WOOD})은 효과 시간이
  * 3/4, 짙은 참나무는 1.25배다. 진홍빛 숙성통 와인은 잔마다 힘, 뒤틀린 숙성통 와인은 느린 낙하 30초가 붙는다 ({@link BarrelWood}).
  * 품종 효과: 진홍포도는 화염 저항, 영혼포도는 야간 투시, 공허포도는 느린 낙하 1분, 별빛포도는 재생 II.
+ * 드래곤 와인(드래곤베리 과즙을 공허 효모로 발효)은 재생 II에 잔마다 힘·흡수 1분.
  */
 public class AgedWineItem extends GrapeDrinkItem {
     private static final String GRADE_KEY = "tooltip.farmerselation.wine_grade";
@@ -86,9 +87,10 @@ public class AgedWineItem extends GrapeDrinkItem {
         // 잔 수만큼 길어지고, 숙성통 나무의 풍미만큼 줄어든다 (자작나무 3/4).
         int servings = servings(stack) * wood(stack).effectPercent();
         Item grape = stack.get(ModDataComponents.GRAPE.get());
-        // 별빛 와인 (설계 문서 7.5): 별빛포도 와인은 재생이 한 단계 세다 (재생 II).
+        // 별빛 와인·드래곤 와인 (설계 문서 7.5): 재생이 한 단계 세다 (재생 II).
+        boolean strongRegen = grape == ModItems.STARLIGHT_GRAPE.get() || grape == ModItems.DRAGON_BERRY.get();
         consumer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, level0 * 10 * 20 * servings / 100,
-                grape == ModItems.STARLIGHT_GRAPE.get() ? 1 : 0));
+                strongRegen ? 1 : 0));
         if (isChilled(stack)) {
             // 차가운 와인: 열기를 식혀 잔마다 화염 저항 30초.
             consumer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20 * servings / 100));
@@ -109,6 +111,10 @@ public class AgedWineItem extends GrapeDrinkItem {
         } else if (grape == ModItems.SOUL_GRAPE.get()) {
             // 영혼 와인 (설계 문서 6.5): 영혼포도 와인은 잔마다 야간 투시 1분.
             consumer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60 * 20 * servings / 100));
+        } else if (grape == ModItems.DRAGON_BERRY.get()) {
+            // 드래곤 와인 (설계 문서 7.5, 고급 복합 효과): 드래곤베리 과즙 와인은 잔마다 힘·흡수 1분.
+            consumer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60 * 20 * servings / 100));
+            consumer.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20 * servings / 100));
         } else if (grape == ModItems.VOID_GRAPE.get()) {
             // 공허 와인 (설계 문서 7.5): 공허포도 와인은 잔마다 느린 낙하 1분.
             consumer.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60 * 20 * servings / 100));

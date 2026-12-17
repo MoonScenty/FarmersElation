@@ -5,6 +5,7 @@ import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.world.item.Item;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -197,6 +198,15 @@ abstract class ModLanguageProvider extends LanguageProvider {
         for (int i = 0; i < grapes.size(); i++) {
             add(ModItems.AGED_WINE.get().varietyDescriptionId(grapes.get(i).get()), names[i]);
         }
+    }
+
+    /** 드래곤 와인 (드래곤베리 과즙 와인): 미숙성, 숙성, 병입, 한 잔. */
+    protected void dragonWines(String young, String aged, String bottled, String glass) {
+        Item dragon = ModItems.DRAGON_BERRY.get();
+        add(ModItems.YOUNG_WINE.get().varietyDescriptionId(dragon), young);
+        add(ModItems.AGED_WINE.get().varietyDescriptionId(dragon), aged);
+        add(ModItems.BOTTLED_WINE.get().varietyDescriptionId(dragon), bottled);
+        add(ModItems.GLASS_OF_WINE.get().varietyDescriptionId(dragon), glass);
     }
 
     /** 품종별 미숙성 와인 이름. 순서는 {@link #GRAPES}: 적, 청, 흑, 분홍, 머스캣, 황금, 서리, 야생, 진홍, 영혼, 공허, 별빛. */
@@ -438,6 +448,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.SOUL_GRAPE.get()), "Soul Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.VOID_GRAPE.get()), "Void Grape Juice");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.STARLIGHT_GRAPE.get()), "Starlight Grape Juice");
+            dragonWines("Young Dragon Wine", "Dragon Wine", "Bottle of Dragon Wine", "Glass of Dragon Wine");
             youngWines("Young Wine", "Young Red Wine", "Young White Wine", "Young Black Grape Wine", "Young Rosé Wine",
                     "Young Muscat Wine", "Young Golden Wine", "Young Ice Wine", "Young Wild Grape Wine",
                     "Young Crimson Wine", "Young Soul Wine", "Young Void Wine",
@@ -1049,6 +1060,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.SOUL_GRAPE.get()), "영혼포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.VOID_GRAPE.get()), "공허포도 주스");
             add(ModItems.GRAPE_JUICE.get().varietyDescriptionId(ModItems.STARLIGHT_GRAPE.get()), "별빛포도 주스");
+            dragonWines("미숙성 드래곤 와인", "드래곤 와인", "병입 드래곤 와인", "드래곤 와인 한 잔");
             youngWines("미숙성 와인", "미숙성 레드 와인", "미숙성 화이트 와인", "미숙성 흑포도 와인", "미숙성 로제 와인",
                     "미숙성 머스캣 와인", "미숙성 황금 와인", "미숙성 아이스 와인", "미숙성 야생포도 와인",
                     "미숙성 진홍빛 와인", "미숙성 영혼 와인", "미숙성 공허 와인",

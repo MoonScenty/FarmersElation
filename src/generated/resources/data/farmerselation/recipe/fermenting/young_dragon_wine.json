@@ -1,0 +1,17 @@
+{
+  "type": "farmerselation:fermenting",
+  "ingredient": {
+    "item": "farmerselation:dragon_juice"
+  },
+  "processing_time": 7200,
+  "result": {
+    "components": {
+      "farmerselation:grape": "farmerselation:dragon_berry"
+    },
+    "count": 1,
+    "id": "farmerselation:young_wine"
+  },
+  "starter": {
+    "item": "farmerselation:void_yeast"
+  }
+}

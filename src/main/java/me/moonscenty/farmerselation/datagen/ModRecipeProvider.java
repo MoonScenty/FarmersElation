@@ -1323,6 +1323,13 @@ final class ModRecipeProvider extends RecipeProvider {
                 new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get(), ModItems.VOID_YEAST.get()),
                         new ItemStack(ModItems.YOUNG_WINE.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME),
                 null);
+        // 드래곤 와인 (설계 문서 7.5): 드래곤베리 과즙을 공허 효모로만 띄운다. 품종 자리에 드래곤베리가 담긴 미숙성 와인이
+        // 되고, 그 뒤 숙성·병입은 포도 와인과 같다. 귀한 술이라 포도 와인보다 두 배 오래 걸린다.
+        output.accept(FarmersElation.id("fermenting/young_dragon_wine"),
+                new FermentingRecipe(Ingredient.of(ModItems.DRAGON_JUICE.get()), Ingredient.of(ModItems.VOID_YEAST.get()),
+                        me.moonscenty.farmerselation.item.GrapeDrinkItem.of(ModItems.YOUNG_WINE.get(), ModItems.DRAGON_BERRY.get()),
+                        FermentingRecipe.DEFAULT_PROCESSING_TIME * 2),
+                null);
         // 효모: 효모 배양통(설계 문서 5.3)이 생기기 전까지는 갈색 버섯 + 설탕 + 밀로 띄운다.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.YEAST.get(), 2)
                 .requires(Items.BROWN_MUSHROOM)
