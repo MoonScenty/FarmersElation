@@ -189,6 +189,19 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("void_rice", ModBlocks.WILD_VOID_RICE, Blocks.CHORUS_FLOWER, RARITY,
                     GrapeVineBlock.END_SOIL, false),
             new WildPatch("ender_pepper", ModBlocks.WILD_ENDER_PEPPER, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("moonlight_berry", ModBlocks.WILD_MOONLIGHT_BERRY, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("void_berry", ModBlocks.WILD_VOID_BERRY, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("starlight_strawberry", ModBlocks.WILD_STARLIGHT_STRAWBERRY, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("void_mushroom", ModBlocks.WILD_VOID_MUSHROOM, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            // 은하버섯은 드물다 (설계 표의 "희귀 식재료").
+            new WildPatch("galaxy_mushroom", ModBlocks.WILD_GALAXY_MUSHROOM, Blocks.CHORUS_FLOWER, RARITY * 3,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("starflower_herb", ModBlocks.WILD_STARFLOWER_HERB, Blocks.CHORUS_FLOWER, RARITY,
                     GrapeVineBlock.END_SOIL, false)
     ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();

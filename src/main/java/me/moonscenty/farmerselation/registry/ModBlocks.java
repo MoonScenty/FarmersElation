@@ -597,6 +597,29 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_STARLIGHT_WHEAT = endWildCrop("wild_starlight_wheat", MobEffects.SATURATION, 7);
     public static final DeferredBlock<WildCropBlock> WILD_VOID_RICE = endWildCrop("wild_void_rice", MobEffects.DAMAGE_RESISTANCE, 6);
     public static final DeferredBlock<WildCropBlock> WILD_ENDER_PEPPER = endWildCrop("wild_ender_pepper", MobEffects.DIG_SPEED, 8);
+    /**
+     * 엔드 작물 2차 묶음 (설계 문서 7.3): 같은 엔드 토양 규칙. 별빛딸기만 씨앗으로 심고, 나머지는 수확물을 그대로 심는다.
+     * 달빛베리 덤불(밝기 7), 별빛딸기(5), 은하버섯(6), 별꽃허브(4)는 자랄수록 밝아진다.
+     */
+    public static final DeferredBlock<SoilBoundCropBlock> MOONLIGHT_BERRY_CROP = endCrop("moonlight_berry_crop",
+            () -> ModItems.MOONLIGHT_BERRY.get(), Blocks.SWEET_BERRY_BUSH, 7);
+    public static final DeferredBlock<SoilBoundCropBlock> VOID_BERRY_CROP = endCrop("void_berry_crop",
+            () -> ModItems.VOID_BERRY.get(), Blocks.SWEET_BERRY_BUSH, 0);
+    public static final DeferredBlock<SoilBoundCropBlock> STARLIGHT_STRAWBERRY_CROP = endCrop("starlight_strawberry_crop",
+            () -> ModItems.STARLIGHT_STRAWBERRY_SEEDS.get(), Blocks.WHEAT, 5);
+    public static final DeferredBlock<SoilBoundCropBlock> VOID_MUSHROOM_CROP = endCrop("void_mushroom_crop",
+            () -> ModItems.VOID_MUSHROOM.get(), Blocks.CARROTS, 0);
+    public static final DeferredBlock<SoilBoundCropBlock> GALAXY_MUSHROOM_CROP = endCrop("galaxy_mushroom_crop",
+            () -> ModItems.GALAXY_MUSHROOM.get(), Blocks.CARROTS, 6);
+    public static final DeferredBlock<SoilBoundCropBlock> STARFLOWER_HERB_CROP = endCrop("starflower_herb_crop",
+            () -> ModItems.STARFLOWER_HERB.get(), Blocks.CARROTS, 4);
+    /** 야생 엔드 작물 2차 묶음. 수상한 스튜는 달빛베리 재생, 공허베리 느린 낙하, 별빛딸기 흡수, 공허버섯 투명, 은하버섯 공중 부양, 별꽃허브 행운. */
+    public static final DeferredBlock<WildCropBlock> WILD_MOONLIGHT_BERRY = endWildCrop("wild_moonlight_berry", MobEffects.REGENERATION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_VOID_BERRY = endWildCrop("wild_void_berry", MobEffects.SLOW_FALLING, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_STARLIGHT_STRAWBERRY = endWildCrop("wild_starlight_strawberry", MobEffects.ABSORPTION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_VOID_MUSHROOM = endWildCrop("wild_void_mushroom", MobEffects.INVISIBILITY, 8);
+    public static final DeferredBlock<WildCropBlock> WILD_GALAXY_MUSHROOM = endWildCrop("wild_galaxy_mushroom", MobEffects.LEVITATION, 4);
+    public static final DeferredBlock<WildCropBlock> WILD_STARFLOWER_HERB = endWildCrop("wild_starflower_herb", MobEffects.LUCK, 8);
     /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
     public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",
             () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 6,
@@ -638,6 +661,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CHORUS_TOMATO_CRATE = crate("chorus_tomato_crate");
     public static final DeferredBlock<Block> MOONLIGHT_CARROT_CRATE = crate("moonlight_carrot_crate");
     public static final DeferredBlock<Block> ENDER_PEPPER_CRATE = crate("ender_pepper_crate");
+    public static final DeferredBlock<Block> MOONLIGHT_BERRY_CRATE = crate("moonlight_berry_crate");
+    public static final DeferredBlock<Block> VOID_BERRY_CRATE = crate("void_berry_crate");
+    public static final DeferredBlock<Block> STARLIGHT_STRAWBERRY_CRATE = crate("starlight_strawberry_crate");
     /** 공허쌀 자루: 공허쌀 아홉 개를 담는 곡물 자루 (보리 자루와 같다). */
     public static final DeferredBlock<Block> VOID_RICE_BAG = BLOCKS.register("void_rice_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_PURPLE)));

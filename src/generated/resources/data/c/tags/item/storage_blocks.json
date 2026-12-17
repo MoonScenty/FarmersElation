@@ -32,6 +32,9 @@
     "#c:storage_blocks/chorus_tomato",
     "#c:storage_blocks/moonlight_carrot",
     "#c:storage_blocks/ender_pepper",
+    "#c:storage_blocks/moonlight_berry",
+    "#c:storage_blocks/void_berry",
+    "#c:storage_blocks/starlight_strawberry",
     "#c:storage_blocks/barley",
     "#c:storage_blocks/void_rice"
   ]

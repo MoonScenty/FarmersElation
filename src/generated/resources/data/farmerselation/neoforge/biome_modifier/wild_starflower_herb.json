@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_starflower_herb",
+  "features": "farmerselation:patch_wild_starflower_herb",
+  "step": "vegetal_decoration"
+}

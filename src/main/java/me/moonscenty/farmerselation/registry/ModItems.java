@@ -372,6 +372,29 @@ public final class ModItems {
     public static final DeferredItem<Item> ENDER_PEPPER = ITEMS.registerSimpleItem("ender_pepper");
     public static final DeferredItem<ItemNameBlockItem> ENDER_PEPPER_SEEDS = seed("ender_pepper_seeds", () -> ModBlocks.ENDER_PEPPER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_ENDER_PEPPER = blockItem("wild_ender_pepper", () -> ModBlocks.WILD_ENDER_PEPPER.get());
+    /**
+     * 엔드 작물 2차 묶음 (설계 문서 7.3). 베리 둘은 달콤한 열매, 별빛딸기는 딸기와 같은 수치로 날로 먹는다.
+     * 버섯 둘과 별꽃허브는 날로 못 먹고 요리·향신료에 쓴다. 별빛딸기만 씨앗을 따로 받는다 (딸기 하나 → 씨앗 하나).
+     */
+    public static final DeferredItem<ItemNameBlockItem> MOONLIGHT_BERRY = ITEMS.register("moonlight_berry",
+            () -> new ItemNameBlockItem(ModBlocks.MOONLIGHT_BERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_MOONLIGHT_BERRY = blockItem("wild_moonlight_berry", () -> ModBlocks.WILD_MOONLIGHT_BERRY.get());
+    public static final DeferredItem<ItemNameBlockItem> VOID_BERRY = ITEMS.register("void_berry",
+            () -> new ItemNameBlockItem(ModBlocks.VOID_BERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_VOID_BERRY = blockItem("wild_void_berry", () -> ModBlocks.WILD_VOID_BERRY.get());
+    public static final DeferredItem<Item> STARLIGHT_STRAWBERRY = ITEMS.registerSimpleItem("starlight_strawberry",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
+    public static final DeferredItem<ItemNameBlockItem> STARLIGHT_STRAWBERRY_SEEDS = seed("starlight_strawberry_seeds",
+            () -> ModBlocks.STARLIGHT_STRAWBERRY_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_STARLIGHT_STRAWBERRY = blockItem("wild_starlight_strawberry",
+            () -> ModBlocks.WILD_STARLIGHT_STRAWBERRY.get());
+    public static final DeferredItem<ItemNameBlockItem> VOID_MUSHROOM = seed("void_mushroom", () -> ModBlocks.VOID_MUSHROOM_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_VOID_MUSHROOM = blockItem("wild_void_mushroom", () -> ModBlocks.WILD_VOID_MUSHROOM.get());
+    /** 은하버섯: 드문 엔드 버섯 (야생은 공허감자의 3분의 1만 난다). */
+    public static final DeferredItem<ItemNameBlockItem> GALAXY_MUSHROOM = seed("galaxy_mushroom", () -> ModBlocks.GALAXY_MUSHROOM_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_GALAXY_MUSHROOM = blockItem("wild_galaxy_mushroom", () -> ModBlocks.WILD_GALAXY_MUSHROOM.get());
+    public static final DeferredItem<ItemNameBlockItem> STARFLOWER_HERB = seed("starflower_herb", () -> ModBlocks.STARFLOWER_HERB_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_STARFLOWER_HERB = blockItem("wild_starflower_herb", () -> ModBlocks.WILD_STARFLOWER_HERB.get());
     public static final DeferredItem<Item> BAKED_VOID_POTATO = ITEMS.registerSimpleItem("baked_void_potato",
             new Item.Properties().food(Foods.BAKED_POTATO));
     /**
@@ -698,6 +721,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MOONLIGHT_CARROT_CRATE = blockItem("moonlight_carrot_crate", () -> ModBlocks.MOONLIGHT_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> ENDER_PEPPER_CRATE = blockItem("ender_pepper_crate", () -> ModBlocks.ENDER_PEPPER_CRATE.get());
     public static final DeferredItem<BlockItem> VOID_RICE_BAG = blockItem("void_rice_bag", () -> ModBlocks.VOID_RICE_BAG.get());
+    public static final DeferredItem<BlockItem> MOONLIGHT_BERRY_CRATE = blockItem("moonlight_berry_crate", () -> ModBlocks.MOONLIGHT_BERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> VOID_BERRY_CRATE = blockItem("void_berry_crate", () -> ModBlocks.VOID_BERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_STRAWBERRY_CRATE = blockItem("starlight_strawberry_crate",
+            () -> ModBlocks.STARLIGHT_STRAWBERRY_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());

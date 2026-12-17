@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_void_mushroom",
+  "features": "farmerselation:patch_wild_void_mushroom",
+  "step": "vegetal_decoration"
+}

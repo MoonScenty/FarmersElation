@@ -50,6 +50,9 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("chorus_tomato", ModBlocks.CHORUS_TOMATO_CRATE, ModItems.CHORUS_TOMATO, true),
             new StorageBlockSet("moonlight_carrot", ModBlocks.MOONLIGHT_CARROT_CRATE, ModItems.MOONLIGHT_CARROT, true),
             new StorageBlockSet("ender_pepper", ModBlocks.ENDER_PEPPER_CRATE, ModItems.ENDER_PEPPER, true),
+            new StorageBlockSet("moonlight_berry", ModBlocks.MOONLIGHT_BERRY_CRATE, ModItems.MOONLIGHT_BERRY, true),
+            new StorageBlockSet("void_berry", ModBlocks.VOID_BERRY_CRATE, ModItems.VOID_BERRY, true),
+            new StorageBlockSet("starlight_strawberry", ModBlocks.STARLIGHT_STRAWBERRY_CRATE, ModItems.STARLIGHT_STRAWBERRY, true),
             new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false),
             new StorageBlockSet("void_rice", ModBlocks.VOID_RICE_BAG, ModItems.VOID_RICE, false));
 

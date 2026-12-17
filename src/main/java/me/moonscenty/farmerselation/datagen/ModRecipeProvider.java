@@ -1237,6 +1237,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("chorus_tomato", 2),
                 Map.entry("starlight_wheat", 1),
                 Map.entry("ender_pepper", 2),
+                Map.entry("starlight_strawberry", 1),
                 Map.entry("crimson_apple", 1),
                 Map.entry("warped_cucumber", 2),
                 Map.entry("warped_cabbage", 1),

@@ -127,7 +127,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get());
-        tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get());
+        tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get(), ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(),
+                ModItems.STARLIGHT_STRAWBERRY.get());
         // 네더 몹 드롭: 공용 날고기·익힌 고기 태그.
         tag(Tags.Items.FOODS_RAW_MEAT).add(ModItems.RAW_STRIDER.get(), ModItems.HOGLIN_RIBS.get());
         tag(Tags.Items.FOODS_COOKED_MEAT).add(ModItems.COOKED_STRIDER.get(), ModItems.HOGLIN_BARBECUE.get());

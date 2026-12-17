@@ -32,6 +32,12 @@
     "#c:crops/moonlight_carrot",
     "#c:crops/starlight_wheat",
     "#c:crops/void_rice",
-    "#c:crops/ender_pepper"
+    "#c:crops/ender_pepper",
+    "#c:crops/moonlight_berry",
+    "#c:crops/void_berry",
+    "#c:crops/starlight_strawberry",
+    "#c:crops/void_mushroom",
+    "#c:crops/galaxy_mushroom",
+    "#c:crops/starflower_herb"
   ]
 }

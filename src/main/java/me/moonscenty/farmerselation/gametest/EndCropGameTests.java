@@ -31,7 +31,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * 엔드 작물 1차 묶음 (설계 문서 7.3): 코러스 토마토·달빛당근·별빛밀·공허쌀·엔더고추.
+ * 엔드 작물 1·2차 묶음 (설계 문서 7.3): 코러스 토마토·달빛당근·별빛밀·공허쌀·엔더고추,
+ * 달빛베리·공허베리·별빛딸기·공허버섯·은하버섯·별꽃허브.
  * 공허감자처럼 에너지가 남은 엔드 토양에서만 자라고, 엔드 밖에서는 엔드 온실 유리 아래에서만 자란다.
  */
 @GameTestHolder(FarmersElation.MOD_ID)
@@ -51,7 +52,14 @@ public final class EndCropGameTests {
             new Crop(ModBlocks.MOONLIGHT_CARROT_CROP, ModItems.MOONLIGHT_CARROT, ModItems.MOONLIGHT_CARROT, 5),
             new Crop(ModBlocks.STARLIGHT_WHEAT_CROP, ModItems.STARLIGHT_WHEAT_SEEDS, ModItems.STARLIGHT_WHEAT, 6),
             new Crop(ModBlocks.VOID_RICE_CROP, ModItems.VOID_RICE, ModItems.VOID_RICE, 0),
-            new Crop(ModBlocks.ENDER_PEPPER_CROP, ModItems.ENDER_PEPPER_SEEDS, ModItems.ENDER_PEPPER, 0));
+            new Crop(ModBlocks.ENDER_PEPPER_CROP, ModItems.ENDER_PEPPER_SEEDS, ModItems.ENDER_PEPPER, 0),
+            // 2차 묶음
+            new Crop(ModBlocks.MOONLIGHT_BERRY_CROP, ModItems.MOONLIGHT_BERRY, ModItems.MOONLIGHT_BERRY, 7),
+            new Crop(ModBlocks.VOID_BERRY_CROP, ModItems.VOID_BERRY, ModItems.VOID_BERRY, 0),
+            new Crop(ModBlocks.STARLIGHT_STRAWBERRY_CROP, ModItems.STARLIGHT_STRAWBERRY_SEEDS, ModItems.STARLIGHT_STRAWBERRY, 5),
+            new Crop(ModBlocks.VOID_MUSHROOM_CROP, ModItems.VOID_MUSHROOM, ModItems.VOID_MUSHROOM, 0),
+            new Crop(ModBlocks.GALAXY_MUSHROOM_CROP, ModItems.GALAXY_MUSHROOM, ModItems.GALAXY_MUSHROOM, 6),
+            new Crop(ModBlocks.STARFLOWER_HERB_CROP, ModItems.STARFLOWER_HERB, ModItems.STARFLOWER_HERB, 4));
 
     private EndCropGameTests() {
     }
@@ -157,7 +165,9 @@ public final class EndCropGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos above = helper.absolutePos(CROP);
         for (Block wild : List.of(ModBlocks.WILD_CHORUS_TOMATO.get(), ModBlocks.WILD_MOONLIGHT_CARROT.get(),
-                ModBlocks.WILD_STARLIGHT_WHEAT.get(), ModBlocks.WILD_VOID_RICE.get(), ModBlocks.WILD_ENDER_PEPPER.get())) {
+                ModBlocks.WILD_STARLIGHT_WHEAT.get(), ModBlocks.WILD_VOID_RICE.get(), ModBlocks.WILD_ENDER_PEPPER.get(),
+                ModBlocks.WILD_MOONLIGHT_BERRY.get(), ModBlocks.WILD_VOID_BERRY.get(), ModBlocks.WILD_STARLIGHT_STRAWBERRY.get(),
+                ModBlocks.WILD_VOID_MUSHROOM.get(), ModBlocks.WILD_GALAXY_MUSHROOM.get(), ModBlocks.WILD_STARFLOWER_HERB.get())) {
             helper.setBlock(SOIL, Blocks.END_STONE);
             helper.assertTrue(wild.defaultBlockState().canSurvive(level, above), wild + "은 엔드 돌 위에 선다");
             helper.setBlock(SOIL, Blocks.GRASS_BLOCK);
@@ -166,7 +176,7 @@ public final class EndCropGameTests {
         helper.succeed();
     }
 
-    /** 수확물 하나 → 씨앗: 코러스 토마토·엔더고추 둘, 별빛밀 하나. */
+    /** 수확물 하나 → 씨앗: 코러스 토마토·엔더고추 둘, 별빛밀·별빛딸기 하나. */
     @GameTest(template = "empty_5x4x5")
     public static void endCropSeedRecipes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -174,7 +184,8 @@ public final class EndCropGameTests {
         }
         for (Seed s : List.of(new Seed(ModItems.CHORUS_TOMATO.get(), ModItems.CHORUS_TOMATO_SEEDS.get(), 2),
                 new Seed(ModItems.ENDER_PEPPER.get(), ModItems.ENDER_PEPPER_SEEDS.get(), 2),
-                new Seed(ModItems.STARLIGHT_WHEAT.get(), ModItems.STARLIGHT_WHEAT_SEEDS.get(), 1))) {
+                new Seed(ModItems.STARLIGHT_WHEAT.get(), ModItems.STARLIGHT_WHEAT_SEEDS.get(), 1),
+                new Seed(ModItems.STARLIGHT_STRAWBERRY.get(), ModItems.STARLIGHT_STRAWBERRY_SEEDS.get(), 1))) {
             CraftingInput grid = CraftingInput.of(1, 1, List.of(new ItemStack(s.product())));
             ItemStack out = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
                     .map(recipe -> recipe.value().assemble(grid, level.registryAccess()))

@@ -5,6 +5,12 @@
     "farmerselation:moonlight_carrot_crop",
     "farmerselation:starlight_wheat_crop",
     "farmerselation:void_rice_crop",
-    "farmerselation:ender_pepper_crop"
+    "farmerselation:ender_pepper_crop",
+    "farmerselation:moonlight_berry_crop",
+    "farmerselation:void_berry_crop",
+    "farmerselation:starlight_strawberry_crop",
+    "farmerselation:void_mushroom_crop",
+    "farmerselation:galaxy_mushroom_crop",
+    "farmerselation:starflower_herb_crop"
   ]
 }

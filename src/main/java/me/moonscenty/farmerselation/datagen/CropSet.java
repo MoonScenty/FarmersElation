@@ -71,7 +71,7 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
 
     /**
      * 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다.
-     * 공허감자·달빛당근·공허쌀은 수확물을 그대로 심는다.
+     * 공허감자·달빛당근·공허쌀·베리 둘·버섯 둘·별꽃허브는 수확물을 그대로 심는다.
      */
     static final List<CropSet> END = List.of(
             new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO),
@@ -79,7 +79,14 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("moonlight_carrot", ModBlocks.MOONLIGHT_CARROT_CROP, ModItems.MOONLIGHT_CARROT, ModItems.MOONLIGHT_CARROT, ModBlocks.WILD_MOONLIGHT_CARROT),
             new CropSet("starlight_wheat", ModBlocks.STARLIGHT_WHEAT_CROP, ModItems.STARLIGHT_WHEAT, ModItems.STARLIGHT_WHEAT_SEEDS, ModBlocks.WILD_STARLIGHT_WHEAT),
             new CropSet("void_rice", ModBlocks.VOID_RICE_CROP, ModItems.VOID_RICE, ModItems.VOID_RICE, ModBlocks.WILD_VOID_RICE),
-            new CropSet("ender_pepper", ModBlocks.ENDER_PEPPER_CROP, ModItems.ENDER_PEPPER, ModItems.ENDER_PEPPER_SEEDS, ModBlocks.WILD_ENDER_PEPPER)
+            new CropSet("ender_pepper", ModBlocks.ENDER_PEPPER_CROP, ModItems.ENDER_PEPPER, ModItems.ENDER_PEPPER_SEEDS, ModBlocks.WILD_ENDER_PEPPER),
+            new CropSet("moonlight_berry", ModBlocks.MOONLIGHT_BERRY_CROP, ModItems.MOONLIGHT_BERRY, ModItems.MOONLIGHT_BERRY, ModBlocks.WILD_MOONLIGHT_BERRY),
+            new CropSet("void_berry", ModBlocks.VOID_BERRY_CROP, ModItems.VOID_BERRY, ModItems.VOID_BERRY, ModBlocks.WILD_VOID_BERRY),
+            new CropSet("starlight_strawberry", ModBlocks.STARLIGHT_STRAWBERRY_CROP, ModItems.STARLIGHT_STRAWBERRY,
+                    ModItems.STARLIGHT_STRAWBERRY_SEEDS, ModBlocks.WILD_STARLIGHT_STRAWBERRY),
+            new CropSet("void_mushroom", ModBlocks.VOID_MUSHROOM_CROP, ModItems.VOID_MUSHROOM, ModItems.VOID_MUSHROOM, ModBlocks.WILD_VOID_MUSHROOM),
+            new CropSet("galaxy_mushroom", ModBlocks.GALAXY_MUSHROOM_CROP, ModItems.GALAXY_MUSHROOM, ModItems.GALAXY_MUSHROOM, ModBlocks.WILD_GALAXY_MUSHROOM),
+            new CropSet("starflower_herb", ModBlocks.STARFLOWER_HERB_CROP, ModItems.STARFLOWER_HERB, ModItems.STARFLOWER_HERB, ModBlocks.WILD_STARFLOWER_HERB)
     );
 
     static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();

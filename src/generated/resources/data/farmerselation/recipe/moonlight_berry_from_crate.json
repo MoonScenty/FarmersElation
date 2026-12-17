@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:moonlight_berry_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:moonlight_berry"
+  }
+}

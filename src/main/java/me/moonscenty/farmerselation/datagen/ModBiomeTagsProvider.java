@@ -83,6 +83,13 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("moonlight_carrot")).add(Biomes.END_MIDLANDS);
         tag(patch("ender_pepper")).add(Biomes.END_MIDLANDS);
         tag(patch("void_rice")).add(Biomes.END_BARRENS);
+        // 엔드 작물 2차: 별빛딸기·은하버섯·별꽃허브는 고지, 달빛베리는 중부, 공허베리·공허버섯은 불모지.
+        tag(patch("starlight_strawberry")).add(Biomes.END_HIGHLANDS);
+        tag(patch("galaxy_mushroom")).add(Biomes.END_HIGHLANDS);
+        tag(patch("starflower_herb")).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
+        tag(patch("moonlight_berry")).add(Biomes.END_MIDLANDS);
+        tag(patch("void_berry")).add(Biomes.END_BARRENS);
+        tag(patch("void_mushroom")).add(Biomes.END_BARRENS);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

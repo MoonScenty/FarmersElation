@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_galaxy_mushroom",
+  "features": "farmerselation:patch_wild_galaxy_mushroom",
+  "step": "vegetal_decoration"
+}
