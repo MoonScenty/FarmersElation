@@ -326,6 +326,21 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.STARLIGHT_WHEAT.get())
                 .unlockedBy("has_void_mushroom", has(ModItems.VOID_MUSHROOM.get()))
                 .save(output);
+        // 엔더 벌통: 바닐라 벌통 모양에 판자 대신 수정나무 원목, 벌집 대신 튀긴 코러스 열매와 엔더 진주.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ENDER_HIVE.get())
+                .pattern("LLL")
+                .pattern("CEC")
+                .pattern("LLL")
+                .define('L', ModItems.CRYSTAL_LOG.get())
+                .define('C', Items.POPPED_CHORUS_FRUIT)
+                .define('E', Items.ENDER_PEARL)
+                .unlockedBy("has_crystal_log", has(ModItems.CRYSTAL_LOG.get()))
+                .save(output);
+        // 별빛 꿀: 꿀병처럼 설탕 셋 (공허 설탕). 병은 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VOID_SUGAR.get(), 3)
+                .requires(ModItems.STARLIGHT_HONEY_BOTTLE.get())
+                .unlockedBy("has_starlight_honey_bottle", has(ModItems.STARLIGHT_HONEY_BOTTLE.get()))
+                .save(output, FarmersElation.id("void_sugar_from_starlight_honey"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STARLIGHT_CREAM.get())
                 .requires(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
                 .requires(ModItems.STARLIGHT_STRAWBERRY.get())

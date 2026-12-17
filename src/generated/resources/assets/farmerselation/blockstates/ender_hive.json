@@ -1,0 +1,1879 @@
+{
+  "variants": {
+    "bottles=0,facing=east,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=0,facing=east,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=0,facing=north,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive"
+    },
+    "bottles=0,facing=north,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive"
+    },
+    "bottles=0,facing=north,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive"
+    },
+    "bottles=0,facing=north,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive"
+    },
+    "bottles=0,facing=north,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey"
+    },
+    "bottles=0,facing=north,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0"
+    },
+    "bottles=0,facing=north,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0"
+    },
+    "bottles=0,facing=north,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0"
+    },
+    "bottles=0,facing=north,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0"
+    },
+    "bottles=0,facing=north,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0"
+    },
+    "bottles=0,facing=north,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0"
+    },
+    "bottles=0,facing=north,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0"
+    },
+    "bottles=0,facing=north,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0"
+    },
+    "bottles=0,facing=north,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0"
+    },
+    "bottles=0,facing=north,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0"
+    },
+    "bottles=0,facing=north,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0"
+    },
+    "bottles=0,facing=north,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0"
+    },
+    "bottles=0,facing=north,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0"
+    },
+    "bottles=0,facing=north,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0"
+    },
+    "bottles=0,facing=north,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0"
+    },
+    "bottles=0,facing=north,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=0,facing=north,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=0,facing=north,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=0,facing=north,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=0,facing=north,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=0,facing=south,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=0,facing=south,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=0,facing=west,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=0,facing=west,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=1,facing=east,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=1,facing=east,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=1,facing=north,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b1"
+    },
+    "bottles=1,facing=north,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b1"
+    },
+    "bottles=1,facing=north,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b1"
+    },
+    "bottles=1,facing=north,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b1"
+    },
+    "bottles=1,facing=north,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b1"
+    },
+    "bottles=1,facing=north,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1"
+    },
+    "bottles=1,facing=north,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1"
+    },
+    "bottles=1,facing=north,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1"
+    },
+    "bottles=1,facing=north,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1"
+    },
+    "bottles=1,facing=north,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1"
+    },
+    "bottles=1,facing=north,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1"
+    },
+    "bottles=1,facing=north,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1"
+    },
+    "bottles=1,facing=north,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1"
+    },
+    "bottles=1,facing=north,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1"
+    },
+    "bottles=1,facing=north,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1"
+    },
+    "bottles=1,facing=north,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=1,facing=north,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=1,facing=north,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=1,facing=north,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=1,facing=north,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=1,facing=north,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=1,facing=north,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=1,facing=north,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=1,facing=north,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=1,facing=north,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=1,facing=south,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=1,facing=south,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=1,facing=west,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=1,facing=west,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=2,facing=east,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=2,facing=east,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=2,facing=north,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b2"
+    },
+    "bottles=2,facing=north,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b2"
+    },
+    "bottles=2,facing=north,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b2"
+    },
+    "bottles=2,facing=north,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b2"
+    },
+    "bottles=2,facing=north,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b2"
+    },
+    "bottles=2,facing=north,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2"
+    },
+    "bottles=2,facing=north,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2"
+    },
+    "bottles=2,facing=north,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2"
+    },
+    "bottles=2,facing=north,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2"
+    },
+    "bottles=2,facing=north,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2"
+    },
+    "bottles=2,facing=north,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=2,facing=north,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=2,facing=north,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=2,facing=north,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=2,facing=north,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=2,facing=north,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=2,facing=north,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=2,facing=north,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=2,facing=north,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=2,facing=north,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=2,facing=north,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=2,facing=north,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=2,facing=north,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=2,facing=north,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=2,facing=north,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=2,facing=south,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=2,facing=south,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=2,facing=west,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=2,facing=west,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=3,facing=east,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=3,facing=east,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=3,facing=north,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b3"
+    },
+    "bottles=3,facing=north,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b3"
+    },
+    "bottles=3,facing=north,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b3"
+    },
+    "bottles=3,facing=north,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b3"
+    },
+    "bottles=3,facing=north,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b3"
+    },
+    "bottles=3,facing=north,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=3,facing=north,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=3,facing=north,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=3,facing=north,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=3,facing=north,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=3,facing=north,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=3,facing=north,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=3,facing=north,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=3,facing=north,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=3,facing=north,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=3,facing=north,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=3,facing=north,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=3,facing=north,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=3,facing=north,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=3,facing=north,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=3,facing=north,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=3,facing=north,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=3,facing=north,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=3,facing=north,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=3,facing=north,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=3,facing=south,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=3,facing=south,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=3,facing=west,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=3,facing=west,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=4,facing=east,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b4",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=4,facing=east,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 90
+    },
+    "bottles=4,facing=north,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b4"
+    },
+    "bottles=4,facing=north,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b4"
+    },
+    "bottles=4,facing=north,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b4"
+    },
+    "bottles=4,facing=north,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b4"
+    },
+    "bottles=4,facing=north,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b4"
+    },
+    "bottles=4,facing=north,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=4,facing=north,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=4,facing=north,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=4,facing=north,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=4,facing=north,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3"
+    },
+    "bottles=4,facing=north,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=4,facing=north,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=4,facing=north,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=4,facing=north,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=4,facing=north,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2"
+    },
+    "bottles=4,facing=north,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=4,facing=north,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=4,facing=north,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=4,facing=north,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=4,facing=north,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1"
+    },
+    "bottles=4,facing=north,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=4,facing=north,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=4,facing=north,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=4,facing=north,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=4,facing=north,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0"
+    },
+    "bottles=4,facing=south,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b4",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=4,facing=south,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 180
+    },
+    "bottles=4,facing=west,filled=0,honey=0": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=0,honey=1": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=0,honey=2": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=0,honey=3": {
+      "model": "farmerselation:block/ender_hive_f0_b4",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=0,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f0_b4",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=1,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=1,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=1,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=1,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=1,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f1_b3",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=2,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=2,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=2,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=2,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=2,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f2_b2",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=3,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=3,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=3,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=3,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=3,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f3_b1",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=4,honey=0": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=4,honey=1": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=4,honey=2": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=4,honey=3": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    },
+    "bottles=4,facing=west,filled=4,honey=4": {
+      "model": "farmerselation:block/ender_hive_honey_f4_b0",
+      "y": 270
+    }
+  }
+}

@@ -54,7 +54,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         // 수정나무 원목: 잎이 이것을 원목으로 알아 썩지 않는다. 불에 안 타는 나무라 logs_that_burn에는 없다.
         tag(BlockTags.LOGS).add(ModBlocks.CRYSTAL_LOG.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_LOG.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_LOG.get(), ModBlocks.ENDER_HIVE.get());
         tag(BlockTags.LEAVES).add(ModBlocks.CRYSTAL_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.CRYSTAL_LEAVES.get());
 

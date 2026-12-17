@@ -11,6 +11,7 @@ import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.ChorusCompostBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.EnderHiveBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
@@ -163,6 +164,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile crystalLeaves = models().withExistingParent("crystal_leaves", mcLoc("block/leaves"))
                 .texture("all", modLoc("block/crystal_leaves")).renderType("cutout_mipped");
         simpleBlockWithItem(ModBlocks.CRYSTAL_LEAVES.get(), crystalLeaves);
+        enderHive();
 
         millstone();
 
@@ -612,6 +614,59 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(block).forAllStatesExcept(
                 state -> ConfiguredModel.builder().modelFile(stages[state.getValue(FruitLeavesBlock.AGE)]).build(),
                 FruitLeavesBlock.DISTANCE, FruitLeavesBlock.PERSISTENT, FruitLeavesBlock.WATERLOGGED);
+    }
+
+    /** 엔더 벌통 앞 선반 네 칸의 왼쪽 x (모델 좌표, 앞면은 북쪽). */
+    private static final float[] HIVE_SLOTS = {12.0F, 8.5F, 5.0F, 1.5F};
+
+    /**
+     * 엔더 벌통: 바닐라 벌통처럼 앞면 하나에 위아래 마구리. 앞 선반에 걸린 병(별빛 꿀 병, 빈 병)을 앞면 아래쪽에 작게 그린다.
+     * 별빛 꿀 병이 걸려 있거나 꿀이 다 차면 앞면이 꿀 찬 그림으로 바뀐다. 병 조합마다 모델 하나, 방향은 돌려서 쓴다.
+     */
+    private void enderHive() {
+        EnderHiveBlock block = ModBlocks.ENDER_HIVE.get();
+        int max = EnderHiveBlock.MAX;
+        ModelFile[][][] models = new ModelFile[max + 1][max + 1][2];
+        for (int filled = 0; filled <= max; filled++) {
+            for (int bottles = 0; filled + bottles <= max; bottles++) {
+                for (int honey = 0; honey < 2; honey++) {
+                    String name = "ender_hive" + (honey == 1 ? "_honey" : "") + (filled + bottles == 0 ? "" : "_f" + filled + "_b" + bottles);
+                    var model = models().getBuilder(name).parent(models().getExistingFile(mcLoc("block/block")))
+                            .texture("particle", modLoc("block/ender_hive_side"))
+                            .texture("front", modLoc(honey == 1 ? "block/ender_hive_front_honey" : "block/ender_hive_front"))
+                            .texture("side", modLoc("block/ender_hive_side"))
+                            .texture("end", modLoc("block/ender_hive_end"))
+                            .texture("empty", mcLoc("item/glass_bottle"))
+                            .texture("filled", modLoc("item/starlight_honey_bottle"))
+                            .renderType("cutout");
+                    model.element().from(0, 0, 0).to(16, 16, 16)
+                            .allFaces((dir, face) -> face.texture(switch (dir) {
+                                case NORTH -> "#front";
+                                case UP, DOWN -> "#end";
+                                default -> "#side";
+                            }).cullface(dir))
+                            .end();
+                    for (int slot = 0; slot < max; slot++) {
+                        String texture = slot < filled ? "#filled" : slot < filled + bottles ? "#empty" : null;
+                        if (texture != null) {
+                            float x = HIVE_SLOTS[slot];
+                            model.element().from(x, 1, -0.05F).to(x + 3, 5, -0.05F)
+                                    .face(net.minecraft.core.Direction.NORTH).uvs(2, 0, 14, 16).texture(texture).end()
+                                    .end();
+                        }
+                    }
+                    models[filled][bottles][honey] = model;
+                }
+            }
+        }
+        getVariantBuilder(block).forAllStates(state -> {
+            int filled = state.getValue(EnderHiveBlock.FILLED);
+            int bottles = Math.min(state.getValue(EnderHiveBlock.BOTTLES), max - filled);
+            int honey = filled > 0 || EnderHiveBlock.stored(state) >= max ? 1 : 0;
+            int y = ((int) state.getValue(EnderHiveBlock.FACING).toYRot() + 180) % 360;
+            return ConfiguredModel.builder().modelFile(models[filled][bottles][honey]).rotationY(y).build();
+        });
+        simpleBlockItem(block, models[0][0][0]);
     }
 
     private void sapling(Block block) {

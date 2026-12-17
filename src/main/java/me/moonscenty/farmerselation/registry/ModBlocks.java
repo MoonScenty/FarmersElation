@@ -17,6 +17,7 @@ import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.EnderHiveBlock;
 import me.moonscenty.farmerselation.block.EndSaplingBlock;
 import me.moonscenty.farmerselation.block.EndFruitLeavesBlock;
 import me.moonscenty.farmerselation.block.CrystalLotusRootCropBlock;
@@ -442,6 +443,9 @@ public final class ModBlocks {
             () -> new ChorusCompostBlock(Block.Properties.ofFullCopy(Blocks.SOUL_SOIL)
                     .mapColor(MapColor.COLOR_PURPLE)
                     .randomTicks()));
+    /** 엔더 벌통: 엔드에만 놓고, 5분마다 별빛 꿀 한 병 분량이 찬다 ({@link EnderHiveBlock}). 수정나무 원목으로 짠다. */
+    public static final DeferredBlock<EnderHiveBlock> ENDER_HIVE = BLOCKS.register("ender_hive",
+            () -> new EnderHiveBlock(Block.Properties.ofFullCopy(Blocks.BEEHIVE).mapColor(MapColor.COLOR_PURPLE)));
     /** 별빛 등불: 바닐라 등불 모양. 엔드 토양에 에너지를, 별빛 경작지에 별빛을 준다. */
     public static final DeferredBlock<LanternBlock> STARLIGHT_LANTERN = BLOCKS.register("starlight_lantern",
             () -> new LanternBlock(Block.Properties.ofFullCopy(Blocks.LANTERN).mapColor(MapColor.COLOR_LIGHT_BLUE)));

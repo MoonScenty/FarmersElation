@@ -69,6 +69,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         }
         // 수정나무: 원목은 그대로, 바탕 잎은 가위·섬세한 손길로만 (묘목은 열매 잎에서 나온다), 아니면 가끔 막대기.
         dropSelf(ModBlocks.CRYSTAL_LOG.get());
+        // 엔더 벌통은 그대로 (선반의 병은 블록이 부서질 때 따로 떨어진다).
+        dropSelf(ModBlocks.ENDER_HIVE.get());
         add(ModBlocks.CRYSTAL_LEAVES.get(), block -> createSilkTouchOrShearsDispatchTable(block, applyExplosionDecay(block,
                 LootItem.lootTableItem(Items.STICK)
                         .apply(SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1.0F, 2.0F))))

@@ -150,6 +150,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.INFERNAL_PUMPKIN_SLICE.get(), ModItems.GRAVITY_PUMPKIN_SLICE.get(),
                 ModItems.CRYSTAL_LOTUS_ROOT.get());
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get());
+        tag(Tags.Items.DRINKS_HONEY).add(ModItems.STARLIGHT_HONEY_BOTTLE.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),

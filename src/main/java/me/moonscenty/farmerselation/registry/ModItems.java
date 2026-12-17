@@ -359,6 +359,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STARLIGHT_FARMLAND = blockItem("starlight_farmland", () -> ModBlocks.STARLIGHT_FARMLAND.get());
     public static final DeferredItem<BlockItem> CHORUS_COMPOST = blockItem("chorus_compost", () -> ModBlocks.CHORUS_COMPOST.get());
     public static final DeferredItem<BlockItem> STARLIGHT_LANTERN = blockItem("starlight_lantern", () -> ModBlocks.STARLIGHT_LANTERN.get());
+    public static final DeferredItem<BlockItem> ENDER_HIVE = blockItem("ender_hive", () -> ModBlocks.ENDER_HIVE.get());
+    /**
+     * 별빛 꿀 (설계 문서 7.4): 엔더 벌통에 건 유리병에 담긴다. 꿀병처럼 마시면 독이 풀리고, 꿀병 값에 느린 낙하 30초.
+     * 꿀병처럼 공허 설탕 셋이 된다.
+     */
+    public static final DeferredItem<Item> STARLIGHT_HONEY_BOTTLE = ITEMS.register("starlight_honey_bottle",
+            () -> new net.minecraft.world.item.HoneyBottleItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.1F)
+                            .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 600), 1.0F).build())));
     /** 별빛 비료: 엔드 작물을 공허 비료 두 번만큼 키운다 (설계 문서 7.2 고급 성장 촉진). 공허 비료와 발광석 가루로 만든다. */
     public static final DeferredItem<DimensionFertilizerItem> STARLIGHT_FERTILIZER = ITEMS.register("starlight_fertilizer",
             () -> new DimensionFertilizerItem(Greenhouse.Climate.END, false, 2, new Item.Properties()));

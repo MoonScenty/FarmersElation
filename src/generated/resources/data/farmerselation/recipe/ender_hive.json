@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "L": {
+      "item": "farmerselation:crystal_log"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "CEC",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:ender_hive"
+  }
+}

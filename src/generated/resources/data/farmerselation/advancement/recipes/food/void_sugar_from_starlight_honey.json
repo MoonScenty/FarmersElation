@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_starlight_honey_bottle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:starlight_honey_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:void_sugar_from_starlight_honey"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_starlight_honey_bottle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:void_sugar_from_starlight_honey"
+    ]
+  }
+}

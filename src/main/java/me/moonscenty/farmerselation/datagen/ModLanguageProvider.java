@@ -672,6 +672,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MOONLIGHT_JAM.get(), "Moonlight Jam");
             add(ModItems.DRAGON_JUICE.get(), "Dragon Juice");
             add(ModItems.STARLIGHT_CREAM.get(), "Starlight Cream");
+            add(ModBlocks.ENDER_HIVE.get(), "Ender Hive");
+            add("block.farmerselation.ender_hive.end_only", "The Ender Hive can only be placed in the End");
+            add(ModItems.STARLIGHT_HONEY_BOTTLE.get(), "Starlight Honey Bottle");
             add(ModItems.FLAME_PEPPER.get(), "Flame Pepper");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "Flame Pepper Seeds");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "Flame Pepper Crop");
@@ -1250,6 +1253,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MOONLIGHT_JAM.get(), "달빛 잼");
             add(ModItems.DRAGON_JUICE.get(), "드래곤 과즙");
             add(ModItems.STARLIGHT_CREAM.get(), "별빛 크림");
+            add(ModBlocks.ENDER_HIVE.get(), "엔더 벌통");
+            add("block.farmerselation.ender_hive.end_only", "엔더 벌통은 엔드에서만 놓을 수 있습니다");
+            add(ModItems.STARLIGHT_HONEY_BOTTLE.get(), "별빛 꿀");
             add(ModItems.FLAME_PEPPER.get(), "화염고추");
             add(ModItems.FLAME_PEPPER_SEEDS.get(), "화염고추씨");
             add(ModBlocks.FLAME_PEPPER_CROP.get(), "화염고추 작물");
