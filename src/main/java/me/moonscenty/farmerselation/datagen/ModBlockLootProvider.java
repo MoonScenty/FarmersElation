@@ -118,6 +118,13 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);
         dropOther(ModBlocks.END_SOIL.get(), Blocks.END_STONE);
+        // 엔드 흙 (설계 문서 7.2): 경작지는 갈기 전 돌, 비옥한 엔드 돌·퇴비·등불은 그대로.
+        dropOther(ModBlocks.RICH_END_SOIL.get(), ModBlocks.RICH_END_STONE.get());
+        dropOther(ModBlocks.VOID_FARMLAND.get(), Blocks.END_STONE);
+        dropOther(ModBlocks.STARLIGHT_FARMLAND.get(), Blocks.END_STONE);
+        dropSelf(ModBlocks.RICH_END_STONE.get());
+        dropSelf(ModBlocks.CHORUS_COMPOST.get());
+        dropSelf(ModBlocks.STARLIGHT_LANTERN.get());
         // 네더 흙: 비옥한 화산 토양은 비옥한 현무암, 나일리움 경작지는 나일리움처럼 네더랙이 나온다.
         dropOther(ModBlocks.RICH_VOLCANIC_SOIL.get(), ModBlocks.RICH_BASALT.get());
         dropOther(ModBlocks.CRIMSON_FARMLAND.get(), Blocks.NETHERRACK);

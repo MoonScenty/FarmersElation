@@ -17,6 +17,10 @@ import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.TilledSoilBlock;
+import me.moonscenty.farmerselation.block.RichEndSoilBlock;
+import me.moonscenty.farmerselation.block.EndFarmlandBlock;
+import me.moonscenty.farmerselation.block.ChorusCompostBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
@@ -64,6 +68,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -381,6 +386,41 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> EndSoilBlock.isEnergized(state) ? EndSoilBlock.ENERGIZED_LIGHT : 0)));
+    /** 비옥한 엔드 돌: 엔드 돌 위에서 코러스 퇴비가 다 삭은 것. 괭이로 갈면 비옥한 엔드 토양이 된다. */
+    public static final DeferredBlock<Block> RICH_END_STONE = BLOCKS.register("rich_end_stone",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.END_STONE).mapColor(MapColor.TERRACOTTA_PURPLE)));
+    /** 비옥한 엔드 토양: 비옥한 엔드 돌을 괭이로 간 엔드 토양. 위의 엔드 작물이 1.5배 빨리 자란다. */
+    public static final DeferredBlock<RichEndSoilBlock> RICH_END_SOIL = BLOCKS.register("rich_end_soil",
+            () -> new RichEndSoilBlock(Block.Properties.ofFullCopy(Blocks.END_STONE)
+                    .mapColor(MapColor.TERRACOTTA_PURPLE)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)
+                    .lightLevel(state -> EndSoilBlock.isEnergized(state) ? EndSoilBlock.ENERGIZED_LIGHT : 0)));
+    /** 공허 경작지: 엔드 토양을 엔더 진주로 누른 땅. 흑요석 곁에서 공허 기운이 찬다. 부수면 엔드 돌. */
+    public static final DeferredBlock<EndFarmlandBlock> VOID_FARMLAND = BLOCKS.register("void_farmland",
+            () -> new EndFarmlandBlock.Void(Block.Properties.ofFullCopy(Blocks.END_STONE)
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)));
+    /** 별빛 경작지: 엔드 토양을 발광석 가루로 누른 땅. 별빛 등불 곁에서 별빛이 차고, 가득 차면 희미하게 빛난다. 부수면 엔드 돌. */
+    public static final DeferredBlock<EndFarmlandBlock> STARLIGHT_FARMLAND = BLOCKS.register("starlight_farmland",
+            () -> new EndFarmlandBlock.Starlight(Block.Properties.ofFullCopy(Blocks.END_STONE)
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)
+                    .lightLevel(state -> state.getValue(EndFarmlandBlock.Starlight.STARLIGHT) == TilledSoilBlock.MAX_CHARGE
+                            ? EndSoilBlock.ENERGIZED_LIGHT : 0)));
+    /** 코러스 퇴비: 놓아 두면 삭아서, 엔드 돌 위면 비옥한 엔드 돌이 된다 ({@link ChorusCompostBlock}). */
+    public static final DeferredBlock<ChorusCompostBlock> CHORUS_COMPOST = BLOCKS.register("chorus_compost",
+            () -> new ChorusCompostBlock(Block.Properties.ofFullCopy(Blocks.SOUL_SOIL)
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .randomTicks()));
+    /** 별빛 등불: 바닐라 등불 모양. 엔드 토양에 에너지를, 별빛 경작지에 별빛을 준다. */
+    public static final DeferredBlock<LanternBlock> STARLIGHT_LANTERN = BLOCKS.register("starlight_lantern",
+            () -> new LanternBlock(Block.Properties.ofFullCopy(Blocks.LANTERN).mapColor(MapColor.COLOR_LIGHT_BLUE)));
     /** 엔드 에너지 결정: 코러스 열매로 충전해 주변 엔드 토양에 에너지를 준다. 엔드 돌 벽돌 받침에 수정 소리. */
     public static final DeferredBlock<EndEnergyCrystalBlock> END_ENERGY_CRYSTAL = BLOCKS.register("end_energy_crystal",
             () -> new EndEnergyCrystalBlock(Block.Properties.ofFullCopy(Blocks.END_STONE_BRICKS)

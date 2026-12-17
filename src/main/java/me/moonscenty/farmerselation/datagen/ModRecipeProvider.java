@@ -742,6 +742,29 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BONE_MEAL)
                 .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
                 .save(output);
+        // 별빛 비료: 공허 비료 둘에 발광석 가루 하나로 둘. 공허 비료 두 번만큼 키운다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.STARLIGHT_FERTILIZER.get(), 2)
+                .requires(ModItems.VOID_FERTILIZER.get(), 2)
+                .requires(Items.GLOWSTONE_DUST)
+                .unlockedBy("has_void_fertilizer", has(ModItems.VOID_FERTILIZER.get()))
+                .save(output);
+        // 코러스 퇴비: 재 퇴비의 엔드판. 엔드 돌에 튀긴 코러스 열매·코러스 열매·뼛가루를 섞는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CHORUS_COMPOST.get())
+                .requires(Items.END_STONE)
+                .requires(Items.POPPED_CHORUS_FRUIT, 2)
+                .requires(Items.CHORUS_FRUIT, 2)
+                .requires(Items.BONE_MEAL, 4)
+                .unlockedBy("has_chorus_fruit", has(Items.CHORUS_FRUIT))
+                .save(output);
+        // 별빛 등불: 바닐라 등불처럼 철 조각 여덟 칸 가운데에 엔드 막대.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STARLIGHT_LANTERN.get())
+                .pattern("NNN")
+                .pattern("NEN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('E', Items.END_ROD)
+                .unlockedBy("has_end_rod", has(Items.END_ROD))
+                .save(output);
 
         // 구운 공허감자: 바닐라 감자처럼 화로·훈연기·모닥불에서 (경험치·시간도 같다).
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.VOID_POTATO.get()), RecipeCategory.FOOD,

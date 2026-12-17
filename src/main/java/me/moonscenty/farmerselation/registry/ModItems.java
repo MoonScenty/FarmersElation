@@ -334,6 +334,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ASH_COMPOST = blockItem("ash_compost", () -> ModBlocks.ASH_COMPOST.get());
     public static final DeferredItem<BlockItem> END_ENERGY_CRYSTAL = blockItem("end_energy_crystal",
             () -> ModBlocks.END_ENERGY_CRYSTAL.get());
+    public static final DeferredItem<BlockItem> RICH_END_STONE = blockItem("rich_end_stone", () -> ModBlocks.RICH_END_STONE.get());
+    public static final DeferredItem<BlockItem> RICH_END_SOIL = blockItem("rich_end_soil", () -> ModBlocks.RICH_END_SOIL.get());
+    public static final DeferredItem<BlockItem> VOID_FARMLAND = blockItem("void_farmland", () -> ModBlocks.VOID_FARMLAND.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_FARMLAND = blockItem("starlight_farmland", () -> ModBlocks.STARLIGHT_FARMLAND.get());
+    public static final DeferredItem<BlockItem> CHORUS_COMPOST = blockItem("chorus_compost", () -> ModBlocks.CHORUS_COMPOST.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_LANTERN = blockItem("starlight_lantern", () -> ModBlocks.STARLIGHT_LANTERN.get());
+    /** 별빛 비료: 엔드 작물을 공허 비료 두 번만큼 키운다 (설계 문서 7.2 고급 성장 촉진). 공허 비료와 발광석 가루로 만든다. */
+    public static final DeferredItem<DimensionFertilizerItem> STARLIGHT_FERTILIZER = ITEMS.register("starlight_fertilizer",
+            () -> new DimensionFertilizerItem(Greenhouse.Climate.END, false, 2, new Item.Properties()));
     public static final DeferredItem<BlockItem> END_GREENHOUSE_GLASS = blockItem("end_greenhouse_glass",
             () -> ModBlocks.END_GREENHOUSE_GLASS.get());
     /** 공허 비료: 엔드 작물(공허감자, 공허·별빛포도)을 뼛가루처럼 키운다. 엔더 진주와 뼛가루로 만든다. */

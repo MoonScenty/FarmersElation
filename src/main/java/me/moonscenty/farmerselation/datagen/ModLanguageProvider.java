@@ -540,6 +540,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.VOID_FERTILIZER.get(), "Void Fertilizer");
             add(ModBlocks.END_GREENHOUSE_GLASS.get(), "End Greenhouse Glass");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "End Energy Crystal");
+            add(ModBlocks.RICH_END_STONE.get(), "Rich End Stone");
+            add(ModBlocks.RICH_END_SOIL.get(), "Rich End Soil");
+            add(ModBlocks.VOID_FARMLAND.get(), "Void Farmland");
+            add(ModBlocks.STARLIGHT_FARMLAND.get(), "Starlight Farmland");
+            add(ModBlocks.CHORUS_COMPOST.get(), "Chorus Compost");
+            add(ModBlocks.STARLIGHT_LANTERN.get(), "Starlight Lantern");
+            add(ModItems.STARLIGHT_FERTILIZER.get(), "Starlight Fertilizer");
             add(ModItems.VOID_POTATO.get(), "Void Potato");
             add(ModItems.BAKED_VOID_POTATO.get(), "Baked Void Potato");
             add(ModItems.VOID_POTATO_SOUP.get(), "Void Potato Soup");
@@ -1030,6 +1037,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.VOID_FERTILIZER.get(), "공허 비료");
             add(ModBlocks.END_GREENHOUSE_GLASS.get(), "엔드 온실 유리");
             add(ModBlocks.END_ENERGY_CRYSTAL.get(), "엔드 에너지 결정");
+            add(ModBlocks.RICH_END_STONE.get(), "비옥한 엔드 돌");
+            add(ModBlocks.RICH_END_SOIL.get(), "비옥한 엔드 토양");
+            add(ModBlocks.VOID_FARMLAND.get(), "공허 경작지");
+            add(ModBlocks.STARLIGHT_FARMLAND.get(), "별빛 경작지");
+            add(ModBlocks.CHORUS_COMPOST.get(), "코러스 퇴비");
+            add(ModBlocks.STARLIGHT_LANTERN.get(), "별빛 등불");
+            add(ModItems.STARLIGHT_FERTILIZER.get(), "별빛 비료");
             add(ModItems.VOID_POTATO.get(), "공허감자");
             add(ModItems.BAKED_VOID_POTATO.get(), "구운 공허감자");
             add(ModItems.VOID_POTATO_SOUP.get(), "공허감자 수프");

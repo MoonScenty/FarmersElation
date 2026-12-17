@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "starlight=0": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=1": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=2": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=3": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=4": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=5": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=6": {
+      "model": "farmerselation:block/starlight_farmland"
+    },
+    "starlight=7": {
+      "model": "farmerselation:block/starlight_farmland_moist"
+    }
+  }
+}

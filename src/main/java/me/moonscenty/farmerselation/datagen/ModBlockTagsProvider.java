@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
+import me.moonscenty.farmerselation.block.EndFarmlandBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
@@ -57,8 +58,11 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
                 ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get(),
                 ModBlocks.RICH_BASALT.get(), ModBlocks.RICH_VOLCANIC_SOIL.get(),
-                ModBlocks.CRIMSON_FARMLAND.get(), ModBlocks.WARPED_FARMLAND.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.RICH_SOUL_SOIL.get(), ModBlocks.ASH_COMPOST.get());
+                ModBlocks.CRIMSON_FARMLAND.get(), ModBlocks.WARPED_FARMLAND.get(),
+                ModBlocks.RICH_END_STONE.get(), ModBlocks.RICH_END_SOIL.get(), ModBlocks.VOID_FARMLAND.get(),
+                ModBlocks.STARLIGHT_FARMLAND.get(), ModBlocks.STARLIGHT_LANTERN.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.RICH_SOUL_SOIL.get(), ModBlocks.ASH_COMPOST.get(),
+                ModBlocks.CHORUS_COMPOST.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
                 ModBlocks.DRYING_RACK.get(),
                 ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get(), ModBlocks.FERMENTATION_VAT.get(),
@@ -84,10 +88,18 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(GrapeVineBlock.END_SOIL).add(Blocks.END_STONE);
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
-        tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get());
+        tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get(), ModBlocks.STARLIGHT_LANTERN.get());
+        // 공허 경작지에 공허 기운을 주는 흑요석 (엔드 기둥), 별빛 경작지에 별빛을 주는 별빛 등불.
+        tag(EndFarmlandBlock.Void.SOURCES).add(Blocks.OBSIDIAN, Blocks.CRYING_OBSIDIAN);
+        tag(EndFarmlandBlock.Starlight.SOURCES).add(ModBlocks.STARLIGHT_LANTERN.get());
+        tag(EndFarmlandBlock.Void.SOILS).add(ModBlocks.VOID_FARMLAND.get());
+        tag(EndFarmlandBlock.Starlight.SOILS).add(ModBlocks.STARLIGHT_FARMLAND.get());
+        // 공허·별빛 계열 작물은 엔드 작물 3차 묶음에서 채운다. 빈 태그도 파일은 만든다.
+        tag(EndFarmlandBlock.Void.CROPS);
+        tag(EndFarmlandBlock.Starlight.CROPS);
         // 차원 작물을 심는 땅 (비옥한 땅 포함).
         tag(VolcanicSoilBlock.SOILS).add(ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.RICH_VOLCANIC_SOIL.get());
-        tag(EndSoilBlock.SOILS).add(ModBlocks.END_SOIL.get());
+        tag(EndSoilBlock.SOILS).add(ModBlocks.END_SOIL.get(), ModBlocks.RICH_END_SOIL.get());
         // 네더 숲 경작지에 포자를 주는 균류, 비옥한 영혼 흙에 영혼 기운을 주는 영혼 불.
         tag(NyliumFarmlandBlock.Crimson.SPORE_SOURCES).add(Blocks.CRIMSON_FUNGUS, Blocks.CRIMSON_ROOTS,
                 Blocks.WEEPING_VINES, Blocks.WEEPING_VINES_PLANT, Blocks.NETHER_WART_BLOCK, Blocks.SHROOMLIGHT);

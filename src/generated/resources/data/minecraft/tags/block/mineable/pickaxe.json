@@ -16,6 +16,11 @@
     "farmerselation:rich_basalt",
     "farmerselation:rich_volcanic_soil",
     "farmerselation:crimson_farmland",
-    "farmerselation:warped_farmland"
+    "farmerselation:warped_farmland",
+    "farmerselation:rich_end_stone",
+    "farmerselation:rich_end_soil",
+    "farmerselation:void_farmland",
+    "farmerselation:starlight_farmland",
+    "farmerselation:starlight_lantern"
   ]
 }

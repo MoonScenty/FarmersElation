@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:void_fertilizer"
+    },
+    {
+      "item": "farmerselation:void_fertilizer"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:starlight_fertilizer"
+  }
+}

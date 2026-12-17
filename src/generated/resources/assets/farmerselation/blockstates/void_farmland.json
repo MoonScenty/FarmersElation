@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "void=0": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=1": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=2": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=3": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=4": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=5": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=6": {
+      "model": "farmerselation:block/void_farmland"
+    },
+    "void=7": {
+      "model": "farmerselation:block/void_farmland_moist"
+    }
+  }
+}

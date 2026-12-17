@@ -9,6 +9,7 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
+import me.moonscenty.farmerselation.block.ChorusCompostBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
@@ -98,6 +99,47 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.ASH_COMPOST.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(compost[AshCompostBlock.stage(state)]).build());
         simpleBlockItem(ModBlocks.ASH_COMPOST.get(), compost[0]);
+    }
+
+    /**
+     * 엔드 흙 (설계 문서 7.2). 비옥한 엔드 토양은 엔드 토양과 같은 손 모델 두 개(비옥한 엔드 돌 옆면).
+     * 공허·별빛 경작지는 경작지 모양 손 모델, 기운이 가득 차면 고랑이 짙은 모델. 코러스 퇴비는 삭은 정도에 따라 네 모습.
+     * 별빛 등불은 바닐라 등불 틀(서 있는 것, 매달린 것)에 별빛 등불 그림.
+     */
+    private void endSoils() {
+        ModelFile richSoil = models().getExistingFile(modLoc("block/rich_end_soil"));
+        ModelFile richSoilEnergized = models().getExistingFile(modLoc("block/rich_end_soil_energized"));
+        getVariantBuilder(ModBlocks.RICH_END_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(EndSoilBlock.isEnergized(state) ? richSoilEnergized : richSoil).build());
+        simpleBlockItem(ModBlocks.RICH_END_SOIL.get(), richSoil);
+
+        for (var farmland : List.of(ModBlocks.VOID_FARMLAND, ModBlocks.STARLIGHT_FARMLAND)) {
+            String name = farmland.getId().getPath();
+            ModelFile dry = models().getExistingFile(modLoc("block/" + name));
+            ModelFile moist = models().getExistingFile(modLoc("block/" + name + "_moist"));
+            getVariantBuilder(farmland.get()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(farmland.get().isFull(state) ? moist : dry).build());
+            simpleBlockItem(farmland.get(), dry);
+        }
+
+        ModelFile richStone = models().cubeAll("rich_end_stone", modLoc("block/rich_end_stone"));
+        simpleBlock(ModBlocks.RICH_END_STONE.get(), richStone);
+        simpleBlockItem(ModBlocks.RICH_END_STONE.get(), richStone);
+
+        ModelFile[] compost = new ModelFile[4];
+        for (int i = 0; i < compost.length; i++) {
+            compost[i] = models().cubeAll("chorus_compost_stage" + i, modLoc("block/chorus_compost_stage" + i));
+        }
+        getVariantBuilder(ModBlocks.CHORUS_COMPOST.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(compost[ChorusCompostBlock.stage(state)]).build());
+        simpleBlockItem(ModBlocks.CHORUS_COMPOST.get(), compost[0]);
+
+        ModelFile lantern = models().withExistingParent("starlight_lantern", mcLoc("block/template_lantern"))
+                .texture("lantern", modLoc("block/starlight_lantern")).renderType("cutout");
+        ModelFile hanging = models().withExistingParent("starlight_lantern_hanging", mcLoc("block/template_hanging_lantern"))
+                .texture("lantern", modLoc("block/starlight_lantern")).renderType("cutout");
+        getVariantBuilder(ModBlocks.STARLIGHT_LANTERN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.minecraft.world.level.block.LanternBlock.HANGING) ? hanging : lantern).build());
     }
 
     @Override
@@ -218,6 +260,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.END_SOIL.get(), endSoilModel);
 
         netherSoils();
+        endSoils();
 
         // 엔드 에너지 결정: 충전이 남았으면 빛나는 수정, 다 닳았으면 빈 수정. 아이템은 충전된 모습 (빛나는 쪽이 알아보기 쉽다).
         ModelFile crystalModel = models().getExistingFile(modLoc("block/end_energy_crystal"));

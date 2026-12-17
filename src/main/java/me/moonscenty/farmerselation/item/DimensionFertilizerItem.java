@@ -17,12 +17,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
- * 차원 비료: 마그마 비료(네더 고온성 작물), 영혼 비료(네더 영혼 계열 작물), 공허 비료(엔드 작물). 뼛가루처럼 작물을 눌러 한 단계 키우고 하나를 쓴다.
+ * 차원 비료: 마그마 비료(네더 고온성 작물), 영혼 비료(네더 영혼 계열 작물), 공허 비료(엔드 작물), 별빛 비료(엔드 작물, 두 배). 뼛가루처럼 작물을 눌러 한 단계 키우고 하나를 쓴다.
  * 자기 차원 작물에만 듣고, 그 작물이 자랄 조건(땅의 기운, 다른 차원이면 온실 유리)이 맞아야 한다. 발사기로도 뿌린다.
  */
 public class DimensionFertilizerItem extends Item {
     private final Greenhouse.Climate climate;
     private final boolean soul;
+    private final int strength;
 
     public DimensionFertilizerItem(Greenhouse.Climate climate, Properties properties) {
         this(climate, false, properties);
@@ -30,9 +31,20 @@ public class DimensionFertilizerItem extends Item {
 
     /** @param soul 영혼 비료인지: 영혼 계열 작물에만 듣는다. 아니면 영혼 계열이 아닌 작물에만 듣는다. */
     public DimensionFertilizerItem(Greenhouse.Climate climate, boolean soul, Properties properties) {
+        this(climate, soul, 1, properties);
+    }
+
+    /** @param strength 한 번 뿌릴 때 키우는 횟수 (별빛 비료는 2: 공허 비료 두 번 몫). */
+    public DimensionFertilizerItem(Greenhouse.Climate climate, boolean soul, int strength, Properties properties) {
         super(properties);
         this.climate = climate;
         this.soul = soul;
+        this.strength = strength;
+    }
+
+    /** 한 번 뿌릴 때 키우는 횟수. */
+    public int strength() {
+        return strength;
     }
 
     /** 이 비료가 듣는 종류의 작물인지 (고향 차원과 영혼 계열 여부가 맞는다). 자랄 조건은 따로 본다. */
@@ -73,6 +85,14 @@ public class DimensionFertilizerItem extends Item {
         }
         if (level instanceof ServerLevel server) {
             crop.fertilize(server, server.random, pos, state);
+            // 센 비료는 자랄 수 있는 동안 몇 번 더 키운다.
+            for (int i = 1; i < fertilizer.strength(); i++) {
+                BlockState now = server.getBlockState(pos);
+                if (!(now.getBlock() instanceof DimensionFertilizable more) || !more.canFertilize(server, pos, now)) {
+                    break;
+                }
+                more.fertilize(server, server.random, pos, now);
+            }
             stack.shrink(1);
             server.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 15);
         }

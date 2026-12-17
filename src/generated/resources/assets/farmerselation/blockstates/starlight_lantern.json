@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,waterlogged=false": {
+      "model": "farmerselation:block/starlight_lantern"
+    },
+    "hanging=false,waterlogged=true": {
+      "model": "farmerselation:block/starlight_lantern"
+    },
+    "hanging=true,waterlogged=false": {
+      "model": "farmerselation:block/starlight_lantern_hanging"
+    },
+    "hanging=true,waterlogged=true": {
+      "model": "farmerselation:block/starlight_lantern_hanging"
+    }
+  }
+}
