@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:grinding",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:soul_berry"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:soul_sugar"
+  }
+}

@@ -17,6 +17,11 @@ public interface DimensionFertilizable {
     @Nullable
     Greenhouse.Climate climate();
 
+    /** 영혼 계열 작물인지 (영혼 비료만 듣고 마그마 비료는 안 듣는다). */
+    default boolean soulCrop() {
+        return false;
+    }
+
     /** 지금 비료로 한 단계 키울 수 있는지 (다 자라지 않았고, 자랄 조건이 맞다). */
     boolean canFertilize(LevelReader level, BlockPos pos, BlockState state);
 

@@ -25,6 +25,8 @@
     "#c:storage_blocks/warped_cucumber",
     "#c:storage_blocks/warped_cabbage",
     "#c:storage_blocks/blue_flame_pepper",
+    "#c:storage_blocks/soul_carrot",
+    "#c:storage_blocks/soul_berry",
     "#c:storage_blocks/barley"
   ]
 }

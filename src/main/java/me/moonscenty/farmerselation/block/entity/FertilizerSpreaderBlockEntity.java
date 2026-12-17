@@ -113,7 +113,7 @@ public class FertilizerSpreaderBlockEntity extends BlockEntity {
         if (fertilizer.getItem() instanceof DimensionFertilizerItem) {
             // 실제로 쓰지 않고 들을지만 본다 (클라이언트 쪽 판정과 같은 길).
             return state.getBlock() instanceof me.moonscenty.farmerselation.block.DimensionFertilizable crop
-                    && crop.climate() == ((DimensionFertilizerItem) fertilizer.getItem()).climate()
+                    && ((DimensionFertilizerItem) fertilizer.getItem()).suits(crop)
                     && crop.canFertilize(level, pos, state);
         }
         return state.getBlock() instanceof BonemealableBlock crop

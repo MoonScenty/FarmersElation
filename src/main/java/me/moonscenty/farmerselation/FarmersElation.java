@@ -43,6 +43,7 @@ public final class FarmersElation {
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.MAGMA_FERTILIZER.get());
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.VOID_FERTILIZER.get());
+            DimensionFertilizerItem.registerDispenseBehavior(ModItems.SOUL_FERTILIZER.get());
         }));
 
         // 괭이로 현무암을 갈면 화산 토양이 된다.

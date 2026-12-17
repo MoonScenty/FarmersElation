@@ -424,6 +424,23 @@ public final class ModBlocks {
             () -> ModItems.WARPED_CABBAGE_SEEDS.get(), NyliumFarmlandBlock.Warped.SOILS, Blocks.WHEAT);
     public static final DeferredBlock<SoilBoundCropBlock> BLUE_FLAME_PEPPER_CROP = netherForestCrop("blue_flame_pepper_crop",
             () -> ModItems.BLUE_FLAME_PEPPER_SEEDS.get(), NyliumFarmlandBlock.Warped.SOILS, Blocks.WHEAT);
+    /** 영혼 작물: 비옥한 영혼 흙에 심는다. 영혼베리와 유령버섯은 자랄수록 희미하게 빛난다 (다 자라면 7, 5). */
+    public static final DeferredBlock<SoilBoundCropBlock> SOUL_CARROT_CROP = soulCrop("soul_carrot_crop",
+            () -> ModItems.SOUL_CARROT.get(), Blocks.CARROTS, 0);
+    public static final DeferredBlock<SoilBoundCropBlock> SOUL_BERRY_CROP = soulCrop("soul_berry_crop",
+            () -> ModItems.SOUL_BERRY.get(), Blocks.SWEET_BERRY_BUSH, 7);
+    public static final DeferredBlock<SoilBoundCropBlock> GHOST_MUSHROOM_CROP = soulCrop("ghost_mushroom_crop",
+            () -> ModItems.GHOST_MUSHROOM.get(), Blocks.CARROTS, 5);
+    /** 야생 영혼 작물: 영혼 모래 골짜기의 영혼 모래·영혼 흙 위. 수상한 스튜는 야간 투시·발광·투명. */
+    public static final DeferredBlock<WildCropBlock> WILD_SOUL_CARROT = BLOCKS.register("wild_soul_carrot",
+            () -> new DimensionWildCropBlock(NetherWildSoils.SOUL_SAND_VALLEY, MobEffects.NIGHT_VISION, 8,
+                    Block.Properties.ofFullCopy(Blocks.WARPED_ROOTS).mapColor(MapColor.COLOR_BROWN)));
+    public static final DeferredBlock<WildCropBlock> WILD_SOUL_BERRY = BLOCKS.register("wild_soul_berry",
+            () -> new DimensionWildCropBlock(NetherWildSoils.SOUL_SAND_VALLEY, MobEffects.GLOWING, 8,
+                    Block.Properties.ofFullCopy(Blocks.WARPED_ROOTS).mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 5)));
+    public static final DeferredBlock<WildCropBlock> WILD_GHOST_MUSHROOM = BLOCKS.register("wild_ghost_mushroom",
+            () -> new DimensionWildCropBlock(NetherWildSoils.SOUL_SAND_VALLEY, MobEffects.INVISIBILITY, 6,
+                    Block.Properties.ofFullCopy(Blocks.WARPED_ROOTS).mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 4)));
     /** 야생 진홍사과·핏빛 양파: 진홍빛 숲의 나일리움 위. 수상한 스튜는 재생·힘. */
     public static final DeferredBlock<WildCropBlock> WILD_CRIMSON_APPLE = BLOCKS.register("wild_crimson_apple",
             () -> new DimensionWildCropBlock(NetherWildSoils.CRIMSON_FOREST, MobEffects.REGENERATION, 6,
@@ -500,6 +517,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> WARPED_CUCUMBER_CRATE = crate("warped_cucumber_crate");
     public static final DeferredBlock<Block> WARPED_CABBAGE_CRATE = crate("warped_cabbage_crate");
     public static final DeferredBlock<Block> BLUE_FLAME_PEPPER_CRATE = crate("blue_flame_pepper_crate");
+    public static final DeferredBlock<Block> SOUL_CARROT_CRATE = crate("soul_carrot_crate");
+    public static final DeferredBlock<Block> SOUL_BERRY_CRATE = crate("soul_berry_crate");
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
@@ -511,6 +530,8 @@ public final class ModBlocks {
     /** 체리 파이: FD 파이처럼 땅에 놓고 네 번 떠먹거나 칼로 한 조각씩 자른다. 부수면 아무것도 남지 않는다. */
     public static final DeferredBlock<PieBlock> CHERRY_PIE = BLOCKS.register("cherry_pie",
             () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE), ModItems.CHERRY_PIE_SLICE));
+    public static final DeferredBlock<PieBlock> SOUL_BERRY_PIE = BLOCKS.register("soul_berry_pie",
+            () -> new PieBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.COLOR_CYAN), ModItems.SOUL_BERRY_PIE_SLICE));
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.WINE_BRAISED_BEEF.get(), true));
@@ -621,6 +642,13 @@ public final class ModBlocks {
     }
 
     /** 네더 숲 작물: 진홍빛·뒤틀린 경작지에 심는다 ({@link SoilBoundCropBlock}). */
+    /** 영혼 작물: 비옥한 영혼 흙에 심는 네더 작물. 다 자랐을 때 밝기 light까지 단계마다 밝아진다. */
+    private static DeferredBlock<SoilBoundCropBlock> soulCrop(String name, Supplier<? extends ItemLike> seed, Block base, int light) {
+        return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, RichSoulSoilBlock.SOILS, Greenhouse.Climate.NETHER,
+                Block.Properties.ofFullCopy(base).mapColor(MapColor.COLOR_CYAN).noCollission()
+                        .lightLevel(state -> state.getValue(FourStageCropBlock.AGE) * light / FourStageCropBlock.MAX_AGE)));
+    }
+
     private static DeferredBlock<SoilBoundCropBlock> netherForestCrop(String name, Supplier<? extends ItemLike> seed,
                                                                       TagKey<Block> soils, Block base) {
         return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, soils, Greenhouse.Climate.NETHER,

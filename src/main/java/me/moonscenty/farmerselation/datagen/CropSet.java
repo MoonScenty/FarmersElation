@@ -55,12 +55,19 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("blue_flame_pepper", ModBlocks.BLUE_FLAME_PEPPER_CROP, ModItems.BLUE_FLAME_PEPPER, ModItems.BLUE_FLAME_PEPPER_SEEDS, ModBlocks.WILD_BLUE_FLAME_PEPPER)
     );
 
+    /** 영혼 작물: 비옥한 영혼 흙에 심는다. 셋 다 수확물을 그대로 심는다. 야생 작물은 영혼 모래 골짜기에 난다. */
+    static final List<CropSet> SOUL = List.of(
+            new CropSet("soul_carrot", ModBlocks.SOUL_CARROT_CROP, ModItems.SOUL_CARROT, ModItems.SOUL_CARROT, ModBlocks.WILD_SOUL_CARROT),
+            new CropSet("soul_berry", ModBlocks.SOUL_BERRY_CROP, ModItems.SOUL_BERRY, ModItems.SOUL_BERRY, ModBlocks.WILD_SOUL_BERRY),
+            new CropSet("ghost_mushroom", ModBlocks.GHOST_MUSHROOM_CROP, ModItems.GHOST_MUSHROOM, ModItems.GHOST_MUSHROOM, ModBlocks.WILD_GHOST_MUSHROOM)
+    );
+
     /** 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다. 공허감자는 감자처럼 수확물을 그대로 심는다. */
     static final List<CropSet> END = List.of(
             new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, CRIMSON_FOREST, WARPED_FOREST, END).flatMap(List::stream).toList();
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */
     boolean seedIsProduct() {

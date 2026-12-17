@@ -249,22 +249,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
                     .build();
         });
 
-        // 체리 파이: FD 파이 틀(통 파이, 한 조각·두 조각·세 조각 먹은 모양)에 체리 윗면·단면. 바닥·옆은 FD 파이 그대로.
+        // 파이(체리, 영혼베리): FD 파이 틀(통 파이, 한 조각·두 조각·세 조각 먹은 모양)에 그 파이 윗면·단면. 바닥·옆은 FD 파이 그대로.
         ResourceLocation pieBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_bottom");
         ResourceLocation pieSide = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_side");
-        ModelFile[] pie = new ModelFile[4];
-        pie[0] = models().withExistingParent("cherry_pie", ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie"))
-                .texture("bottom", pieBottom).texture("side", pieSide).texture("top", modLoc("block/cherry_pie_top"));
-        for (int bites = 1; bites < 4; bites++) {
-            pie[bites] = models().withExistingParent("cherry_pie_slice" + bites,
-                            ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie_slice" + bites))
-                    .texture("bottom", pieBottom).texture("side", pieSide).texture("top", modLoc("block/cherry_pie_top"))
-                    .texture("inner", modLoc("block/cherry_pie_inner"));
-        }
-        getVariantBuilder(ModBlocks.CHERRY_PIE.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(pie[state.getValue(PieBlock.BITES)])
-                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
-                .build());
+        pie("cherry_pie", ModBlocks.CHERRY_PIE.get(), pieBottom, pieSide);
+        pie("soul_berry_pie", ModBlocks.SOUL_BERRY_PIE.get(), pieBottom, pieSide);
 
         // 발효 항아리: 비었으면 열린 입, 익는 중에는 뚜껑, 다 익으면 열린 입에 김치·깍두기. 아이템은 빈 항아리.
         ModelFile emptyJar = models().getExistingFile(modLoc("block/fermentation_jar"));
@@ -563,5 +552,22 @@ final class ModBlockStateProvider extends BlockStateProvider {
 
     private static String name(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block).getPath();
+    }
+
+    /** FD 파이 틀 모델 넷(통 파이, 먹은 조각 1~3)과 방향 상태. 윗면은 block/&lt;name&gt;_top, 단면은 block/&lt;name&gt;_inner. */
+    private void pie(String name, Block block, ResourceLocation bottom, ResourceLocation side) {
+        ModelFile[] models = new ModelFile[4];
+        models[0] = models().withExistingParent(name, ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie"))
+                .texture("bottom", bottom).texture("side", side).texture("top", modLoc("block/" + name + "_top"));
+        for (int bites = 1; bites < 4; bites++) {
+            models[bites] = models().withExistingParent(name + "_slice" + bites,
+                            ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/template_pie_slice" + bites))
+                    .texture("bottom", bottom).texture("side", side).texture("top", modLoc("block/" + name + "_top"))
+                    .texture("inner", modLoc("block/" + name + "_inner"));
+        }
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models[state.getValue(PieBlock.BITES)])
+                .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
+                .build());
     }
 }

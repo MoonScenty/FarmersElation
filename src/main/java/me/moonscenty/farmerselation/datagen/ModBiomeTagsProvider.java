@@ -59,6 +59,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         for (String crimson : java.util.List.of("crimson_apple", "blood_onion")) {
             tag(patch(crimson)).add(Biomes.CRIMSON_FOREST);
         }
+        for (String soul : java.util.List.of("soul_carrot", "soul_berry", "ghost_mushroom")) {
+            tag(patch(soul)).add(Biomes.SOUL_SAND_VALLEY);
+        }
         for (String warped : java.util.List.of("warped_cucumber", "warped_cabbage", "blue_flame_pepper")) {
             tag(patch(warped)).add(Biomes.WARPED_FOREST);
         }

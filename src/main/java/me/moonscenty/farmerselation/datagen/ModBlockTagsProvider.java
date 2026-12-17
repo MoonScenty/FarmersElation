@@ -95,8 +95,10 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_WART_BLOCK, Blocks.SHROOMLIGHT);
         tag(RichSoulSoilBlock.SOUL_SOURCES).add(Blocks.SOUL_FIRE, Blocks.SOUL_CAMPFIRE, Blocks.SOUL_TORCH,
                 Blocks.SOUL_WALL_TORCH, Blocks.SOUL_LANTERN);
-        // 영혼 작물은 다음 묶음에서 넣는다 (지금은 빈 태그).
-        tag(RichSoulSoilBlock.CROPS);
+        for (CropSet set : CropSet.SOUL) {
+            tag(RichSoulSoilBlock.CROPS).add(set.crop().get());
+        }
+        tag(RichSoulSoilBlock.SOILS).add(ModBlocks.RICH_SOUL_SOIL.get());
         // 바닐라 영혼 흙처럼 영혼 가속·영혼 불 받침.
         tag(BlockTags.SOUL_SPEED_BLOCKS).add(ModBlocks.RICH_SOUL_SOIL.get());
         tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(ModBlocks.RICH_SOUL_SOIL.get());

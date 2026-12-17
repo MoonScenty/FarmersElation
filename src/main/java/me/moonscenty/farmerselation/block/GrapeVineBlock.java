@@ -170,6 +170,12 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return dimensionSoil.equals(END_SOIL) ? Greenhouse.Climate.END : Greenhouse.Climate.NETHER;
     }
 
+    /** 영혼포도(영혼 모래·영혼 흙에 뿌리내린다)는 영혼 계열이라 영혼 비료가 듣는다. */
+    @Override
+    public boolean soulCrop() {
+        return BlockTags.SOUL_FIRE_BASE_BLOCKS.equals(dimensionSoil);
+    }
+
     /** 차원 품종은 고향 차원이거나 그 차원의 온실 유리 아래에서만 자라고 뻗는다 ({@link Greenhouse}). */
     public boolean canGrowHere(BlockGetter level, BlockPos pos) {
         Greenhouse.Climate climate = climate();

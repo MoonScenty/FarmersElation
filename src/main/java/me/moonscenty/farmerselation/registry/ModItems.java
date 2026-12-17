@@ -317,9 +317,12 @@ public final class ModItems {
             () -> ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
     public static final DeferredItem<BlockItem> NETHER_GREENHOUSE_GLASS = blockItem("nether_greenhouse_glass",
             () -> ModBlocks.NETHER_GREENHOUSE_GLASS.get());
-    /** 마그마 비료: 네더 작물(화염고추, 진홍·영혼포도)을 뼛가루처럼 키운다. 블레이즈 가루와 뼛가루로 만든다. */
+    /** 마그마 비료: 네더 고온성 작물(화염고추, 진홍포도 등)을 뼛가루처럼 키운다. 블레이즈 가루와 뼛가루로 만든다. */
     public static final DeferredItem<DimensionFertilizerItem> MAGMA_FERTILIZER = ITEMS.register("magma_fertilizer",
             () -> new DimensionFertilizerItem(Greenhouse.Climate.NETHER, new Item.Properties()));
+    /** 영혼 비료: 네더 영혼 계열 작물(영혼당근, 영혼베리, 유령버섯, 영혼포도)만 키운다. 영혼 모래와 뼛가루로 만든다. */
+    public static final DeferredItem<DimensionFertilizerItem> SOUL_FERTILIZER = ITEMS.register("soul_fertilizer",
+            () -> new DimensionFertilizerItem(Greenhouse.Climate.NETHER, true, new Item.Properties()));
 
     // 엔드 농업
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
@@ -389,6 +392,27 @@ public final class ModItems {
      */
     public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
     // 네더 숲 작물 (설계 문서 6.3, 6.4, 6.5).
+    /** 영혼당근: 당근처럼 그대로 심고 날로 먹는다 (바닐라 당근과 같은 수치). */
+    public static final DeferredItem<ItemNameBlockItem> SOUL_CARROT = ITEMS.register("soul_carrot",
+            () -> new ItemNameBlockItem(ModBlocks.SOUL_CARROT_CROP.get(), new Item.Properties().food(Foods.CARROT)));
+    public static final DeferredItem<BlockItem> WILD_SOUL_CARROT = blockItem("wild_soul_carrot", () -> ModBlocks.WILD_SOUL_CARROT.get());
+    /** 영혼베리: 달콤한 열매처럼 그대로 심고 날로 먹는다 (바닐라 달콤한 열매와 같은 수치). 덤불은 은은하게 빛난다. */
+    public static final DeferredItem<ItemNameBlockItem> SOUL_BERRY = ITEMS.register("soul_berry",
+            () -> new ItemNameBlockItem(ModBlocks.SOUL_BERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_SOUL_BERRY = blockItem("wild_soul_berry", () -> ModBlocks.WILD_SOUL_BERRY.get());
+    /** 유령버섯: 그대로 심는 영혼 계열 버섯. 날로는 못 먹고 스튜에 쓴다. */
+    public static final DeferredItem<ItemNameBlockItem> GHOST_MUSHROOM = ITEMS.register("ghost_mushroom",
+            () -> new ItemNameBlockItem(ModBlocks.GHOST_MUSHROOM_CROP.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> WILD_GHOST_MUSHROOM = blockItem("wild_ghost_mushroom", () -> ModBlocks.WILD_GHOST_MUSHROOM.get());
+    /** 영혼 설탕: 영혼베리를 절구에 빻은 것. 영혼베리 파이에 설탕 대신 쓴다. */
+    public static final DeferredItem<Item> SOUL_SUGAR = ITEMS.registerSimpleItem("soul_sugar");
+    /** 영혼버섯 스튜 (네더 특산 요리): FD 조리 냄비에 유령버섯 둘, 영혼당근, 그릇. 12, 0.8에 야간 투시 1분. */
+    public static final DeferredItem<ConsumableItem> SOUL_MUSHROOM_STEW = dimensionMeal("soul_mushroom_stew", MobEffects.NIGHT_VISION);
+    /** 영혼베리 파이: 체리 파이와 같은 틀. 한 조각은 FD 파이 조각 값에 야간 투시 30초. */
+    public static final DeferredItem<BlockItem> SOUL_BERRY_PIE = blockItem("soul_berry_pie", () -> ModBlocks.SOUL_BERRY_PIE.get());
+    public static final DeferredItem<Item> SOUL_BERRY_PIE_SLICE = ITEMS.registerSimpleItem("soul_berry_pie_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast()
+                    .effect(() -> new net.minecraft.world.effect.MobEffectInstance(MobEffects.NIGHT_VISION, 600), 1.0F).build()));
     /** 진홍사과: 진홍빛 숲 덤불의 열매. 사과처럼 날로 먹는다. */
     public static final DeferredItem<Item> CRIMSON_APPLE = ITEMS.registerSimpleItem("crimson_apple",
             new Item.Properties().food(Foods.APPLE));
@@ -545,6 +569,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WARPED_CUCUMBER_CRATE = blockItem("warped_cucumber_crate", () -> ModBlocks.WARPED_CUCUMBER_CRATE.get());
     public static final DeferredItem<BlockItem> WARPED_CABBAGE_CRATE = blockItem("warped_cabbage_crate", () -> ModBlocks.WARPED_CABBAGE_CRATE.get());
     public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_CRATE = blockItem("blue_flame_pepper_crate", () -> ModBlocks.BLUE_FLAME_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
+    public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());

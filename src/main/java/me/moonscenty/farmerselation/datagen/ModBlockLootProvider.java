@@ -100,6 +100,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.WINE_GLASS.get(), noDrop());
         // FD 파이처럼 부수면 남는 것이 없다 (떠먹거나 칼로 잘라 가져간다).
         add(ModBlocks.CHERRY_PIE.get(), noDrop());
+        add(ModBlocks.SOUL_BERRY_PIE.get(), noDrop());
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);

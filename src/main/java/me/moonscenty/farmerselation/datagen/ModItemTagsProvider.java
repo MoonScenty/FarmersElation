@@ -93,6 +93,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 차원 특산 요리는 그릇 요리다.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get(),
                 ModItems.MAGMA_TOMATO_PASTA.get(), ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(),
+                ModItems.SOUL_MUSHROOM_STEW.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
@@ -109,7 +110,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
-        tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(), ModItems.CUCUMBER.get(),
+        tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.SOUL_CARROT.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(), ModItems.CUCUMBER.get(),
                 ModItems.MAGMA_TOMATO.get(), ModItems.ASH_POTATO.get(), ModItems.WARPED_CUCUMBER.get(), ModItems.WARPED_CABBAGE.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.ASH_BREAD.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
@@ -121,7 +122,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get());
-        tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get());
+        tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
+                ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get());
+        tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get());

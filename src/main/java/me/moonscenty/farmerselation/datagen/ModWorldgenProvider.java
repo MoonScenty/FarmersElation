@@ -149,6 +149,13 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("ash_potato", ModBlocks.WILD_ASH_POTATO, Blocks.BROWN_MUSHROOM, RARITY / 4,
                     NetherWildSoils.BASALT_DELTAS, true),
             // 네더 숲 작물: 그 숲의 뿌리와 섞여 나일리움 위에.
+            // 영혼 모래 골짜기: 바닐라는 작은 풀이 없어 네더 사마귀(영혼 모래 위에서만 산다)와 갈색 버섯을 곁들인다.
+            new WildPatch("soul_carrot", ModBlocks.WILD_SOUL_CARROT, Blocks.NETHER_WART, RARITY / 4,
+                    NetherWildSoils.SOUL_SAND_VALLEY, true),
+            new WildPatch("soul_berry", ModBlocks.WILD_SOUL_BERRY, Blocks.NETHER_WART, RARITY / 4,
+                    NetherWildSoils.SOUL_SAND_VALLEY, true),
+            new WildPatch("ghost_mushroom", ModBlocks.WILD_GHOST_MUSHROOM, Blocks.BROWN_MUSHROOM, RARITY / 4,
+                    NetherWildSoils.SOUL_SAND_VALLEY, true),
             new WildPatch("crimson_apple", ModBlocks.WILD_CRIMSON_APPLE, Blocks.CRIMSON_ROOTS, RARITY / 4,
                     NetherWildSoils.CRIMSON_FOREST, true),
             new WildPatch("blood_onion", ModBlocks.WILD_BLOOD_ONION, Blocks.CRIMSON_ROOTS, RARITY / 4,

@@ -17,15 +17,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
- * 차원 비료: 마그마 비료(네더 작물), 공허 비료(엔드 작물). 뼛가루처럼 작물을 눌러 한 단계 키우고 하나를 쓴다.
+ * 차원 비료: 마그마 비료(네더 고온성 작물), 영혼 비료(네더 영혼 계열 작물), 공허 비료(엔드 작물). 뼛가루처럼 작물을 눌러 한 단계 키우고 하나를 쓴다.
  * 자기 차원 작물에만 듣고, 그 작물이 자랄 조건(땅의 기운, 다른 차원이면 온실 유리)이 맞아야 한다. 발사기로도 뿌린다.
  */
 public class DimensionFertilizerItem extends Item {
     private final Greenhouse.Climate climate;
+    private final boolean soul;
 
     public DimensionFertilizerItem(Greenhouse.Climate climate, Properties properties) {
+        this(climate, false, properties);
+    }
+
+    /** @param soul 영혼 비료인지: 영혼 계열 작물에만 듣는다. 아니면 영혼 계열이 아닌 작물에만 듣는다. */
+    public DimensionFertilizerItem(Greenhouse.Climate climate, boolean soul, Properties properties) {
         super(properties);
         this.climate = climate;
+        this.soul = soul;
+    }
+
+    /** 이 비료가 듣는 종류의 작물인지 (고향 차원과 영혼 계열 여부가 맞는다). 자랄 조건은 따로 본다. */
+    public boolean suits(DimensionFertilizable crop) {
+        return crop.climate() == climate && crop.soulCrop() == soul;
     }
 
     public Greenhouse.Climate climate() {
@@ -55,7 +67,7 @@ public class DimensionFertilizerItem extends Item {
             return false;
         }
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof DimensionFertilizable crop) || crop.climate() != fertilizer.climate()
+        if (!(state.getBlock() instanceof DimensionFertilizable crop) || !fertilizer.suits(crop)
                 || !crop.canFertilize(level, pos, state)) {
             return false;
         }

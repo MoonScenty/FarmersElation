@@ -42,6 +42,12 @@ public class SoilBoundCropBlock extends FourStageCropBlock implements DimensionF
         return climate;
     }
 
+    /** 비옥한 영혼 흙에 심는 작물이 영혼 계열이다 (영혼 비료가 듣는다). */
+    @Override
+    public boolean soulCrop() {
+        return soils.equals(RichSoulSoilBlock.SOILS);
+    }
+
     /** 땅에 기운이 있고, 고향 차원이거나 온실 유리 아래인지. 자라기와 뼛가루의 조건. */
     public boolean canGrowHere(BlockGetter level, BlockPos pos) {
         return isSoilCharged(level, pos) && Greenhouse.allowsGrowth(climate, level, pos);

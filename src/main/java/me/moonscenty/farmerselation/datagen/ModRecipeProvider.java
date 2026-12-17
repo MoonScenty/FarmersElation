@@ -195,6 +195,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.BLUE_FLAME_PEPPER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/blue_flame_pepper_noodles"));
+        // 영혼버섯 스튜: 유령버섯 둘과 영혼당근 (설계 문서 6.5, 야간 투시).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SOUL_MUSHROOM_STEW.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.GHOST_MUSHROOM.get())
+                .addIngredient(ModItems.GHOST_MUSHROOM.get())
+                .addIngredient(ModItems.SOUL_CARROT.get())
+                .unlockedByAnyIngredient(ModItems.GHOST_MUSHROOM.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/soul_mushroom_stew"));
         // 뒤틀린 채소 샐러드: FD 혼합 샐러드처럼 그릇에 채소를 담는 무형 제작.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WARPED_SALAD.get())
                 .requires(ModItems.WARPED_CABBAGE.get())
@@ -564,6 +572,26 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.CHERRY_PIE.get()), Ingredient.of(KNIVES),
                         ModItems.CHERRY_PIE_SLICE.get(), 4)
                 .build(output, FarmersElation.id("cutting/cherry_pie"));
+        // 영혼베리 파이: 체리 파이와 같은 틀에 영혼베리 셋, 영혼 설탕 둘.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.SOUL_BERRY_PIE.get())
+                .pattern("###")
+                .pattern("ccc")
+                .pattern("xOx")
+                .define('#', TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops/wheat")))
+                .define('c', ModItems.SOUL_BERRY.get())
+                .define('x', ModItems.SOUL_SUGAR.get())
+                .define('O', vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .unlockedBy("has_soul_berry", has(ModItems.SOUL_BERRY.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.SOUL_BERRY_PIE.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.SOUL_BERRY_PIE_SLICE.get())
+                .unlockedBy("has_soul_berry_pie_slice", has(ModItems.SOUL_BERRY_PIE_SLICE.get()))
+                .save(output, FarmersElation.id("soul_berry_pie_from_slices"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.SOUL_BERRY_PIE.get()), Ingredient.of(KNIVES),
+                        ModItems.SOUL_BERRY_PIE_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/soul_berry_pie"));
 
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VOID_POTATO_SOUP.get(), 1, 200, 1.0F)
                 .addIngredient(ModItems.VOID_POTATO.get(), 2)
@@ -587,6 +615,12 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BLAZE_POWDER)
                 .requires(Items.BONE_MEAL)
                 .unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER))
+                .save(output);
+        // 영혼 비료: 영혼 모래 하나와 뼛가루 하나로 둘. 영혼 계열 작물에만 듣는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SOUL_FERTILIZER.get(), 2)
+                .requires(Items.SOUL_SAND)
+                .requires(Items.BONE_MEAL)
+                .unlockedBy("has_soul_sand", has(Items.SOUL_SAND))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.VOID_FERTILIZER.get(), 2)
                 .requires(Items.ENDER_PEARL)
@@ -888,6 +922,11 @@ final class ModRecipeProvider extends RecipeProvider {
         output.accept(FarmersElation.id("grinding/flame_chili_powder"),
                 new GrindingRecipe(SizedIngredient.of(ModItems.FLAME_PEPPER.get(), 1),
                         new ItemStack(ModItems.FLAME_CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
+                null);
+        // 설계 문서 6.4: 영혼베리를 빻아 영혼 설탕.
+        output.accept(FarmersElation.id("grinding/soul_sugar"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.SOUL_BERRY.get(), 1),
+                        new ItemStack(ModItems.SOUL_SUGAR.get(), 1), GrindingRecipe.DEFAULT_POUNDS),
                 null);
         // 설계 문서 6.4: 청염고추를 빻아 청염고춧가루.
         output.accept(FarmersElation.id("grinding/blue_flame_chili_powder"),

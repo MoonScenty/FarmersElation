@@ -21,6 +21,9 @@
     "#c:crops/warped_cucumber",
     "#c:crops/warped_cabbage",
     "#c:crops/blue_flame_pepper",
+    "#c:crops/soul_carrot",
+    "#c:crops/soul_berry",
+    "#c:crops/ghost_mushroom",
     "#c:crops/void_potato"
   ]
 }

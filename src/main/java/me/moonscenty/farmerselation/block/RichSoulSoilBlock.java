@@ -31,6 +31,8 @@ public class RichSoulSoilBlock extends TilledSoilBlock {
     public static final IntegerProperty SOUL = IntegerProperty.create("soul", 0, MAX_SOUL);
     /** 비옥한 영혼 흙에 영혼 기운을 주는 블록. */
     public static final TagKey<Block> SOUL_SOURCES = BlockTags.create(FarmersElation.id("soul_sources"));
+    /** 영혼 계열 작물을 심는 땅 (비옥한 영혼 흙). */
+    public static final TagKey<Block> SOILS = BlockTags.create(FarmersElation.id("rich_soul_soils"));
     /** 비옥한 영혼 흙에서 자라는 영혼 계열 작물. */
     public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("rich_soul_soil_crops"));
 

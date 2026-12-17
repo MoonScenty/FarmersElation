@@ -82,6 +82,12 @@ public final class DimensionMealGameTests {
                 new ItemStack(ModItems.BLOOD_ONION.get()));
     }
 
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void soulMushroomStewCooksInPot(GameTestHelper helper) {
+        cooks(helper, ModItems.SOUL_MUSHROOM_STEW.get(), new ItemStack(ModItems.GHOST_MUSHROOM.get()),
+                new ItemStack(ModItems.GHOST_MUSHROOM.get()), new ItemStack(ModItems.SOUL_CARROT.get()));
+    }
+
     private static void eats(GameTestHelper helper, Item meal, Holder<MobEffect> effect) {
         eats(helper, meal, effect, ModItems.DIMENSION_MEAL_EFFECT_TICKS);
     }
@@ -98,13 +104,14 @@ public final class DimensionMealGameTests {
         helper.assertTrue(new ItemStack(meal).is(Tags.Items.FOODS_SOUP), "수프 태그");
     }
 
-    /** 화염고추 스튜·마그마 토마토 파스타는 화염 저항 1분, 지옥의 매운 스튜는 3분, 공허감자 수프는 느린 낙하 1분, 청염고추 볶음면은 신속 1분. */
+    /** 화염고추 스튜·마그마 토마토 파스타는 화염 저항 1분, 지옥의 매운 스튜는 3분, 공허감자 수프는 느린 낙하 1분, 청염고추 볶음면은 신속 1분, 영혼버섯 스튜는 야간 투시 1분. */
     @GameTest(template = "empty_5x4x5")
     public static void dimensionMealsGiveEffectAndBowl(GameTestHelper helper) {
         eats(helper, ModItems.FLAME_PEPPER_STEW.get(), MobEffects.FIRE_RESISTANCE);
         eats(helper, ModItems.VOID_POTATO_SOUP.get(), MobEffects.SLOW_FALLING);
         eats(helper, ModItems.MAGMA_TOMATO_PASTA.get(), MobEffects.FIRE_RESISTANCE);
         eats(helper, ModItems.BLUE_FLAME_PEPPER_NOODLES.get(), MobEffects.MOVEMENT_SPEED);
+        eats(helper, ModItems.SOUL_MUSHROOM_STEW.get(), MobEffects.NIGHT_VISION);
         eats(helper, ModItems.INFERNAL_SPICY_STEW.get(), MobEffects.FIRE_RESISTANCE, ModItems.DIMENSION_MEAL_EFFECT_TICKS * 3);
         helper.succeed();
     }

@@ -21,6 +21,9 @@
     "farmerselation:warped_cucumber_crop",
     "farmerselation:warped_cabbage_crop",
     "farmerselation:blue_flame_pepper_crop",
+    "farmerselation:soul_carrot_crop",
+    "farmerselation:soul_berry_crop",
+    "farmerselation:ghost_mushroom_crop",
     "farmerselation:void_potato_crop"
   ]
 }
