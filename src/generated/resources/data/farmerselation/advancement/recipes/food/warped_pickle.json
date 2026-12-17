@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimson_vinegar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:crimson_vinegar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:warped_pickle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimson_vinegar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:warped_pickle"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:warped_cucumber"
+    },
+    {
+      "item": "farmerselation:warped_cucumber"
+    },
+    {
+      "item": "farmerselation:crimson_vinegar"
+    },
+    {
+      "item": "farmerselation:volcanic_salt"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:warped_pickle"
+  }
+}

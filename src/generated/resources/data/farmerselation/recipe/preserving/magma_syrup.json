@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:magma_tomato"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:magma_syrup"
+  }
+}

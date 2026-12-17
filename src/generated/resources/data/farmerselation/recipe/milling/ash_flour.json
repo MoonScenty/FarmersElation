@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:ash_wheat"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:ash_flour"
+  }
+}

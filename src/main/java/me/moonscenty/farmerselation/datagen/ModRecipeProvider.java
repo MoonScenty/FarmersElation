@@ -250,6 +250,40 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.BOWL)
                 .unlockedBy("has_warped_cabbage", has(ModItems.WARPED_CABBAGE.get()))
                 .save(output);
+        // 네더 가공품 (설계 문서 6.4).
+        milling(output, "volcanic_salt", SizedIngredient.of(Items.MAGMA_BLOCK, 1), ModItems.VOLCANIC_SALT.get(), 4);
+        milling(output, "ash_flour", SizedIngredient.of(ModItems.ASH_WHEAT.get(), 2), ModItems.ASH_FLOUR.get(), 2);
+        output.accept(FarmersElation.id("kneading/ash_flour_dough"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.ASH_FLOUR.get(), 2), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
+                        new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get(), 2),
+                        KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        preserving(output, "magma_syrup", Ingredient.of(ModItems.MAGMA_TOMATO.get()), ModItems.MAGMA_SYRUP.get());
+        preserving(output, "crimson_jam", Ingredient.of(ModItems.CRIMSON_APPLE.get()), ModItems.CRIMSON_JAM.get());
+        // 진홍빛 식초: 진홍포도 주스만 (다른 품종 주스는 안 된다). 김치처럼 오래 삭힌다.
+        output.accept(FarmersElation.id("jar_fermenting/crimson_vinegar"),
+                new JarFermentingRecipe(DataComponentIngredient.of(false, me.moonscenty.farmerselation.registry.ModDataComponents.GRAPE.get(),
+                        ModItems.CRIMSON_GRAPE.get(), ModItems.GRAPE_JUICE.get()),
+                        new ItemStack(ModItems.CRIMSON_VINEGAR.get()), 12000),
+                null);
+        output.accept(FarmersElation.id("pressing/nether_cooking_oil"),
+                new PressingRecipe(SizedIngredient.of(ModItems.INFERNAL_PUMPKIN_SEEDS.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.NETHER_COOKING_OIL.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
+        // 영혼 효모: 효모처럼 버섯 + 단맛 + 곡물, 네더 재료로 (유령버섯, 영혼 설탕, 재밀).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SOUL_YEAST.get(), 2)
+                .requires(ModItems.GHOST_MUSHROOM.get())
+                .requires(ModItems.SOUL_SUGAR.get())
+                .requires(ModItems.ASH_WHEAT.get())
+                .unlockedBy("has_ghost_mushroom", has(ModItems.GHOST_MUSHROOM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WARPED_PICKLE.get(), 2)
+                .requires(ModItems.WARPED_CUCUMBER.get(), 2)
+                .requires(ModItems.CRIMSON_VINEGAR.get())
+                .requires(ModItems.VOLCANIC_SALT.get())
+                .unlockedBy("has_crimson_vinegar", has(ModItems.CRIMSON_VINEGAR.get()))
+                .save(output);
         // 재밀빵: 바닐라 빵처럼 재밀 셋을 가로로.
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ASH_BREAD.get())
                 .pattern("WWW")
@@ -991,7 +1025,7 @@ final class ModRecipeProvider extends RecipeProvider {
         }
         // 설계 문서 5.4: 발효통 - 포도 주스 + 효모 -> 미숙성 와인. 품종은 레시피가 주스에서 와인으로 옮긴다.
         output.accept(FarmersElation.id("fermenting/young_wine"),
-                new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get()),
+                new FermentingRecipe(Ingredient.of(ModItems.GRAPE_JUICE.get()), Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get()),
                         new ItemStack(ModItems.YOUNG_WINE.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME),
                 null);
         // 효모: 효모 배양통(설계 문서 5.3)이 생기기 전까지는 갈색 버섯 + 설탕 + 밀로 띄운다.

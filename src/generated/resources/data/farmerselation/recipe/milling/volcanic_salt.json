@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:volcanic_salt"
+  }
+}

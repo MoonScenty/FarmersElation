@@ -392,6 +392,28 @@ public final class ModItems {
      */
     public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
     // 네더 숲 작물 (설계 문서 6.3, 6.4, 6.5).
+    // 네더 가공품 (설계 문서 6.4). 병·항아리에 담긴 것은 쓰고 나면 유리병이 남는다.
+    /** 화산 소금: 맷돌에 마그마 블록을 갈아 얻는 네더 광물성 양념. */
+    public static final DeferredItem<Item> VOLCANIC_SALT = ITEMS.registerSimpleItem("volcanic_salt");
+    /** 재밀가루: 맷돌에 재밀을 간다. 밀가루처럼 반죽대에서 FD 밀가루 반죽이 된다. */
+    public static final DeferredItem<Item> ASH_FLOUR = ITEMS.registerSimpleItem("ash_flour");
+    /** 마그마 시럽: 보존용 항아리에 마그마 토마토를 졸인다. 잼처럼 토스트에 바른다. */
+    public static final DeferredItem<Item> MAGMA_SYRUP = ITEMS.registerSimpleItem("magma_syrup",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 진홍빛 잼: 보존용 항아리에 진홍사과를 졸인다. */
+    public static final DeferredItem<Item> CRIMSON_JAM = ITEMS.registerSimpleItem("crimson_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 진홍빛 식초: 발효 항아리에서 진홍포도 주스를 오래 삭힌다. */
+    public static final DeferredItem<Item> CRIMSON_VINEGAR = ITEMS.registerSimpleItem("crimson_vinegar",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 네더 식용유: 압착기로 지옥호박씨를 짠다. 올리브유처럼 튀김솥 기름이다. */
+    public static final DeferredItem<Item> NETHER_COOKING_OIL = ITEMS.registerSimpleItem("nether_cooking_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 영혼 효모: 유령버섯으로 띄운 효모. 효모처럼 발효통에서 와인 발효를 시작한다. */
+    public static final DeferredItem<Item> SOUL_YEAST = ITEMS.registerSimpleItem("soul_yeast");
+    /** 뒤틀린 오이 절임 (설계 문서 6.3 뒤틀린 오이의 절임): 진홍빛 식초와 화산 소금에 바로 절인다. 피클처럼 빨리 먹는다. */
+    public static final DeferredItem<Item> WARPED_PICKLE = ITEMS.registerSimpleItem("warped_pickle",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).fast().build()));
     /** 불꽃옥수수: 옥수수처럼 알갱이를 심는다. 날로는 못 먹는다. */
     public static final DeferredItem<Item> BLAZE_CORN = ITEMS.registerSimpleItem("blaze_corn");
     public static final DeferredItem<ItemNameBlockItem> BLAZE_CORN_KERNELS = seed("blaze_corn_kernels", () -> ModBlocks.BLAZE_CORN_CROP.get());

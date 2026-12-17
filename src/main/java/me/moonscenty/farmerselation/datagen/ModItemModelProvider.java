@@ -46,6 +46,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BLUE_FLAME_PEPPER_NOODLES.get());
         basicItem(ModItems.WARPED_SALAD.get());
         basicItem(ModItems.SOUL_FERTILIZER.get());
+        for (var item : java.util.List.of(ModItems.VOLCANIC_SALT, ModItems.ASH_FLOUR, ModItems.MAGMA_SYRUP, ModItems.CRIMSON_JAM,
+                ModItems.CRIMSON_VINEGAR, ModItems.NETHER_COOKING_OIL, ModItems.SOUL_YEAST, ModItems.WARPED_PICKLE)) {
+            basicItem(item.get());
+        }
         for (var item : java.util.List.of(ModItems.BLAZE_POPCORN, ModItems.DRIED_INFERNAL_DATE, ModItems.ROASTED_ASH_MUSHROOM,
                 ModItems.INFERNAL_PUMPKIN_SLICE, ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.INFERNAL_PUMPKIN_SOUP,
                 ModItems.LAVA_MELON_SLICE, ModItems.LAVA_MELON_SEEDS, ModItems.LAVA_MELON_JUICE)) {

@@ -7,7 +7,12 @@
     "count": 1,
     "id": "farmerselation:young_wine"
   },
-  "starter": {
-    "item": "farmerselation:yeast"
-  }
+  "starter": [
+    {
+      "item": "farmerselation:yeast"
+    },
+    {
+      "item": "farmerselation:soul_yeast"
+    }
+  ]
 }
