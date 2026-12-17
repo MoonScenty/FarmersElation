@@ -88,8 +88,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.LEAVES).add(tree.leaves().get().asItem());
             tag(ItemTags.SAPLINGS).add(tree.sapling().get().asItem());
         }
+        tag(ItemTags.LOGS).add(ModItems.CRYSTAL_LOG.get());
+        tag(ItemTags.LEAVES).add(ModItems.CRYSTAL_LEAVES.get());
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get(), ModItems.LEMON.get(),
-                ModItems.PEACH.get(), ModItems.PEAR.get(), ModItems.CHERRY.get(), ModItems.CRIMSON_APPLE.get());
+                ModItems.PEACH.get(), ModItems.PEAR.get(), ModItems.CHERRY.get(), ModItems.CRIMSON_APPLE.get(),
+                ModItems.VOID_APPLE.get(), ModItems.STARLIGHT_APPLE.get());
         // 차원 특산 요리는 그릇 요리다.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get(),
                 ModItems.MAGMA_TOMATO_PASTA.get(), ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(),

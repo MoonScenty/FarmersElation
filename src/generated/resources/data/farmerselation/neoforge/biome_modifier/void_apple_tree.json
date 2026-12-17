@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_void_apple_tree",
+  "features": "farmerselation:void_apple_tree",
+  "step": "vegetal_decoration"
+}

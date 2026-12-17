@@ -49,7 +49,12 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
                     ModTreeFeatures.PEAR_TREE, Shape.OAK, 1, 2),
             // 체리도 작은 열매라 한 번에 더 딴다.
             new FruitTreeSet("cherry", ModBlocks.CHERRY_LEAVES, ModBlocks.CHERRY_SAPLING, ModItems.CHERRY,
-                    ModTreeFeatures.CHERRY_TREE, Shape.CHERRY, 2, 3)
+                    ModTreeFeatures.CHERRY_TREE, Shape.CHERRY, 2, 3),
+            // 엔드 과일나무 (설계 문서 7.3): 수정나무 원목·잎으로 서고, 엔드 돌 위에 난다.
+            new FruitTreeSet("void_apple", ModBlocks.VOID_APPLE_LEAVES, ModBlocks.VOID_APPLE_SAPLING, ModItems.VOID_APPLE,
+                    ModTreeFeatures.VOID_APPLE_TREE, Shape.CRYSTAL, 1, 2),
+            new FruitTreeSet("starlight_apple", ModBlocks.STARLIGHT_APPLE_LEAVES, ModBlocks.STARLIGHT_APPLE_SAPLING,
+                    ModItems.STARLIGHT_APPLE, ModTreeFeatures.STARLIGHT_APPLE_TREE, Shape.CRYSTAL, 1, 2)
     );
 
     /**
@@ -57,23 +62,38 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
      * OAK은 바닐라 참나무 모양, ACACIA는 바닐라 아카시아를 낮고 작게 줄인 모양 (갈라진 줄기, 납작한 수관).
      * CHERRY는 바닐라 벚나무를 조금 줄인 모양 (가지가 옆으로 뻗고 끝마다 넓은 분홍 수관). 벚나무 잎은 바이옴 색을
      * 입히지 않으므로 이 모양의 열매 잎도 색을 입히지 않는다 ({@link #tinted}).
+     * CRYSTAL은 엔드의 수정나무 (참나무보다 한두 칸 큰 줄기, 둥근 잎). 색을 입히지 않고, 엔드 돌 위에만 난다 ({@link #end}).
      */
     enum Shape {
-        OAK(Blocks.OAK_LOG, Blocks.OAK_LEAVES),
-        ACACIA(Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES),
-        CHERRY(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES);
+        OAK(() -> Blocks.OAK_LOG, () -> Blocks.OAK_LEAVES),
+        ACACIA(() -> Blocks.ACACIA_LOG, () -> Blocks.ACACIA_LEAVES),
+        CHERRY(() -> Blocks.CHERRY_LOG, () -> Blocks.CHERRY_LEAVES),
+        CRYSTAL(() -> ModBlocks.CRYSTAL_LOG.get(), () -> ModBlocks.CRYSTAL_LEAVES.get());
 
-        final Block log;
-        final Block baseLeaves;
+        private final Supplier<Block> log;
+        private final Supplier<Block> baseLeaves;
 
-        Shape(Block log, Block baseLeaves) {
+        Shape(Supplier<Block> log, Supplier<Block> baseLeaves) {
             this.log = log;
             this.baseLeaves = baseLeaves;
         }
 
+        Block log() {
+            return log.get();
+        }
+
+        Block baseLeaves() {
+            return baseLeaves.get();
+        }
+
         /** 바탕 잎에 바이옴 잎 색을 입히는지. */
         boolean tinted() {
-            return this != CHERRY;
+            return this == OAK || this == ACACIA;
+        }
+
+        /** 엔드 나무인지 (엔드 돌 위에 나고, 서면 밑땅이 엔드 돌이 된다). */
+        boolean end() {
+            return this == CRYSTAL;
         }
     }
 

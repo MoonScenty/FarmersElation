@@ -123,6 +123,25 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).fast().build()));
     public static final DeferredItem<BlockItem> CHERRY_SAPLING = blockItem("cherry_sapling", () -> ModBlocks.CHERRY_SAPLING.get());
     public static final DeferredItem<BlockItem> CHERRY_LEAVES = blockItem("cherry_leaves", () -> ModBlocks.CHERRY_LEAVES.get());
+    /**
+     * 엔드 과일나무 (설계 문서 7.3). 공허사과는 코러스 열매처럼 먹으면 근처로 순간이동하고 언제든 먹을 수 있다.
+     * 별빛사과는 고급 디저트 재료로, 사과보다 든든하고 야간 투시 30초.
+     */
+    public static final DeferredItem<Item> VOID_APPLE = ITEMS.register("void_apple",
+            () -> new net.minecraft.world.item.ChorusFruitItem(new Item.Properties()
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build())));
+    public static final DeferredItem<Item> STARLIGHT_APPLE = ITEMS.registerSimpleItem("starlight_apple",
+            new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON).food(new FoodProperties.Builder()
+                    .nutrition(5).saturationModifier(0.6F)
+                    .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 600), 1.0F).build()));
+    public static final DeferredItem<BlockItem> CRYSTAL_LOG = blockItem("crystal_log", () -> ModBlocks.CRYSTAL_LOG.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_LEAVES = blockItem("crystal_leaves", () -> ModBlocks.CRYSTAL_LEAVES.get());
+    public static final DeferredItem<BlockItem> VOID_APPLE_SAPLING = blockItem("void_apple_sapling", () -> ModBlocks.VOID_APPLE_SAPLING.get());
+    public static final DeferredItem<BlockItem> VOID_APPLE_LEAVES = blockItem("void_apple_leaves", () -> ModBlocks.VOID_APPLE_LEAVES.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_APPLE_SAPLING = blockItem("starlight_apple_sapling",
+            () -> ModBlocks.STARLIGHT_APPLE_SAPLING.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_APPLE_LEAVES = blockItem("starlight_apple_leaves",
+            () -> ModBlocks.STARLIGHT_APPLE_LEAVES.get());
 
     // 중간 식재료
     public static final DeferredItem<Item> WHEAT_FLOUR = ITEMS.registerSimpleItem("wheat_flour");

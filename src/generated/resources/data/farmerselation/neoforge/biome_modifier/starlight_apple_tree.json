@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_starlight_apple_tree",
+  "features": "farmerselation:starlight_apple_tree",
+  "step": "vegetal_decoration"
+}

@@ -52,6 +52,11 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_HOE).add(tree.leaves().get());
             tag(BlockTags.SAPLINGS).add(tree.sapling().get());
         }
+        // 수정나무 원목: 잎이 이것을 원목으로 알아 썩지 않는다. 불에 안 타는 나무라 logs_that_burn에는 없다.
+        tag(BlockTags.LOGS).add(ModBlocks.CRYSTAL_LOG.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_LOG.get());
+        tag(BlockTags.LEAVES).add(ModBlocks.CRYSTAL_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.CRYSTAL_LEAVES.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),

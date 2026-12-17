@@ -157,6 +157,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
             fruitLeaves(tree);
             sapling(tree.sapling().get());
         }
+        // 엔드 수정나무 원목·잎 (엔드 과일나무 두 종이 같이 쓴다).
+        logBlock(ModBlocks.CRYSTAL_LOG.get());
+        simpleBlockItem(ModBlocks.CRYSTAL_LOG.get(), models().getExistingFile(modLoc("block/crystal_log")));
+        ModelFile crystalLeaves = models().withExistingParent("crystal_leaves", mcLoc("block/leaves"))
+                .texture("all", modLoc("block/crystal_leaves")).renderType("cutout_mipped");
+        simpleBlockWithItem(ModBlocks.CRYSTAL_LEAVES.get(), crystalLeaves);
 
         millstone();
 
@@ -592,10 +598,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
     private void fruitLeaves(FruitTreeSet tree) {
         FruitLeavesBlock block = tree.leaves().get();
         String name = name(block);
-        ResourceLocation base = mcLoc("block/" + name(tree.shape().baseLeaves));
+        ResourceLocation base = BuiltInRegistries.BLOCK.getKey(tree.shape().baseLeaves()).withPrefix("block/");
         ModelFile[] stages = new ModelFile[FruitLeavesBlock.MAX_AGE + 1];
+        // 모드 블록은 바닐라 잎처럼 렌더 타입이 정해져 있지 않아 모델에 적는다 (안 적으면 비친 칸이 검게 칠해진다).
         stages[0] = models().withExistingParent(name + "_stage0", mcLoc("block/leaves"))
-                .texture("all", base);
+                .texture("all", base).renderType("cutout_mipped");
         for (int age = 1; age <= FruitLeavesBlock.MAX_AGE; age++) {
             stages[age] = models().withExistingParent(name + "_stage" + age, modLoc(tree.shape().tinted()
                             ? "block/template_fruit_leaves" : "block/template_fruit_leaves_untinted"))

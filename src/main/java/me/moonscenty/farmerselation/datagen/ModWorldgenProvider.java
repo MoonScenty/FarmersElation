@@ -89,6 +89,8 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     static final int RARITY = 120;
     /** 과일나무 희귀도. 숲·사바나를 조금 걸으면 한 그루쯤 보인다. */
     static final int TREE_RARITY = 6;
+    /** 엔드 과일나무: 청크 12개에 하나 꼴. */
+    static final int END_TREE_RARITY = 12;
 
     /**
      * @param name      patch_wild_{name}, spawns_wild_{name} 이름에 쓴다
@@ -239,9 +241,15 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
-            context.register(tree.placedFeature(), new PlacedFeature(configured.getOrThrow(tree.tree()),
-                    VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(TREE_RARITY),
-                            tree.sapling().get())));
+            // 엔드 나무 묘목은 엔드 토양에만 심겨서, 묘목이 버티는지 대신 밑이 엔드 돌인지 본다. 엔드 섬은 좁아 더 드물다.
+            List<PlacementModifier> placement = tree.shape().end()
+                    ? List.of(RarityFilter.onAverageOnceEvery(END_TREE_RARITY), InSquarePlacement.spread(),
+                            PlacementUtils.HEIGHTMAP, net.minecraft.world.level.levelgen.placement.BlockPredicateFilter.forPredicate(
+                                    BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                            BlockPredicate.matchesBlocks(new Vec3i(0, -1, 0), Blocks.END_STONE))),
+                            BiomeFilter.biome())
+                    : VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(TREE_RARITY), tree.sapling().get());
+            context.register(tree.placedFeature(), new PlacedFeature(configured.getOrThrow(tree.tree()), placement));
         }
         for (WildPatch patch : PATCHES) {
             // 네더는 천장이 있어 하늘 높이(HEIGHTMAP)로는 지붕 위에 놓이므로, 바닐라 진홍빛 뿌리처럼 층마다 바닥을 찾는다.
@@ -285,27 +293,27 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         FruitTreeSet.Shape shape = tree.shape();
         BlockState fruit = tree.leaves().get().defaultBlockState();
         WeightedStateProvider foliage = new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                .add(shape.baseLeaves.defaultBlockState(), 13)
+                .add(shape.baseLeaves().defaultBlockState(), 13)
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 0), 3)
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 1), 1)
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 2), 1)
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 3), 2));
         TreeConfiguration.TreeConfigurationBuilder builder = switch (shape) {
             case OAK -> new TreeConfiguration.TreeConfigurationBuilder(
-                    BlockStateProvider.simple(shape.log),
+                    BlockStateProvider.simple(shape.log()),
                     new StraightTrunkPlacer(4, 2, 0),
                     foliage,
                     new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                     new TwoLayersFeatureSize(1, 0, 1));
             case ACACIA -> new TreeConfiguration.TreeConfigurationBuilder(
-                    BlockStateProvider.simple(shape.log),
+                    BlockStateProvider.simple(shape.log()),
                     new ForkingTrunkPlacer(5, 1, 0),
                     foliage,
                     new AcaciaFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0)),
                     new TwoLayersFeatureSize(1, 0, 2));
             // 바닐라 벚나무(줄기 7, 가지 2~4칸, 수관 반지름 4)를 줄기 5, 가지 2~3칸, 수관 반지름 3으로 줄였다.
             case CHERRY -> new TreeConfiguration.TreeConfigurationBuilder(
-                    BlockStateProvider.simple(shape.log),
+                    BlockStateProvider.simple(shape.log()),
                     new CherryTrunkPlacer(5, 1, 0,
                             new WeightedListInt(SimpleWeightedRandomList.<IntProvider>builder()
                                     .add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 2).build()),
@@ -314,6 +322,14 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(4),
                             0.25F, 0.5F, 0.16666667F, 0.33333334F),
                     new TwoLayersFeatureSize(1, 0, 2));
+            // 수정나무: 줄기 5~7칸, 반지름 2 둥근 잎. 밑땅은 흙이 아니라 엔드 돌이 된다.
+            case CRYSTAL -> new TreeConfiguration.TreeConfigurationBuilder(
+                    BlockStateProvider.simple(shape.log()),
+                    new StraightTrunkPlacer(5, 2, 0),
+                    foliage,
+                    new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                    new TwoLayersFeatureSize(1, 0, 1))
+                    .dirt(BlockStateProvider.simple(Blocks.END_STONE));
         };
         return builder.ignoreVines().build();
     }

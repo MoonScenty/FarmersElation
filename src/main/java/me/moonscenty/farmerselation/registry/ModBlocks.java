@@ -17,6 +17,8 @@ import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
+import me.moonscenty.farmerselation.block.EndSaplingBlock;
+import me.moonscenty.farmerselation.block.EndFruitLeavesBlock;
 import me.moonscenty.farmerselation.block.CrystalLotusRootCropBlock;
 import me.moonscenty.farmerselation.block.GravityPumpkinBlock;
 import me.moonscenty.farmerselation.block.TilledSoilBlock;
@@ -73,6 +75,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -138,6 +142,24 @@ public final class ModBlocks {
             () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES), true));
     public static final DeferredBlock<SaplingBlock> CHERRY_SAPLING = BLOCKS.register("cherry_sapling",
             () -> new SaplingBlock(ModTreeFeatures.CHERRY, Block.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)));
+    /**
+     * 엔드 과일나무 (설계 문서 7.3·8.1 "수정형 나무"): 공허사과나무·별빛사과나무. 줄기와 바탕 잎은 둘이 같은 수정나무 원목·잎이다.
+     * 수정나무는 불에 타지 않는다. 별빛사과 열매 잎은 익으면 빛난다 (밝기 6).
+     */
+    public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_LOG = BLOCKS.register("crystal_log",
+            () -> new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<LeavesBlock> CRYSTAL_LEAVES = BLOCKS.register("crystal_leaves",
+            () -> new LeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<FruitLeavesBlock> VOID_APPLE_LEAVES = BLOCKS.register("void_apple_leaves",
+            () -> new EndFruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<SaplingBlock> VOID_APPLE_SAPLING = BLOCKS.register("void_apple_sapling",
+            () -> new EndSaplingBlock(ModTreeFeatures.VOID_APPLE, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<FruitLeavesBlock> STARLIGHT_APPLE_LEAVES = BLOCKS.register("starlight_apple_leaves",
+            () -> new EndFruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .lightLevel(state -> state.getValue(FruitLeavesBlock.AGE) == FruitLeavesBlock.MAX_AGE ? 6 : 0)));
+    public static final DeferredBlock<SaplingBlock> STARLIGHT_APPLE_SAPLING = BLOCKS.register("starlight_apple_sapling",
+            () -> new EndSaplingBlock(ModTreeFeatures.STARLIGHT_APPLE,
+                    Block.Properties.ofFullCopy(Blocks.OAK_SAPLING).mapColor(MapColor.COLOR_LIGHT_BLUE)));
 
     // 조리 도구
     public static final DeferredBlock<MillstoneBlock> MILLSTONE = BLOCKS.register("millstone",

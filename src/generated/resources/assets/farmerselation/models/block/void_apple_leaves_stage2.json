@@ -1,0 +1,7 @@
+{
+  "parent": "farmerselation:block/template_fruit_leaves_untinted",
+  "textures": {
+    "fruit": "farmerselation:block/void_apple_leaves_stage2",
+    "leaves": "farmerselation:block/crystal_leaves"
+  }
+}

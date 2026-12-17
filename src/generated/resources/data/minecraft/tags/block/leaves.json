@@ -6,6 +6,9 @@
     "farmerselation:lemon_leaves",
     "farmerselation:peach_leaves",
     "farmerselation:pear_leaves",
-    "farmerselation:cherry_leaves"
+    "farmerselation:cherry_leaves",
+    "farmerselation:void_apple_leaves",
+    "farmerselation:starlight_apple_leaves",
+    "farmerselation:crystal_leaves"
   ]
 }

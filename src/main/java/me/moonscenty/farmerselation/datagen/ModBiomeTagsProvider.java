@@ -105,6 +105,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(tree("cherry")).add(Biomes.CHERRY_GROVE);
         tag(tree("peach")).add(Biomes.CHERRY_GROVE);
         tag(tree("lemon")).addTag(Tags.Biomes.IS_SAVANNA);
+        // 엔드 과일나무: 공허사과나무는 엔드 중부, 별빛사과나무는 엔드 고지.
+        tag(tree("void_apple")).add(Biomes.END_MIDLANDS);
+        tag(tree("starlight_apple")).add(Biomes.END_HIGHLANDS);
     }
 
     private static TagKey<Biome> tree(String name) {

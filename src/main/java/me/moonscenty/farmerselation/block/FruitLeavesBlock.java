@@ -110,6 +110,16 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
         return !state.getValue(PERSISTENT) && state.getValue(AGE) < MAX_AGE;
     }
 
+    /** 이 자리에서 자랄 수 있는지 (엔드 열매 잎은 엔드나 엔드 온실 유리 아래에서만). */
+    protected boolean canGrowHere(LevelReader level, BlockPos pos) {
+        return true;
+    }
+
+    /** 뼛가루가 듣는지 (차원 열매 잎은 그 차원 비료만 듣는다). */
+    protected boolean acceptsBonemeal() {
+        return true;
+    }
+
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
         return super.isRandomlyTicking(state) || canGrow(state);
@@ -121,7 +131,7 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
         if (!level.getBlockState(pos).is(this)) {
             return;
         }
-        if (canGrow(state) && random.nextInt(GROWTH_CHANCE) == 0) {
+        if (canGrow(state) && canGrowHere(level, pos) && random.nextInt(GROWTH_CHANCE) == 0) {
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), Block.UPDATE_CLIENTS);
         }
     }
@@ -177,7 +187,12 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return canGrow(state);
+        return acceptsBonemeal() && canGrow(state) && canGrowHere(level, pos);
+    }
+
+    /** 다 자라지 않은 나무 잎이고 이 자리에서 자랄 수 있는지 (차원 비료 판단용). */
+    protected boolean canGrowNow(LevelReader level, BlockPos pos, BlockState state) {
+        return canGrow(state) && canGrowHere(level, pos);
     }
 
     @Override
