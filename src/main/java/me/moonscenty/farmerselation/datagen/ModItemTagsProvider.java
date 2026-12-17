@@ -22,6 +22,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 final class ModItemTagsProvider extends ItemTagsProvider {
+    /** 수정나무 원목·목재 (껍질 벗긴 것 포함). 판자 레시피가 받는다. */
+    static final TagKey<net.minecraft.world.item.Item> CRYSTAL_LOGS = ItemTags.create(me.moonscenty.farmerselation.FarmersElation.id("crystal_logs"));
     ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                         CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper fileHelper) {
         super(output, lookup, blockTags, FarmersElation.MOD_ID, fileHelper);
@@ -90,6 +92,27 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         }
         tag(ItemTags.LOGS).add(ModItems.CRYSTAL_LOG.get());
         tag(ItemTags.LEAVES).add(ModItems.CRYSTAL_LEAVES.get());
+        // 수정나무 목재 세트 (블록 태그와 같다).
+        tag(CRYSTAL_LOGS).add(ModItems.CRYSTAL_LOG.get(), ModItems.CRYSTAL_WOOD.get(), ModItems.STRIPPED_CRYSTAL_LOG.get(),
+                ModItems.STRIPPED_CRYSTAL_WOOD.get());
+        tag(ItemTags.LOGS).addTag(CRYSTAL_LOGS);
+        tag(Tags.Items.STRIPPED_LOGS).add(ModItems.STRIPPED_CRYSTAL_LOG.get());
+        tag(Tags.Items.STRIPPED_WOODS).add(ModItems.STRIPPED_CRYSTAL_WOOD.get());
+        tag(ItemTags.PLANKS).add(ModItems.CRYSTAL_PLANKS.get());
+        tag(ItemTags.WOODEN_STAIRS).add(ModItems.CRYSTAL_STAIRS.get());
+        tag(ItemTags.WOODEN_SLABS).add(ModItems.CRYSTAL_SLAB.get());
+        tag(ItemTags.WOODEN_FENCES).add(ModItems.CRYSTAL_FENCE.get());
+        tag(Tags.Items.FENCES_WOODEN).add(ModItems.CRYSTAL_FENCE.get());
+        tag(ItemTags.FENCE_GATES).add(ModItems.CRYSTAL_FENCE_GATE.get());
+        tag(Tags.Items.FENCE_GATES_WOODEN).add(ModItems.CRYSTAL_FENCE_GATE.get());
+        tag(ItemTags.WOODEN_DOORS).add(ModItems.CRYSTAL_DOOR.get());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(ModItems.CRYSTAL_TRAPDOOR.get());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(ModItems.CRYSTAL_PRESSURE_PLATE.get());
+        tag(ItemTags.WOODEN_BUTTONS).add(ModItems.CRYSTAL_BUTTON.get());
+        tag(ItemTags.NON_FLAMMABLE_WOOD).add(ModItems.CRYSTAL_LOG.get(), ModItems.CRYSTAL_WOOD.get(), ModItems.STRIPPED_CRYSTAL_LOG.get(),
+                ModItems.STRIPPED_CRYSTAL_WOOD.get(), ModItems.CRYSTAL_PLANKS.get(), ModItems.CRYSTAL_STAIRS.get(), ModItems.CRYSTAL_SLAB.get(),
+                ModItems.CRYSTAL_FENCE.get(), ModItems.CRYSTAL_FENCE_GATE.get(), ModItems.CRYSTAL_DOOR.get(), ModItems.CRYSTAL_TRAPDOOR.get(),
+                ModItems.CRYSTAL_PRESSURE_PLATE.get(), ModItems.CRYSTAL_BUTTON.get());
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get(), ModItems.LEMON.get(),
                 ModItems.PEACH.get(), ModItems.PEAR.get(), ModItems.CHERRY.get(), ModItems.CRIMSON_APPLE.get(),
                 ModItems.VOID_APPLE.get(), ModItems.STARLIGHT_APPLE.get());

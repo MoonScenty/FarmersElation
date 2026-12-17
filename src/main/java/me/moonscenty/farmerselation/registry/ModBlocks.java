@@ -19,6 +19,7 @@ import me.moonscenty.farmerselation.block.EndEnergyCrystalBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.EnderHiveBlock;
 import me.moonscenty.farmerselation.block.GalaxyCakeBlock;
+import me.moonscenty.farmerselation.block.StrippableLogBlock;
 import me.moonscenty.farmerselation.block.EndSaplingBlock;
 import me.moonscenty.farmerselation.block.EndFruitLeavesBlock;
 import me.moonscenty.farmerselation.block.CrystalLotusRootCropBlock;
@@ -74,6 +75,16 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -149,7 +160,37 @@ public final class ModBlocks {
      * 수정나무는 불에 타지 않는다. 별빛사과 열매 잎은 익으면 빛난다 (밝기 6).
      */
     public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_LOG = BLOCKS.register("crystal_log",
-            () -> new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_PURPLE)));
+            () -> new StrippableLogBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_PURPLE),
+                    () -> ModBlocks.STRIPPED_CRYSTAL_LOG.get()));
+    /**
+     * 수정나무 목재 세트: 진홍빛 나무처럼 불에 타지 않고, 소리·문 여닫기도 진홍빛 나무와 같다 (BlockSetType·WoodType CRIMSON).
+     * 원목·목재는 도끼로 껍질을 벗긴다. 표지판·보트는 없다.
+     */
+    public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_WOOD = BLOCKS.register("crystal_wood",
+            () -> new StrippableLogBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE).mapColor(MapColor.COLOR_PURPLE),
+                    () -> ModBlocks.STRIPPED_CRYSTAL_WOOD.get()));
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CRYSTAL_LOG = BLOCKS.register("stripped_crystal_log",
+            () -> new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_CRIMSON_STEM).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CRYSTAL_WOOD = BLOCKS.register("stripped_crystal_wood",
+            () -> new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_CRIMSON_HYPHAE).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<Block> CRYSTAL_PLANKS = BLOCKS.register("crystal_planks",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.CRIMSON_PLANKS).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<StairBlock> CRYSTAL_STAIRS = BLOCKS.register("crystal_stairs",
+            () -> new StairBlock(CRYSTAL_PLANKS.get().defaultBlockState(), Block.Properties.ofFullCopy(Blocks.CRIMSON_STAIRS).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<SlabBlock> CRYSTAL_SLAB = BLOCKS.register("crystal_slab",
+            () -> new SlabBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_SLAB).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<FenceBlock> CRYSTAL_FENCE = BLOCKS.register("crystal_fence",
+            () -> new FenceBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_FENCE).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<FenceGateBlock> CRYSTAL_FENCE_GATE = BLOCKS.register("crystal_fence_gate",
+            () -> new FenceGateBlock(WoodType.CRIMSON, Block.Properties.ofFullCopy(Blocks.CRIMSON_FENCE_GATE).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<DoorBlock> CRYSTAL_DOOR = BLOCKS.register("crystal_door",
+            () -> new DoorBlock(BlockSetType.CRIMSON, Block.Properties.ofFullCopy(Blocks.CRIMSON_DOOR).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<TrapDoorBlock> CRYSTAL_TRAPDOOR = BLOCKS.register("crystal_trapdoor",
+            () -> new TrapDoorBlock(BlockSetType.CRIMSON, Block.Properties.ofFullCopy(Blocks.CRIMSON_TRAPDOOR).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<PressurePlateBlock> CRYSTAL_PRESSURE_PLATE = BLOCKS.register("crystal_pressure_plate",
+            () -> new PressurePlateBlock(BlockSetType.CRIMSON, Block.Properties.ofFullCopy(Blocks.CRIMSON_PRESSURE_PLATE).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<ButtonBlock> CRYSTAL_BUTTON = BLOCKS.register("crystal_button",
+            () -> new ButtonBlock(BlockSetType.CRIMSON, 30, Block.Properties.ofFullCopy(Blocks.CRIMSON_BUTTON)));
     public static final DeferredBlock<LeavesBlock> CRYSTAL_LEAVES = BLOCKS.register("crystal_leaves",
             () -> new LeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_PURPLE)));
     public static final DeferredBlock<FruitLeavesBlock> VOID_APPLE_LEAVES = BLOCKS.register("void_apple_leaves",

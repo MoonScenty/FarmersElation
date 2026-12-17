@@ -156,6 +156,21 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bamboo", has(Items.BAMBOO))
                 .save(output);
 
+        // 수정나무 목재 세트: 바닐라 나무 세트와 같은 레시피 (원목 하나 -> 판자 넷, 원목 넷 -> 목재 셋 ...).
+        planksFromLogs(output, ModItems.CRYSTAL_PLANKS.get(), ModItemTagsProvider.CRYSTAL_LOGS, 4);
+        woodFromLogs(output, ModItems.CRYSTAL_WOOD.get(), ModItems.CRYSTAL_LOG.get());
+        woodFromLogs(output, ModItems.STRIPPED_CRYSTAL_WOOD.get(), ModItems.STRIPPED_CRYSTAL_LOG.get());
+        Ingredient crystalPlanks = Ingredient.of(ModItems.CRYSTAL_PLANKS.get());
+        var hasPlanks = has(ModItems.CRYSTAL_PLANKS.get());
+        stairBuilder(ModItems.CRYSTAL_STAIRS.get(), crystalPlanks).group("wooden_stairs").unlockedBy("has_planks", hasPlanks).save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ModItems.CRYSTAL_SLAB.get(), ModItems.CRYSTAL_PLANKS.get());
+        fenceBuilder(ModItems.CRYSTAL_FENCE.get(), crystalPlanks).group("wooden_fence").unlockedBy("has_planks", hasPlanks).save(output);
+        fenceGateBuilder(ModItems.CRYSTAL_FENCE_GATE.get(), crystalPlanks).group("wooden_fence_gate").unlockedBy("has_planks", hasPlanks).save(output);
+        doorBuilder(ModItems.CRYSTAL_DOOR.get(), crystalPlanks).group("wooden_door").unlockedBy("has_planks", hasPlanks).save(output);
+        trapdoorBuilder(ModItems.CRYSTAL_TRAPDOOR.get(), crystalPlanks).group("wooden_trapdoor").unlockedBy("has_planks", hasPlanks).save(output);
+        pressurePlate(output, ModItems.CRYSTAL_PRESSURE_PLATE.get(), ModItems.CRYSTAL_PLANKS.get());
+        buttonBuilder(ModItems.CRYSTAL_BUTTON.get(), crystalPlanks).group("wooden_button").unlockedBy("has_planks", hasPlanks).save(output);
+
         // 온실 유리: 유리 여덟로 그 차원 재료 하나를 둘러 여덟 장 (네더는 마그마 크림, 엔드는 튀긴 코러스 열매).
         // 그 차원에 가야 얻는 재료라 차원에 가지 않고 특산물을 키우는 길은 막힌다 (설계 문서 8.3).
         greenhouseGlass(output, ModItems.NETHER_GREENHOUSE_GLASS.get(), Items.MAGMA_CREAM);

@@ -161,6 +161,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         // 엔드 수정나무 원목·잎 (엔드 과일나무 두 종이 같이 쓴다).
         logBlock(ModBlocks.CRYSTAL_LOG.get());
         simpleBlockItem(ModBlocks.CRYSTAL_LOG.get(), models().getExistingFile(modLoc("block/crystal_log")));
+        crystalWoodSet();
         ModelFile crystalLeaves = models().withExistingParent("crystal_leaves", mcLoc("block/leaves"))
                 .texture("all", modLoc("block/crystal_leaves")).renderType("cutout_mipped");
         simpleBlockWithItem(ModBlocks.CRYSTAL_LEAVES.get(), crystalLeaves);
@@ -708,6 +709,34 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models[state.getValue(PieBlock.BITES)])
                 .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
                 .build());
+    }
+
+    /** 수정나무 목재 세트: 바닐라 목재 블록과 같은 모델 틀에 수정나무 면. 문·다락문은 바닐라처럼 cutout. */
+    private void crystalWoodSet() {
+        ResourceLocation log = modLoc("block/crystal_log");
+        ResourceLocation stripped = modLoc("block/stripped_crystal_log");
+        ResourceLocation planks = modLoc("block/crystal_planks");
+        axisBlock(ModBlocks.CRYSTAL_WOOD.get(), log, log);
+        logBlock(ModBlocks.STRIPPED_CRYSTAL_LOG.get());
+        axisBlock(ModBlocks.STRIPPED_CRYSTAL_WOOD.get(), stripped, stripped);
+        simpleBlock(ModBlocks.CRYSTAL_PLANKS.get());
+        stairsBlock(ModBlocks.CRYSTAL_STAIRS.get(), planks);
+        slabBlock(ModBlocks.CRYSTAL_SLAB.get(), planks, planks);
+        fenceBlock(ModBlocks.CRYSTAL_FENCE.get(), planks);
+        fenceGateBlock(ModBlocks.CRYSTAL_FENCE_GATE.get(), planks);
+        doorBlockWithRenderType(ModBlocks.CRYSTAL_DOOR.get(), modLoc("block/crystal_door_bottom"), modLoc("block/crystal_door_top"), "cutout");
+        trapdoorBlockWithRenderType(ModBlocks.CRYSTAL_TRAPDOOR.get(), modLoc("block/crystal_trapdoor"), true, "cutout");
+        pressurePlateBlock(ModBlocks.CRYSTAL_PRESSURE_PLATE.get(), planks);
+        buttonBlock(ModBlocks.CRYSTAL_BUTTON.get(), planks);
+        for (String name : new String[]{"crystal_wood", "stripped_crystal_log", "stripped_crystal_wood", "crystal_planks",
+                "crystal_stairs", "crystal_slab", "crystal_pressure_plate"}) {
+            itemModels().withExistingParent(name, modLoc("block/" + name));
+        }
+        itemModels().withExistingParent("crystal_fence_gate", modLoc("block/crystal_fence_gate"));
+        itemModels().withExistingParent("crystal_trapdoor", modLoc("block/crystal_trapdoor_bottom"));
+        itemModels().fenceInventory("crystal_fence", planks);
+        itemModels().buttonInventory("crystal_button", planks);
+        itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_DOOR.get());
     }
 
     /** FD 파이 틀 모델 넷(통 파이, 먹은 조각 1~3)과 방향 상태. 윗면은 block/&lt;name&gt;_top, 단면은 block/&lt;name&gt;_inner. */

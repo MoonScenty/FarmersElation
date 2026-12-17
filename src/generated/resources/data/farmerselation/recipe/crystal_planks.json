@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "farmerselation:crystal_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:crystal_planks"
+  }
+}

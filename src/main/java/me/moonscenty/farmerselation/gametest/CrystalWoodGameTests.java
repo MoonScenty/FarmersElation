@@ -1,0 +1,140 @@
+package me.moonscenty.farmerselation.gametest;
+
+import java.util.List;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** 수정나무 목재 세트: 도끼로 껍질을 벗기고, 바닐라 나무 세트처럼 판자와 목재 블록을 만든다. 불에 타지 않는다. */
+@GameTestHolder(FarmersElation.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class CrystalWoodGameTests {
+    private static final BlockPos POS = new BlockPos(2, 1, 2);
+
+    private CrystalWoodGameTests() {
+    }
+
+    private static void strip(GameTestHelper helper, Block from, Block to) {
+        helper.setBlock(POS, from.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        BlockPos abs = helper.absolutePos(POS);
+        helper.useBlock(POS, player, new BlockHitResult(Vec3.atCenterOf(abs).add(0, 0.5, 0), Direction.UP, abs, false));
+        helper.assertBlockPresent(to, POS);
+        helper.assertBlockProperty(POS, RotatedPillarBlock.AXIS, Direction.Axis.X);
+    }
+
+    /** 원목·목재는 도끼로 우클릭하면 축을 그대로 둔 채 껍질이 벗겨진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void axeStripsCrystalLogAndWood(GameTestHelper helper) {
+        strip(helper, ModBlocks.CRYSTAL_LOG.get(), ModBlocks.STRIPPED_CRYSTAL_LOG.get());
+        strip(helper, ModBlocks.CRYSTAL_WOOD.get(), ModBlocks.STRIPPED_CRYSTAL_WOOD.get());
+        helper.succeed();
+    }
+
+    private static ItemStack craft(GameTestHelper helper, int w, int h, ItemStack... grid) {
+        ServerLevel level = helper.getLevel();
+        CraftingInput input = CraftingInput.of(w, h, List.of(grid));
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    /** 원목 넷 가지 어느 것이든 판자 넷. 판자로 계단·반 블록·울타리·문 같은 바닐라 목재 블록을 만든다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalPlanksAndWoodBlocksCraft(GameTestHelper helper) {
+        for (var log : List.of(ModItems.CRYSTAL_LOG, ModItems.CRYSTAL_WOOD, ModItems.STRIPPED_CRYSTAL_LOG, ModItems.STRIPPED_CRYSTAL_WOOD)) {
+            ItemStack planks = craft(helper, 1, 1, new ItemStack(log.get()));
+            helper.assertTrue(planks.is(ModItems.CRYSTAL_PLANKS.get()) && planks.getCount() == 4, log.getId() + " -> 판자 넷: " + planks);
+        }
+        ItemStack l = new ItemStack(ModItems.CRYSTAL_LOG.get());
+        ItemStack wood = craft(helper, 2, 2, l, l, l, l);
+        helper.assertTrue(wood.is(ModItems.CRYSTAL_WOOD.get()) && wood.getCount() == 3, "원목 넷 -> 목재 셋: " + wood);
+        ItemStack p = new ItemStack(ModItems.CRYSTAL_PLANKS.get());
+        ItemStack e = ItemStack.EMPTY;
+        ItemStack slab = craft(helper, 3, 1, p, p, p);
+        helper.assertTrue(slab.is(ModItems.CRYSTAL_SLAB.get()) && slab.getCount() == 6, "반 블록 여섯: " + slab);
+        ItemStack door = craft(helper, 2, 3, p, p, p, p, p, p);
+        helper.assertTrue(door.is(ModItems.CRYSTAL_DOOR.get()) && door.getCount() == 3, "문 셋: " + door);
+        ItemStack stairs = craft(helper, 3, 3, p, e, e, p, p, e, p, p, p);
+        helper.assertTrue(stairs.is(ModItems.CRYSTAL_STAIRS.get()), "계단: " + stairs);
+        ItemStack stick = new ItemStack(Items.STICK);
+        ItemStack fence = craft(helper, 3, 2, p, stick, p, p, stick, p);
+        helper.assertTrue(fence.is(ModItems.CRYSTAL_FENCE.get()), "울타리: " + fence);
+        ItemStack button = craft(helper, 1, 1, p);
+        helper.assertTrue(button.is(ModItems.CRYSTAL_BUTTON.get()), "버튼: " + button);
+        var recipes = helper.getLevel().getRecipeManager();
+        for (String id : List.of("crystal_fence_gate", "crystal_trapdoor", "crystal_pressure_plate", "stripped_crystal_wood")) {
+            helper.assertTrue(recipes.byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FarmersElation.MOD_ID, id)).isPresent(),
+                    id + " 레시피");
+        }
+        helper.succeed();
+    }
+
+    /** 바닐라 목재 태그에 들어가 다른 모드·바닐라 레시피가 받는다. 진홍빛 나무처럼 불에 타지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalWoodIsTaggedAndFireproof(GameTestHelper helper) {
+        helper.assertTrue(ModBlocks.CRYSTAL_PLANKS.get().defaultBlockState().is(BlockTags.PLANKS), "판자 태그");
+        helper.assertTrue(ModBlocks.STRIPPED_CRYSTAL_LOG.get().defaultBlockState().is(BlockTags.LOGS), "원목 태그");
+        helper.assertFalse(ModBlocks.CRYSTAL_LOG.get().defaultBlockState().is(BlockTags.LOGS_THAT_BURN), "타는 원목이 아니다");
+        helper.assertTrue(ModBlocks.CRYSTAL_DOOR.get().defaultBlockState().is(BlockTags.WOODEN_DOORS), "나무 문 태그");
+        helper.assertTrue(new ItemStack(ModItems.CRYSTAL_PLANKS.get()).is(ItemTags.NON_FLAMMABLE_WOOD), "타지 않는 나무 아이템 태그");
+        helper.assertTrue(new ItemStack(ModItems.CRYSTAL_SLAB.get()).is(ItemTags.WOODEN_SLABS), "나무 반 블록 태그");
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(POS);
+        for (Block block : List.of(ModBlocks.CRYSTAL_PLANKS.get(), ModBlocks.CRYSTAL_LOG.get(), ModBlocks.CRYSTAL_FENCE.get())) {
+            BlockState state = block.defaultBlockState();
+            helper.assertTrue(state.getFlammability(level, abs, Direction.UP) == 0, block + " 타지 않는다");
+        }
+        helper.succeed();
+    }
+
+    /** 문은 두 칸짜리로 놓이고 부수면 문 하나가 떨어진다. 반 블록 두 장을 겹쳐 부수면 둘이 떨어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalDoorAndSlabDrop(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CRYSTAL_DOOR.get()));
+        helper.setBlock(POS.below(), net.minecraft.world.level.block.Blocks.STONE);
+        BlockPos floor = helper.absolutePos(POS.below());
+        helper.useBlock(POS.below(), player, new BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false));
+        helper.assertBlockPresent(ModBlocks.CRYSTAL_DOOR.get(), POS);
+        helper.assertBlockPresent(ModBlocks.CRYSTAL_DOOR.get(), POS.above());
+        level.destroyBlock(helper.absolutePos(POS), true, player);
+        helper.assertBlockNotPresent(ModBlocks.CRYSTAL_DOOR.get(), POS.above());
+
+        BlockPos slabPos = new BlockPos(0, 1, 0);
+        helper.setBlock(slabPos, ModBlocks.CRYSTAL_SLAB.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.DOUBLE));
+        level.destroyBlock(helper.absolutePos(slabPos), true);
+        var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(new BlockPos(0, 0, 0))).inflate(6));
+        int doors = drops.stream().filter(d -> d.getItem().is(ModItems.CRYSTAL_DOOR.get())).mapToInt(d -> d.getItem().getCount()).sum();
+        int slabs = drops.stream().filter(d -> d.getItem().is(ModItems.CRYSTAL_SLAB.get())).mapToInt(d -> d.getItem().getCount()).sum();
+        helper.assertTrue(doors == 1, "문 하나: " + doors);
+        helper.assertTrue(slabs == 2, "반 블록 둘: " + slabs);
+        helper.succeed();
+    }
+}

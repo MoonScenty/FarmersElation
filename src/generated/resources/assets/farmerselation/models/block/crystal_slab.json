@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "farmerselation:block/crystal_planks",
+    "side": "farmerselation:block/crystal_planks",
+    "top": "farmerselation:block/crystal_planks"
+  }
+}

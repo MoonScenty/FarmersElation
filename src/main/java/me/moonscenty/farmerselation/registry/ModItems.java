@@ -137,6 +137,19 @@ public final class ModItems {
                     .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 600), 1.0F).build()));
     public static final DeferredItem<BlockItem> CRYSTAL_LOG = blockItem("crystal_log", () -> ModBlocks.CRYSTAL_LOG.get());
     public static final DeferredItem<BlockItem> CRYSTAL_LEAVES = blockItem("crystal_leaves", () -> ModBlocks.CRYSTAL_LEAVES.get());
+    // 수정나무 목재 세트.
+    public static final DeferredItem<BlockItem> CRYSTAL_WOOD = blockItem("crystal_wood", () -> ModBlocks.CRYSTAL_WOOD.get());
+    public static final DeferredItem<BlockItem> STRIPPED_CRYSTAL_LOG = blockItem("stripped_crystal_log", () -> ModBlocks.STRIPPED_CRYSTAL_LOG.get());
+    public static final DeferredItem<BlockItem> STRIPPED_CRYSTAL_WOOD = blockItem("stripped_crystal_wood", () -> ModBlocks.STRIPPED_CRYSTAL_WOOD.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_PLANKS = blockItem("crystal_planks", () -> ModBlocks.CRYSTAL_PLANKS.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_STAIRS = blockItem("crystal_stairs", () -> ModBlocks.CRYSTAL_STAIRS.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_SLAB = blockItem("crystal_slab", () -> ModBlocks.CRYSTAL_SLAB.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_FENCE = blockItem("crystal_fence", () -> ModBlocks.CRYSTAL_FENCE.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_FENCE_GATE = blockItem("crystal_fence_gate", () -> ModBlocks.CRYSTAL_FENCE_GATE.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_DOOR = blockItem("crystal_door", () -> ModBlocks.CRYSTAL_DOOR.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_TRAPDOOR = blockItem("crystal_trapdoor", () -> ModBlocks.CRYSTAL_TRAPDOOR.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_PRESSURE_PLATE = blockItem("crystal_pressure_plate", () -> ModBlocks.CRYSTAL_PRESSURE_PLATE.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_BUTTON = blockItem("crystal_button", () -> ModBlocks.CRYSTAL_BUTTON.get());
     public static final DeferredItem<BlockItem> VOID_APPLE_SAPLING = blockItem("void_apple_sapling", () -> ModBlocks.VOID_APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> VOID_APPLE_LEAVES = blockItem("void_apple_leaves", () -> ModBlocks.VOID_APPLE_LEAVES.get());
     public static final DeferredItem<BlockItem> STARLIGHT_APPLE_SAPLING = blockItem("starlight_apple_sapling",

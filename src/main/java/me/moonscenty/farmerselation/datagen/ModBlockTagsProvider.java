@@ -23,6 +23,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 final class ModBlockTagsProvider extends BlockTagsProvider {
+    /** 수정나무 원목·목재 (껍질 벗긴 것 포함). 판자 레시피가 받는다. */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> CRYSTAL_LOGS = BlockTags.create(me.moonscenty.farmerselation.FarmersElation.id("crystal_logs"));
     ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper fileHelper) {
         super(output, lookup, FarmersElation.MOD_ID, fileHelper);
     }
@@ -54,6 +56,28 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         }
         // 수정나무 원목: 잎이 이것을 원목으로 알아 썩지 않는다. 불에 안 타는 나무라 logs_that_burn에는 없다.
         tag(BlockTags.LOGS).add(ModBlocks.CRYSTAL_LOG.get());
+        // 수정나무 목재 세트: 진홍빛 나무처럼 타지 않는 원목 (logs_that_burn에는 넣지 않는다).
+        tag(CRYSTAL_LOGS).add(ModBlocks.CRYSTAL_LOG.get(), ModBlocks.CRYSTAL_WOOD.get(), ModBlocks.STRIPPED_CRYSTAL_LOG.get(),
+                ModBlocks.STRIPPED_CRYSTAL_WOOD.get());
+        tag(BlockTags.LOGS).addTag(CRYSTAL_LOGS);
+        tag(Tags.Blocks.STRIPPED_LOGS).add(ModBlocks.STRIPPED_CRYSTAL_LOG.get());
+        tag(Tags.Blocks.STRIPPED_WOODS).add(ModBlocks.STRIPPED_CRYSTAL_WOOD.get());
+        tag(BlockTags.PLANKS).add(ModBlocks.CRYSTAL_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.CRYSTAL_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(ModBlocks.CRYSTAL_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(ModBlocks.CRYSTAL_FENCE.get());
+        tag(Tags.Blocks.FENCES_WOODEN).add(ModBlocks.CRYSTAL_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(ModBlocks.CRYSTAL_FENCE_GATE.get());
+        tag(Tags.Blocks.FENCE_GATES_WOODEN).add(ModBlocks.CRYSTAL_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(ModBlocks.CRYSTAL_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.CRYSTAL_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.CRYSTAL_PRESSURE_PLATE.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(ModBlocks.CRYSTAL_BUTTON.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_WOOD.get(), ModBlocks.STRIPPED_CRYSTAL_LOG.get(),
+                ModBlocks.STRIPPED_CRYSTAL_WOOD.get(), ModBlocks.CRYSTAL_PLANKS.get(), ModBlocks.CRYSTAL_STAIRS.get(),
+                ModBlocks.CRYSTAL_SLAB.get(), ModBlocks.CRYSTAL_FENCE.get(), ModBlocks.CRYSTAL_FENCE_GATE.get(),
+                ModBlocks.CRYSTAL_DOOR.get(), ModBlocks.CRYSTAL_TRAPDOOR.get(), ModBlocks.CRYSTAL_PRESSURE_PLATE.get(),
+                ModBlocks.CRYSTAL_BUTTON.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_LOG.get(), ModBlocks.ENDER_HIVE.get());
         tag(BlockTags.LEAVES).add(ModBlocks.CRYSTAL_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.CRYSTAL_LEAVES.get());

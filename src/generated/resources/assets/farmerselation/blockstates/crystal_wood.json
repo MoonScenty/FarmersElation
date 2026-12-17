@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "farmerselation:block/crystal_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "farmerselation:block/crystal_wood"
+    },
+    "axis=z": {
+      "model": "farmerselation:block/crystal_wood_horizontal",
+      "x": 90
+    }
+  }
+}
