@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "composting=0": {
+      "model": "farmerselation:block/ash_compost_stage0"
+    },
+    "composting=1": {
+      "model": "farmerselation:block/ash_compost_stage0"
+    },
+    "composting=2": {
+      "model": "farmerselation:block/ash_compost_stage1"
+    },
+    "composting=3": {
+      "model": "farmerselation:block/ash_compost_stage1"
+    },
+    "composting=4": {
+      "model": "farmerselation:block/ash_compost_stage2"
+    },
+    "composting=5": {
+      "model": "farmerselation:block/ash_compost_stage2"
+    },
+    "composting=6": {
+      "model": "farmerselation:block/ash_compost_stage3"
+    },
+    "composting=7": {
+      "model": "farmerselation:block/ash_compost_stage3"
+    }
+  }
+}

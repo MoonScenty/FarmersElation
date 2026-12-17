@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "farmerselation:block/rich_basalt_top",
+    "side": "farmerselation:block/rich_basalt_side"
+  }
+}

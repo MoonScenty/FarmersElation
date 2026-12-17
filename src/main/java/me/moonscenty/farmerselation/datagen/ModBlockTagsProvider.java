@@ -5,6 +5,8 @@ import java.util.concurrent.CompletableFuture;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FlamePepperCropBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
+import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
+import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
@@ -53,7 +55,10 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
-                ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get());
+                ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get(),
+                ModBlocks.RICH_BASALT.get(), ModBlocks.RICH_VOLCANIC_SOIL.get(),
+                ModBlocks.CRIMSON_FARMLAND.get(), ModBlocks.WARPED_FARMLAND.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.RICH_SOUL_SOIL.get(), ModBlocks.ASH_COMPOST.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.KNEADING_BOARD.get(), ModBlocks.STEAMER.get(),
                 ModBlocks.DRYING_RACK.get(),
                 ModBlocks.FOOD_PRESS.get(), ModBlocks.GRAPE_TRELLIS.get(), ModBlocks.FERMENTATION_VAT.get(),
@@ -80,6 +85,23 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         // 용암 말고도 화산 토양을 달구는 블록. 용암 관개로가 생기면 여기에 더한다.
         tag(VolcanicSoilBlock.HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
         tag(EndSoilBlock.ENERGY_SOURCES).add(Blocks.END_ROD, ModBlocks.END_ENERGY_CRYSTAL.get());
+        // 차원 작물을 심는 땅 (비옥한 땅 포함).
+        tag(VolcanicSoilBlock.SOILS).add(ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.RICH_VOLCANIC_SOIL.get());
+        tag(EndSoilBlock.SOILS).add(ModBlocks.END_SOIL.get());
+        // 네더 숲 경작지에 포자를 주는 균류, 비옥한 영혼 흙에 영혼 기운을 주는 영혼 불.
+        tag(NyliumFarmlandBlock.Crimson.SPORE_SOURCES).add(Blocks.CRIMSON_FUNGUS, Blocks.CRIMSON_ROOTS,
+                Blocks.WEEPING_VINES, Blocks.WEEPING_VINES_PLANT, Blocks.NETHER_WART_BLOCK, Blocks.SHROOMLIGHT);
+        tag(NyliumFarmlandBlock.Warped.SPORE_SOURCES).add(Blocks.WARPED_FUNGUS, Blocks.WARPED_ROOTS, Blocks.NETHER_SPROUTS,
+                Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_WART_BLOCK, Blocks.SHROOMLIGHT);
+        tag(RichSoulSoilBlock.SOUL_SOURCES).add(Blocks.SOUL_FIRE, Blocks.SOUL_CAMPFIRE, Blocks.SOUL_TORCH,
+                Blocks.SOUL_WALL_TORCH, Blocks.SOUL_LANTERN);
+        // 진홍빛·뒤틀린·영혼 작물은 다음 묶음에서 넣는다 (지금은 빈 태그).
+        tag(NyliumFarmlandBlock.Crimson.CROPS);
+        tag(NyliumFarmlandBlock.Warped.CROPS);
+        tag(RichSoulSoilBlock.CROPS);
+        // 바닐라 영혼 흙처럼 영혼 가속·영혼 불 받침.
+        tag(BlockTags.SOUL_SPEED_BLOCKS).add(ModBlocks.RICH_SOUL_SOIL.get());
+        tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(ModBlocks.RICH_SOUL_SOIL.get());
         // 온실 유리: 그 차원 작물이 다른 차원에서도 자라게 하는 유리. 바닐라 유리처럼 물이 스며들지 않는다.
         tag(Greenhouse.Climate.NETHER.glass()).add(ModBlocks.NETHER_GREENHOUSE_GLASS.get());
         tag(Greenhouse.Climate.END.glass()).add(ModBlocks.END_GREENHOUSE_GLASS.get());

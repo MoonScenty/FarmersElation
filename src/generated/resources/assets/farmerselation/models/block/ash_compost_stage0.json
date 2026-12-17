@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "farmerselation:block/ash_compost_stage0"
+  }
+}

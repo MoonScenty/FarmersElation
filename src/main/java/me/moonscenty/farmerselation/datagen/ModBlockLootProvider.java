@@ -104,6 +104,13 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);
         dropOther(ModBlocks.END_SOIL.get(), Blocks.END_STONE);
+        // 네더 흙: 비옥한 화산 토양은 비옥한 현무암, 나일리움 경작지는 나일리움처럼 네더랙이 나온다.
+        dropOther(ModBlocks.RICH_VOLCANIC_SOIL.get(), ModBlocks.RICH_BASALT.get());
+        dropOther(ModBlocks.CRIMSON_FARMLAND.get(), Blocks.NETHERRACK);
+        dropOther(ModBlocks.WARPED_FARMLAND.get(), Blocks.NETHERRACK);
+        dropSelf(ModBlocks.RICH_BASALT.get());
+        dropSelf(ModBlocks.RICH_SOUL_SOIL.get());
+        dropSelf(ModBlocks.ASH_COMPOST.get());
         // 결정은 빈 채로 떨어진다 (충전은 사라진다).
         dropSelf(ModBlocks.END_ENERGY_CRYSTAL.get());
         // 온실 유리는 바닐라 유리와 달리 그냥 부숴도 나온다 (차원 재료로 만든 것이라).

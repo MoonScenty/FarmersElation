@@ -37,6 +37,9 @@ public final class CommonConfig {
     public static final ModConfigSpec.BooleanValue END_SOIL_TRAMPLING = BUILDER
             .comment("Jumping or falling onto End Soil turns it back into End Stone, like vanilla Farmland.")
             .define("endSoilTrampling", true);
+    public static final ModConfigSpec.BooleanValue NETHER_FARMLAND_TRAMPLING = BUILDER
+            .comment("Jumping or falling onto Crimson or Warped Farmland turns it back into Nylium, like vanilla Farmland.")
+            .define("netherFarmlandTrampling", true);
     public static final ModConfigSpec.BooleanValue DIMENSIONAL_CROPS_NEED_GREENHOUSE = BUILDER
             .comment("Nether crops grow only in the Nether and End crops only in the End, unless a matching",
                     "Greenhouse Glass is within 16 blocks above the crop. Turn off to let them grow in any dimension.")
@@ -54,6 +57,11 @@ public final class CommonConfig {
     /** 엔드 토양이 밟히면 엔드 돌로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
     public static boolean endSoilTrampling() {
         return !SPEC.isLoaded() || END_SOIL_TRAMPLING.get();
+    }
+
+    /** 진홍빛·뒤틀린 경작지가 밟히면 나일리움으로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
+    public static boolean netherFarmlandTrampling() {
+        return !SPEC.isLoaded() || NETHER_FARMLAND_TRAMPLING.get();
     }
 
     /** 차원 작물이 고향 차원 밖에서 온실 유리를 요구하는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */

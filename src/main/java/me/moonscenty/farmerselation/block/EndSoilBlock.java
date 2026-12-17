@@ -29,6 +29,8 @@ public class EndSoilBlock extends TilledSoilBlock {
     public static final TagKey<Block> ENERGY_SOURCES = BlockTags.create(FarmersElation.id("energy_sources"));
     /** 엔드 토양에서 자라는 엔드 작물. 바닐라 작물 성장 계산에서 이 땅을 경작지처럼 쳐 준다. */
     public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("end_soil_crops"));
+    /** 엔드 작물을 심는 땅. */
+    public static final TagKey<Block> SOILS = BlockTags.create(FarmersElation.id("end_soils"));
 
     public EndSoilBlock(Properties properties) {
         super(properties);

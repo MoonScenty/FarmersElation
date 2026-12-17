@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "soul=0": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=1": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=2": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=3": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=4": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=5": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=6": {
+      "model": "farmerselation:block/rich_soul_soil"
+    },
+    "soul=7": {
+      "model": "farmerselation:block/rich_soul_soil_charged"
+    }
+  }
+}

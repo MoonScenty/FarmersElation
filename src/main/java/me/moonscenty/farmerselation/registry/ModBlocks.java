@@ -40,6 +40,10 @@ import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
+import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
+import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
+import me.moonscenty.farmerselation.block.RichVolcanicSoilBlock;
+import me.moonscenty.farmerselation.block.AshCompostBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
 import me.moonscenty.farmerselation.block.MortarBlock;
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
@@ -333,6 +337,40 @@ public final class ModBlocks {
                     .isViewBlocking((state, level, pos) -> true)
                     .isSuffocating((state, level, pos) -> true)
                     .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
+    /** 비옥한 현무암: 현무암 위에서 재 퇴비가 다 삭은 것. 괭이로 갈면 비옥한 화산 토양이 된다. */
+    public static final DeferredBlock<Block> RICH_BASALT = BLOCKS.register("rich_basalt",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.BASALT).mapColor(MapColor.TERRACOTTA_BLACK)));
+    /** 비옥한 화산 토양: 비옥한 현무암을 괭이로 간 화산 토양. 위의 네더 작물이 1.5배 빨리 자란다. */
+    public static final DeferredBlock<RichVolcanicSoilBlock> RICH_VOLCANIC_SOIL = BLOCKS.register("rich_volcanic_soil",
+            () -> new RichVolcanicSoilBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_BLACK)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(1.25F, 4.2F)
+                    .sound(SoundType.BASALT)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)
+                    .lightLevel(state -> VolcanicSoilBlock.isHeated(state) ? VolcanicSoilBlock.HEATED_LIGHT : 0)));
+    /** 진홍빛·뒤틀린 경작지: 나일리움을 괭이로 간 네더 숲 경작지. 나일리움처럼 곡괭이로 캐고, 부수면 네더랙이 나온다. */
+    public static final DeferredBlock<NyliumFarmlandBlock> CRIMSON_FARMLAND = BLOCKS.register("crimson_farmland",
+            () -> new NyliumFarmlandBlock.Crimson(Block.Properties.ofFullCopy(Blocks.CRIMSON_NYLIUM)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)));
+    public static final DeferredBlock<NyliumFarmlandBlock> WARPED_FARMLAND = BLOCKS.register("warped_farmland",
+            () -> new NyliumFarmlandBlock.Warped(Block.Properties.ofFullCopy(Blocks.WARPED_NYLIUM)
+                    .randomTicks()
+                    .isViewBlocking((state, level, pos) -> true)
+                    .isSuffocating((state, level, pos) -> true)));
+    /** 비옥한 영혼 흙: 영혼 흙 위에서 재 퇴비가 다 삭은 것. 영혼 계열 작물을 그대로 심는다. 영혼 흙처럼 삽으로 캔다. */
+    public static final DeferredBlock<RichSoulSoilBlock> RICH_SOUL_SOIL = BLOCKS.register("rich_soul_soil",
+            () -> new RichSoulSoilBlock(Block.Properties.ofFullCopy(Blocks.SOUL_SOIL).randomTicks()));
+    /** 재 퇴비: 놓아 두면 삭아서 아래 땅에 맞는 비옥한 땅이 된다 ({@link AshCompostBlock}). */
+    public static final DeferredBlock<AshCompostBlock> ASH_COMPOST = BLOCKS.register("ash_compost",
+            () -> new AshCompostBlock(Block.Properties.ofFullCopy(Blocks.SOUL_SOIL)
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .randomTicks()));
     /** 엔드 토양: 엔드 돌을 괭이로 간 엔드 경작지. 엔드 돌처럼 곡괭이로 캐고, 부수면 엔드 돌이 나온다. */
     public static final DeferredBlock<EndSoilBlock> END_SOIL = BLOCKS.register("end_soil",
             () -> new EndSoilBlock(Block.Properties.ofFullCopy(Blocks.END_STONE)
@@ -395,7 +433,7 @@ public final class ModBlocks {
             () -> new TransparentBlock(Block.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_PURPLE)));
     /** 공허감자 작물: 에너지가 남은 엔드 토양에서만 자라는 엔드 작물. 감자처럼 공허감자를 그대로 심는다. */
     public static final DeferredBlock<SoilBoundCropBlock> VOID_POTATO_CROP = BLOCKS.register("void_potato_crop",
-            () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), END_SOIL, Greenhouse.Climate.END,
+            () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), EndSoilBlock.SOILS, Greenhouse.Climate.END,
                     Block.Properties.ofFullCopy(Blocks.POTATOES).mapColor(MapColor.COLOR_PURPLE)));
     /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
     public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",
@@ -542,7 +580,7 @@ public final class ModBlocks {
 
     /** 화산 토양 작물: 화염고추와 같은 규칙 ({@link SoilBoundCropBlock}). 모양·소리는 바탕 바닐라 작물을 따른다. */
     private static DeferredBlock<SoilBoundCropBlock> volcanicCrop(String name, Supplier<? extends ItemLike> seed, Block base) {
-        return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, VOLCANIC_SOIL, Greenhouse.Climate.NETHER,
+        return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER,
                 Block.Properties.ofFullCopy(base).mapColor(MapColor.NETHER)));
     }
 

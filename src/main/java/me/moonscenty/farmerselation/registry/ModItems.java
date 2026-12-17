@@ -323,6 +323,12 @@ public final class ModItems {
 
     // 엔드 농업
     public static final DeferredItem<BlockItem> END_SOIL = blockItem("end_soil", () -> ModBlocks.END_SOIL.get());
+    public static final DeferredItem<BlockItem> RICH_BASALT = blockItem("rich_basalt", () -> ModBlocks.RICH_BASALT.get());
+    public static final DeferredItem<BlockItem> RICH_VOLCANIC_SOIL = blockItem("rich_volcanic_soil", () -> ModBlocks.RICH_VOLCANIC_SOIL.get());
+    public static final DeferredItem<BlockItem> CRIMSON_FARMLAND = blockItem("crimson_farmland", () -> ModBlocks.CRIMSON_FARMLAND.get());
+    public static final DeferredItem<BlockItem> WARPED_FARMLAND = blockItem("warped_farmland", () -> ModBlocks.WARPED_FARMLAND.get());
+    public static final DeferredItem<BlockItem> RICH_SOUL_SOIL = blockItem("rich_soul_soil", () -> ModBlocks.RICH_SOUL_SOIL.get());
+    public static final DeferredItem<BlockItem> ASH_COMPOST = blockItem("ash_compost", () -> ModBlocks.ASH_COMPOST.get());
     public static final DeferredItem<BlockItem> END_ENERGY_CRYSTAL = blockItem("end_energy_crystal",
             () -> ModBlocks.END_ENERGY_CRYSTAL.get());
     public static final DeferredItem<BlockItem> END_GREENHOUSE_GLASS = blockItem("end_greenhouse_glass",

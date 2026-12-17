@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "spores=0": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=1": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=2": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=3": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=4": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=5": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=6": {
+      "model": "farmerselation:block/warped_farmland"
+    },
+    "spores=7": {
+      "model": "farmerselation:block/warped_farmland_moist"
+    }
+  }
+}

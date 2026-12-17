@@ -3,7 +3,6 @@ package me.moonscenty.farmerselation.block;
 import java.util.function.Supplier;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.registry.ModBlocks;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ItemLike;
@@ -18,6 +17,6 @@ public class FlamePepperCropBlock extends SoilBoundCropBlock {
     public static final TagKey<Block> WILD_SOIL = BlockTags.create(FarmersElation.id("wild_flame_pepper_soil"));
 
     public FlamePepperCropBlock(Supplier<? extends ItemLike> seed, Properties properties) {
-        super(seed, ModBlocks.VOLCANIC_SOIL, Greenhouse.Climate.NETHER, properties);
+        super(seed, VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER, properties);
     }
 }

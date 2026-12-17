@@ -415,12 +415,13 @@ flowchart LR
 
 | 이름 | 영문명 | 기능 |
 |---|---|---|
-| 화산 토양 | Volcanic Soil | 네더 기본 농업용 토양 |
-| 비옥한 화산 토양 | Rich Volcanic Soil | 성장 속도 증가 |
-| 진홍빛 경작지 | Crimson Farmland | 진홍빛 작물 재배 |
-| 뒤틀린 경작지 | Warped Farmland | 뒤틀린 작물 재배 |
-| 비옥한 영혼 흙 | Rich Soul Soil | 영혼 계열 작물 재배 |
-| 재 퇴비 | Ash Compost | 네더 퇴비 |
+| 화산 토양 | Volcanic Soil | 네더 기본 농업용 토양 (현무암 + 괭이, 용암·마그마 블록 근처에서 달궈짐) |
+| 비옥한 현무암 | Rich Basalt | 현무암 위에서 재 퇴비가 다 삭은 것 |
+| 비옥한 화산 토양 | Rich Volcanic Soil | 비옥한 현무암 + 괭이, 성장 속도 1.5배 |
+| 진홍빛 경작지 | Crimson Farmland | 진홍빛 작물 재배 (진홍빛 나일리움 + 괭이, 진홍빛 균류 근처에서 포자가 참) |
+| 뒤틀린 경작지 | Warped Farmland | 뒤틀린 작물 재배 (뒤틀린 나일리움 + 괭이, 뒤틀린 균류 근처에서 포자가 참) |
+| 비옥한 영혼 흙 | Rich Soul Soil | 영혼 계열 작물 재배 (영혼 흙 위에서 재 퇴비가 삭은 것, 영혼 불 근처에서 기운이 참) |
+| 재 퇴비 | Ash Compost | 네더 퇴비 (영혼 흙, 숯 2, 네더 사마귀 2, 뼛가루 4). 열·영혼 불 근처에서 빨리 삭음 |
 | 마그마 비료 | Magma Fertilizer | 고온성 작물 성장 촉진 |
 | 영혼 비료 | Soul Fertilizer | 영혼 작물 성장 촉진 |
 | 용암 관개로 | Lava Irrigation Channel | 주변 토양에 열 공급 |

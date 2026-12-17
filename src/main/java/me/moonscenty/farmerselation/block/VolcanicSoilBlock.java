@@ -30,6 +30,8 @@ public class VolcanicSoilBlock extends TilledSoilBlock {
     public static final TagKey<Block> HEAT_SOURCES = BlockTags.create(FarmersElation.id("heat_sources"));
     /** 화산 토양에서 자라는 네더 작물. 바닐라 작물 성장 계산에서 이 땅을 경작지처럼 쳐 준다. */
     public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("volcanic_soil_crops"));
+    /** 네더 작물을 심는 땅: 화산 토양과 비옥한 화산 토양. */
+    public static final TagKey<Block> SOILS = BlockTags.create(FarmersElation.id("volcanic_soils"));
 
     public VolcanicSoilBlock(Properties properties) {
         super(properties);
@@ -87,8 +89,9 @@ public class VolcanicSoilBlock extends TilledSoilBlock {
         return !(state.getBlock() instanceof LavaIrrigationChannelBlock) || LavaIrrigationChannelBlock.isFilled(state);
     }
 
-    /** 괭이로 현무암(어느 방향이든)을 갈면 화산 토양이 된다. */
+    /** 괭이로 현무암(어느 방향이든)을 갈면 화산 토양, 비옥한 현무암을 갈면 비옥한 화산 토양이 된다. */
     public static void tillBasalt(BlockEvent.BlockToolModificationEvent event) {
         till(event, Blocks.BASALT, ModBlocks.VOLCANIC_SOIL.get().defaultBlockState());
+        till(event, ModBlocks.RICH_BASALT.get(), ModBlocks.RICH_VOLCANIC_SOIL.get().defaultBlockState());
     }
 }

@@ -520,6 +520,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOLCANIC_SOIL.get(), "Volcanic Soil");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "Lava Irrigation Channel");
             add(ModBlocks.END_SOIL.get(), "End Soil");
+            add(ModBlocks.RICH_BASALT.get(), "Rich Basalt");
+            add(ModBlocks.RICH_VOLCANIC_SOIL.get(), "Rich Volcanic Soil");
+            add(ModBlocks.CRIMSON_FARMLAND.get(), "Crimson Farmland");
+            add(ModBlocks.WARPED_FARMLAND.get(), "Warped Farmland");
+            add(ModBlocks.RICH_SOUL_SOIL.get(), "Rich Soul Soil");
+            add(ModBlocks.ASH_COMPOST.get(), "Ash Compost");
             add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), "Nether Greenhouse Glass");
             add(ModItems.MAGMA_FERTILIZER.get(), "Magma Fertilizer");
             add(ModItems.VOID_FERTILIZER.get(), "Void Fertilizer");
@@ -916,6 +922,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VOLCANIC_SOIL.get(), "화산 토양");
             add(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "용암 관개로");
             add(ModBlocks.END_SOIL.get(), "엔드 토양");
+            add(ModBlocks.RICH_BASALT.get(), "비옥한 현무암");
+            add(ModBlocks.RICH_VOLCANIC_SOIL.get(), "비옥한 화산 토양");
+            add(ModBlocks.CRIMSON_FARMLAND.get(), "진홍빛 경작지");
+            add(ModBlocks.WARPED_FARMLAND.get(), "뒤틀린 경작지");
+            add(ModBlocks.RICH_SOUL_SOIL.get(), "비옥한 영혼 흙");
+            add(ModBlocks.ASH_COMPOST.get(), "재 퇴비");
             add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), "네더 온실 유리");
             add(ModItems.MAGMA_FERTILIZER.get(), "마그마 비료");
             add(ModItems.VOID_FERTILIZER.get(), "공허 비료");

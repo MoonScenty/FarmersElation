@@ -556,6 +556,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/void_potato_soup"));
 
+        // 재 퇴비: FD 유기 퇴비(흙, 썩은 살점, 짚, 뼛가루 아홉 칸)의 네더판. 영혼 흙에 숯·네더 사마귀·뼛가루를 섞는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ASH_COMPOST.get())
+                .requires(Items.SOUL_SOIL)
+                .requires(Items.CHARCOAL, 2)
+                .requires(Items.NETHER_WART, 2)
+                .requires(Items.BONE_MEAL, 4)
+                .unlockedBy("has_nether_wart", has(Items.NETHER_WART))
+                .save(output);
+
         // 차원 비료: 그 차원 재료 하나와 뼛가루 하나로 둘 (네더는 블레이즈 가루, 엔드는 엔더 진주).
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MAGMA_FERTILIZER.get(), 2)
                 .requires(Items.BLAZE_POWDER)

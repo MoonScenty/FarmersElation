@@ -35,7 +35,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * 근처(가로 4칸, 위로 1칸)에 기운의 원천이 있으면 무작위 틱에 7이 되고, 없으면 하나씩 빠진다.
  * 다 빠졌는데 위에 작물이 없거나, 밟히거나(설정으로 끌 수 있다), 위가 막히면 원래 돌로 돌아간다.
  * 경작지(FarmBlock)가 아니라서 바닐라 작물은 심을 수 없다. {@link #crops()} 작물에게만 경작지처럼 보인다.
- * 화산 토양(현무암, 열)과 엔드 토양(엔드 돌, 에너지)이 이 틀을 쓴다.
+ * 화산 토양(현무암, 열), 엔드 토양(엔드 돌, 에너지), 진홍빛·뒤틀린 경작지(나일리움, 포자), 비옥한 땅들이 이 틀을 쓴다.
  */
 public abstract class TilledSoilBlock extends Block {
     public static final int MAX_CHARGE = 7;
@@ -69,6 +69,11 @@ public abstract class TilledSoilBlock extends Block {
     /** 기운이 가득 찬 상태인지 (빛나는 모델과 빛). */
     public boolean isFull(BlockState state) {
         return state.getValue(charge()) == MAX_CHARGE;
+    }
+
+    /** 비옥한 땅인지 (재 퇴비로 만든 땅). 위의 차원 작물이 더 빨리 자란다 ({@link SoilBoundCropBlock}). */
+    public boolean isRich() {
+        return false;
     }
 
     /** 기운이 조금이라도 남았는지 (작물이 자라는 조건). */

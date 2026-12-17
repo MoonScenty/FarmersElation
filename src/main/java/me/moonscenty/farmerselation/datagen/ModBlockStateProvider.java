@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.datagen;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.AshCompostBlock;
 import me.moonscenty.farmerselation.block.BakingOvenBlock;
 import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
@@ -56,6 +57,47 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models[state.getValue(PieBlock.BITES)])
                 .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
                 .build());
+    }
+
+    /**
+     * 네더 흙 (설계 문서 6.2). 비옥한 화산 토양은 화산 토양과 같은 손 모델 두 개(비옥한 현무암 옆면).
+     * 진홍빛·뒤틀린 경작지는 경작지 모양 손 모델, 포자가 가득 차면(SPORES 7) 젖은 경작지처럼 고랑이 짙은 모델.
+     * 비옥한 현무암은 현무암처럼 위·옆이 다른 블록, 비옥한 영혼 흙은 영혼이 가득 차면 푸른 불티가 보이는 모델.
+     * 재 퇴비는 FD 유기 퇴비처럼 삭은 정도에 따라 네 모습.
+     */
+    private void netherSoils() {
+        ModelFile richSoil = models().getExistingFile(modLoc("block/rich_volcanic_soil"));
+        ModelFile richSoilHeated = models().getExistingFile(modLoc("block/rich_volcanic_soil_heated"));
+        getVariantBuilder(ModBlocks.RICH_VOLCANIC_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(VolcanicSoilBlock.isHeated(state) ? richSoilHeated : richSoil).build());
+        simpleBlockItem(ModBlocks.RICH_VOLCANIC_SOIL.get(), richSoil);
+
+        for (var farmland : List.of(ModBlocks.CRIMSON_FARMLAND, ModBlocks.WARPED_FARMLAND)) {
+            String name = farmland.getId().getPath();
+            ModelFile dry = models().getExistingFile(modLoc("block/" + name));
+            ModelFile moist = models().getExistingFile(modLoc("block/" + name + "_moist"));
+            getVariantBuilder(farmland.get()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(farmland.get().isFull(state) ? moist : dry).build());
+            simpleBlockItem(farmland.get(), dry);
+        }
+
+        ModelFile richBasalt = models().cubeColumn("rich_basalt", modLoc("block/rich_basalt_side"), modLoc("block/rich_basalt_top"));
+        simpleBlock(ModBlocks.RICH_BASALT.get(), richBasalt);
+        simpleBlockItem(ModBlocks.RICH_BASALT.get(), richBasalt);
+
+        ModelFile soulSoil = models().cubeAll("rich_soul_soil", modLoc("block/rich_soul_soil"));
+        ModelFile soulSoilCharged = models().cubeAll("rich_soul_soil_charged", modLoc("block/rich_soul_soil_charged"));
+        getVariantBuilder(ModBlocks.RICH_SOUL_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(ModBlocks.RICH_SOUL_SOIL.get().isFull(state) ? soulSoilCharged : soulSoil).build());
+        simpleBlockItem(ModBlocks.RICH_SOUL_SOIL.get(), soulSoil);
+
+        ModelFile[] compost = new ModelFile[4];
+        for (int i = 0; i < compost.length; i++) {
+            compost[i] = models().cubeAll("ash_compost_stage" + i, modLoc("block/ash_compost_stage" + i));
+        }
+        getVariantBuilder(ModBlocks.ASH_COMPOST.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(compost[AshCompostBlock.stage(state)]).build());
+        simpleBlockItem(ModBlocks.ASH_COMPOST.get(), compost[0]);
     }
 
     @Override
@@ -174,6 +216,8 @@ final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.END_SOIL.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(EndSoilBlock.isEnergized(state) ? energizedEndSoilModel : endSoilModel).build());
         simpleBlockItem(ModBlocks.END_SOIL.get(), endSoilModel);
+
+        netherSoils();
 
         // 엔드 에너지 결정: 충전이 남았으면 빛나는 수정, 다 닳았으면 빈 수정. 아이템은 충전된 모습 (빛나는 쪽이 알아보기 쉽다).
         ModelFile crystalModel = models().getExistingFile(modLoc("block/end_energy_crystal"));
