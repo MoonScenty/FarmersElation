@@ -99,6 +99,9 @@ public class AgedWineItem extends GrapeDrinkItem {
         } else if (wood(stack) == BarrelWood.WARPED) {
             // 뒤틀린 숙성 (특수 숙성): 잔마다 느린 낙하 30초.
             consumer.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30 * 20 * servings / 100));
+        } else if (wood(stack) == BarrelWood.CRYSTAL) {
+            // 수정나무 숙성 (엔드 특산 와인): 단단한 수정의 풍미, 잔마다 저항 30초.
+            consumer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 30 * 20 * servings / 100));
         }
         if (grape == ModItems.CRIMSON_GRAPE.get()) {
             // 진홍빛 와인 (설계 문서 6.5): 진홍포도 와인은 잔마다 화염 저항 1분.

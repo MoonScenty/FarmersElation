@@ -369,4 +369,39 @@ public final class AgingBarrelGameTests {
         helper.assertTrue(result.is(ModItems.WARPED_AGING_BARREL.get()), "뒤틀린 숙성통이 나와야 한다: " + result);
         helper.succeed();
     }
+
+    /** 수정나무 숙성통은 오버월드에서도 1.25배, 엔드에서 2.5배로 익는다. 그 와인은 잔마다 저항이 붙는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalBarrelAgesFasterInTheEnd(GameTestHelper helper) {
+        helper.assertTrue(BarrelWood.CRYSTAL.isHome(Level.END) && !BarrelWood.CRYSTAL.isHome(Level.NETHER), "수정나무의 고향은 엔드");
+        helper.assertTrue(BarrelWood.CRYSTAL.aged(4 * WineGrade.TICKS_PER_DAY, true) == 10 * WineGrade.TICKS_PER_DAY,
+                "엔드에서는 2.5배");
+
+        helper.setBlock(POS, ModBlocks.CRYSTAL_AGING_BARREL.get());
+        AgingBarrelBlockEntity barrel = helper.getBlockEntity(POS);
+        barrel.pour(youngWine(ModItems.WHITE_GRAPE.get(), 1));
+        agedFor(helper, barrel, 4 * WineGrade.TICKS_PER_DAY);
+        helper.assertTrue(barrel.getAge() == 5 * WineGrade.TICKS_PER_DAY, "오버월드에서는 1.25배: " + barrel.getAge());
+        ItemStack wine = barrel.takeBottle();
+        helper.assertTrue(AgedWineItem.wood(wine) == BarrelWood.CRYSTAL, "수정나무 숙성이 병에 남는다");
+        Player drinker = helper.makeMockPlayer(GameType.SURVIVAL);
+        wine.finishUsingItem(helper.getLevel(), drinker);
+        var resistance = drinker.getEffect(MobEffects.DAMAGE_RESISTANCE);
+        helper.assertTrue(resistance != null && resistance.getDuration() == 600, "수정나무 와인은 저항 30초: " + resistance);
+        helper.assertTrue(!drinker.hasEffect(MobEffects.SLOW_FALLING), "느린 낙하는 뒤틀린 와인만");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalBarrelRecipe(GameTestHelper helper) {
+        ItemStack p = new ItemStack(ModItems.CRYSTAL_PLANKS.get());
+        ItemStack i = new ItemStack(Items.IRON_INGOT);
+        CraftingInput grid = CraftingInput.of(3, 3, List.of(p, p, p, i, ItemStack.EMPTY, i, p, p, p));
+        ItemStack result = helper.getLevel().getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(grid, helper.getLevel().registryAccess()))
+                .orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(ModItems.CRYSTAL_AGING_BARREL.get()), "수정나무 숙성통이 나와야 한다: " + result);
+        helper.succeed();
+    }
 }

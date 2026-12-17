@@ -1106,6 +1106,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
                 .save(output);
+        // 수정나무 숙성통: 같은 모양에 수정나무 판자, 은빛 테는 철 주괴.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CRYSTAL_AGING_BARREL.get())
+                .pattern("PPP")
+                .pattern("I I")
+                .pattern("PPP")
+                .define('P', ModItems.CRYSTAL_PLANKS.get())
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_young_wine", has(ModItems.YOUNG_WINE.get()))
+                .save(output);
 
         // 병입기: 모델 모양 그대로 위에 쇠 팔(철 주괴), 가운데 쇠기둥과 레버(막대), 아래 나무 받침판(반 블록).
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BOTTLING_STATION.get())

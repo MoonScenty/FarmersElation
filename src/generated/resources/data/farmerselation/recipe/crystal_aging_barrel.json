@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "farmerselation:crystal_planks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "I I",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:crystal_aging_barrel"
+  }
+}

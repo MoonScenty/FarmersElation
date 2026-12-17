@@ -773,6 +773,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DARK_OAK_AGING_BARREL = blockItem("dark_oak_aging_barrel", () -> ModBlocks.DARK_OAK_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> CRIMSON_AGING_BARREL = blockItem("crimson_aging_barrel", () -> ModBlocks.CRIMSON_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> WARPED_AGING_BARREL = blockItem("warped_aging_barrel", () -> ModBlocks.WARPED_AGING_BARREL.get());
+    public static final DeferredItem<BlockItem> CRYSTAL_AGING_BARREL = blockItem("crystal_aging_barrel", () -> ModBlocks.CRYSTAL_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> YEAST_CULTIVATOR = blockItem("yeast_cultivator", () -> ModBlocks.YEAST_CULTIVATOR.get());
     public static final DeferredItem<BlockItem> BOTTLING_STATION = blockItem("bottling_station", () -> ModBlocks.BOTTLING_STATION.get());
     /** 포도 바구니: 담긴 포도는 한 개만 쌓인다 (내용물이 아이템마다 달라서). */

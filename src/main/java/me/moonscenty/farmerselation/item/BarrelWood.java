@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level;
  *   <li>짙은 참나무: 진한 풍미. 0.75배로 느리게 익지만 효과 시간이 1.25배다.</li>
  *   <li>진홍빛: 네더 특산 와인. 평소에는 1배로 익고 네더에 놓으면 2배로 익는다. 마시면 잔마다 힘 30초가 더 붙는다.</li>
  *   <li>뒤틀린: 특수 숙성. 평소에는 1배로 익고 엔드에 놓으면 2배로 익는다. 마시면 잔마다 느린 낙하 30초가 더 붙는다.</li>
+ *   <li>수정나무: 엔드 특산 와인. 평소에도 1.25배, 엔드에 놓으면 2.5배로 익는다. 마시면 잔마다 저항 30초가 더 붙는다.</li>
  * </ul>
  * 진홍빛·뒤틀린처럼 고향 차원({@link #isHome})이 있는 나무는 그 차원에 놓인 통에서 따로 정한 속도로 익는다.
  */
@@ -30,7 +31,8 @@ public enum BarrelWood implements StringRepresentable {
     BIRCH(150, 75, ChatFormatting.YELLOW),
     DARK_OAK(75, 125, ChatFormatting.RED),
     CRIMSON(100, Level.NETHER, 200, 100, ChatFormatting.DARK_RED),
-    WARPED(100, Level.END, 200, 100, ChatFormatting.DARK_AQUA);
+    WARPED(100, Level.END, 200, 100, ChatFormatting.DARK_AQUA),
+    CRYSTAL(125, Level.END, 250, 100, ChatFormatting.LIGHT_PURPLE);
 
     public static final StringRepresentable.EnumCodec<BarrelWood> CODEC = StringRepresentable.fromEnum(BarrelWood::values);
     public static final StreamCodec<ByteBuf, BarrelWood> STREAM_CODEC =
