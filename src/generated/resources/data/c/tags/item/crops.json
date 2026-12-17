@@ -27,6 +27,11 @@
     "#c:crops/soul_carrot",
     "#c:crops/soul_berry",
     "#c:crops/ghost_mushroom",
-    "#c:crops/void_potato"
+    "#c:crops/void_potato",
+    "#c:crops/chorus_tomato",
+    "#c:crops/moonlight_carrot",
+    "#c:crops/starlight_wheat",
+    "#c:crops/void_rice",
+    "#c:crops/ender_pepper"
   ]
 }

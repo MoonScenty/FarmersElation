@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:chorus_tomato_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:chorus_tomato"
+  }
+}

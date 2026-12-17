@@ -574,6 +574,29 @@ public final class ModBlocks {
     public static final DeferredBlock<SoilBoundCropBlock> VOID_POTATO_CROP = BLOCKS.register("void_potato_crop",
             () -> new SoilBoundCropBlock(() -> ModItems.VOID_POTATO.get(), EndSoilBlock.SOILS, Greenhouse.Climate.END,
                     Block.Properties.ofFullCopy(Blocks.POTATOES).mapColor(MapColor.COLOR_PURPLE)));
+    /**
+     * 엔드 작물 1차 묶음 (설계 문서 7.3): 공허감자처럼 에너지가 남은 엔드 토양에서만 자란다. 규칙은 {@link SoilBoundCropBlock}.
+     * 코러스 토마토·별빛밀·엔더고추는 씨앗으로, 달빛당근·공허쌀은 수확물을 그대로 심는다. 달빛당근·별빛밀은 자랄수록 밝아진다.
+     */
+    public static final DeferredBlock<SoilBoundCropBlock> CHORUS_TOMATO_CROP = endCrop("chorus_tomato_crop",
+            () -> ModItems.CHORUS_TOMATO_SEEDS.get(), Blocks.WHEAT, 0);
+    public static final DeferredBlock<SoilBoundCropBlock> MOONLIGHT_CARROT_CROP = endCrop("moonlight_carrot_crop",
+            () -> ModItems.MOONLIGHT_CARROT.get(), Blocks.CARROTS, 5);
+    public static final DeferredBlock<SoilBoundCropBlock> STARLIGHT_WHEAT_CROP = endCrop("starlight_wheat_crop",
+            () -> ModItems.STARLIGHT_WHEAT_SEEDS.get(), Blocks.WHEAT, 6);
+    public static final DeferredBlock<SoilBoundCropBlock> VOID_RICE_CROP = endCrop("void_rice_crop",
+            () -> ModItems.VOID_RICE.get(), Blocks.WHEAT, 0);
+    public static final DeferredBlock<SoilBoundCropBlock> ENDER_PEPPER_CROP = endCrop("ender_pepper_crop",
+            () -> ModItems.ENDER_PEPPER_SEEDS.get(), Blocks.WHEAT, 0);
+    /**
+     * 야생 엔드 작물 1차 묶음: 공허감자처럼 엔드 바깥 섬의 엔드 돌 위에 난다.
+     * 수상한 스튜는 코러스 토마토 점프 강화, 달빛당근 야간 투시, 별빛밀 포화, 공허쌀 저항, 엔더고추 성급함.
+     */
+    public static final DeferredBlock<WildCropBlock> WILD_CHORUS_TOMATO = endWildCrop("wild_chorus_tomato", MobEffects.JUMP, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_MOONLIGHT_CARROT = endWildCrop("wild_moonlight_carrot", MobEffects.NIGHT_VISION, 8);
+    public static final DeferredBlock<WildCropBlock> WILD_STARLIGHT_WHEAT = endWildCrop("wild_starlight_wheat", MobEffects.SATURATION, 7);
+    public static final DeferredBlock<WildCropBlock> WILD_VOID_RICE = endWildCrop("wild_void_rice", MobEffects.DAMAGE_RESISTANCE, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_ENDER_PEPPER = endWildCrop("wild_ender_pepper", MobEffects.DIG_SPEED, 8);
     /** 야생 공허감자: 엔드 바깥 섬(고지·중부)의 엔드 돌 위에 난다 (설계 문서 7.3). 수상한 스튜는 느린 낙하. */
     public static final DeferredBlock<WildCropBlock> WILD_VOID_POTATO = BLOCKS.register("wild_void_potato",
             () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, MobEffects.SLOW_FALLING, 6,
@@ -612,6 +635,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> BLAZE_CORN_CRATE = crate("blaze_corn_crate");
     public static final DeferredBlock<Block> INFERNAL_DATE_CRATE = crate("infernal_date_crate");
     public static final DeferredBlock<Block> SOUL_BERRY_CRATE = crate("soul_berry_crate");
+    public static final DeferredBlock<Block> CHORUS_TOMATO_CRATE = crate("chorus_tomato_crate");
+    public static final DeferredBlock<Block> MOONLIGHT_CARROT_CRATE = crate("moonlight_carrot_crate");
+    public static final DeferredBlock<Block> ENDER_PEPPER_CRATE = crate("ender_pepper_crate");
+    /** 공허쌀 자루: 공허쌀 아홉 개를 담는 곡물 자루 (보리 자루와 같다). */
+    public static final DeferredBlock<Block> VOID_RICE_BAG = BLOCKS.register("void_rice_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_PURPLE)));
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.COLOR_BROWN)));
@@ -756,6 +785,20 @@ public final class ModBlocks {
                                                                       TagKey<Block> soils, Block base) {
         return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, soils, Greenhouse.Climate.NETHER,
                 Block.Properties.ofFullCopy(base).mapColor(MapColor.NETHER).noCollission()));
+    }
+
+    /** 엔드 작물: 에너지가 남은 엔드 토양에 심는다. 다 자랐을 때 밝기 light까지 단계마다 밝아진다. */
+    private static DeferredBlock<SoilBoundCropBlock> endCrop(String name, Supplier<? extends ItemLike> seed, Block base, int light) {
+        return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, EndSoilBlock.SOILS, Greenhouse.Climate.END,
+                Block.Properties.ofFullCopy(base).mapColor(MapColor.COLOR_PURPLE).noCollission()
+                        .lightLevel(state -> state.getValue(FourStageCropBlock.AGE) * light / FourStageCropBlock.MAX_AGE)));
+    }
+
+    /** 야생 엔드 작물: 엔드 돌 위에 선다. */
+    private static DeferredBlock<WildCropBlock> endWildCrop(String name, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
+                                                            int seconds) {
+        return BLOCKS.register(name, () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, effect, seconds,
+                Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_PURPLE)));
     }
 
     private static DeferredBlock<Block> crate(String name) {

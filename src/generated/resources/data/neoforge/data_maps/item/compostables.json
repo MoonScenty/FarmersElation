@@ -54,6 +54,12 @@
     "farmerselation:chili_pepper_seeds": {
       "chance": 0.3
     },
+    "farmerselation:chorus_tomato": {
+      "chance": 0.65
+    },
+    "farmerselation:chorus_tomato_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:corn": {
       "chance": 0.65
     },
@@ -70,6 +76,12 @@
       "chance": 0.65
     },
     "farmerselation:cucumber_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:ender_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:ender_pepper_seeds": {
       "chance": 0.3
     },
     "farmerselation:flame_pepper": {
@@ -135,6 +147,9 @@
     "farmerselation:magma_tomato_seeds": {
       "chance": 0.3
     },
+    "farmerselation:moonlight_carrot": {
+      "chance": 0.65
+    },
     "farmerselation:napa_cabbage": {
       "chance": 0.65
     },
@@ -192,6 +207,12 @@
     "farmerselation:soybean": {
       "chance": 0.65
     },
+    "farmerselation:starlight_wheat": {
+      "chance": 0.65
+    },
+    "farmerselation:starlight_wheat_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:strawberry": {
       "chance": 0.65
     },
@@ -199,6 +220,9 @@
       "chance": 0.3
     },
     "farmerselation:void_potato": {
+      "chance": 0.65
+    },
+    "farmerselation:void_rice": {
       "chance": 0.65
     },
     "farmerselation:warped_cabbage": {
@@ -237,6 +261,9 @@
     "farmerselation:wild_chili_pepper": {
       "chance": 0.65
     },
+    "farmerselation:wild_chorus_tomato": {
+      "chance": 0.65
+    },
     "farmerselation:wild_corn": {
       "chance": 0.65
     },
@@ -244,6 +271,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_cucumber": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_ender_pepper": {
       "chance": 0.65
     },
     "farmerselation:wild_flame_pepper": {
@@ -270,6 +300,9 @@
     "farmerselation:wild_magma_tomato": {
       "chance": 0.65
     },
+    "farmerselation:wild_moonlight_carrot": {
+      "chance": 0.65
+    },
     "farmerselation:wild_napa_cabbage": {
       "chance": 0.65
     },
@@ -285,10 +318,16 @@
     "farmerselation:wild_soybean": {
       "chance": 0.65
     },
+    "farmerselation:wild_starlight_wheat": {
+      "chance": 0.65
+    },
     "farmerselation:wild_strawberry": {
       "chance": 0.65
     },
     "farmerselation:wild_void_potato": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_void_rice": {
       "chance": 0.65
     },
     "farmerselation:wild_warped_cabbage": {

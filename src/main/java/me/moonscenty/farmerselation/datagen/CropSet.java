@@ -69,9 +69,17 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("ghost_mushroom", ModBlocks.GHOST_MUSHROOM_CROP, ModItems.GHOST_MUSHROOM, ModItems.GHOST_MUSHROOM, ModBlocks.WILD_GHOST_MUSHROOM)
     );
 
-    /** 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다. 공허감자는 감자처럼 수확물을 그대로 심는다. */
+    /**
+     * 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다.
+     * 공허감자·달빛당근·공허쌀은 수확물을 그대로 심는다.
+     */
     static final List<CropSet> END = List.of(
-            new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO)
+            new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO),
+            new CropSet("chorus_tomato", ModBlocks.CHORUS_TOMATO_CROP, ModItems.CHORUS_TOMATO, ModItems.CHORUS_TOMATO_SEEDS, ModBlocks.WILD_CHORUS_TOMATO),
+            new CropSet("moonlight_carrot", ModBlocks.MOONLIGHT_CARROT_CROP, ModItems.MOONLIGHT_CARROT, ModItems.MOONLIGHT_CARROT, ModBlocks.WILD_MOONLIGHT_CARROT),
+            new CropSet("starlight_wheat", ModBlocks.STARLIGHT_WHEAT_CROP, ModItems.STARLIGHT_WHEAT, ModItems.STARLIGHT_WHEAT_SEEDS, ModBlocks.WILD_STARLIGHT_WHEAT),
+            new CropSet("void_rice", ModBlocks.VOID_RICE_CROP, ModItems.VOID_RICE, ModItems.VOID_RICE, ModBlocks.WILD_VOID_RICE),
+            new CropSet("ender_pepper", ModBlocks.ENDER_PEPPER_CROP, ModItems.ENDER_PEPPER, ModItems.ENDER_PEPPER_SEEDS, ModBlocks.WILD_ENDER_PEPPER)
     );
 
     static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();

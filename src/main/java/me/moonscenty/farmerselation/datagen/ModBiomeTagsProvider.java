@@ -77,6 +77,12 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("starlight_grape")).add(Biomes.END_HIGHLANDS);
         // 공허감자: 바깥 섬의 고지·중부 (설계 문서 7.3).
         tag(patch("void_potato")).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
+        // 엔드 작물 1차: 코러스 토마토·별빛밀은 고지, 달빛당근·엔더고추는 중부, 공허쌀은 불모지 (가장자리의 낮은 섬).
+        tag(patch("chorus_tomato")).add(Biomes.END_HIGHLANDS);
+        tag(patch("starlight_wheat")).add(Biomes.END_HIGHLANDS);
+        tag(patch("moonlight_carrot")).add(Biomes.END_MIDLANDS);
+        tag(patch("ender_pepper")).add(Biomes.END_MIDLANDS);
+        tag(patch("void_rice")).add(Biomes.END_BARRENS);
 
         // 과일나무: 설계 문서 12.1 (숲: 사과, 사바나: 오렌지·올리브).
         tag(tree("apple")).addTag(BiomeTags.IS_FOREST);

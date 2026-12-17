@@ -354,6 +354,24 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WILD_VOID_POTATO = blockItem("wild_void_potato",
             () -> ModBlocks.WILD_VOID_POTATO.get());
     /** 구운 공허감자: 엔드의 기본 식량 (설계 문서 7.3). 수치는 바닐라 구운 감자와 같다. */
+    /** 엔드 작물 1차 묶음 (설계 문서 7.3). 코러스 토마토·엔더고추는 씨앗을 따로 받는다 (수확물 하나 → 씨앗 둘). */
+    public static final DeferredItem<Item> CHORUS_TOMATO = ITEMS.registerSimpleItem("chorus_tomato");
+    public static final DeferredItem<ItemNameBlockItem> CHORUS_TOMATO_SEEDS = seed("chorus_tomato_seeds", () -> ModBlocks.CHORUS_TOMATO_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CHORUS_TOMATO = blockItem("wild_chorus_tomato", () -> ModBlocks.WILD_CHORUS_TOMATO.get());
+    /** 달빛당근: 당근처럼 그대로 심고 날로 먹는다 (바닐라 당근과 같은 수치). 작물은 은은하게 빛난다. */
+    public static final DeferredItem<ItemNameBlockItem> MOONLIGHT_CARROT = ITEMS.register("moonlight_carrot",
+            () -> new ItemNameBlockItem(ModBlocks.MOONLIGHT_CARROT_CROP.get(), new Item.Properties().food(Foods.CARROT)));
+    public static final DeferredItem<BlockItem> WILD_MOONLIGHT_CARROT = blockItem("wild_moonlight_carrot", () -> ModBlocks.WILD_MOONLIGHT_CARROT.get());
+    /** 별빛밀: 엔드 밀가루(별빛 밀가루)의 원료. 씨앗을 따로 받는다. */
+    public static final DeferredItem<Item> STARLIGHT_WHEAT = ITEMS.registerSimpleItem("starlight_wheat");
+    public static final DeferredItem<ItemNameBlockItem> STARLIGHT_WHEAT_SEEDS = seed("starlight_wheat_seeds", () -> ModBlocks.STARLIGHT_WHEAT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_STARLIGHT_WHEAT = blockItem("wild_starlight_wheat", () -> ModBlocks.WILD_STARLIGHT_WHEAT.get());
+    /** 공허쌀: FD 쌀처럼 낟알을 그대로 심는 엔드 곡물. 물 대신 엔드 토양에 심는다. */
+    public static final DeferredItem<ItemNameBlockItem> VOID_RICE = seed("void_rice", () -> ModBlocks.VOID_RICE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_VOID_RICE = blockItem("wild_void_rice", () -> ModBlocks.WILD_VOID_RICE.get());
+    public static final DeferredItem<Item> ENDER_PEPPER = ITEMS.registerSimpleItem("ender_pepper");
+    public static final DeferredItem<ItemNameBlockItem> ENDER_PEPPER_SEEDS = seed("ender_pepper_seeds", () -> ModBlocks.ENDER_PEPPER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_ENDER_PEPPER = blockItem("wild_ender_pepper", () -> ModBlocks.WILD_ENDER_PEPPER.get());
     public static final DeferredItem<Item> BAKED_VOID_POTATO = ITEMS.registerSimpleItem("baked_void_potato",
             new Item.Properties().food(Foods.BAKED_POTATO));
     /**
@@ -676,6 +694,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> INFERNAL_DATE_CRATE = blockItem("infernal_date_crate", () -> ModBlocks.INFERNAL_DATE_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
+    public static final DeferredItem<BlockItem> CHORUS_TOMATO_CRATE = blockItem("chorus_tomato_crate", () -> ModBlocks.CHORUS_TOMATO_CRATE.get());
+    public static final DeferredItem<BlockItem> MOONLIGHT_CARROT_CRATE = blockItem("moonlight_carrot_crate", () -> ModBlocks.MOONLIGHT_CARROT_CRATE.get());
+    public static final DeferredItem<BlockItem> ENDER_PEPPER_CRATE = blockItem("ender_pepper_crate", () -> ModBlocks.ENDER_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> VOID_RICE_BAG = blockItem("void_rice_bag", () -> ModBlocks.VOID_RICE_BAG.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());

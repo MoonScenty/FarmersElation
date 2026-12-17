@@ -47,7 +47,11 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("infernal_date", ModBlocks.INFERNAL_DATE_CRATE, ModItems.INFERNAL_DATE, true),
             new StorageBlockSet("soul_carrot", ModBlocks.SOUL_CARROT_CRATE, ModItems.SOUL_CARROT, true),
             new StorageBlockSet("soul_berry", ModBlocks.SOUL_BERRY_CRATE, ModItems.SOUL_BERRY, true),
-            new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false));
+            new StorageBlockSet("chorus_tomato", ModBlocks.CHORUS_TOMATO_CRATE, ModItems.CHORUS_TOMATO, true),
+            new StorageBlockSet("moonlight_carrot", ModBlocks.MOONLIGHT_CARROT_CRATE, ModItems.MOONLIGHT_CARROT, true),
+            new StorageBlockSet("ender_pepper", ModBlocks.ENDER_PEPPER_CRATE, ModItems.ENDER_PEPPER, true),
+            new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false),
+            new StorageBlockSet("void_rice", ModBlocks.VOID_RICE_BAG, ModItems.VOID_RICE, false));
 
     private ResourceLocation tagId() {
         return ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + produceName);

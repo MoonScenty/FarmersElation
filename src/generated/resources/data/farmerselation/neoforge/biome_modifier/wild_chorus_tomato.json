@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_chorus_tomato",
+  "features": "farmerselation:patch_wild_chorus_tomato",
+  "step": "vegetal_decoration"
+}

@@ -179,6 +179,16 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     NetherWildSoils.WARPED_FOREST, true),
             // 엔드 바깥 섬은 넓어 오버월드 작물과 같은 빈도. 공허포도처럼 엔드 돌 위에 후렴 꽃과 섞여.
             new WildPatch("void_potato", ModBlocks.WILD_VOID_POTATO, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("chorus_tomato", ModBlocks.WILD_CHORUS_TOMATO, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("moonlight_carrot", ModBlocks.WILD_MOONLIGHT_CARROT, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("starlight_wheat", ModBlocks.WILD_STARLIGHT_WHEAT, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("void_rice", ModBlocks.WILD_VOID_RICE, Blocks.CHORUS_FLOWER, RARITY,
+                    GrapeVineBlock.END_SOIL, false),
+            new WildPatch("ender_pepper", ModBlocks.WILD_ENDER_PEPPER, Blocks.CHORUS_FLOWER, RARITY,
                     GrapeVineBlock.END_SOIL, false)
     ), GrapeBushSet.ALL.stream().map(set -> new WildPatch(set.name(), set.bush(), set.companion(), set.rarity(), set.dimensionSoil(), set.layered())))
             .toList();

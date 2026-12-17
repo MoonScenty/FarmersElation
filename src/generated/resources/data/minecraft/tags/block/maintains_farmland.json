@@ -27,6 +27,11 @@
     "farmerselation:soul_carrot_crop",
     "farmerselation:soul_berry_crop",
     "farmerselation:ghost_mushroom_crop",
-    "farmerselation:void_potato_crop"
+    "farmerselation:void_potato_crop",
+    "farmerselation:chorus_tomato_crop",
+    "farmerselation:moonlight_carrot_crop",
+    "farmerselation:starlight_wheat_crop",
+    "farmerselation:void_rice_crop",
+    "farmerselation:ender_pepper_crop"
   ]
 }

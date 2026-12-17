@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:void_rice_bag"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:void_rice"
+  }
+}

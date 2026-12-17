@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_starlight_wheat",
+  "features": "farmerselation:patch_wild_starlight_wheat",
+  "step": "vegetal_decoration"
+}

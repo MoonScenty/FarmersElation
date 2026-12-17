@@ -112,7 +112,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
         tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.SOUL_CARROT.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(), ModItems.CUCUMBER.get(),
-                ModItems.MAGMA_TOMATO.get(), ModItems.ASH_POTATO.get(), ModItems.WARPED_CUCUMBER.get(), ModItems.WARPED_CABBAGE.get());
+                ModItems.MAGMA_TOMATO.get(), ModItems.ASH_POTATO.get(), ModItems.WARPED_CUCUMBER.get(), ModItems.WARPED_CABBAGE.get(),
+                ModItems.CHORUS_TOMATO.get(), ModItems.MOONLIGHT_CARROT.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.ASH_BREAD.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {

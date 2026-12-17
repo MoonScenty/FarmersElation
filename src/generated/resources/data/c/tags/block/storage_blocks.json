@@ -29,6 +29,10 @@
     "#c:storage_blocks/infernal_date",
     "#c:storage_blocks/soul_carrot",
     "#c:storage_blocks/soul_berry",
-    "#c:storage_blocks/barley"
+    "#c:storage_blocks/chorus_tomato",
+    "#c:storage_blocks/moonlight_carrot",
+    "#c:storage_blocks/ender_pepper",
+    "#c:storage_blocks/barley",
+    "#c:storage_blocks/void_rice"
   ]
 }
