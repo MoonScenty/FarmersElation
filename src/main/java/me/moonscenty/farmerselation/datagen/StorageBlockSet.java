@@ -38,6 +38,11 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("magma_tomato", ModBlocks.MAGMA_TOMATO_CRATE, ModItems.MAGMA_TOMATO, true),
             new StorageBlockSet("ash_potato", ModBlocks.ASH_POTATO_CRATE, ModItems.ASH_POTATO, true),
             new StorageBlockSet("golden_root", ModBlocks.GOLDEN_ROOT_CRATE, ModItems.GOLDEN_ROOT, true),
+            new StorageBlockSet("crimson_apple", ModBlocks.CRIMSON_APPLE_CRATE, ModItems.CRIMSON_APPLE, true),
+            new StorageBlockSet("blood_onion", ModBlocks.BLOOD_ONION_CRATE, ModItems.BLOOD_ONION, true),
+            new StorageBlockSet("warped_cucumber", ModBlocks.WARPED_CUCUMBER_CRATE, ModItems.WARPED_CUCUMBER, true),
+            new StorageBlockSet("warped_cabbage", ModBlocks.WARPED_CABBAGE_CRATE, ModItems.WARPED_CABBAGE, true),
+            new StorageBlockSet("blue_flame_pepper", ModBlocks.BLUE_FLAME_PEPPER_CRATE, ModItems.BLUE_FLAME_PEPPER, true),
             new StorageBlockSet("barley", ModBlocks.BARLEY_BAG, ModItems.BARLEY, false));
 
     private ResourceLocation tagId() {

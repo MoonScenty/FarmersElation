@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimson_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:crimson_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:crimson_apple_seeds"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimson_apple"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:crimson_apple_seeds"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:crimson_apple"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:crimson_apple_seeds"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_noodles"
+    },
+    {
+      "item": "farmerselation:blue_flame_pepper"
+    },
+    {
+      "item": "farmerselation:warped_cabbage"
+    },
+    {
+      "item": "farmerselation:blood_onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:blue_flame_pepper_noodles"
+  }
+}

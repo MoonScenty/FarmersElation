@@ -62,6 +62,8 @@ public abstract class NyliumFarmlandBlock extends TilledSoilBlock {
         /** 진홍빛 경작지에 포자를 주는 블록: 진홍빛 균·뿌리, 휘어진 덩굴, 네더 사마귀 블록, 버섯불. */
         public static final TagKey<Block> SPORE_SOURCES = BlockTags.create(FarmersElation.id("crimson_spore_sources"));
         public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("crimson_farmland_crops"));
+        /** 진홍빛 숲 작물을 심는 땅. */
+        public static final TagKey<Block> SOILS = BlockTags.create(FarmersElation.id("crimson_farmlands"));
 
         public Crimson(Properties properties) {
             super(properties);
@@ -88,12 +90,14 @@ public abstract class NyliumFarmlandBlock extends TilledSoilBlock {
         }
     }
 
-    /** 뒤틀린 경작지: 뒤틀린 숲 작물(뒤틀린 오이, 청염고추)의 땅. */
+    /** 뒤틀린 경작지: 뒤틀린 숲 작물(뒤틀린 오이, 뒤틀린 양배추, 청염고추)의 땅. */
     public static class Warped extends NyliumFarmlandBlock {
         public static final MapCodec<Warped> CODEC = simpleCodec(Warped::new);
         /** 뒤틀린 경작지에 포자를 주는 블록: 뒤틀린 균·뿌리, 네더 새싹, 꼬인 덩굴, 뒤틀린 사마귀 블록, 버섯불. */
         public static final TagKey<Block> SPORE_SOURCES = BlockTags.create(FarmersElation.id("warped_spore_sources"));
         public static final TagKey<Block> CROPS = BlockTags.create(FarmersElation.id("warped_farmland_crops"));
+        /** 뒤틀린 숲 작물을 심는 땅. */
+        public static final TagKey<Block> SOILS = BlockTags.create(FarmersElation.id("warped_farmlands"));
 
         public Warped(Properties properties) {
             super(properties);

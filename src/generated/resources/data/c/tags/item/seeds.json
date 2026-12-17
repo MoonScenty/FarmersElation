@@ -11,6 +11,10 @@
     "#c:seeds/cucumber",
     "#c:seeds/flame_pepper",
     "#c:seeds/magma_tomato",
-    "#c:seeds/ash_wheat"
+    "#c:seeds/ash_wheat",
+    "#c:seeds/crimson_apple",
+    "#c:seeds/warped_cucumber",
+    "#c:seeds/warped_cabbage",
+    "#c:seeds/blue_flame_pepper"
   ]
 }

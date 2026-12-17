@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_blood_onion",
+  "features": "farmerselation:patch_wild_blood_onion",
+  "step": "vegetal_decoration"
+}

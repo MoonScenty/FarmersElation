@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_warped_cabbage",
+  "features": "farmerselation:patch_wild_warped_cabbage",
+  "step": "vegetal_decoration"
+}

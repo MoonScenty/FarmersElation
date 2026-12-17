@@ -42,12 +42,25 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("golden_root", ModBlocks.GOLDEN_ROOT_CROP, ModItems.GOLDEN_ROOT, ModItems.GOLDEN_ROOT, ModBlocks.WILD_GOLDEN_ROOT)
     );
 
+    /** 진홍빛 숲 작물: 진홍빛 경작지에 심는다. 야생 작물은 진홍빛 숲에 난다. 핏빛 양파는 수확물을 그대로 심는다. */
+    static final List<CropSet> CRIMSON_FOREST = List.of(
+            new CropSet("crimson_apple", ModBlocks.CRIMSON_APPLE_CROP, ModItems.CRIMSON_APPLE, ModItems.CRIMSON_APPLE_SEEDS, ModBlocks.WILD_CRIMSON_APPLE),
+            new CropSet("blood_onion", ModBlocks.BLOOD_ONION_CROP, ModItems.BLOOD_ONION, ModItems.BLOOD_ONION, ModBlocks.WILD_BLOOD_ONION)
+    );
+
+    /** 뒤틀린 숲 작물: 뒤틀린 경작지에 심는다. 야생 작물은 뒤틀린 숲에 난다. */
+    static final List<CropSet> WARPED_FOREST = List.of(
+            new CropSet("warped_cucumber", ModBlocks.WARPED_CUCUMBER_CROP, ModItems.WARPED_CUCUMBER, ModItems.WARPED_CUCUMBER_SEEDS, ModBlocks.WILD_WARPED_CUCUMBER),
+            new CropSet("warped_cabbage", ModBlocks.WARPED_CABBAGE_CROP, ModItems.WARPED_CABBAGE, ModItems.WARPED_CABBAGE_SEEDS, ModBlocks.WILD_WARPED_CABBAGE),
+            new CropSet("blue_flame_pepper", ModBlocks.BLUE_FLAME_PEPPER_CROP, ModItems.BLUE_FLAME_PEPPER, ModItems.BLUE_FLAME_PEPPER_SEEDS, ModBlocks.WILD_BLUE_FLAME_PEPPER)
+    );
+
     /** 엔드 작물: 엔드 토양에 심는다. 야생 작물은 엔드 바깥 섬에 난다. 공허감자는 감자처럼 수확물을 그대로 심는다. */
     static final List<CropSet> END = List.of(
             new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, END).flatMap(List::stream).toList();
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, CRIMSON_FOREST, WARPED_FOREST, END).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */
     boolean seedIsProduct() {

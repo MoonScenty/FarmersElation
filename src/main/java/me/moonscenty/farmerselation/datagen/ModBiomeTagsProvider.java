@@ -55,6 +55,13 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("golden_root")).add(Biomes.NETHER_WASTES);
         tag(patch("magma_tomato")).add(Biomes.BASALT_DELTAS);
         tag(patch("ash_potato")).add(Biomes.BASALT_DELTAS);
+        // 네더 숲 작물: 진홍빛 숲과 뒤틀린 숲.
+        for (String crimson : java.util.List.of("crimson_apple", "blood_onion")) {
+            tag(patch(crimson)).add(Biomes.CRIMSON_FOREST);
+        }
+        for (String warped : java.util.List.of("warped_cucumber", "warped_cabbage", "blue_flame_pepper")) {
+            tag(patch(warped)).add(Biomes.WARPED_FOREST);
+        }
         // 엔드 바깥 섬: 공허포도는 중부·불모지, 별빛포도는 고지 (설계 문서 5.1).
         tag(patch("void_grape")).add(Biomes.END_MIDLANDS, Biomes.END_BARRENS);
         tag(patch("starlight_grape")).add(Biomes.END_HIGHLANDS);

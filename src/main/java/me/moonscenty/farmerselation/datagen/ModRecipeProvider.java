@@ -186,6 +186,23 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GOLDEN_ROOT.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/infernal_spicy_stew"));
+        // 청염고추 볶음면: 생면, 청염고추, 뒤틀린 양배추, 핏빛 양파 (설계 문서 6.5, 이동 속도).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BLUE_FLAME_PEPPER_NOODLES.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.BLUE_FLAME_PEPPER.get())
+                .addIngredient(ModItems.WARPED_CABBAGE.get())
+                .addIngredient(ModItems.BLOOD_ONION.get())
+                .unlockedByAnyIngredient(ModItems.BLUE_FLAME_PEPPER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/blue_flame_pepper_noodles"));
+        // 뒤틀린 채소 샐러드: FD 혼합 샐러드처럼 그릇에 채소를 담는 무형 제작.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WARPED_SALAD.get())
+                .requires(ModItems.WARPED_CABBAGE.get())
+                .requires(ModItems.WARPED_CUCUMBER.get())
+                .requires(ModItems.CRIMSON_APPLE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_warped_cabbage", has(ModItems.WARPED_CABBAGE.get()))
+                .save(output);
         // 재밀빵: 바닐라 빵처럼 재밀 셋을 가로로.
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ASH_BREAD.get())
                 .pattern("WWW")
@@ -872,6 +889,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 new GrindingRecipe(SizedIngredient.of(ModItems.FLAME_PEPPER.get(), 1),
                         new ItemStack(ModItems.FLAME_CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
                 null);
+        // 설계 문서 6.4: 청염고추를 빻아 청염고춧가루.
+        output.accept(FarmersElation.id("grinding/blue_flame_chili_powder"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.BLUE_FLAME_PEPPER.get(), 1),
+                        new ItemStack(ModItems.BLUE_FLAME_CHILI_POWDER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
+                null);
 
         // 압착기: 설계 문서 8장(과일 → 압착 → 주스). 과일 둘을 유리병 하나에 받는다. 손잡이 한 바퀴(4번).
         pressing(output, "orange_juice", ModItems.ORANGE.get(), ModItems.ORANGE_JUICE.get());
@@ -1023,6 +1045,10 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("flame_pepper", 2),
                 Map.entry("magma_tomato", 2),
                 Map.entry("ash_wheat", 1),
+                Map.entry("crimson_apple", 1),
+                Map.entry("warped_cucumber", 2),
+                Map.entry("warped_cabbage", 1),
+                Map.entry("blue_flame_pepper", 2),
                 Map.entry("corn", 2),
                 Map.entry("barley", 1),
                 Map.entry("strawberry", 1),

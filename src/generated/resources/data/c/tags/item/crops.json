@@ -16,6 +16,11 @@
     "#c:crops/ash_potato",
     "#c:crops/ash_wheat",
     "#c:crops/golden_root",
+    "#c:crops/crimson_apple",
+    "#c:crops/blood_onion",
+    "#c:crops/warped_cucumber",
+    "#c:crops/warped_cabbage",
+    "#c:crops/blue_flame_pepper",
     "#c:crops/void_potato"
   ]
 }

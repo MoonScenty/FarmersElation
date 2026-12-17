@@ -16,6 +16,11 @@
     "farmerselation:ash_potato_crop",
     "farmerselation:ash_wheat_crop",
     "farmerselation:golden_root_crop",
+    "farmerselation:crimson_apple_crop",
+    "farmerselation:blood_onion_crop",
+    "farmerselation:warped_cucumber_crop",
+    "farmerselation:warped_cabbage_crop",
+    "farmerselation:blue_flame_pepper_crop",
     "farmerselation:void_potato_crop"
   ]
 }

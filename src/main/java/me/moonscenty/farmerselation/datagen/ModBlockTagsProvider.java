@@ -95,9 +95,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT, Blocks.WARPED_WART_BLOCK, Blocks.SHROOMLIGHT);
         tag(RichSoulSoilBlock.SOUL_SOURCES).add(Blocks.SOUL_FIRE, Blocks.SOUL_CAMPFIRE, Blocks.SOUL_TORCH,
                 Blocks.SOUL_WALL_TORCH, Blocks.SOUL_LANTERN);
-        // 진홍빛·뒤틀린·영혼 작물은 다음 묶음에서 넣는다 (지금은 빈 태그).
-        tag(NyliumFarmlandBlock.Crimson.CROPS);
-        tag(NyliumFarmlandBlock.Warped.CROPS);
+        // 영혼 작물은 다음 묶음에서 넣는다 (지금은 빈 태그).
         tag(RichSoulSoilBlock.CROPS);
         // 바닐라 영혼 흙처럼 영혼 가속·영혼 불 받침.
         tag(BlockTags.SOUL_SPEED_BLOCKS).add(ModBlocks.RICH_SOUL_SOIL.get());
@@ -113,6 +111,17 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(FlamePepperCropBlock.WILD_SOIL).add(Blocks.NETHERRACK);
         // 현무암 삼각주 바닥: 현무암과 흑암 (야생 마그마 토마토·잿빛 감자).
         tag(NetherWildSoils.BASALT_DELTAS).add(Blocks.BASALT, Blocks.BLACKSTONE);
+        // 네더 숲 작물: 진홍빛·뒤틀린 경작지를 경작지처럼 쓰고, 야생 작물은 그 숲의 나일리움 위에.
+        for (CropSet set : CropSet.CRIMSON_FOREST) {
+            tag(NyliumFarmlandBlock.Crimson.CROPS).add(set.crop().get());
+        }
+        for (CropSet set : CropSet.WARPED_FOREST) {
+            tag(NyliumFarmlandBlock.Warped.CROPS).add(set.crop().get());
+        }
+        tag(NyliumFarmlandBlock.Crimson.SOILS).add(ModBlocks.CRIMSON_FARMLAND.get());
+        tag(NyliumFarmlandBlock.Warped.SOILS).add(ModBlocks.WARPED_FARMLAND.get());
+        tag(NetherWildSoils.CRIMSON_FOREST).add(Blocks.CRIMSON_NYLIUM);
+        tag(NetherWildSoils.WARPED_FOREST).add(Blocks.WARPED_NYLIUM);
         for (CropSet set : CropSet.END) {
             tag(EndSoilBlock.CROPS).add(set.crop().get());
         }

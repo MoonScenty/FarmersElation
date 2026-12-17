@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:warped_cabbage"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:warped_cabbage_seeds"
+  }
+}

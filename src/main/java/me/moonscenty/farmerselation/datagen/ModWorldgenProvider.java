@@ -148,6 +148,17 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     NetherWildSoils.BASALT_DELTAS, true),
             new WildPatch("ash_potato", ModBlocks.WILD_ASH_POTATO, Blocks.BROWN_MUSHROOM, RARITY / 4,
                     NetherWildSoils.BASALT_DELTAS, true),
+            // 네더 숲 작물: 그 숲의 뿌리와 섞여 나일리움 위에.
+            new WildPatch("crimson_apple", ModBlocks.WILD_CRIMSON_APPLE, Blocks.CRIMSON_ROOTS, RARITY / 4,
+                    NetherWildSoils.CRIMSON_FOREST, true),
+            new WildPatch("blood_onion", ModBlocks.WILD_BLOOD_ONION, Blocks.CRIMSON_ROOTS, RARITY / 4,
+                    NetherWildSoils.CRIMSON_FOREST, true),
+            new WildPatch("warped_cucumber", ModBlocks.WILD_WARPED_CUCUMBER, Blocks.WARPED_ROOTS, RARITY / 4,
+                    NetherWildSoils.WARPED_FOREST, true),
+            new WildPatch("warped_cabbage", ModBlocks.WILD_WARPED_CABBAGE, Blocks.WARPED_ROOTS, RARITY / 4,
+                    NetherWildSoils.WARPED_FOREST, true),
+            new WildPatch("blue_flame_pepper", ModBlocks.WILD_BLUE_FLAME_PEPPER, Blocks.NETHER_SPROUTS, RARITY / 4,
+                    NetherWildSoils.WARPED_FOREST, true),
             // 엔드 바깥 섬은 넓어 오버월드 작물과 같은 빈도. 공허포도처럼 엔드 돌 위에 후렴 꽃과 섞여.
             new WildPatch("void_potato", ModBlocks.WILD_VOID_POTATO, Blocks.CHORUS_FLOWER, RARITY,
                     GrapeVineBlock.END_SOIL, false)

@@ -51,6 +51,11 @@
     "farmerselation:cucumber_crate",
     "farmerselation:magma_tomato_crate",
     "farmerselation:ash_potato_crate",
-    "farmerselation:golden_root_crate"
+    "farmerselation:golden_root_crate",
+    "farmerselation:crimson_apple_crate",
+    "farmerselation:blood_onion_crate",
+    "farmerselation:warped_cucumber_crate",
+    "farmerselation:warped_cabbage_crate",
+    "farmerselation:blue_flame_pepper_crate"
   ]
 }

@@ -388,6 +388,38 @@ public final class ModItems {
      * 1분 동안 화염 저항. 다 먹으면 그릇이 남는다.
      */
     public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
+    // 네더 숲 작물 (설계 문서 6.3, 6.4, 6.5).
+    /** 진홍사과: 진홍빛 숲 덤불의 열매. 사과처럼 날로 먹는다. */
+    public static final DeferredItem<Item> CRIMSON_APPLE = ITEMS.registerSimpleItem("crimson_apple",
+            new Item.Properties().food(Foods.APPLE));
+    public static final DeferredItem<ItemNameBlockItem> CRIMSON_APPLE_SEEDS = seed("crimson_apple_seeds", () -> ModBlocks.CRIMSON_APPLE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_CRIMSON_APPLE = blockItem("wild_crimson_apple", () -> ModBlocks.WILD_CRIMSON_APPLE.get());
+    /** 핏빛 양파: FD 양파처럼 그대로 심는다. */
+    public static final DeferredItem<ItemNameBlockItem> BLOOD_ONION = ITEMS.register("blood_onion",
+            () -> new ItemNameBlockItem(ModBlocks.BLOOD_ONION_CROP.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> WILD_BLOOD_ONION = blockItem("wild_blood_onion", () -> ModBlocks.WILD_BLOOD_ONION.get());
+    /** 뒤틀린 오이: 오이처럼 시원하게 조금 배부르다. */
+    public static final DeferredItem<Item> WARPED_CUCUMBER = ITEMS.registerSimpleItem("warped_cucumber",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    public static final DeferredItem<ItemNameBlockItem> WARPED_CUCUMBER_SEEDS = seed("warped_cucumber_seeds", () -> ModBlocks.WARPED_CUCUMBER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_WARPED_CUCUMBER = blockItem("wild_warped_cucumber", () -> ModBlocks.WILD_WARPED_CUCUMBER.get());
+    /** 뒤틀린 양배추: FD 양배추와 같은 수치. */
+    public static final DeferredItem<Item> WARPED_CABBAGE = ITEMS.registerSimpleItem("warped_cabbage",
+            new Item.Properties().food(FoodValues.CABBAGE));
+    public static final DeferredItem<ItemNameBlockItem> WARPED_CABBAGE_SEEDS = seed("warped_cabbage_seeds", () -> ModBlocks.WARPED_CABBAGE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_WARPED_CABBAGE = blockItem("wild_warped_cabbage", () -> ModBlocks.WILD_WARPED_CABBAGE.get());
+    /** 청염고추: 뒤틀린 숲의 푸른 불꽃 고추. 날로는 못 먹고 요리에 쓴다. */
+    public static final DeferredItem<Item> BLUE_FLAME_PEPPER = ITEMS.registerSimpleItem("blue_flame_pepper");
+    public static final DeferredItem<ItemNameBlockItem> BLUE_FLAME_PEPPER_SEEDS = seed("blue_flame_pepper_seeds", () -> ModBlocks.BLUE_FLAME_PEPPER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_BLUE_FLAME_PEPPER = blockItem("wild_blue_flame_pepper", () -> ModBlocks.WILD_BLUE_FLAME_PEPPER.get());
+    /** 청염고추를 절구에 빻은 가루. */
+    public static final DeferredItem<Item> BLUE_FLAME_CHILI_POWDER = ITEMS.registerSimpleItem("blue_flame_chili_powder");
+    /** 청염고추 볶음면 (네더 특산 요리): FD 조리 냄비에 생면, 청염고추, 뒤틀린 양배추, 핏빛 양파. 12, 0.8에 신속 1분. */
+    public static final DeferredItem<ConsumableItem> BLUE_FLAME_PEPPER_NOODLES = dimensionMeal("blue_flame_pepper_noodles", MobEffects.MOVEMENT_SPEED);
+    /** 뒤틀린 채소 샐러드: 그릇에 뒤틀린 양배추, 뒤틀린 오이, 진홍사과. FD 혼합 샐러드처럼 허기를 채운다 (6, 0.6). */
+    public static final DeferredItem<ConsumableItem> WARPED_SALAD = ITEMS.register("warped_salad",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()), true));
     /**
      * 지옥의 매운 스튜 (네더 특산 요리): FD 조리 냄비에 화염고추, 마그마 토마토, 잿빛 감자, 황금뿌리. 네더 작물 넷을 모은 만큼
      * 화염 저항이 3분 간다.
@@ -508,6 +540,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());
+    public static final DeferredItem<BlockItem> CRIMSON_APPLE_CRATE = blockItem("crimson_apple_crate", () -> ModBlocks.CRIMSON_APPLE_CRATE.get());
+    public static final DeferredItem<BlockItem> BLOOD_ONION_CRATE = blockItem("blood_onion_crate", () -> ModBlocks.BLOOD_ONION_CRATE.get());
+    public static final DeferredItem<BlockItem> WARPED_CUCUMBER_CRATE = blockItem("warped_cucumber_crate", () -> ModBlocks.WARPED_CUCUMBER_CRATE.get());
+    public static final DeferredItem<BlockItem> WARPED_CABBAGE_CRATE = blockItem("warped_cabbage_crate", () -> ModBlocks.WARPED_CABBAGE_CRATE.get());
+    public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_CRATE = blockItem("blue_flame_pepper_crate", () -> ModBlocks.BLUE_FLAME_PEPPER_CRATE.get());
 
     /** 체리 파이 (FD 사과 파이와 같다): 놓는 블록, 한 조각은 FD 파이 조각 값 (배고픔 3, 신속 효과). */
     public static final DeferredItem<BlockItem> CHERRY_PIE = blockItem("cherry_pie", () -> ModBlocks.CHERRY_PIE.get());

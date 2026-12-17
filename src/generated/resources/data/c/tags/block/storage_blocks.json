@@ -20,6 +20,11 @@
     "#c:storage_blocks/magma_tomato",
     "#c:storage_blocks/ash_potato",
     "#c:storage_blocks/golden_root",
+    "#c:storage_blocks/crimson_apple",
+    "#c:storage_blocks/blood_onion",
+    "#c:storage_blocks/warped_cucumber",
+    "#c:storage_blocks/warped_cabbage",
+    "#c:storage_blocks/blue_flame_pepper",
     "#c:storage_blocks/barley"
   ]
 }

@@ -21,6 +21,15 @@
     "farmerselation:barley_seeds": {
       "chance": 0.3
     },
+    "farmerselation:blood_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:blue_flame_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:blue_flame_pepper_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:cherry": {
       "chance": 0.65
     },
@@ -40,6 +49,12 @@
       "chance": 0.65
     },
     "farmerselation:corn_kernels": {
+      "chance": 0.3
+    },
+    "farmerselation:crimson_apple": {
+      "chance": 0.65
+    },
+    "farmerselation:crimson_apple_seeds": {
       "chance": 0.3
     },
     "farmerselation:cucumber": {
@@ -147,6 +162,18 @@
     "farmerselation:void_potato": {
       "chance": 0.65
     },
+    "farmerselation:warped_cabbage": {
+      "chance": 0.65
+    },
+    "farmerselation:warped_cabbage_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:warped_cucumber": {
+      "chance": 0.65
+    },
+    "farmerselation:warped_cucumber_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:wild_ash_potato": {
       "chance": 0.65
     },
@@ -156,10 +183,19 @@
     "farmerselation:wild_barley": {
       "chance": 0.65
     },
+    "farmerselation:wild_blood_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_blue_flame_pepper": {
+      "chance": 0.65
+    },
     "farmerselation:wild_chili_pepper": {
       "chance": 0.65
     },
     "farmerselation:wild_corn": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_crimson_apple": {
       "chance": 0.65
     },
     "farmerselation:wild_cucumber": {
@@ -196,6 +232,12 @@
       "chance": 0.65
     },
     "farmerselation:wild_void_potato": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_warped_cabbage": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_warped_cucumber": {
       "chance": 0.65
     }
   }

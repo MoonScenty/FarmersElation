@@ -1,3 +1,7 @@
 {
-  "values": []
+  "values": [
+    "farmerselation:warped_cucumber_crop",
+    "farmerselation:warped_cabbage_crop",
+    "farmerselation:blue_flame_pepper_crop"
+  ]
 }
