@@ -42,6 +42,9 @@ import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
+import me.moonscenty.farmerselation.block.NetherAttachedStemBlock;
+import me.moonscenty.farmerselation.block.NetherStemBlock;
+import me.moonscenty.farmerselation.block.SoilBoundTallCropBlock;
 import me.moonscenty.farmerselation.block.RichVolcanicSoilBlock;
 import me.moonscenty.farmerselation.block.AshCompostBlock;
 import me.moonscenty.farmerselation.block.MillstoneBlock;
@@ -411,6 +414,54 @@ public final class ModBlocks {
     public static final DeferredBlock<SoilBoundCropBlock> GOLDEN_ROOT_CROP = volcanicCrop("golden_root_crop",
             () -> ModItems.GOLDEN_ROOT.get(), Blocks.CARROTS);
     /**
+     * 화산 토양 작물 3차 묶음 (설계 문서 6.3). 불꽃옥수수는 옥수수처럼 2칸으로 자란다 ({@link SoilBoundTallCropBlock}).
+     * 지옥대추는 열매 덤불, 잿빛 버섯은 버섯 군락이고, 둘 다 수확물을 그대로 심는다.
+     */
+    public static final DeferredBlock<SoilBoundTallCropBlock> BLAZE_CORN_CROP = BLOCKS.register("blaze_corn_crop",
+            () -> new SoilBoundTallCropBlock(() -> ModItems.BLAZE_CORN_KERNELS.get(), VolcanicSoilBlock.SOILS,
+                    Greenhouse.Climate.NETHER, Block.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.NETHER)));
+    public static final DeferredBlock<SoilBoundCropBlock> INFERNAL_DATE_CROP = BLOCKS.register("infernal_date_crop",
+            () -> new SoilBoundCropBlock(() -> ModItems.INFERNAL_DATE.get(), VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER,
+                    Block.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).mapColor(MapColor.NETHER).noCollission()));
+    public static final DeferredBlock<SoilBoundCropBlock> ASH_MUSHROOM_CROP = volcanicCrop("ash_mushroom_crop",
+            () -> ModItems.ASH_MUSHROOM.get(), Blocks.CARROTS);
+    /**
+     * 네더 대형 작물 (설계 문서 6.3): 바닐라 호박·수박처럼 줄기가 다 자라면 옆에 열매 블록을 맺는다 ({@link NetherStemBlock}).
+     * 지옥호박은 칼로 썰어 조각, 용암멜론은 깨면 조각이 나온다. 용암멜론은 은은하게 빛난다.
+     */
+    public static final DeferredBlock<Block> INFERNAL_PUMPKIN = BLOCKS.register("infernal_pumpkin",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.PUMPKIN).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<Block> LAVA_MELON = BLOCKS.register("lava_melon",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.MELON).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 6)));
+    public static final DeferredBlock<NetherStemBlock> INFERNAL_PUMPKIN_STEM = BLOCKS.register("infernal_pumpkin_stem",
+            () -> new NetherStemBlock(blockKey("infernal_pumpkin"), blockKey("attached_infernal_pumpkin_stem"),
+                    itemKey("infernal_pumpkin_seeds"), VolcanicSoilBlock.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.PUMPKIN_STEM).mapColor(MapColor.NETHER)));
+    public static final DeferredBlock<NetherAttachedStemBlock> ATTACHED_INFERNAL_PUMPKIN_STEM = BLOCKS.register(
+            "attached_infernal_pumpkin_stem",
+            () -> new NetherAttachedStemBlock(blockKey("infernal_pumpkin_stem"), blockKey("infernal_pumpkin"),
+                    itemKey("infernal_pumpkin_seeds"), VolcanicSoilBlock.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.ATTACHED_PUMPKIN_STEM).mapColor(MapColor.NETHER)));
+    public static final DeferredBlock<NetherStemBlock> LAVA_MELON_STEM = BLOCKS.register("lava_melon_stem",
+            () -> new NetherStemBlock(blockKey("lava_melon"), blockKey("attached_lava_melon_stem"),
+                    itemKey("lava_melon_seeds"), VolcanicSoilBlock.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.MELON_STEM).mapColor(MapColor.NETHER)));
+    public static final DeferredBlock<NetherAttachedStemBlock> ATTACHED_LAVA_MELON_STEM = BLOCKS.register(
+            "attached_lava_melon_stem",
+            () -> new NetherAttachedStemBlock(blockKey("lava_melon_stem"), blockKey("lava_melon"),
+                    itemKey("lava_melon_seeds"), VolcanicSoilBlock.SOILS,
+                    Block.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM).mapColor(MapColor.NETHER)));
+    /** 야생 불꽃옥수수·지옥대추: 네더 황무지, 야생 잿빛 버섯: 현무암 삼각주. 수상한 스튜는 화염 저항·재생·실명. */
+    public static final DeferredBlock<WildCropBlock> WILD_BLAZE_CORN = BLOCKS.register("wild_blaze_corn",
+            () -> new DimensionWildCropBlock(NetherWildSoils.WASTES, MobEffects.FIRE_RESISTANCE, 6,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_YELLOW)));
+    public static final DeferredBlock<WildCropBlock> WILD_INFERNAL_DATE = BLOCKS.register("wild_infernal_date",
+            () -> new DimensionWildCropBlock(NetherWildSoils.WASTES, MobEffects.REGENERATION, 5,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_BROWN)));
+    public static final DeferredBlock<WildCropBlock> WILD_ASH_MUSHROOM = BLOCKS.register("wild_ash_mushroom",
+            () -> new DimensionWildCropBlock(NetherWildSoils.BASALT_DELTAS, MobEffects.BLINDNESS, 6,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_GRAY)));
+    /**
      * 네더 숲 작물 (설계 문서 6.3): 진홍빛·뒤틀린 경작지에서 포자가 남았을 때만 자란다. 규칙은 {@link SoilBoundCropBlock}.
      * 핏빛 양파는 수확물을 그대로 심고, 나머지는 씨앗으로 심는다. 진홍사과는 열매 맺는 덤불이다.
      */
@@ -518,6 +569,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> WARPED_CABBAGE_CRATE = crate("warped_cabbage_crate");
     public static final DeferredBlock<Block> BLUE_FLAME_PEPPER_CRATE = crate("blue_flame_pepper_crate");
     public static final DeferredBlock<Block> SOUL_CARROT_CRATE = crate("soul_carrot_crate");
+    public static final DeferredBlock<Block> BLAZE_CORN_CRATE = crate("blaze_corn_crate");
+    public static final DeferredBlock<Block> INFERNAL_DATE_CRATE = crate("infernal_date_crate");
     public static final DeferredBlock<Block> SOUL_BERRY_CRATE = crate("soul_berry_crate");
     /** 보리 자루: 보리 아홉 개를 담는 곡물 자루. FD 쌀 자루처럼 양털 자루다. */
     public static final DeferredBlock<Block> BARLEY_BAG = BLOCKS.register("barley_bag",
@@ -636,6 +689,14 @@ public final class ModBlocks {
                     ModItems.SMOKED_MEAT_PIZZA_SLICE));
 
     /** 화산 토양 작물: 화염고추와 같은 규칙 ({@link SoilBoundCropBlock}). 모양·소리는 바탕 바닐라 작물을 따른다. */
+    private static net.minecraft.resources.ResourceKey<Block> blockKey(String name) {
+        return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, FarmersElation.id(name));
+    }
+
+    private static net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> itemKey(String name) {
+        return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, FarmersElation.id(name));
+    }
+
     private static DeferredBlock<SoilBoundCropBlock> volcanicCrop(String name, Supplier<? extends ItemLike> seed, Block base) {
         return BLOCKS.register(name, () -> new SoilBoundCropBlock(seed, VolcanicSoilBlock.SOILS, Greenhouse.Climate.NETHER,
                 Block.Properties.ofFullCopy(base).mapColor(MapColor.NETHER)));

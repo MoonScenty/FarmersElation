@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:infernal_pumpkin"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:infernal_pumpkin_seeds"
+  }
+}

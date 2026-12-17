@@ -57,7 +57,11 @@
     "farmerselation:warped_cucumber_crate",
     "farmerselation:warped_cabbage_crate",
     "farmerselation:blue_flame_pepper_crate",
+    "farmerselation:blaze_corn_crate",
+    "farmerselation:infernal_date_crate",
     "farmerselation:soul_carrot_crate",
-    "farmerselation:soul_berry_crate"
+    "farmerselation:soul_berry_crate",
+    "farmerselation:infernal_pumpkin",
+    "farmerselation:lava_melon"
   ]
 }

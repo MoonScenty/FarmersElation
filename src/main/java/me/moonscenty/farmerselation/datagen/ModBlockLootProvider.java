@@ -101,6 +101,18 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // FD 파이처럼 부수면 남는 것이 없다 (떠먹거나 칼로 잘라 가져간다).
         add(ModBlocks.CHERRY_PIE.get(), noDrop());
         add(ModBlocks.SOUL_BERRY_PIE.get(), noDrop());
+        // 줄기 작물: 바닐라 호박·수박과 같다. 지옥호박은 그대로, 용암멜론은 조각 3~7 (행운, 9개까지), 줄기는 씨앗.
+        dropSelf(ModBlocks.INFERNAL_PUMPKIN.get());
+        add(ModBlocks.LAVA_MELON.get(), block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block,
+                LootItem.lootTableItem(ModItems.LAVA_MELON_SLICE.get())
+                        .apply(SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(3.0F, 7.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
+                        .apply(net.minecraft.world.level.storage.loot.functions.LimitCount.limitCount(
+                                net.minecraft.world.level.storage.loot.IntRange.upperBound(9))))));
+        add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), block -> createStemDrops(block, ModItems.INFERNAL_PUMPKIN_SEEDS.get()));
+        add(ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(), block -> createAttachedStemDrops(block, ModItems.INFERNAL_PUMPKIN_SEEDS.get()));
+        add(ModBlocks.LAVA_MELON_STEM.get(), block -> createStemDrops(block, ModItems.LAVA_MELON_SEEDS.get()));
+        add(ModBlocks.ATTACHED_LAVA_MELON_STEM.get(), block -> createAttachedStemDrops(block, ModItems.LAVA_MELON_SEEDS.get()));
         dropSelf(ModBlocks.YEAST_CULTIVATOR.get());
         // 화산 토양은 경작지가 흙을 떨구듯 현무암을 떨군다.
         dropOther(ModBlocks.VOLCANIC_SOIL.get(), Blocks.BASALT);

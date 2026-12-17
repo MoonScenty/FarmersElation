@@ -16,6 +16,9 @@
     "farmerselation:ash_potato",
     "farmerselation:ash_wheat_seeds",
     "farmerselation:golden_root",
+    "farmerselation:blaze_corn_kernels",
+    "farmerselation:infernal_date",
+    "farmerselation:ash_mushroom",
     "farmerselation:crimson_apple_seeds",
     "farmerselation:blood_onion",
     "farmerselation:warped_cucumber_seeds",
@@ -24,6 +27,8 @@
     "farmerselation:soul_carrot",
     "farmerselation:soul_berry",
     "farmerselation:ghost_mushroom",
-    "farmerselation:void_potato"
+    "farmerselation:void_potato",
+    "farmerselation:infernal_pumpkin_seeds",
+    "farmerselation:lava_melon_seeds"
   ]
 }

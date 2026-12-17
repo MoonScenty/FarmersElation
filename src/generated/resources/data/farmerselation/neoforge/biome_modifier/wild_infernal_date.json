@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_infernal_date",
+  "features": "farmerselation:patch_wild_infernal_date",
+  "step": "vegetal_decoration"
+}

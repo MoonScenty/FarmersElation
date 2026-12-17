@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:lava_melon_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:lava_melon_seeds"
+  }
+}

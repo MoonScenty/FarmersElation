@@ -107,6 +107,17 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Greenhouse.Climate.END.glass()).add(ModBlocks.END_GREENHOUSE_GLASS.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.NETHER_GREENHOUSE_GLASS.get(), ModBlocks.END_GREENHOUSE_GLASS.get());
         // 화산 토양을 경작지처럼 쓰는 네더 작물, 야생 화염고추가 나는 네더 황무지 땅.
+        // 줄기 작물(지옥호박·용암멜론)도 화산 토양 작물. 열매는 화산 토양과 네더 바닥 돌(네더랙·현무암·흑암) 위에 맺힌다.
+        tag(VolcanicSoilBlock.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(),
+                ModBlocks.LAVA_MELON_STEM.get(), ModBlocks.ATTACHED_LAVA_MELON_STEM.get());
+        tag(BlockTags.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.LAVA_MELON_STEM.get());
+        tag(me.moonscenty.farmerselation.block.NetherStemBlock.FRUIT_GROUND).addTag(VolcanicSoilBlock.SOILS)
+                .addTag(BlockTags.BASE_STONE_NETHER);
+        // 바닐라 호박·수박처럼 도끼로 캔다.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.INFERNAL_PUMPKIN.get(), ModBlocks.LAVA_MELON.get());
+        for (CropSet set : CropSet.NETHER_LATE) {
+            tag(VolcanicSoilBlock.CROPS).add(set.crop().get());
+        }
         for (CropSet set : CropSet.NETHER) {
             tag(VolcanicSoilBlock.CROPS).add(set.crop().get());
         }

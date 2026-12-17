@@ -54,6 +54,13 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("ash_wheat")).add(Biomes.NETHER_WASTES);
         tag(patch("golden_root")).add(Biomes.NETHER_WASTES);
         tag(patch("magma_tomato")).add(Biomes.BASALT_DELTAS);
+        // 네더 작물 3차 묶음: 불꽃옥수수·지옥대추·지옥호박은 네더 황무지, 잿빛 버섯·용암멜론은 현무암 삼각주.
+        for (String wastes : java.util.List.of("blaze_corn", "infernal_date", "infernal_pumpkin")) {
+            tag(patch(wastes)).add(Biomes.NETHER_WASTES);
+        }
+        for (String deltas : java.util.List.of("ash_mushroom", "lava_melon")) {
+            tag(patch(deltas)).add(Biomes.BASALT_DELTAS);
+        }
         tag(patch("ash_potato")).add(Biomes.BASALT_DELTAS);
         // 네더 숲 작물: 진홍빛 숲과 뒤틀린 숲.
         for (String crimson : java.util.List.of("crimson_apple", "blood_onion")) {

@@ -392,6 +392,49 @@ public final class ModItems {
      */
     public static final DeferredItem<ConsumableItem> MAGMA_TOMATO_PASTA = dimensionMeal("magma_tomato_pasta", MobEffects.FIRE_RESISTANCE);
     // 네더 숲 작물 (설계 문서 6.3, 6.4, 6.5).
+    /** 불꽃옥수수: 옥수수처럼 알갱이를 심는다. 날로는 못 먹는다. */
+    public static final DeferredItem<Item> BLAZE_CORN = ITEMS.registerSimpleItem("blaze_corn");
+    public static final DeferredItem<ItemNameBlockItem> BLAZE_CORN_KERNELS = seed("blaze_corn_kernels", () -> ModBlocks.BLAZE_CORN_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_BLAZE_CORN = blockItem("wild_blaze_corn", () -> ModBlocks.WILD_BLAZE_CORN.get());
+    /** 불꽃옥수수 팝콘 (네더 특산 요리): 튀김기에 알갱이 둘. 팝콘보다 조금 든든하고 똑같이 빨리 먹는다. */
+    public static final DeferredItem<Item> BLAZE_POPCORN = ITEMS.registerSimpleItem("blaze_popcorn",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).fast().build()));
+    /** 지옥대추: 그대로 심는 덤불 열매. 날로 조금 배부르다. */
+    public static final DeferredItem<ItemNameBlockItem> INFERNAL_DATE = ITEMS.register("infernal_date",
+            () -> new ItemNameBlockItem(ModBlocks.INFERNAL_DATE_CROP.get(),
+                    new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
+    public static final DeferredItem<BlockItem> WILD_INFERNAL_DATE = blockItem("wild_infernal_date", () -> ModBlocks.WILD_INFERNAL_DATE.get());
+    /** 말린 지옥대추 (설계 문서 6.3 건과일): 건조대에 말린다. 건포도처럼 빨리 먹고 더 든든하다. */
+    public static final DeferredItem<Item> DRIED_INFERNAL_DATE = ITEMS.registerSimpleItem("dried_infernal_date",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.7F).fast().build()));
+    /** 잿빛 버섯: 그대로 심는 현무암 삼각주의 버섯. 날로는 못 먹고 구워 먹는다. */
+    public static final DeferredItem<ItemNameBlockItem> ASH_MUSHROOM = ITEMS.register("ash_mushroom",
+            () -> new ItemNameBlockItem(ModBlocks.ASH_MUSHROOM_CROP.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> WILD_ASH_MUSHROOM = blockItem("wild_ash_mushroom", () -> ModBlocks.WILD_ASH_MUSHROOM.get());
+    /** 구운 잿빛 버섯: 화로·훈연기·모닥불에 굽는다. 구운 감자와 같은 수치. */
+    public static final DeferredItem<Item> ROASTED_ASH_MUSHROOM = ITEMS.registerSimpleItem("roasted_ash_mushroom",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    /** 지옥호박: 놓는 블록. 칼로 썰면 조각 넷, 씨앗은 호박 하나에 넷. */
+    public static final DeferredItem<BlockItem> INFERNAL_PUMPKIN = blockItem("infernal_pumpkin", () -> ModBlocks.INFERNAL_PUMPKIN.get());
+    public static final DeferredItem<Item> INFERNAL_PUMPKIN_SLICE = ITEMS.registerSimpleItem("infernal_pumpkin_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build()));
+    public static final DeferredItem<ItemNameBlockItem> INFERNAL_PUMPKIN_SEEDS = seed("infernal_pumpkin_seeds", () -> ModBlocks.INFERNAL_PUMPKIN_STEM.get());
+    /** 지옥호박 수프 (네더 특산 요리): FD 호박 수프처럼 든든하고 FD 편안함이 3분 간다. */
+    public static final DeferredItem<ConsumableItem> INFERNAL_PUMPKIN_SOUP = ITEMS.register("infernal_pumpkin_soup",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 용암멜론: 놓는 블록. 깨면 조각 3~7 (수박과 같다). 조각은 수박 조각과 같은 수치, 씨앗은 조각 하나에 하나. */
+    public static final DeferredItem<BlockItem> LAVA_MELON = blockItem("lava_melon", () -> ModBlocks.LAVA_MELON.get());
+    public static final DeferredItem<Item> LAVA_MELON_SLICE = ITEMS.registerSimpleItem("lava_melon_slice",
+            new Item.Properties().food(Foods.MELON_SLICE));
+    public static final DeferredItem<ItemNameBlockItem> LAVA_MELON_SEEDS = seed("lava_melon_seeds", () -> ModBlocks.LAVA_MELON_STEM.get());
+    /** 용암멜론 주스 (네더 특산 요리): 압착기에 조각 둘. 주스 값에 화염 저항 20초. */
+    public static final DeferredItem<DrinkableItem> LAVA_MELON_JUICE = ITEMS.register("lava_melon_juice",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400), 1.0F).build())));
     /** 영혼당근: 당근처럼 그대로 심고 날로 먹는다 (바닐라 당근과 같은 수치). */
     public static final DeferredItem<ItemNameBlockItem> SOUL_CARROT = ITEMS.register("soul_carrot",
             () -> new ItemNameBlockItem(ModBlocks.SOUL_CARROT_CROP.get(), new Item.Properties().food(Foods.CARROT)));
@@ -569,6 +612,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WARPED_CUCUMBER_CRATE = blockItem("warped_cucumber_crate", () -> ModBlocks.WARPED_CUCUMBER_CRATE.get());
     public static final DeferredItem<BlockItem> WARPED_CABBAGE_CRATE = blockItem("warped_cabbage_crate", () -> ModBlocks.WARPED_CABBAGE_CRATE.get());
     public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_CRATE = blockItem("blue_flame_pepper_crate", () -> ModBlocks.BLUE_FLAME_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> BLAZE_CORN_CRATE = blockItem("blaze_corn_crate", () -> ModBlocks.BLAZE_CORN_CRATE.get());
+    public static final DeferredItem<BlockItem> INFERNAL_DATE_CRATE = blockItem("infernal_date_crate", () -> ModBlocks.INFERNAL_DATE_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
 

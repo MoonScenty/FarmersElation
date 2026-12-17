@@ -340,6 +340,33 @@ final class ModBlockStateProvider extends BlockStateProvider {
             simpleBlockItem(block, model);
         }
 
+        // 네더 줄기 작물: 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
+        // (바닐라 줄기는 블록 색 처리로 물들지만, 우리 줄기는 색 처리 없이 그림 색 그대로 보인다).
+        for (String name : List.of("infernal_pumpkin", "lava_melon")) {
+            Block fruit = BuiltInRegistries.BLOCK.get(modLoc(name));
+            ModelFile fruitModel = models().cubeColumn(name, modLoc("block/" + name + "_side"), modLoc("block/" + name + "_top"));
+            simpleBlock(fruit, fruitModel);
+            simpleBlockItem(fruit, fruitModel);
+            Block stem = BuiltInRegistries.BLOCK.get(modLoc(name + "_stem"));
+            getVariantBuilder(stem).forAllStates(state -> {
+                int age = state.getValue(net.minecraft.world.level.block.StemBlock.AGE);
+                return ConfiguredModel.builder().modelFile(models().withExistingParent(name + "_stem_stage" + age,
+                        mcLoc("block/stem_growth" + age)).texture("stem", modLoc("block/" + name + "_stem")).renderType("cutout")).build();
+            });
+            Block attached = BuiltInRegistries.BLOCK.get(modLoc("attached_" + name + "_stem"));
+            ModelFile attachedModel = models().withExistingParent("attached_" + name + "_stem", mcLoc("block/stem_fruit"))
+                    .texture("stem", modLoc("block/" + name + "_stem")).texture("upperstem", modLoc("block/attached_" + name + "_stem"))
+                    .renderType("cutout");
+            // 바닐라 붙은 줄기 상태 파일과 같은 회전 (서쪽이 기본).
+            getVariantBuilder(attached).forAllStates(state -> ConfiguredModel.builder().modelFile(attachedModel)
+                    .rotationY(switch (state.getValue(net.minecraft.world.level.block.AttachedStemBlock.FACING)) {
+                        case EAST -> 180;
+                        case NORTH -> 90;
+                        case SOUTH -> 270;
+                        default -> 0;
+                    }).build());
+        }
+
         // 온실 유리: 반투명 큐브 (물든 판이 겹쳐 보이도록 translucent).
         for (Block glass : new Block[] {ModBlocks.NETHER_GREENHOUSE_GLASS.get(), ModBlocks.END_GREENHOUSE_GLASS.get()}) {
             String name = BuiltInRegistries.BLOCK.getKey(glass).getPath();

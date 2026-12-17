@@ -102,7 +102,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (isLower(state) && !CropBlock.hasSufficientLight(level, pos)) {
+        if (isLower(state) && !survivesHere(level, pos)) {
             return false;
         }
         return super.canSurvive(state, level, pos);
@@ -111,6 +111,21 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return state.getBlock() instanceof FarmBlock;
+    }
+
+    /** 아랫칸이 이 자리에서 살 수 있는지 (땅 말고 다른 조건). 바닐라 작물처럼 빛이 있어야 한다. */
+    protected boolean survivesHere(LevelReader level, BlockPos lowerPos) {
+        return CropBlock.hasSufficientLight(level, lowerPos);
+    }
+
+    /** 아랫칸 자리에서 자랄 수 있는지 (윗칸 자리 말고). 바닐라 작물처럼 빛이 있어야 한다. */
+    protected boolean canGrowHere(LevelReader level, BlockPos lowerPos) {
+        return CropBlock.hasSufficientLight(level, lowerPos);
+    }
+
+    /** 이번 무작위 틱을 건너뛸지. 단계가 절반이라 1/3을 건너뛴다. */
+    protected boolean skipsTick(ServerLevel level, BlockPos pos, RandomSource random) {
+        return random.nextInt(3) == 0;
     }
 
     @Override
@@ -125,7 +140,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isAreaLoaded(pos, 1) || random.nextInt(3) == 0) {
+        if (!level.isAreaLoaded(pos, 1) || skipsTick(level, pos, random)) {
             return;
         }
         float speed = CropGrowth.speed(state, level, pos);
@@ -152,7 +167,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     private boolean canGrow(LevelReader level, BlockPos lowerPos, BlockState lowerState, int targetAge) {
         return !isMaxAge(lowerState)
-                && CropBlock.hasSufficientLight(level, lowerPos)
+                && canGrowHere(level, lowerPos)
                 && (!isDouble(targetAge) || canGrowInto(level, lowerPos.above()));
     }
 
@@ -185,8 +200,21 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return canAdvance(level, pos, state);
+    }
+
+    /** 이 칸(윗칸이든 아랫칸이든)의 작물을 한 단계 키울 수 있는지. */
+    protected boolean canAdvance(LevelReader level, BlockPos pos, BlockState state) {
         LowerHalf lower = getLowerHalf(level, pos, state);
         return lower != null && canGrow(level, lower.pos(), lower.state(), lower.state().getValue(AGE) + 1);
+    }
+
+    /** 이 칸의 작물을 한 단계 키운다. */
+    protected void advance(ServerLevel level, BlockPos pos, BlockState state) {
+        LowerHalf lower = getLowerHalf(level, pos, state);
+        if (lower != null) {
+            grow(level, lower.state(), lower.pos(), 1);
+        }
     }
 
     @Override
@@ -196,10 +224,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        LowerHalf lower = getLowerHalf(level, pos, state);
-        if (lower != null) {
-            grow(level, lower.state(), lower.pos(), 1);
-        }
+        advance(level, pos, state);
     }
 
     private record LowerHalf(BlockPos pos, BlockState state) {

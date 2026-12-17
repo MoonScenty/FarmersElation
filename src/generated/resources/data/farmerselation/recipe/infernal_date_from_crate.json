@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:infernal_date_crate"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "farmerselation:infernal_date"
+  }
+}

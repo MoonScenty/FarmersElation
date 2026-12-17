@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "farmerselation:block/lava_melon_top",
+    "side": "farmerselation:block/lava_melon_side"
+  }
+}

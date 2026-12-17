@@ -55,6 +55,13 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("blue_flame_pepper", ModBlocks.BLUE_FLAME_PEPPER_CROP, ModItems.BLUE_FLAME_PEPPER, ModItems.BLUE_FLAME_PEPPER_SEEDS, ModBlocks.WILD_BLUE_FLAME_PEPPER)
     );
 
+    /** 화산 토양 작물 3차 묶음: 불꽃옥수수(2칸), 지옥대추·잿빛 버섯(그대로 심는다). 줄기 작물(지옥호박·용암멜론)은 따로 다룬다. */
+    static final List<CropSet> NETHER_LATE = List.of(
+            new CropSet("blaze_corn", ModBlocks.BLAZE_CORN_CROP, ModItems.BLAZE_CORN, ModItems.BLAZE_CORN_KERNELS, ModBlocks.WILD_BLAZE_CORN),
+            new CropSet("infernal_date", ModBlocks.INFERNAL_DATE_CROP, ModItems.INFERNAL_DATE, ModItems.INFERNAL_DATE, ModBlocks.WILD_INFERNAL_DATE),
+            new CropSet("ash_mushroom", ModBlocks.ASH_MUSHROOM_CROP, ModItems.ASH_MUSHROOM, ModItems.ASH_MUSHROOM, ModBlocks.WILD_ASH_MUSHROOM)
+    );
+
     /** 영혼 작물: 비옥한 영혼 흙에 심는다. 셋 다 수확물을 그대로 심는다. 야생 작물은 영혼 모래 골짜기에 난다. */
     static final List<CropSet> SOUL = List.of(
             new CropSet("soul_carrot", ModBlocks.SOUL_CARROT_CROP, ModItems.SOUL_CARROT, ModItems.SOUL_CARROT, ModBlocks.WILD_SOUL_CARROT),
@@ -67,7 +74,7 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("void_potato", ModBlocks.VOID_POTATO_CROP, ModItems.VOID_POTATO, ModItems.VOID_POTATO, ModBlocks.WILD_VOID_POTATO)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */
     boolean seedIsProduct() {

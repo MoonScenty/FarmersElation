@@ -93,7 +93,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 차원 특산 요리는 그릇 요리다.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.VOID_POTATO_SOUP.get(),
                 ModItems.MAGMA_TOMATO_PASTA.get(), ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(),
-                ModItems.SOUL_MUSHROOM_STEW.get(),
+                ModItems.SOUL_MUSHROOM_STEW.get(), ModItems.INFERNAL_PUMPKIN_SOUP.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
@@ -125,6 +125,17 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get());
         tag(Tags.Items.FOODS_BERRY).add(ModItems.SOUL_BERRY.get());
+        // 줄기 작물 씨앗: 공용 씨앗 태그, 닭·앵무새 먹이 (바닐라 호박·수박 씨와 같다).
+        for (var seed : List.of(ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.LAVA_MELON_SEEDS)) {
+            TagKey<Item> seedTag = common("seeds/" + seed.getId().getPath().replace("_seeds", ""));
+            tag(seedTag).add(seed.get());
+            tag(Tags.Items.SEEDS).addTag(seedTag);
+            tag(ItemTags.CHICKEN_FOOD).add(seed.get());
+            tag(ItemTags.PARROT_FOOD).add(seed.get());
+        }
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.INFERNAL_DATE.get(), ModItems.DRIED_INFERNAL_DATE.get(), ModItems.LAVA_MELON_SLICE.get());
+        tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.INFERNAL_PUMPKIN_SLICE.get());
+        tag(Tags.Items.DRINKS_JUICE).add(ModItems.LAVA_MELON_JUICE.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get());

@@ -6,6 +6,9 @@
     "farmerselation:apple_sapling": {
       "chance": 0.3
     },
+    "farmerselation:ash_mushroom": {
+      "chance": 0.65
+    },
     "farmerselation:ash_potato": {
       "chance": 0.65
     },
@@ -19,6 +22,12 @@
       "chance": 0.65
     },
     "farmerselation:barley_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:blaze_corn": {
+      "chance": 0.65
+    },
+    "farmerselation:blaze_corn_kernels": {
       "chance": 0.3
     },
     "farmerselation:blood_onion": {
@@ -89,6 +98,27 @@
     },
     "farmerselation:green_onion_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:infernal_date": {
+      "chance": 0.65
+    },
+    "farmerselation:infernal_pumpkin": {
+      "chance": 0.65
+    },
+    "farmerselation:infernal_pumpkin_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:infernal_pumpkin_slice": {
+      "chance": 0.5
+    },
+    "farmerselation:lava_melon": {
+      "chance": 0.65
+    },
+    "farmerselation:lava_melon_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:lava_melon_slice": {
+      "chance": 0.5
     },
     "farmerselation:lemon": {
       "chance": 0.65
@@ -183,6 +213,9 @@
     "farmerselation:warped_cucumber_seeds": {
       "chance": 0.3
     },
+    "farmerselation:wild_ash_mushroom": {
+      "chance": 0.65
+    },
     "farmerselation:wild_ash_potato": {
       "chance": 0.65
     },
@@ -190,6 +223,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_barley": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_blaze_corn": {
       "chance": 0.65
     },
     "farmerselation:wild_blood_onion": {
@@ -226,6 +262,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_green_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_infernal_date": {
       "chance": 0.65
     },
     "farmerselation:wild_magma_tomato": {

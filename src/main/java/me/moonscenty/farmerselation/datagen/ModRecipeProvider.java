@@ -203,6 +203,45 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GHOST_MUSHROOM.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/soul_mushroom_stew"));
+        // 지옥호박 수프: 지옥호박 조각 둘, 잿빛 감자, FD 우유병 (설계 문서 6.5, 편안함).
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.INFERNAL_PUMPKIN_SOUP.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.INFERNAL_PUMPKIN_SLICE.get())
+                .addIngredient(ModItems.INFERNAL_PUMPKIN_SLICE.get())
+                .addIngredient(ModItems.ASH_POTATO.get())
+                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
+                .unlockedByAnyIngredient(ModItems.INFERNAL_PUMPKIN_SLICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/infernal_pumpkin_soup"));
+        // 줄기 작물 씨앗: 바닐라처럼 지옥호박 하나에 씨앗 넷, 용암멜론 조각 하나에 씨앗 하나. 용암멜론 조각 아홉이면 용암멜론.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INFERNAL_PUMPKIN_SEEDS.get(), 4)
+                .requires(ModItems.INFERNAL_PUMPKIN.get())
+                .unlockedBy("has_infernal_pumpkin", has(ModItems.INFERNAL_PUMPKIN.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.LAVA_MELON_SEEDS.get())
+                .requires(ModItems.LAVA_MELON_SLICE.get())
+                .unlockedBy("has_lava_melon_slice", has(ModItems.LAVA_MELON_SLICE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAVA_MELON.get())
+                .pattern("###").pattern("###").pattern("###")
+                .define('#', ModItems.LAVA_MELON_SLICE.get())
+                .unlockedBy("has_lava_melon_slice", has(ModItems.LAVA_MELON_SLICE.get()))
+                .save(output);
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.INFERNAL_PUMPKIN.get()), Ingredient.of(KNIVES),
+                        ModItems.INFERNAL_PUMPKIN_SLICE.get(), 4)
+                .build(output, FarmersElation.id("cutting/infernal_pumpkin"));
+        // 구운 잿빛 버섯: 구운 잿빛 감자처럼 화로·훈연기·모닥불에서.
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ASH_MUSHROOM.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_ASH_MUSHROOM.get(), 0.35F, 200)
+                .unlockedBy("has_ash_mushroom", has(ModItems.ASH_MUSHROOM.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.ASH_MUSHROOM.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_ASH_MUSHROOM.get(), 0.35F, 100)
+                .unlockedBy("has_ash_mushroom", has(ModItems.ASH_MUSHROOM.get()))
+                .save(output, FarmersElation.id("roasted_ash_mushroom_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.ASH_MUSHROOM.get()), RecipeCategory.FOOD,
+                        ModItems.ROASTED_ASH_MUSHROOM.get(), 0.35F, 600)
+                .unlockedBy("has_ash_mushroom", has(ModItems.ASH_MUSHROOM.get()))
+                .save(output, FarmersElation.id("roasted_ash_mushroom_from_campfire_cooking"));
         // 뒤틀린 채소 샐러드: FD 혼합 샐러드처럼 그릇에 채소를 담는 무형 제작.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WARPED_SALAD.get())
                 .requires(ModItems.WARPED_CABBAGE.get())
@@ -911,6 +950,8 @@ final class ModRecipeProvider extends RecipeProvider {
         drying(output, "jerky", Ingredient.of(Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.RABBIT),
                 ModItems.JERKY.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
         // 다시마는 얇아 빨리 마른다 (화로의 열 배쯤 걸린다).
+        drying(output, "dried_infernal_date", Ingredient.of(ModItems.INFERNAL_DATE.get()), ModItems.DRIED_INFERNAL_DATE.get(),
+                DryingRecipe.DEFAULT_PROCESSING_TIME);
         drying(output, "dried_kelp", Ingredient.of(Items.KELP), Items.DRIED_KELP, 2000);
 
         // 절구: 설계 문서 10장의 조미료 - 고추를 빻아 고춧가루. 4번 빻는다.
@@ -939,6 +980,7 @@ final class ModRecipeProvider extends RecipeProvider {
         pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
         pressing(output, "lemon_juice", ModItems.LEMON.get(), ModItems.LEMON_JUICE.get());
         pressing(output, "peach_juice", ModItems.PEACH.get(), ModItems.PEACH_JUICE.get());
+        pressing(output, "lava_melon_juice", ModItems.LAVA_MELON_SLICE.get(), ModItems.LAVA_MELON_JUICE.get());
         // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
         for (var vine : ModBlocks.GRAPE_VINES) {
             Item grape = vine.get().getGrape().asItem();
@@ -988,6 +1030,7 @@ final class ModRecipeProvider extends RecipeProvider {
         frying(output, "donut", SizedIngredient.of(WHEAT_DOUGH, 1), ModItems.DONUT.get(),
                 FryingRecipe.DEFAULT_PROCESSING_TIME);
         frying(output, "popcorn", SizedIngredient.of(ModItems.CORN_KERNELS.get(), 2), ModItems.POPCORN.get(), 100);
+        frying(output, "blaze_popcorn", SizedIngredient.of(ModItems.BLAZE_CORN_KERNELS.get(), 2), ModItems.BLAZE_POPCORN.get(), 100);
 
         seeds(output);
     }
@@ -1089,6 +1132,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("warped_cabbage", 1),
                 Map.entry("blue_flame_pepper", 2),
                 Map.entry("corn", 2),
+                Map.entry("blaze_corn", 2),
                 Map.entry("barley", 1),
                 Map.entry("strawberry", 1),
                 Map.entry("napa_cabbage", 1),

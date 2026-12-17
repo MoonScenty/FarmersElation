@@ -12,9 +12,12 @@
     "#c:seeds/flame_pepper",
     "#c:seeds/magma_tomato",
     "#c:seeds/ash_wheat",
+    "#c:seeds/blaze_corn",
     "#c:seeds/crimson_apple",
     "#c:seeds/warped_cucumber",
     "#c:seeds/warped_cabbage",
-    "#c:seeds/blue_flame_pepper"
+    "#c:seeds/blue_flame_pepper",
+    "#c:seeds/infernal_pumpkin",
+    "#c:seeds/lava_melon"
   ]
 }

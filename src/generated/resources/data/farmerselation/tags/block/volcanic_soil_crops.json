@@ -1,5 +1,12 @@
 {
   "values": [
+    "farmerselation:infernal_pumpkin_stem",
+    "farmerselation:attached_infernal_pumpkin_stem",
+    "farmerselation:lava_melon_stem",
+    "farmerselation:attached_lava_melon_stem",
+    "farmerselation:blaze_corn_crop",
+    "farmerselation:infernal_date_crop",
+    "farmerselation:ash_mushroom_crop",
     "farmerselation:flame_pepper_crop",
     "farmerselation:magma_tomato_crop",
     "farmerselation:ash_potato_crop",

@@ -1,0 +1,23 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:infernal_pumpkin_slice"
+    },
+    {
+      "item": "farmerselation:infernal_pumpkin_slice"
+    },
+    {
+      "item": "farmerselation:ash_potato"
+    },
+    {
+      "item": "farmersdelight:milk_bottle"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:infernal_pumpkin_soup"
+  }
+}

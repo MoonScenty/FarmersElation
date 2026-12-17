@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_lava_melon",
+  "features": "farmerselation:patch_wild_lava_melon",
+  "step": "vegetal_decoration"
+}
