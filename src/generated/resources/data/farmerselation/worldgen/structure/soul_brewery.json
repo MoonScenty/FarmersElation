@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:scanned_floor",
+  "biomes": "#farmerselation:has_structure/soul_brewery",
+  "half_width": 7,
+  "headroom": 8,
+  "scan_from": {
+    "absolute": 100
+  },
+  "spawn_overrides": {},
+  "start_pool": "farmerselation:soul_brewery/start",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

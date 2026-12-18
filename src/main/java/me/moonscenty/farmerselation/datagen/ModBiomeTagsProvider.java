@@ -31,6 +31,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ABANDONED_NETHER_FARM).add(Biomes.NETHER_WASTES, Biomes.BASALT_DELTAS);
         // 고대 온실: 엔드 바깥 섬의 고지와 중부 (가운데 섬과 작은 섬 무리는 뺀다).
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ANCIENT_GREENHOUSE).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
+        // 영혼 양조장: 영혼포도가 나는 영혼 모래 골짜기.
+        tag(me.moonscenty.farmerselation.world.ModStructures.HAS_SOUL_BREWERY).add(Biomes.SOUL_SAND_VALLEY);
         // 와인 양조장: 평원, 해바라기 평원, 사바나.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_WINERY).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
                 Biomes.SAVANNA);

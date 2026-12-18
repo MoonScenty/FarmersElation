@@ -319,7 +319,12 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             // 고대 온실 (11x6x11): 엔드 바깥 섬 윗면. 공허 위에서는 바닥이 없어 서지 않는다.
             new FloorStructure(ModStructures.ANCIENT_GREENHOUSE, ModStructures.ANCIENT_GREENHOUSE_SET,
                     ModStructures.ANCIENT_GREENHOUSE_POOL, ModStructures.ANCIENT_GREENHOUSE_TEMPLATE,
-                    ModStructures.HAS_ANCIENT_GREENHOUSE, 120, 6, 5, 24, 8, 1_559_327_201));
+                    ModStructures.HAS_ANCIENT_GREENHOUSE, 120, 6, 5, 24, 8, 1_559_327_201),
+            // 영혼 양조장 (14x8x11): 영혼 모래 골짜기 동굴 바닥. 틀이 커서 고른 바닥이 드물고(네더 전체 시도의 2% 남짓)
+            // 골짜기도 좁아, 격자를 촘촘히 해 골짜기 안에서 1천 3백 청크에 하나꼴로 맞춘다.
+            new FloorStructure(ModStructures.SOUL_BREWERY, ModStructures.SOUL_BREWERY_SET,
+                    ModStructures.SOUL_BREWERY_POOL, ModStructures.SOUL_BREWERY_TEMPLATE,
+                    ModStructures.HAS_SOUL_BREWERY, 100, 8, 7, 12, 4, 1_380_664_129));
 
     static final List<SurfaceStructure> SURFACE_STRUCTURES = List.of(
             new SurfaceStructure(ModStructures.VINEYARD, ModStructures.VINEYARD_SET, ModStructures.VINEYARD_POOL,

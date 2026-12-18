@@ -60,6 +60,16 @@ public final class ModStructures {
             TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/ancient_greenhouse"));
     public static final ResourceLocation ANCIENT_GREENHOUSE_CHEST = FarmersElation.id("chests/ancient_greenhouse");
 
+    /** 영혼 양조장: 영혼 모래 골짜기의 뒤틀린 나무 양조장. 영혼포도 덩굴 마당, 영혼 모닥불 옆 비옥한 영혼 흙 밭, 영혼 와인. */
+    public static final ResourceKey<Structure> SOUL_BREWERY = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("soul_brewery"));
+    public static final ResourceKey<StructureSet> SOUL_BREWERY_SET =
+            ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("soul_brewery"));
+    public static final ResourceKey<StructureTemplatePool> SOUL_BREWERY_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("soul_brewery/start"));
+    public static final ResourceLocation SOUL_BREWERY_TEMPLATE = FarmersElation.id("soul_brewery/soul_brewery");
+    public static final TagKey<Biome> HAS_SOUL_BREWERY = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/soul_brewery"));
+    public static final ResourceLocation SOUL_BREWERY_CHEST = FarmersElation.id("chests/soul_brewery");
+
     private ModStructures() {
     }
 }
