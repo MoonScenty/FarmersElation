@@ -18,6 +18,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
         super(output, FarmersElation.MOD_ID, locale);
     }
 
+    /** 발전과제 제목과 설명: 이름, 제목, 설명 순으로 줄줄이 (root, explore/*, all_structures). */
+    protected void advancements(String... nameTitleDescription) {
+        for (int i = 0; i < nameTitleDescription.length; i += 3) {
+            add(ModAdvancementProvider.titleKey(nameTitleDescription[i]), nameTitleDescription[i + 1]);
+            add(ModAdvancementProvider.descriptionKey(nameTitleDescription[i]), nameTitleDescription[i + 2]);
+        }
+    }
+
     /** 설정 화면의 [worldgen] 항목. */
     protected void worldgenConfig(String section, String enableWildCrops, String frequency) {
         add(CONFIG + ".worldgen", section);
@@ -270,6 +278,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
+            advancements(
+                    "root", "Farmer's Elation", "Farms, kitchens and breweries across three dimensions",
+                    "vineyard", "Follow the Grapes", "Find a vineyard",
+                    "winery", "Something Aged", "Find a winery",
+                    "orchard", "Fenced Fruit", "Find an orchard",
+                    "windmill", "Wind-Turned Stone", "Find a windmill",
+                    "bakery", "Chimney Smoke", "Find a bakery",
+                    "abandoned_nether_farm", "Cold Ashes", "Find an abandoned Nether farm",
+                    "soul_brewery", "Bottled Souls", "Find a soul brewery",
+                    "ancient_greenhouse", "Under Starlit Glass", "Find an ancient greenhouse",
+                    "all_structures", "Farmer's Pilgrimage", "Find all eight farm structures");
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
             farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt", "Trampling Turns End Soil to End Stone",
                     "Trampling Turns Nether Farmland to Nylium", "Dimensional Crops Need Their Dimension or a Greenhouse");
@@ -899,6 +918,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
+            advancements(
+                    "root", "파머스 일레이션", "세 차원의 밭과 부엌, 양조장",
+                    "vineyard", "포도 향기를 따라", "포도 농장을 찾는다",
+                    "winery", "오래 묵은 것", "와인 양조장을 찾는다",
+                    "orchard", "열매 맺힌 울타리", "과수원을 찾는다",
+                    "windmill", "바람이 돌리는 맷돌", "풍차 방앗간을 찾는다",
+                    "bakery", "굴뚝 연기", "제과점을 찾는다",
+                    "abandoned_nether_farm", "식은 잿더미", "버려진 네더 농장을 찾는다",
+                    "soul_brewery", "병에 담긴 영혼", "영혼 양조장을 찾는다",
+                    "ancient_greenhouse", "별빛 유리 아래", "고대 온실을 찾는다",
+                    "all_structures", "농부의 순례", "농장 구조물 여덟 곳을 모두 찾는다");
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
             farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감", "밟으면 엔드 토양이 엔드 돌로 돌아감",
                     "밟으면 네더 경작지가 나일리움으로 돌아감", "차원 작물은 제 차원이나 온실 유리 아래에서만 자람");

@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:explore/vineyard",
+  "criteria": {
+    "entered": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "farmerselation:winery"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.winery.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:bottled_wine"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.winery.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

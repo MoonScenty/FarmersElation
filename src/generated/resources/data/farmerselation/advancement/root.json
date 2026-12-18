@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/rooted_dirt.png",
+    "description": {
+      "translate": "advancements.farmerselation.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:red_grape"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.farmerselation.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

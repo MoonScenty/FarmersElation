@@ -53,5 +53,8 @@ public final class DataGenerators {
         ModWorldgenProvider worldgen = generator.addProvider(event.includeServer(), new ModWorldgenProvider(output, lookup));
         generator.addProvider(event.includeServer(),
                 new ModBiomeTagsProvider(output, worldgen.getRegistryProvider(), fileHelper));
+        // 발전과제: 구조물 위치 조건이 이 모드 구조물을 가리키므로 월드 생성 결과가 담긴 lookup을 쓴다.
+        generator.addProvider(event.includeServer(),
+                new ModAdvancementProvider(output, worldgen.getRegistryProvider(), fileHelper));
     }
 }
