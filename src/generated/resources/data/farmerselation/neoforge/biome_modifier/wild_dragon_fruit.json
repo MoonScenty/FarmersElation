@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_dragon_fruit",
+  "features": "farmerselation:patch_wild_dragon_fruit",
+  "step": "vegetal_decoration"
+}

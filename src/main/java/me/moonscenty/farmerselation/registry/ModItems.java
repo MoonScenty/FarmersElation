@@ -94,6 +94,28 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> CUCUMBER_SEEDS = seed("cucumber_seeds", () -> ModBlocks.CUCUMBER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_CUCUMBER = blockItem("wild_cucumber", () -> ModBlocks.WILD_CUCUMBER.get());
 
+    // 사막 작물 (설계 문서 4.3). 알로에는 잎을 그대로 심는다.
+    /** 대추야자: 작지만 달고 속이 꽉 차 포만감이 크다. */
+    public static final DeferredItem<Item> DATE = ITEMS.registerSimpleItem("date",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.6F).fast().build()));
+    public static final DeferredItem<ItemNameBlockItem> DATE_PIT = seed("date_pit", () -> ModBlocks.DATE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_DATE = blockItem("wild_date", () -> ModBlocks.WILD_DATE.get());
+    /** 용과: 사과와 같은 수치. */
+    public static final DeferredItem<Item> DRAGON_FRUIT = ITEMS.registerSimpleItem("dragon_fruit",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()));
+    public static final DeferredItem<ItemNameBlockItem> DRAGON_FRUIT_SEEDS = seed("dragon_fruit_seeds", () -> ModBlocks.DRAGON_FRUIT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_DRAGON_FRUIT = blockItem("wild_dragon_fruit", () -> ModBlocks.WILD_DRAGON_FRUIT.get());
+    /** 무화과. */
+    public static final DeferredItem<Item> FIG = ITEMS.registerSimpleItem("fig",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build()));
+    public static final DeferredItem<ItemNameBlockItem> FIG_SEEDS = seed("fig_seeds", () -> ModBlocks.FIG_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_FIG = blockItem("wild_fig", () -> ModBlocks.WILD_FIG.get());
+    /** 알로에: 배는 거의 안 차지만, 화상을 달래 주어 먹으면 10초 동안 화염 저항. 잎을 그대로 심는다. */
+    public static final DeferredItem<ItemNameBlockItem> ALOE = ITEMS.register("aloe", () -> new ItemNameBlockItem(ModBlocks.ALOE_CROP.get(),
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible()
+                    .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200), 1.0F).build())));
+    public static final DeferredItem<BlockItem> WILD_ALOE = blockItem("wild_aloe", () -> ModBlocks.WILD_ALOE.get());
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());
@@ -927,6 +949,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_CRATE = blockItem("blue_flame_pepper_crate", () -> ModBlocks.BLUE_FLAME_PEPPER_CRATE.get());
     public static final DeferredItem<BlockItem> BLAZE_CORN_CRATE = blockItem("blaze_corn_crate", () -> ModBlocks.BLAZE_CORN_CRATE.get());
     public static final DeferredItem<BlockItem> INFERNAL_DATE_CRATE = blockItem("infernal_date_crate", () -> ModBlocks.INFERNAL_DATE_CRATE.get());
+    public static final DeferredItem<BlockItem> DATE_CRATE = blockItem("date_crate", () -> ModBlocks.DATE_CRATE.get());
+    public static final DeferredItem<BlockItem> DRAGON_FRUIT_CRATE = blockItem("dragon_fruit_crate", () -> ModBlocks.DRAGON_FRUIT_CRATE.get());
+    public static final DeferredItem<BlockItem> FIG_CRATE = blockItem("fig_crate", () -> ModBlocks.FIG_CRATE.get());
+    public static final DeferredItem<BlockItem> ALOE_CRATE = blockItem("aloe_crate", () -> ModBlocks.ALOE_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
     public static final DeferredItem<BlockItem> CHORUS_TOMATO_CRATE = blockItem("chorus_tomato_crate", () -> ModBlocks.CHORUS_TOMATO_CRATE.get());

@@ -56,6 +56,10 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("ginger")).addTag(BiomeTags.IS_JUNGLE);
         // 오이는 물을 좋아하는 덩굴이라 늪.
         tag(patch("cucumber")).addTag(Tags.Biomes.IS_SWAMP);
+        tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
+        tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
+        tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);
+        tag(patch("aloe")).addTag(Tags.Biomes.IS_DESERT).addTag(Tags.Biomes.IS_BADLANDS);
 
         // 야생 포도 덤불 (설계 문서 5.1): 품종마다 다른 바이옴. 서리포도는 한랭, 황금포도는 희귀(정글, 드물게).
         tag(patch("red_grape")).addTag(Tags.Biomes.IS_PLAINS);

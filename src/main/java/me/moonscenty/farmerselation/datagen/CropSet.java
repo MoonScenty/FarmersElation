@@ -99,7 +99,15 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("dragon_berry", ModBlocks.DRAGON_BERRY_CROP, ModItems.DRAGON_BERRY, ModItems.DRAGON_BERRY, ModBlocks.WILD_DRAGON_BERRY)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END,
+    /** 사막 작물: 모래에 바로 심는다. 알로에는 잎을 그대로 심는다. 야생 작물은 사막(알로에는 악지도) 모래 위에 난다. */
+    static final List<CropSet> DESERT = List.of(
+            new CropSet("date", ModBlocks.DATE_CROP, ModItems.DATE, ModItems.DATE_PIT, ModBlocks.WILD_DATE),
+            new CropSet("dragon_fruit", ModBlocks.DRAGON_FRUIT_CROP, ModItems.DRAGON_FRUIT, ModItems.DRAGON_FRUIT_SEEDS, ModBlocks.WILD_DRAGON_FRUIT),
+            new CropSet("fig", ModBlocks.FIG_CROP, ModItems.FIG, ModItems.FIG_SEEDS, ModBlocks.WILD_FIG),
+            new CropSet("aloe", ModBlocks.ALOE_CROP, ModItems.ALOE, ModItems.ALOE, ModBlocks.WILD_ALOE)
+    );
+
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, DESERT, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END,
             END_FARMLAND).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */

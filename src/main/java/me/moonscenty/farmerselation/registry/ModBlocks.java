@@ -50,6 +50,7 @@ import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
+import me.moonscenty.farmerselation.block.SandCropBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
@@ -134,6 +135,16 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_GREEN_ONION = wildCrop("wild_green_onion", MobEffects.REGENERATION, 4);
     public static final DeferredBlock<WildCropBlock> WILD_GINGER = wildCrop("wild_ginger", MobEffects.FIRE_RESISTANCE, 6);
     public static final DeferredBlock<WildCropBlock> WILD_CUCUMBER = wildCrop("wild_cucumber", MobEffects.WATER_BREATHING, 6);
+
+    // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
+    public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
+    public static final DeferredBlock<SandCropBlock> DRAGON_FRUIT_CROP = sandCrop("dragon_fruit_crop", () -> ModItems.DRAGON_FRUIT_SEEDS.get());
+    public static final DeferredBlock<SandCropBlock> FIG_CROP = sandCrop("fig_crop", () -> ModItems.FIG_SEEDS.get());
+    public static final DeferredBlock<SandCropBlock> ALOE_CROP = sandCrop("aloe_crop", () -> ModItems.ALOE.get());
+    public static final DeferredBlock<WildCropBlock> WILD_DATE = sandWildCrop("wild_date", MobEffects.SATURATION, 1);
+    public static final DeferredBlock<WildCropBlock> WILD_DRAGON_FRUIT = sandWildCrop("wild_dragon_fruit", MobEffects.MOVEMENT_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_FIG = sandWildCrop("wild_fig", MobEffects.REGENERATION, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_ALOE = sandWildCrop("wild_aloe", MobEffects.FIRE_RESISTANCE, 6);
 
     // 과일나무: 바닐라 나무 원목·잎 사이에 열매 잎이 섞여 자란다. 묘목은 열매 잎에서 떨어진다.
     public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES = fruitLeaves("apple_leaves");
@@ -771,6 +782,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GREEN_ONION_CRATE = crate("green_onion_crate");
     public static final DeferredBlock<Block> GINGER_CRATE = crate("ginger_crate");
     public static final DeferredBlock<Block> CUCUMBER_CRATE = crate("cucumber_crate");
+    public static final DeferredBlock<Block> DATE_CRATE = crate("date_crate");
+    public static final DeferredBlock<Block> DRAGON_FRUIT_CRATE = crate("dragon_fruit_crate");
+    public static final DeferredBlock<Block> FIG_CRATE = crate("fig_crate");
+    public static final DeferredBlock<Block> ALOE_CRATE = crate("aloe_crate");
     public static final DeferredBlock<Block> MAGMA_TOMATO_CRATE = crate("magma_tomato_crate");
     public static final DeferredBlock<Block> ASH_POTATO_CRATE = crate("ash_potato_crate");
     public static final DeferredBlock<Block> GOLDEN_ROOT_CRATE = crate("golden_root_crate");
@@ -997,6 +1012,16 @@ public final class ModBlocks {
 
     private static DeferredBlock<FourStageCropBlock> crop(String name, Supplier<? extends ItemLike> seed) {
         return BLOCKS.register(name, () -> new FourStageCropBlock(seed, Block.Properties.ofFullCopy(Blocks.WHEAT)));
+    }
+
+    private static DeferredBlock<SandCropBlock> sandCrop(String name, Supplier<? extends ItemLike> seed) {
+        return BLOCKS.register(name, () -> new SandCropBlock(seed, Block.Properties.ofFullCopy(Blocks.WHEAT)));
+    }
+
+    /** 사막 야생 작물: 흙 대신 모래(붉은 모래 포함) 위에 선다. */
+    private static DeferredBlock<WildCropBlock> sandWildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
+        return BLOCKS.register(name, () -> new DimensionWildCropBlock(BlockTags.SAND, stewEffect, stewSeconds,
+                Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.SAND)));
     }
 
     private static DeferredBlock<WildCropBlock> wildCrop(String name, Holder<MobEffect> stewEffect, int stewSeconds) {

@@ -1535,7 +1535,10 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("napa_cabbage", 1),
                 Map.entry("radish", 1),
                 Map.entry("green_onion", 2),
-                Map.entry("cucumber", 2));
+                Map.entry("cucumber", 2),
+                Map.entry("date", 1),
+                Map.entry("dragon_fruit", 2),
+                Map.entry("fig", 2));
         for (CropSet set : CropSet.ALL) {
             if (set.seedIsProduct()) {
                 continue;

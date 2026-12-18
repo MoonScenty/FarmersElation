@@ -118,6 +118,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.HANGING_SIGNS).add(ModItems.CRYSTAL_HANGING_SIGN.get());
         tag(ItemTags.BOATS).add(ModItems.CRYSTAL_BOAT.get());
         tag(ItemTags.CHEST_BOATS).add(ModItems.CRYSTAL_CHEST_BOAT.get());
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.DATE.get(), ModItems.DRAGON_FRUIT.get(), ModItems.FIG.get());
+        tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.ALOE.get());
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get(), ModItems.LEMON.get(),
                 ModItems.PEACH.get(), ModItems.PEAR.get(), ModItems.CHERRY.get(), ModItems.CRIMSON_APPLE.get(),
                 ModItems.VOID_APPLE.get(), ModItems.STARLIGHT_APPLE.get());

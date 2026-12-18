@@ -363,6 +363,21 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CUCUMBER.get(), "Cucumber");
             add(ModItems.CUCUMBER_SEEDS.get(), "Cucumber Seeds");
             add(ModBlocks.CUCUMBER_CROP.get(), "Cucumber Crop");
+            add(ModItems.DATE.get(), "Date");
+            add(ModItems.DATE_PIT.get(), "Date Pit");
+            add(ModBlocks.DATE_CROP.get(), "Date Crop");
+            add(ModBlocks.WILD_DATE.get(), "Wild Date");
+            add(ModItems.DRAGON_FRUIT.get(), "Dragon Fruit");
+            add(ModItems.DRAGON_FRUIT_SEEDS.get(), "Dragon Fruit Seeds");
+            add(ModBlocks.DRAGON_FRUIT_CROP.get(), "Dragon Fruit Crop");
+            add(ModBlocks.WILD_DRAGON_FRUIT.get(), "Wild Dragon Fruit");
+            add(ModItems.FIG.get(), "Fig");
+            add(ModItems.FIG_SEEDS.get(), "Fig Seeds");
+            add(ModBlocks.FIG_CROP.get(), "Fig Crop");
+            add(ModBlocks.WILD_FIG.get(), "Wild Fig");
+            add(ModItems.ALOE.get(), "Aloe");
+            add(ModBlocks.ALOE_CROP.get(), "Aloe Crop");
+            add(ModBlocks.WILD_ALOE.get(), "Wild Aloe");
             add(ModBlocks.WILD_CUCUMBER.get(), "Wild Cucumber");
 
             add(ModItems.CORN.get(), "Corn");
@@ -660,6 +675,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GREEN_ONION_CRATE.get(), "Green Onion Crate");
             add(ModBlocks.GINGER_CRATE.get(), "Ginger Crate");
             add(ModBlocks.CUCUMBER_CRATE.get(), "Cucumber Crate");
+            add(ModBlocks.DATE_CRATE.get(), "Date Crate");
+            add(ModBlocks.DRAGON_FRUIT_CRATE.get(), "Dragon Fruit Crate");
+            add(ModBlocks.FIG_CRATE.get(), "Fig Crate");
+            add(ModBlocks.ALOE_CRATE.get(), "Aloe Crate");
             add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
             add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
             add(ModBlocks.CHERRY_CRATE.get(), "Cherry Crate");
@@ -1029,6 +1048,21 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CUCUMBER.get(), "오이");
             add(ModItems.CUCUMBER_SEEDS.get(), "오이씨");
             add(ModBlocks.CUCUMBER_CROP.get(), "오이 작물");
+            add(ModItems.DATE.get(), "대추야자");
+            add(ModItems.DATE_PIT.get(), "대추야자 씨");
+            add(ModBlocks.DATE_CROP.get(), "대추야자 작물");
+            add(ModBlocks.WILD_DATE.get(), "야생 대추야자");
+            add(ModItems.DRAGON_FRUIT.get(), "용과");
+            add(ModItems.DRAGON_FRUIT_SEEDS.get(), "용과 씨앗");
+            add(ModBlocks.DRAGON_FRUIT_CROP.get(), "용과 작물");
+            add(ModBlocks.WILD_DRAGON_FRUIT.get(), "야생 용과");
+            add(ModItems.FIG.get(), "무화과");
+            add(ModItems.FIG_SEEDS.get(), "무화과 씨앗");
+            add(ModBlocks.FIG_CROP.get(), "무화과 작물");
+            add(ModBlocks.WILD_FIG.get(), "야생 무화과");
+            add(ModItems.ALOE.get(), "알로에");
+            add(ModBlocks.ALOE_CROP.get(), "알로에 작물");
+            add(ModBlocks.WILD_ALOE.get(), "야생 알로에");
             add(ModBlocks.WILD_CUCUMBER.get(), "야생 오이");
 
             add(ModItems.CORN.get(), "옥수수");
@@ -1325,6 +1359,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GREEN_ONION_CRATE.get(), "대파 상자");
             add(ModBlocks.GINGER_CRATE.get(), "생강 상자");
             add(ModBlocks.CUCUMBER_CRATE.get(), "오이 상자");
+            add(ModBlocks.DATE_CRATE.get(), "대추야자 상자");
+            add(ModBlocks.DRAGON_FRUIT_CRATE.get(), "용과 상자");
+            add(ModBlocks.FIG_CRATE.get(), "무화과 상자");
+            add(ModBlocks.ALOE_CRATE.get(), "알로에 상자");
             add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
             add(ModBlocks.PEAR_CRATE.get(), "배 상자");
             add(ModBlocks.CHERRY_CRATE.get(), "체리 상자");

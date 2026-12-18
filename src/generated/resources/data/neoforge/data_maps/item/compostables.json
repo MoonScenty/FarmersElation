@@ -1,5 +1,8 @@
 {
   "values": {
+    "farmerselation:aloe": {
+      "chance": 0.65
+    },
     "farmerselation:apple_leaves": {
       "chance": 0.3
     },
@@ -84,13 +87,31 @@
     "farmerselation:cucumber_seeds": {
       "chance": 0.3
     },
+    "farmerselation:date": {
+      "chance": 0.65
+    },
+    "farmerselation:date_pit": {
+      "chance": 0.3
+    },
     "farmerselation:dragon_berry": {
       "chance": 0.65
+    },
+    "farmerselation:dragon_fruit": {
+      "chance": 0.65
+    },
+    "farmerselation:dragon_fruit_seeds": {
+      "chance": 0.3
     },
     "farmerselation:ender_pepper": {
       "chance": 0.65
     },
     "farmerselation:ender_pepper_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:fig": {
+      "chance": 0.65
+    },
+    "farmerselation:fig_seeds": {
       "chance": 0.3
     },
     "farmerselation:flame_pepper": {
@@ -303,6 +324,9 @@
     "farmerselation:warped_cucumber_seeds": {
       "chance": 0.3
     },
+    "farmerselation:wild_aloe": {
+      "chance": 0.65
+    },
     "farmerselation:wild_ash_mushroom": {
       "chance": 0.65
     },
@@ -342,10 +366,19 @@
     "farmerselation:wild_cucumber": {
       "chance": 0.65
     },
+    "farmerselation:wild_date": {
+      "chance": 0.65
+    },
     "farmerselation:wild_dragon_berry": {
       "chance": 0.65
     },
+    "farmerselation:wild_dragon_fruit": {
+      "chance": 0.65
+    },
     "farmerselation:wild_ender_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_fig": {
       "chance": 0.65
     },
     "farmerselation:wild_flame_pepper": {

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:date"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:date_pit"
+  }
+}
