@@ -24,6 +24,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
     static final ResourceKey<LootTable> ORCHARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST);
+    static final ResourceKey<LootTable> WINDMILL = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINDMILL_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
     static final ResourceKey<LootTable> SOUL_BREWERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.SOUL_BREWERY_CHEST);
     static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
@@ -55,6 +56,18 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 풍차 방앗간: 밀가루·밀·보리·씨앗·빵 3~5묶음, 옥수수 알갱이와 재밀가루는 가끔 (멀리서 온 곡물), 뼛가루.
+        output.accept(WINDMILL, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.WHEAT_FLOUR.get(), 2, 6, 10))
+                        .add(count(Items.WHEAT, 3, 8, 10))
+                        .add(count(ModItems.BARLEY.get(), 3, 8, 8))
+                        .add(count(Items.WHEAT_SEEDS, 2, 6, 6))
+                        .add(count(ModItems.BARLEY_SEEDS.get(), 2, 6, 6))
+                        .add(count(Items.BREAD, 1, 4, 6))
+                        .add(count(ModItems.CORN_KERNELS.get(), 1, 4, 3))
+                        .add(count(ModItems.ASH_FLOUR.get(), 1, 3, 1))
+                        .add(count(Items.BONE_MEAL, 2, 5, 4))));
         // 과수원: 과일 3~5묶음, 과일나무 묘목 1~2개 (올리브는 사바나 나무라 드묾), 뼛가루, 가끔 가지치기 가위.
         output.accept(ORCHARD, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))

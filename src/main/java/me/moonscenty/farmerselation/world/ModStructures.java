@@ -36,6 +36,15 @@ public final class ModStructures {
     public static final TagKey<Biome> HAS_ORCHARD = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/orchard"));
     public static final ResourceLocation ORCHARD_CHEST = FarmersElation.id("chests/orchard");
 
+    /** 풍차 방앗간: 평원·사바나의 풍차 탑(맷돌), 물길을 낀 밀·보리 밭, 건초와 보리 자루 더미, 곡물 상자. */
+    public static final ResourceKey<Structure> WINDMILL = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("windmill"));
+    public static final ResourceKey<StructureSet> WINDMILL_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("windmill"));
+    public static final ResourceKey<StructureTemplatePool> WINDMILL_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("windmill/start"));
+    public static final ResourceLocation WINDMILL_TEMPLATE = FarmersElation.id("windmill/windmill");
+    public static final TagKey<Biome> HAS_WINDMILL = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/windmill"));
+    public static final ResourceLocation WINDMILL_CHEST = FarmersElation.id("chests/windmill");
+
     /** 와인 양조장: 평원·사바나의 작은 나무 양조장. 압착기, 발효통, 숙성통, 병입기, 병입 와인이 꽂힌 와인 진열대, 와인 상자. */
     public static final ResourceKey<Structure> WINERY = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("winery"));
     public static final ResourceKey<StructureSet> WINERY_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("winery"));
