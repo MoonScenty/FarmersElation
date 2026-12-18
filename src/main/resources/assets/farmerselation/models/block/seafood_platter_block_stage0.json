@@ -1,0 +1,439 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "plate": "minecraft:block/calcite",
+    "kelp_top": "minecraft:block/dried_kelp_top",
+    "kelp_side": "minecraft:block/dried_kelp_side",
+    "cod": "farmerselation:block/seafood_platter_cod",
+    "salmon": "farmerselation:block/seafood_platter_salmon",
+    "lemon": "farmerselation:block/seafood_platter_lemon",
+    "bone": "minecraft:block/bone_block_side",
+    "particle": "minecraft:block/calcite"
+  },
+  "elements": [
+    {
+      "name": "접시",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        },
+        "down": {
+          "texture": "#plate",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "테 북",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        1.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "테 남",
+      "from": [
+        1,
+        1,
+        14.25
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "테 서",
+      "from": [
+        1,
+        1,
+        1.75
+      ],
+      "to": [
+        1.75,
+        2,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "테 동",
+      "from": [
+        14.25,
+        1,
+        1.75
+      ],
+      "to": [
+        15,
+        2,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "name": "다시마",
+      "from": [
+        2,
+        1,
+        2.5
+      ],
+      "to": [
+        14,
+        1.5,
+        13.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#kelp_top"
+        },
+        "north": {
+          "texture": "#kelp_side"
+        },
+        "south": {
+          "texture": "#kelp_side"
+        },
+        "east": {
+          "texture": "#kelp_side"
+        },
+        "west": {
+          "texture": "#kelp_side"
+        }
+      }
+    },
+    {
+      "name": "레몬 1",
+      "from": [
+        11,
+        1.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        2.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lemon"
+        },
+        "south": {
+          "texture": "#lemon"
+        },
+        "east": {
+          "texture": "#lemon"
+        },
+        "west": {
+          "texture": "#lemon"
+        },
+        "up": {
+          "texture": "#lemon"
+        }
+      }
+    },
+    {
+      "name": "레몬 2",
+      "from": [
+        12.75,
+        1.5,
+        3.5
+      ],
+      "to": [
+        13.75,
+        2.5,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lemon"
+        },
+        "south": {
+          "texture": "#lemon"
+        },
+        "east": {
+          "texture": "#lemon"
+        },
+        "west": {
+          "texture": "#lemon"
+        },
+        "up": {
+          "texture": "#lemon"
+        }
+      }
+    },
+    {
+      "name": "대구",
+      "from": [
+        3,
+        1.5,
+        3.5
+      ],
+      "to": [
+        9,
+        3,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cod"
+        },
+        "south": {
+          "texture": "#cod"
+        },
+        "east": {
+          "texture": "#cod"
+        },
+        "west": {
+          "texture": "#cod"
+        },
+        "up": {
+          "texture": "#cod"
+        }
+      }
+    },
+    {
+      "name": "대구 꼬리",
+      "from": [
+        9,
+        1.5,
+        4.25
+      ],
+      "to": [
+        10.5,
+        2.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cod"
+        },
+        "south": {
+          "texture": "#cod"
+        },
+        "east": {
+          "texture": "#cod"
+        },
+        "west": {
+          "texture": "#cod"
+        },
+        "up": {
+          "texture": "#cod"
+        }
+      }
+    },
+    {
+      "name": "연어",
+      "from": [
+        9,
+        1.5,
+        8
+      ],
+      "to": [
+        13,
+        3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#salmon"
+        },
+        "south": {
+          "texture": "#salmon"
+        },
+        "east": {
+          "texture": "#salmon"
+        },
+        "west": {
+          "texture": "#salmon"
+        },
+        "up": {
+          "texture": "#salmon"
+        }
+      }
+    },
+    {
+      "name": "다시마 말이 1",
+      "from": [
+        3,
+        1.5,
+        8.5
+      ],
+      "to": [
+        5,
+        3,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kelp_side"
+        },
+        "south": {
+          "texture": "#kelp_side"
+        },
+        "east": {
+          "texture": "#kelp_side"
+        },
+        "west": {
+          "texture": "#kelp_side"
+        },
+        "up": {
+          "texture": "#kelp_top"
+        }
+      }
+    },
+    {
+      "name": "다시마 말이 2",
+      "from": [
+        5.5,
+        1.5,
+        8.5
+      ],
+      "to": [
+        7.5,
+        3,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kelp_side"
+        },
+        "south": {
+          "texture": "#kelp_side"
+        },
+        "east": {
+          "texture": "#kelp_side"
+        },
+        "west": {
+          "texture": "#kelp_side"
+        },
+        "up": {
+          "texture": "#kelp_top"
+        }
+      }
+    },
+    {
+      "name": "다시마 말이 3",
+      "from": [
+        4.25,
+        1.5,
+        11
+      ],
+      "to": [
+        6.25,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kelp_side"
+        },
+        "south": {
+          "texture": "#kelp_side"
+        },
+        "east": {
+          "texture": "#kelp_side"
+        },
+        "west": {
+          "texture": "#kelp_side"
+        },
+        "up": {
+          "texture": "#kelp_top"
+        }
+      }
+    }
+  ]
+}

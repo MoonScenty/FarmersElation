@@ -820,6 +820,10 @@ public final class ModBlocks {
     public static final DeferredBlock<FeastBlock> CHEESE_PLATTER_BLOCK = BLOCKS.register("cheese_platter_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.CHEESE_PLATTER.get(), true));
+    /** 해산물 모둠: 흰 접시에 대구, 연어, 말린 다시마, 레몬. 그릇으로 한 그릇씩 떠 가고(4인분), 다 먹으면 생선뼈가 남는다. */
+    public static final DeferredBlock<FeastBlock> SEAFOOD_PLATTER_BLOCK = BLOCKS.register("seafood_platter_block",
+            () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8F).sound(SoundType.STONE),
+                    () -> ModItems.SEAFOOD_PLATTER.get(), true));
 
     /** 비료 살포기: 통에 든 비료를 둘레 작물에 2초마다 하나씩 뿌린다 ({@link FertilizerSpreaderBlock}). */
     public static final DeferredBlock<FertilizerSpreaderBlock> FERTILIZER_SPREADER = BLOCKS.register("fertilizer_spreader",

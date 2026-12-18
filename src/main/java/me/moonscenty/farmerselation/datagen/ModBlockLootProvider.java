@@ -188,19 +188,24 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), ModItems.MUSHROOM_PIZZA_SLICE.get());
         slicedFood(ModBlocks.SMOKED_MEAT_PIZZA.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get());
         // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
-        Block feast = ModBlocks.WINE_BRAISED_BEEF_BLOCK.get();
-        LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)
-                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FeastBlock.SERVINGS, 4));
-        add(feast, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full).add(LootItem.lootTableItem(feast)))
-                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full.invert())
-                        .add(LootItem.lootTableItem(Items.BOWL))));
+        bowlFeast(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get());
+        bowlFeast(ModBlocks.SEAFOOD_PLATTER_BLOCK.get());
         // 치즈 플래터: 다 찬 채로 부수면 그대로, 집어 가기 시작했으면 남은 것도 판도 나오지 않는다 (판은 제작 재료인 반 블록이라 종류를 모른다).
         Block platter = ModBlocks.CHEESE_PLATTER_BLOCK.get();
         add(platter, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(platter)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FeastBlock.SERVINGS, 4)))
                 .add(LootItem.lootTableItem(platter))));
+    }
+
+    /** 그릇으로 떠 가는 연회 블록: 다 찬 채 부수면 그대로, 떠 가기 시작했으면 그릇 하나. */
+    private void bowlFeast(Block feast) {
+        LootItemCondition.Builder full = LootItemBlockStatePropertyCondition.hasBlockStateProperties(feast)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FeastBlock.SERVINGS, 4));
+        add(feast, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full).add(LootItem.lootTableItem(feast)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full.invert())
+                        .add(LootItem.lootTableItem(Items.BOWL))));
     }
 
     /** 칼로 잘라 먹는 블록(숙성 치즈 덩이, 피자): 자르지 않은 채 부수면 그대로, 자르기 시작했으면 남은 조각 수만큼 조각. */

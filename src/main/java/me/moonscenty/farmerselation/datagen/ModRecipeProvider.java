@@ -426,6 +426,17 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GLASS_OF_WINE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/wine_braised_beef_block"));
+        // 연회 음식: 해산물 모둠. 포도주 소고기찜처럼 조리 냄비 400틱, 경험치 2, 그릇에 담아 낸다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SEAFOOD_PLATTER_BLOCK.get(), 1, 400, 2.0F, Items.BOWL)
+                .addIngredient(Items.COD)
+                .addIngredient(Items.SALMON)
+                .addIngredient(Items.DRIED_KELP)
+                .addIngredient(ModItems.LEMON.get())
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ModItems.GARLIC.get())
+                .unlockedByAnyIngredient(Items.COD, Items.SALMON)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/seafood_platter_block"));
         // 연회 음식: 치즈 플래터. 제작대에서 나무 반 블록 위에 치즈 조각 둘, 포도, 빵 둘, 훈제 소고기를 올린다.
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHEESE_PLATTER_BLOCK.get())
                 .pattern("CGC")

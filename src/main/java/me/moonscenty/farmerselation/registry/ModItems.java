@@ -885,6 +885,17 @@ public final class ModItems {
                     .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
                     .build()), true));
 
+    /** 해산물 모둠 연회 블록 (FD 조리 냄비에 대구, 연어, 말린 다시마, 레몬, 버터, 마늘, 그릇에 담아). 하나씩만 든다. */
+    public static final DeferredItem<BlockItem> SEAFOOD_PLATTER_BLOCK = ITEMS.register("seafood_platter_block",
+            () -> new BlockItem(ModBlocks.SEAFOOD_PLATTER_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    /** 해산물 모둠 한 그릇: 12, 0.8에 영양 5분과 수중 호흡 1분. 다 먹으면 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> SEAFOOD_PLATTER = ITEMS.register("seafood_platter",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.WATER_BREATHING, 1200), 1.0F)
+                            .build()), true));
+
     public static final DeferredItem<BlockItem> FERTILIZER_SPREADER = blockItem("fertilizer_spreader",
             () -> ModBlocks.FERTILIZER_SPREADER.get());
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */
