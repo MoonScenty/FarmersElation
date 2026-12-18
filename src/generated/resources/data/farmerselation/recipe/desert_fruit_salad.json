@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:dragon_fruit"
+    },
+    {
+      "item": "farmerselation:fig"
+    },
+    {
+      "item": "farmerselation:date"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:desert_fruit_salad"
+  }
+}

@@ -64,6 +64,12 @@ final class ModItemModelProvider extends ItemModelProvider {
             basicItem(item.get());
         }
         basicItem(ModItems.SOUL_SUGAR.get());
+        // 사막 작물 요리.
+        for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
+                ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,
+                ModItems.DRAGON_FRUIT_SMOOTHIE)) {
+            basicItem(item.get());
+        }
         basicItem(ModItems.SOUL_MUSHROOM_STEW.get());
         basicItem(ModItems.SOUL_BERRY_PIE.get());
         // 엔드 특산 요리 (설계 문서 7.5). 파이·케이크도 FD처럼 평면 그림.

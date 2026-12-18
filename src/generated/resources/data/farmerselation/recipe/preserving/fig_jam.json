@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:fig"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:fig_jam"
+  }
+}

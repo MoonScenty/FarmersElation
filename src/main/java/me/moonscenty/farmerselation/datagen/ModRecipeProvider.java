@@ -75,6 +75,7 @@ final class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
+        desertCropFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1463,6 +1464,53 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void smoking(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {
         output.accept(FarmersElation.id("smoking/" + name), new SmokehouseRecipe(Ingredient.of(ingredient),
                 new ItemStack(result), SmokehouseRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    /** 사막 작물 요리 (설계 문서 4.1 사막 작물): 건조대·압착기·보존용 항아리 가공품과 샐러드·타르트·강정·스무디. */
+    private void desertCropFoods(RecipeOutput output) {
+        drying(output, "dried_date", Ingredient.of(ModItems.DATE.get()), ModItems.DRIED_DATE.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        drying(output, "dried_fig", Ingredient.of(ModItems.FIG.get()), ModItems.DRIED_FIG.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        pressing(output, "dragon_fruit_juice", ModItems.DRAGON_FRUIT.get(), ModItems.DRAGON_FRUIT_JUICE.get());
+        pressing(output, "aloe_juice", ModItems.ALOE.get(), ModItems.ALOE_JUICE.get());
+        preserving(output, "fig_jam", Ingredient.of(ModItems.FIG.get()), ModItems.FIG_JAM.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DESERT_FRUIT_SALAD.get())
+                .requires(ModItems.DRAGON_FRUIT.get())
+                .requires(ModItems.FIG.get())
+                .requires(ModItems.DATE.get())
+                .requires(Items.MELON_SLICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_dragon_fruit", has(ModItems.DRAGON_FRUIT.get()))
+                .save(output);
+        // 무화과 타르트: 반죽대에서 반죽에 무화과 둘과 설탕을 얹고, 화덕에 굽는다.
+        output.accept(FarmersElation.id("kneading/raw_fig_tart"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(WHEAT_DOUGH, 1), SizedIngredient.of(ModItems.FIG.get(), 2),
+                                SizedIngredient.of(Items.SUGAR, 1)),
+                        new ItemStack(ModItems.RAW_FIG_TART.get()), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        output.accept(FarmersElation.id("baking/fig_tart"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_FIG_TART.get()),
+                        new ItemStack(ModItems.FIG_TART.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        // 대추야자 꿀 강정: 꿀병의 빈 병은 제작대에 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DATE_HONEY_BAR.get(), 3)
+                .requires(ModItems.DRIED_DATE.get())
+                .requires(ModItems.DRIED_DATE.get())
+                .requires(Items.HONEY_BOTTLE)
+                .requires(Items.WHEAT)
+                .unlockedBy("has_dried_date", has(ModItems.DRIED_DATE.get()))
+                .save(output);
+        // 용과 스무디: 우유 양동이는 빈 양동이로 남는다. 빈 병 셋에 나눠 담는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DRAGON_FRUIT_SMOOTHIE.get(), 3)
+                .requires(ModItems.DRAGON_FRUIT.get())
+                .requires(ModItems.DRAGON_FRUIT.get())
+                .requires(Tags.Items.BUCKETS_MILK)
+                .requires(Items.SUGAR)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Items.GLASS_BOTTLE)
+                .requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_dragon_fruit", has(ModItems.DRAGON_FRUIT.get()))
+                .save(output);
     }
 
     private static void preserving(RecipeOutput output, String name, Ingredient fruit, ItemLike jam) {

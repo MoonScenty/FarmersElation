@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "c:foods/dough/wheat"
+    },
+    {
+      "count": 2,
+      "item": "farmerselation:fig"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_fig_tart"
+  }
+}

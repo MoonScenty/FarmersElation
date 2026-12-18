@@ -186,6 +186,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.CRYSTAL_LOTUS_ROOT.get());
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get());
         tag(Tags.Items.DRINKS_HONEY).add(ModItems.STARLIGHT_HONEY_BOTTLE.get());
+        // 사막 작물 요리: 말린 과일은 과일, 주스는 주스, 무화과 잼은 잼 토스트에 바른다.
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.DRIED_DATE.get(), ModItems.DRIED_FIG.get());
+        tag(Tags.Items.DRINKS_JUICE).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get());
+        tag(Tags.Items.FOODS_PIE).add(ModItems.FIG_TART.get());
+        tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.FIG_JAM.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),

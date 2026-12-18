@@ -115,6 +115,43 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible()
                     .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200), 1.0F).build())));
     public static final DeferredItem<BlockItem> WILD_ALOE = blockItem("wild_aloe", () -> ModBlocks.WILD_ALOE.get());
+    // 사막 작물 요리 (설계 문서 4.1 사막 작물, 11.1).
+    /** 말린 대추야자: 건조대에 말린다. 말린 지옥대추처럼 빨리 먹고 생과보다 든든하다. */
+    public static final DeferredItem<Item> DRIED_DATE = ITEMS.registerSimpleItem("dried_date",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.7F).fast().build()));
+    /** 말린 무화과: 건조대에 말린다. */
+    public static final DeferredItem<Item> DRIED_FIG = ITEMS.registerSimpleItem("dried_fig",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).fast().build()));
+    /** 용과 주스: 압착기에 용과 둘과 빈 병. 다른 주스와 같은 값. */
+    public static final DeferredItem<DrinkableItem> DRAGON_FRUIT_JUICE = juice("dragon_fruit_juice");
+    /** 알로에 주스: 압착기에 알로에 둘과 빈 병. 배는 덜 차지만 화염 저항이 잎(10초)보다 긴 1분. */
+    public static final DeferredItem<DrinkableItem> ALOE_JUICE = ITEMS.register("aloe_juice",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200), 1.0F).build())));
+    /** 무화과 잼: 보존용 항아리. 버터 잼 토스트에 바른다. */
+    public static final DeferredItem<Item> FIG_JAM = ITEMS.registerSimpleItem("fig_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    /** 사막 과일 샐러드: 그릇에 용과, 무화과, 대추야자, 수박 조각. 코러스 과일 샐러드처럼 FD 혼합 샐러드 값에 영양 공급 1분. */
+    public static final DeferredItem<ConsumableItem> DESERT_FRUIT_SALAD = ITEMS.register("desert_fruit_salad",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 무화과 타르트 반죽: 반죽대에서 밀가루 반죽에 무화과 둘과 설탕을 얹는다. 화덕에 굽는다. */
+    public static final DeferredItem<Item> RAW_FIG_TART = ITEMS.registerSimpleItem("raw_fig_tart");
+    /** 무화과 타르트: 화덕에 구운 과일 타르트. 파이 한 조각보다 든든하고 FD 편안함 1분. */
+    public static final DeferredItem<Item> FIG_TART = ITEMS.registerSimpleItem("fig_tart",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                    .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F).build()));
+    /** 대추야자 꿀 강정: 말린 대추야자 둘, 꿀 한 병, 밀을 뭉쳐 셋. 빨리 먹는 휴대 간식. */
+    public static final DeferredItem<Item> DATE_HONEY_BAR = ITEMS.registerSimpleItem("date_honey_bar",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).fast().build()));
+    /** 용과 스무디: 용과 둘, 우유 한 양동이, 설탕, 빈 병 셋으로 셋. 마시면 신속 30초, 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> DRAGON_FRUIT_SMOOTHIE = ITEMS.register("dragon_fruit_smoothie",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build())));
 
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());

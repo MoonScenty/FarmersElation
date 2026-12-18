@@ -378,6 +378,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ALOE.get(), "Aloe");
             add(ModBlocks.ALOE_CROP.get(), "Aloe Crop");
             add(ModBlocks.WILD_ALOE.get(), "Wild Aloe");
+            add(ModItems.DRIED_DATE.get(), "Dried Date");
+            add(ModItems.DRIED_FIG.get(), "Dried Fig");
+            add(ModItems.DRAGON_FRUIT_JUICE.get(), "Dragon Fruit Juice");
+            add(ModItems.ALOE_JUICE.get(), "Aloe Juice");
+            add(ModItems.FIG_JAM.get(), "Fig Jam");
+            add(ModItems.DESERT_FRUIT_SALAD.get(), "Desert Fruit Salad");
+            add(ModItems.RAW_FIG_TART.get(), "Raw Fig Tart");
+            add(ModItems.FIG_TART.get(), "Fig Tart");
+            add(ModItems.DATE_HONEY_BAR.get(), "Date Honey Bar");
+            add(ModItems.DRAGON_FRUIT_SMOOTHIE.get(), "Dragon Fruit Smoothie");
             add(ModBlocks.WILD_CUCUMBER.get(), "Wild Cucumber");
 
             add(ModItems.CORN.get(), "Corn");
@@ -1063,6 +1073,16 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ALOE.get(), "알로에");
             add(ModBlocks.ALOE_CROP.get(), "알로에 작물");
             add(ModBlocks.WILD_ALOE.get(), "야생 알로에");
+            add(ModItems.DRIED_DATE.get(), "말린 대추야자");
+            add(ModItems.DRIED_FIG.get(), "말린 무화과");
+            add(ModItems.DRAGON_FRUIT_JUICE.get(), "용과 주스");
+            add(ModItems.ALOE_JUICE.get(), "알로에 주스");
+            add(ModItems.FIG_JAM.get(), "무화과 잼");
+            add(ModItems.DESERT_FRUIT_SALAD.get(), "사막 과일 샐러드");
+            add(ModItems.RAW_FIG_TART.get(), "무화과 타르트 반죽");
+            add(ModItems.FIG_TART.get(), "무화과 타르트");
+            add(ModItems.DATE_HONEY_BAR.get(), "대추야자 꿀 강정");
+            add(ModItems.DRAGON_FRUIT_SMOOTHIE.get(), "용과 스무디");
             add(ModBlocks.WILD_CUCUMBER.get(), "야생 오이");
 
             add(ModItems.CORN.get(), "옥수수");

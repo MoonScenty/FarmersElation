@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "item": "farmerselation:date"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:dried_date"
+  }
+}
