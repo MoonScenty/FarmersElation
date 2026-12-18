@@ -59,6 +59,25 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import com.mojang.datafixers.util.Pair;
+import java.util.Map;
+import me.moonscenty.farmerselation.world.ModStructures;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.data.worldgen.Pools;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
@@ -220,10 +239,39 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, ModWorldgenProvider::configuredFeatures)
             .add(Registries.PLACED_FEATURE, ModWorldgenProvider::placedFeatures)
-            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModWorldgenProvider::biomeModifiers);
+            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModWorldgenProvider::biomeModifiers)
+            .add(Registries.TEMPLATE_POOL, ModWorldgenProvider::templatePools)
+            .add(Registries.STRUCTURE, ModWorldgenProvider::structures)
+            .add(Registries.STRUCTURE_SET, ModWorldgenProvider::structureSets);
 
     ModWorldgenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
         super(output, lookup, BUILDER, Set.of(FarmersElation.MOD_ID));
+    }
+
+    /** 포도 농장: 조각 하나짜리 풀 (지그소 연결 없이 틀 하나를 그대로 놓는다). */
+    private static void templatePools(BootstrapContext<StructureTemplatePool> context) {
+        Holder<StructureTemplatePool> empty = context.lookup(Registries.TEMPLATE_POOL).getOrThrow(Pools.EMPTY);
+        context.register(ModStructures.VINEYARD_POOL, new StructureTemplatePool(empty,
+                List.of(Pair.of(StructurePoolElement.single(ModStructures.VINEYARD_TEMPLATE.toString()), 1)),
+                StructureTemplatePool.Projection.RIGID));
+    }
+
+    /** 포도 농장: 지표에 맞춰 놓고, 밑을 살짝 메운다 (마을 집처럼 beard_thin). */
+    private static void structures(BootstrapContext<Structure> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+        HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
+        context.register(ModStructures.VINEYARD, new JigsawStructure(
+                new Structure.StructureSettings(biomes.getOrThrow(ModStructures.HAS_VINEYARD), Map.of(),
+                        GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN),
+                pools.getOrThrow(ModStructures.VINEYARD_POOL), 1, ConstantHeight.of(VerticalAnchor.absolute(0)), false,
+                Heightmap.Types.WORLD_SURFACE_WG));
+    }
+
+    /** 포도 농장: 40청크 격자마다 하나 시도, 서로 16청크 이상 떨어진다 (마을은 34·8). */
+    private static void structureSets(BootstrapContext<StructureSet> context) {
+        HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
+        context.register(ModStructures.VINEYARD_SET, new StructureSet(structures.getOrThrow(ModStructures.VINEYARD),
+                new RandomSpreadStructurePlacement(40, 16, RandomSpreadType.LINEAR, 1_738_291_041)));
     }
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {

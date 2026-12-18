@@ -24,6 +24,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // 포도 농장: 평원, 해바라기 평원, 초원, 사바나, 사바나 고원.
+        tag(me.moonscenty.farmerselation.world.ModStructures.HAS_VINEYARD).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
+                Biomes.MEADOW, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
         tag(patch("garlic")).addTag(BiomeTags.IS_FOREST);
         tag(patch("chili_pepper")).addTag(Tags.Biomes.IS_SAVANNA).addTag(BiomeTags.IS_JUNGLE);
         tag(patch("corn")).addTag(Tags.Biomes.IS_PLAINS);
