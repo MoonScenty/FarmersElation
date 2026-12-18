@@ -72,6 +72,12 @@
       "predicate": {
         "farmerselation:variety": 0.75
       }
+    },
+    {
+      "model": "farmerselation:item/bottled_wine_dragon_berry",
+      "predicate": {
+        "farmerselation:variety": 0.8125
+      }
     }
   ],
   "textures": {

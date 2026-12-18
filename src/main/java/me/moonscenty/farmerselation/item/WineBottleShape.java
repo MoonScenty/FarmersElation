@@ -23,11 +23,12 @@ public final class WineBottleShape {
     private WineBottleShape() {
     }
 
-    /** 병 모양이 있는 품종, 번호 순서. */
-    public static List<DeferredItem<Item>> grapes() {
-        return List.of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
+    /** 병 모양이 있는 품종, 번호 순서. 드래곤 와인은 품종 자리에 드래곤베리가 든다. */
+    public static List<DeferredItem<? extends Item>> grapes() {
+        return List.<DeferredItem<? extends Item>>of(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE,
                 ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE,
-                ModItems.CRIMSON_GRAPE, ModItems.SOUL_GRAPE, ModItems.VOID_GRAPE, ModItems.STARLIGHT_GRAPE);
+                ModItems.CRIMSON_GRAPE, ModItems.SOUL_GRAPE, ModItems.VOID_GRAPE, ModItems.STARLIGHT_GRAPE,
+                ModItems.DRAGON_BERRY);
     }
 
     /** i번째 품종의 속성 값. 속성 값은 0~1로 잘리므로 1/16 간격 (2진수로 딱 떨어져 비교가 어긋나지 않는다). */
@@ -39,7 +40,7 @@ public final class WineBottleShape {
     public static int index(ItemStack stack) {
         Item grape = stack.get(ModDataComponents.GRAPE.get());
         if (grape != null) {
-            List<DeferredItem<Item>> grapes = grapes();
+            List<DeferredItem<? extends Item>> grapes = grapes();
             for (int i = 0; i < grapes.size(); i++) {
                 if (grapes.get(i).get() == grape) {
                     return i;
@@ -55,7 +56,7 @@ public final class WineBottleShape {
         return index < 0 ? 0F : threshold(index);
     }
 
-    /** 품종 이름: 포도 이름에서 _grape를 뗀 것 (예: red). 레지스트리 전에도 쓸 수 있게 id에서 뗀다. */
+    /** 품종 이름: 포도 이름에서 _grape를 뗀 것 (예: red, 드래곤 와인은 dragon_berry). 레지스트리 전에도 쓸 수 있게 id에서 뗀다. */
     public static List<String> grapeNames() {
         return grapes().stream().map(grape -> grape.getId().getPath().replace("_grape", "")).toList();
     }
