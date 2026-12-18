@@ -1,10 +1,17 @@
 package me.moonscenty.farmerselation.datagen;
 
 import java.util.function.BiConsumer;
+import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.world.ModStructureMaps;
 import me.moonscenty.farmerselation.world.ModStructures;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
+import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
@@ -20,7 +27,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-/** 구조물 상자 루트 테이블. */
+/** 구조물 상자 루트 테이블. 오버월드 구조물 상자에는 다음 구조물 탐험 지도가 가끔 든다 (설계 문서 12.5). */
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
     static final ResourceKey<LootTable> ORCHARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST);
@@ -33,8 +40,33 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
     static final ResourceKey<LootTable> ABANDONED_NETHER_FARM =
             ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ABANDONED_NETHER_FARM_CHEST);
 
+    /** 상자마다 다음 구조물 지도를 한 장 넣을 수 있게, 지도가 있는 오버월드 구조물 상자에 지도 풀을 덧붙여 내보낸다. */
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+        tables((key, builder) -> {
+            for (ModStructureMaps map : ModStructureMaps.ALL) {
+                if (key.location().equals(FarmersElation.id("chests/" + map.name()))) {
+                    builder.withPool(nextMap(ModStructureMaps.byName(map.next())));
+                }
+            }
+            output.accept(key, builder);
+        });
+    }
+
+    /**
+     * 그 구조물 탐험 지도 한 장, {@link ModStructureMaps#CHEST_CHANCE} 확률. 2단 축소, 이미 찾은 구조물은 건너뛴다
+     * (바닐라 난파선 지도처럼 빈 지도에 탐험 지도 함수를 건다).
+     */
+    static LootPool.Builder nextMap(ModStructureMaps map) {
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .when(LootItemRandomChanceCondition.randomChance(ModStructureMaps.CHEST_CHANCE))
+                .add(LootItem.lootTableItem(Items.MAP)
+                        .apply(ExplorationMapFunction.makeExplorationMap().setDestination(map.tag())
+                                .setMapDecoration(MapDecorationTypes.RED_X).setZoom((byte) 2).setSkipKnownStructures(true))
+                        .apply(SetNameFunction.setName(Component.translatable(map.translationKey()), SetNameFunction.Target.ITEM_NAME)));
+    }
+
+    private void tables(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         // 포도 농장: 오버월드 포도와 그 삽목, 와인 병·코르크, 가끔 가지치기 가위. 와인은 숙성통에서 직접 담그게 둔다.
         output.accept(VINEYARD, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))

@@ -26,6 +26,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 구조물 탐험 지도 이름: 이름, 지도 이름 순으로 줄줄이 (ModStructureMaps). */
+    protected void structureMaps(String... nameAndTitle) {
+        for (int i = 0; i < nameAndTitle.length; i += 2) {
+            add(me.moonscenty.farmerselation.world.ModStructureMaps.byName(nameAndTitle[i]).translationKey(), nameAndTitle[i + 1]);
+        }
+    }
+
     /** 설정 화면의 [worldgen] 항목. */
     protected void worldgenConfig(String section, String enableWildCrops, String frequency) {
         add(CONFIG + ".worldgen", section);
@@ -278,6 +285,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
+            structureMaps("orchard", "Orchard Explorer Map", "windmill", "Windmill Explorer Map", "vineyard", "Vineyard Explorer Map",
+                    "bakery", "Bakery Explorer Map", "winery", "Winery Explorer Map");
             advancements(
                     "root", "Farmer's Elation", "Farms, kitchens and breweries across three dimensions",
                     "vineyard", "Follow the Grapes", "Find a vineyard",
@@ -940,6 +949,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
+            structureMaps("orchard", "과수원 탐험 지도", "windmill", "풍차 방앗간 탐험 지도", "vineyard", "포도 농장 탐험 지도",
+                    "bakery", "제과점 탐험 지도", "winery", "와인 양조장 탐험 지도");
             advancements(
                     "root", "파머스 일레이션", "세 차원의 밭과 부엌, 양조장",
                     "vineyard", "포도 향기를 따라", "포도 농장을 찾는다",
