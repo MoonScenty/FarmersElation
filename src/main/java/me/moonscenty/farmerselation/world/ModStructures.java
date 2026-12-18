@@ -36,6 +36,18 @@ public final class ModStructures {
     public static final TagKey<Biome> HAS_WINERY = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/winery"));
     public static final ResourceLocation WINERY_CHEST = FarmersElation.id("chests/winery");
 
+    /** 버려진 네더 농장: 네더 황무지·현무암 삼각주 동굴 바닥의 무너진 화산 토양 밭. 용암 관개로, 네더 작물, 종자 상자. */
+    public static final ResourceKey<Structure> ABANDONED_NETHER_FARM =
+            ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("abandoned_nether_farm"));
+    public static final ResourceKey<StructureSet> ABANDONED_NETHER_FARM_SET =
+            ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("abandoned_nether_farm"));
+    public static final ResourceKey<StructureTemplatePool> ABANDONED_NETHER_FARM_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("abandoned_nether_farm/start"));
+    public static final ResourceLocation ABANDONED_NETHER_FARM_TEMPLATE = FarmersElation.id("abandoned_nether_farm/abandoned_nether_farm");
+    public static final TagKey<Biome> HAS_ABANDONED_NETHER_FARM =
+            TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/abandoned_nether_farm"));
+    public static final ResourceLocation ABANDONED_NETHER_FARM_CHEST = FarmersElation.id("chests/abandoned_nether_farm");
+
     private ModStructures() {
     }
 }

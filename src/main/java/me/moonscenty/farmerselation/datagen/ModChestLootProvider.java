@@ -24,6 +24,8 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
+    static final ResourceKey<LootTable> ABANDONED_NETHER_FARM =
+            ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ABANDONED_NETHER_FARM_CHEST);
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
@@ -49,6 +51,25 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 버려진 네더 농장: 화산 토양 작물의 씨앗·수확물 (황금뿌리·지옥호박·용암멜론 씨앗은 드묾), 재 퇴비, 화산 소금, 가끔 용암 관개로.
+        output.accept(ABANDONED_NETHER_FARM, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.FLAME_PEPPER_SEEDS.get(), 2, 5, 10))
+                        .add(count(ModItems.MAGMA_TOMATO_SEEDS.get(), 2, 5, 10))
+                        .add(count(ModItems.ASH_WHEAT_SEEDS.get(), 2, 5, 10))
+                        .add(count(ModItems.ASH_POTATO.get(), 1, 4, 8))
+                        .add(count(ModItems.BLAZE_CORN_KERNELS.get(), 1, 3, 5))
+                        .add(count(ModItems.INFERNAL_DATE.get(), 1, 3, 5))
+                        .add(count(ModItems.ASH_MUSHROOM.get(), 1, 3, 5))
+                        .add(count(ModItems.GOLDEN_ROOT.get(), 1, 2, 2))
+                        .add(count(ModItems.INFERNAL_PUMPKIN_SEEDS.get(), 1, 2, 2))
+                        .add(count(ModItems.LAVA_MELON_SEEDS.get(), 1, 2, 2)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
+                        .add(count(ModItems.ASH_COMPOST.get(), 1, 3, 6))
+                        .add(count(ModItems.VOLCANIC_SALT.get(), 2, 6, 6))
+                        .add(count(ModItems.ASH_FLOUR.get(), 1, 4, 4))
+                        .add(count(Items.MAGMA_BLOCK, 1, 3, 4))
+                        .add(count(ModItems.LAVA_IRRIGATION_CHANNEL.get(), 1, 2, 2))));
     }
 
     /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크. */

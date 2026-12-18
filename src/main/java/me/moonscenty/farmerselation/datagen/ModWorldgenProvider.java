@@ -62,6 +62,7 @@ import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import com.mojang.datafixers.util.Pair;
 import java.util.Map;
 import me.moonscenty.farmerselation.world.ModStructures;
+import me.moonscenty.farmerselation.world.NetherFloorStructure;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.worldgen.Pools;
@@ -256,6 +257,9 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     List.of(Pair.of(StructurePoolElement.single(s.template().toString()), 1)),
                     StructureTemplatePool.Projection.RIGID));
         }
+        context.register(ModStructures.ABANDONED_NETHER_FARM_POOL, new StructureTemplatePool(empty,
+                List.of(Pair.of(StructurePoolElement.single(ModStructures.ABANDONED_NETHER_FARM_TEMPLATE.toString()), 1)),
+                StructureTemplatePool.Projection.RIGID));
     }
 
     /** 지면 구조물: 지표에 맞춰 놓고, 밑을 살짝 메운다 (마을 집처럼 beard_thin). */
@@ -269,6 +273,13 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     pools.getOrThrow(s.pool()), 1, ConstantHeight.of(VerticalAnchor.absolute(0)), false,
                     Heightmap.Types.WORLD_SURFACE_WG));
         }
+        // 버려진 네더 농장: 높이 100 아래로 훑어 위가 5칸 빈 동굴 바닥을 찾는다. 틀(11x5x11)을 가운데 맞춰 놓으므로
+        // 가운데에서 5칸 떨어진 네 귀퉁이 바닥도 비슷한 높이여야 한다.
+        context.register(ModStructures.ABANDONED_NETHER_FARM, new NetherFloorStructure(
+                new Structure.StructureSettings(biomes.getOrThrow(ModStructures.HAS_ABANDONED_NETHER_FARM), Map.of(),
+                        GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN),
+                pools.getOrThrow(ModStructures.ABANDONED_NETHER_FARM_POOL),
+                ConstantHeight.of(VerticalAnchor.absolute(100)), 5, 5));
     }
 
     private static void structureSets(BootstrapContext<StructureSet> context) {
@@ -277,6 +288,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             context.register(s.set(), new StructureSet(structures.getOrThrow(s.structure()),
                     new RandomSpreadStructurePlacement(s.spacing(), s.separation(), RandomSpreadType.LINEAR, s.salt())));
         }
+        // 버려진 네더 농장: 16청크 격자마다 한 번 시도, 서로 6청크 이상. 바닥이 고르지 않거나 바이옴이 맞지 않으면 건너뛰어
+        // (네더에서 시도의 1할 남짓만 선다) 실제로는 2천 청크에 하나꼴이다.
+        context.register(ModStructures.ABANDONED_NETHER_FARM_SET, new StructureSet(
+                structures.getOrThrow(ModStructures.ABANDONED_NETHER_FARM),
+                new RandomSpreadStructurePlacement(16, 6, RandomSpreadType.LINEAR, 1_266_049_883)));
     }
 
     /** 틀 하나짜리 지면 구조물. spacing 청크 격자마다 한 번 시도하고, 서로 separation 청크 이상 떨어진다 (마을은 34·8). */
