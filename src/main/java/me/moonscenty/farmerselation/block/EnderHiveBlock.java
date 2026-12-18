@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.block;
 import com.mojang.serialization.MapCodec;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import me.moonscenty.farmerselation.block.entity.AutomationItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nullable;
@@ -37,6 +40,7 @@ import javax.annotation.Nullable;
  *   <li>꿀이 다 차면(병에 담긴 것 포함 네 병 분량) 더 차지 않는다. 부수면 걸린 병은 떨어지고, 병에 안 담긴 꿀은 사라진다.</li>
  * </ul>
  * 블록 엔티티 없이 블록 상태(꿀·빈 병·별빛 꿀 병 수)와 예약 틱만 쓴다. 선반의 병은 모델로 보인다.
+ * 호퍼: 위·옆으로 유리병을 선반에 걸고, 아래로 다 담긴 별빛 꿀만 꺼낸다 ({@link #automation}).
  */
 public class EnderHiveBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<EnderHiveBlock> CODEC = simpleCodec(EnderHiveBlock::new);
@@ -53,7 +57,7 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
 
     public EnderHiveBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH)
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
                 .setValue(HONEY, 0).setValue(BOTTLES, 0).setValue(FILLED, 0));
     }
 
@@ -181,6 +185,93 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
             }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    /**
+     * 호퍼·파이프가 보는 벌통: 0번 칸은 선반의 빈 병(위·옆으로 유리병만 넣는다), 1번 칸은 별빛 꿀 병(아래로만 꺼낸다).
+     * 블록 엔티티가 없으므로 매번 블록 상태를 읽고 바꾼다. 손으로 걸고 꺼내는 것과 같은 상태를 바꾸므로 복제나 손실이 없다.
+     */
+    public static IItemHandler automation(Level level, BlockPos pos, @Nullable Direction side) {
+        return AutomationItemHandler.of(new Shelf(level, pos), side, slot -> slot == Shelf.BOTTLE_SLOT,
+                slot -> slot == Shelf.HONEY_SLOT);
+    }
+
+    private record Shelf(Level level, BlockPos pos) implements IItemHandler {
+        static final int BOTTLE_SLOT = 0;
+        static final int HONEY_SLOT = 1;
+
+        @Nullable
+        private BlockState hive() {
+            BlockState state = level.getBlockState(pos);
+            return state.getBlock() instanceof EnderHiveBlock ? state : null;
+        }
+
+        @Override
+        public int getSlots() {
+            return 2;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            BlockState state = hive();
+            if (state == null) {
+                return ItemStack.EMPTY;
+            }
+            return switch (slot) {
+                case BOTTLE_SLOT -> state.getValue(BOTTLES) == 0 ? ItemStack.EMPTY
+                        : new ItemStack(Items.GLASS_BOTTLE, state.getValue(BOTTLES));
+                case HONEY_SLOT -> state.getValue(FILLED) == 0 ? ItemStack.EMPTY
+                        : new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), state.getValue(FILLED));
+                default -> ItemStack.EMPTY;
+            };
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            BlockState state = hive();
+            if (state == null || slot != BOTTLE_SLOT || !isItemValid(slot, stack)) {
+                return stack;
+            }
+            int n = Math.min(stack.getCount(), MAX - hung(state));
+            if (n <= 0) {
+                return stack;
+            }
+            if (!simulate) {
+                BlockState next = settle(state.setValue(BOTTLES, state.getValue(BOTTLES) + n));
+                level.setBlock(pos, next, Block.UPDATE_ALL);
+                level.playSound(null, pos, next.getValue(FILLED) > state.getValue(FILLED) ? SoundEvents.BOTTLE_FILL
+                        : SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return stack.copyWithCount(stack.getCount() - n);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            BlockState state = hive();
+            if (state == null || slot != HONEY_SLOT) {
+                return ItemStack.EMPTY;
+            }
+            int n = Math.min(amount, state.getValue(FILLED));
+            if (n <= 0) {
+                return ItemStack.EMPTY;
+            }
+            if (!simulate) {
+                level.setBlock(pos, state.setValue(FILLED, state.getValue(FILLED) - n), Block.UPDATE_ALL);
+                level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+            }
+            return new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), n);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return MAX;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot == BOTTLE_SLOT && stack.is(Items.GLASS_BOTTLE) && stack.getComponentsPatch().isEmpty();
+        }
     }
 
     /** 비교기: 담긴 꿀 0~4병 분량을 0~15로. */

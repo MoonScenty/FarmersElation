@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.registry;
 
+import me.moonscenty.farmerselation.block.EnderHiveBlock;
 import me.moonscenty.farmerselation.block.entity.AutomationItemHandler;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -42,6 +43,9 @@ public final class ModCapabilities {
         event.registerBlockEntity(item, ModBlockEntities.PASTA_MAKER.get(), (be, side) -> be.automation(side));
         // 보존용 항아리: 위·옆으로 과일·설탕·유리병을 넣고, 아래로 떠낸 잼을 꺼낸다.
         event.registerBlockEntity(item, ModBlockEntities.PRESERVING_JAR.get(), (be, side) -> be.automation(side));
+        // 엔더 벌통: 블록 엔티티 없이 블록 상태로. 위·옆으로 유리병을 걸고, 아래로 다 담긴 별빛 꿀만 꺼낸다.
+        event.registerBlock(item, (level, pos, state, be, side) -> EnderHiveBlock.automation(level, pos, side),
+                ModBlocks.ENDER_HIVE.get());
         // 화덕은 바닐라 화로 칸 규칙(위: 굽는 칸, 옆: 아궁이, 아래: 결과·빈 양동이)을 파이프에도 그대로 보인다.
         event.registerBlockEntity(item, ModBlockEntities.BAKING_OVEN.get(),
                 (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));

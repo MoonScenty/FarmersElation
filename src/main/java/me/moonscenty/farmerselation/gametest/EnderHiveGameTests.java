@@ -22,12 +22,16 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * 엔더 벌통 (설계 문서 7.4 별빛 꿀): 엔드에만 놓고, 5분마다 꿀 한 병 분량이 차 네 병 분량까지 담긴다.
@@ -175,6 +179,51 @@ public final class EnderHiveGameTests {
         ItemStack hive = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level)
                 .map(r -> r.value().assemble(grid, level.registryAccess())).orElse(ItemStack.EMPTY);
         helper.assertTrue(hive.is(ModItems.ENDER_HIVE.get()), "엔더 벌통: " + hive);
+        helper.succeed();
+    }
+
+    /**
+     * 호퍼: 위 호퍼가 유리병을 선반에 걸고(네 칸까지), 꿀이 담긴 병만 아래 호퍼가 꺼낸다.
+     * 꿀 두 병 분량에 유리병 여섯 개를 보내면 둘은 별빛 꿀로 담겨 나가고, 비워진 칸에 나머지가 걸려 빈 병 넷이 선반에 남는다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void hoppersHangBottlesAndTakeHoney(GameTestHelper helper) {
+        helper.setBlock(POS, hive(2, 0, 0));
+        helper.setBlock(POS.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+        ((HopperBlockEntity) helper.getBlockEntity(POS.above())).setItem(0, new ItemStack(Items.GLASS_BOTTLE, 6));
+        helper.setBlock(POS.below(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
+        helper.setBlock(POS.below().east(), Blocks.CHEST);
+        helper.succeedWhen(() -> {
+            assertHive(helper, 0, 4, 0);
+            HopperBlockEntity top = (HopperBlockEntity) helper.getBlockEntity(POS.above());
+            helper.assertTrue(top.isEmpty(), "유리병이 모두 선반에 걸려야 함");
+            net.minecraft.world.Container chest = (net.minecraft.world.Container) helper.getBlockEntity(POS.below().east());
+            helper.assertTrue(chest.countItem(ModItems.STARLIGHT_HONEY_BOTTLE.get()) == 2, "별빛 꿀 2병이 나와야 함");
+            helper.assertTrue(chest.countItem(Items.GLASS_BOTTLE) == 0, "빈 병은 아래로 빠지지 않아야 함");
+        });
+    }
+
+    /** 면 규칙: 위·옆은 유리병만 넣고 꺼내지 못한다. 아래는 넣지 못하고 별빛 꿀만 꺼낸다. 선반이 차면 더 안 들어간다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void hiveHandlerFollowsSides(GameTestHelper helper) {
+        helper.setBlock(POS, hive(0, 1, 2));
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(POS);
+        IItemHandler top = level.getCapability(Capabilities.ItemHandler.BLOCK, abs, Direction.UP);
+        IItemHandler side = level.getCapability(Capabilities.ItemHandler.BLOCK, abs, Direction.NORTH);
+        IItemHandler bottom = level.getCapability(Capabilities.ItemHandler.BLOCK, abs, Direction.DOWN);
+        helper.assertTrue(top != null && side != null && bottom != null, "엔더 벌통에 호퍼 핸들러가 있어야 함");
+
+        helper.assertTrue(top.insertItem(0, new ItemStack(Items.SUGAR), false).getCount() == 1, "유리병이 아닌 것은 안 들어감");
+        helper.assertTrue(bottom.insertItem(0, new ItemStack(Items.GLASS_BOTTLE), false).getCount() == 1, "아래로는 안 들어감");
+        helper.assertTrue(top.extractItem(1, 4, false).isEmpty(), "위로는 안 꺼내짐");
+        helper.assertTrue(bottom.extractItem(0, 4, false).isEmpty(), "빈 병은 안 꺼내짐");
+
+        helper.assertTrue(side.insertItem(0, new ItemStack(Items.GLASS_BOTTLE, 3), false).getCount() == 2, "선반 한 칸만 남음");
+        assertHive(helper, 0, 2, 2);
+        ItemStack honey = bottom.extractItem(1, 64, false);
+        helper.assertTrue(honey.is(ModItems.STARLIGHT_HONEY_BOTTLE.get()) && honey.getCount() == 2, "별빛 꿀 2병");
+        assertHive(helper, 0, 2, 0);
         helper.succeed();
     }
 }
