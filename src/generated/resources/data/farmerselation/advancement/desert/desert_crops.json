@@ -1,0 +1,38 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:date",
+              "farmerselation:dragon_fruit",
+              "farmerselation:fig",
+              "farmerselation:aloe"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.desert_crops.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:date"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.desert_crops.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -153,6 +153,11 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER);
     }
 
+    /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
+    static List<Supplier<? extends ItemLike>> desertCrops() {
+        return List.of(ModItems.DATE, ModItems.DRAGON_FRUIT, ModItems.FIG, ModItems.ALOE);
+    }
+
     /**
      * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
      * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
@@ -179,6 +184,24 @@ final class ModAdvancementProvider extends AdvancementProvider {
                     InventoryChangeTrigger.TriggerInstance.hasItems(crop.get()));
         }
         everyField.save(saver, FarmersElation.id("farming/every_field"), fh);
+
+        // 사막: 사막 작물 하나로 시작해, 말린 과일·사막 음료와 네 가지를 모두 거두는 목표로 뻗는다.
+        AdvancementHolder desertCrops = obtain(root, "desert", "desert_crops", ModItems.DATE.get(), task, 0, saver, fh,
+                anyOf(desertCrops().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtain(desertCrops, "desert", "sun_dried_fruit", ModItems.DRIED_FIG.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.DRIED_DATE, ModItems.DRIED_FIG)));
+        obtain(desertCrops, "desert", "desert_drink", ModItems.ALOE_JUICE.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.ALOE_JUICE, ModItems.DRAGON_FRUIT_JUICE, ModItems.DRAGON_FRUIT_SMOOTHIE)));
+        var desertFarmer = net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(desertCrops)
+                .display(ModItems.DRAGON_FRUIT.get(), Component.translatable(titleKey("desert_farmer")),
+                        Component.translatable(descriptionKey("desert_farmer")), null, goal, true, true, false)
+                .requirements(AdvancementRequirements.Strategy.AND);
+        for (Supplier<? extends ItemLike> crop : desertCrops()) {
+            desertFarmer.addCriterion(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(crop.get().asItem()).getPath(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(crop.get()));
+        }
+        desertFarmer.save(saver, FarmersElation.id("desert/desert_farmer"), fh);
 
         // 요리
         AdvancementHolder flour = obtain(root, "cooking", "flour", ModItems.WHEAT_FLOUR.get(), task, 0, saver, fh,

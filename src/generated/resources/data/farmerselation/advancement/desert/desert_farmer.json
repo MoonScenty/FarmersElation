@@ -1,0 +1,73 @@
+{
+  "parent": "farmerselation:desert/desert_crops",
+  "criteria": {
+    "aloe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:aloe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "date": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:date"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dragon_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dragon_fruit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fig": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:fig"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.desert_farmer.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:dragon_fruit"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.desert_farmer.title"
+    }
+  },
+  "requirements": [
+    [
+      "date"
+    ],
+    [
+      "dragon_fruit"
+    ],
+    [
+      "fig"
+    ],
+    [
+      "aloe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

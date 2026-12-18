@@ -1,0 +1,37 @@
+{
+  "parent": "farmerselation:desert/desert_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:aloe_juice",
+              "farmerselation:dragon_fruit_juice",
+              "farmerselation:dragon_fruit_smoothie"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.desert_drink.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:aloe_juice"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.desert_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

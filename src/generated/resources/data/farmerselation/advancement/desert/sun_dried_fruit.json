@@ -1,0 +1,36 @@
+{
+  "parent": "farmerselation:desert/desert_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:dried_date",
+              "farmerselation:dried_fig"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.sun_dried_fruit.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:dried_fig"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.sun_dried_fruit.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
