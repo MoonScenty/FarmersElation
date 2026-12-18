@@ -84,4 +84,47 @@ public final class StructureMapGameTests {
         helper.assertTrue(maps >= 4 && maps <= 24, "40번에 지도 4~24장 (30%): " + maps);
         helper.succeed();
     }
+
+    /**
+     * 지도 다섯 장마다 제 표시(대표 산물 모양)를 단다: 표시 종류가 등록되어 있고 그림 파일이 있으며, 바닐라 저택 표시처럼
+     * 탐험 지도 표시이고 액자 지도에도 보이며 지도 아이템 무늬를 서로 다른 색으로 물들인다. 농부 거래와 구조물 상자 지도 모두 이 표시를 쓴다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void structureMapsUseOwnMarkers(GameTestHelper helper) throws ReflectiveOperationException {
+        var types = helper.getLevel().registryAccess().registryOrThrow(Registries.MAP_DECORATION_TYPE);
+        java.util.Set<Integer> colors = new java.util.HashSet<>();
+        for (ModStructureMaps map : ModStructureMaps.ALL) {
+            var decoration = map.decoration();
+            helper.assertTrue(decoration != null && types.containsKey(FarmersElation.id(map.name())), "표시 등록: " + map.name());
+            var type = decoration.value();
+            helper.assertTrue(type.assetId().equals(FarmersElation.id(map.name())) && type.explorationMapElement()
+                    && type.showOnItemFrame() && type.hasMapColor() && !type.trackCount(), "표시 설정: " + map.name());
+            colors.add(type.mapColor());
+            helper.assertTrue(FarmersElation.class.getResource("/assets/farmerselation/textures/map/decorations/" + map.name() + ".png") != null,
+                    "표시 그림: " + map.name());
+        }
+        helper.assertTrue(colors.size() == ModStructureMaps.ALL.size(), "지도 색이 저마다 다르다: " + colors);
+
+        // 농부 거래 지도: 장인 단계의 와인 양조장 지도는 와인병 표시를 단다.
+        java.lang.reflect.Field destinationType = VillagerTrades.TreasureMapForEmeralds.class.getDeclaredField("destinationType");
+        destinationType.setAccessible(true);
+        java.util.Set<Object> traded = new java.util.HashSet<>();
+        for (var listing : VillagerTrades.TRADES.get(VillagerProfession.FARMER).values().stream().flatMap(java.util.Arrays::stream).toList()) {
+            if (listing instanceof VillagerTrades.TreasureMapForEmeralds treasure) {
+                traded.add(((net.minecraft.core.Holder<?>) destinationType.get(treasure)).value());
+            }
+        }
+        for (ModStructureMaps map : ModStructureMaps.ALL) {
+            helper.assertTrue(traded.contains(map.decoration().value()), "거래 지도 표시: " + map.name());
+        }
+        helper.assertFalse(traded.contains(net.minecraft.world.level.saveddata.maps.MapDecorationTypes.RED_X.value()), "빨간 X는 안 쓴다");
+
+        // 구조물 상자 지도: 포도 농장 상자의 다음 지도(와인 양조장)는 와인병 표시를 단다.
+        LootTable table = helper.getLevel().getServer().reloadableRegistries()
+                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, FarmersElation.id("chests/vineyard")));
+        String json = LootTable.DIRECT_CODEC.encodeStart(helper.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), table)
+                .getOrThrow().toString();
+        helper.assertTrue(json.contains("\"decoration\":\"farmerselation:winery\"") && !json.contains("red_x"), "상자 지도 표시: " + json.length());
+        helper.succeed();
+    }
 }

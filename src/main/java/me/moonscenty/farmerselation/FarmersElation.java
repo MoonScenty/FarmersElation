@@ -15,6 +15,7 @@ import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModLootModifiers;
 import me.moonscenty.farmerselation.registry.ModItemSubPredicates;
+import me.moonscenty.farmerselation.registry.ModMapDecorations;
 import me.moonscenty.farmerselation.registry.ModPlacementModifiers;
 import me.moonscenty.farmerselation.registry.ModVillagers;
 import me.moonscenty.farmerselation.registry.ModStructureTypes;
@@ -44,6 +45,7 @@ public final class FarmersElation {
         ModStructureTypes.register(modEventBus);
         ModItemSubPredicates.register(modEventBus);
         ModVillagers.register(modEventBus);
+        ModMapDecorations.register(modEventBus);
         ModLootModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);

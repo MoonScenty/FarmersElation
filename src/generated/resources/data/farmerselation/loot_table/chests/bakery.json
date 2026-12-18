@@ -274,7 +274,7 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "minecraft:red_x",
+              "decoration": "farmerselation:vineyard",
               "destination": "farmerselation:on_vineyard_maps",
               "function": "minecraft:exploration_map"
             },

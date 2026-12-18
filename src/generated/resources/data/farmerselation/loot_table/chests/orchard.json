@@ -271,7 +271,7 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "minecraft:red_x",
+              "decoration": "farmerselation:windmill",
               "destination": "farmerselation:on_windmill_maps",
               "function": "minecraft:exploration_map"
             },

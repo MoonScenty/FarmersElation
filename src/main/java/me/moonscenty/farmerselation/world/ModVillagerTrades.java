@@ -11,7 +11,6 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
@@ -125,7 +124,7 @@ public final class ModVillagerTrades {
         add(trades, FARMER_BUYS, FARMER_SELLS);
         for (ModStructureMaps map : ModStructureMaps.ALL) {
             trades.get(map.level()).add(new VillagerTrades.TreasureMapForEmeralds(map.emeralds(), map.tag(),
-                    map.translationKey(), MapDecorationTypes.RED_X, ModStructureMaps.MAX_USES, ModStructureMaps.VILLAGER_XP));
+                    map.translationKey(), map.decoration(), ModStructureMaps.MAX_USES, ModStructureMaps.VILLAGER_XP));
         }
     }
 

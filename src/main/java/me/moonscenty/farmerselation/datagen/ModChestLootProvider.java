@@ -8,7 +8,6 @@ import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.world.ModStructureMaps;
 import me.moonscenty.farmerselation.world.ModStructures;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
@@ -62,7 +61,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                 .when(LootItemRandomChanceCondition.randomChance(ModStructureMaps.CHEST_CHANCE))
                 .add(LootItem.lootTableItem(Items.MAP)
                         .apply(ExplorationMapFunction.makeExplorationMap().setDestination(map.tag())
-                                .setMapDecoration(MapDecorationTypes.RED_X).setZoom((byte) 2).setSkipKnownStructures(true))
+                                .setMapDecoration(map.decoration()).setZoom((byte) 2).setSkipKnownStructures(true))
                         .apply(SetNameFunction.setName(Component.translatable(map.translationKey()), SetNameFunction.Target.ITEM_NAME)));
     }
 

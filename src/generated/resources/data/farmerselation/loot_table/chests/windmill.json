@@ -167,7 +167,7 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "minecraft:red_x",
+              "decoration": "farmerselation:bakery",
               "destination": "farmerselation:on_bakery_maps",
               "function": "minecraft:exploration_map"
             },

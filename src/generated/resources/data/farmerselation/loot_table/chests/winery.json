@@ -266,7 +266,7 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "minecraft:red_x",
+              "decoration": "farmerselation:orchard",
               "destination": "farmerselation:on_orchard_maps",
               "function": "minecraft:exploration_map"
             },

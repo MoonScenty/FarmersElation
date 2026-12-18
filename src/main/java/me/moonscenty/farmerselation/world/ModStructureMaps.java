@@ -40,6 +40,11 @@ public record ModStructureMaps(String name, ResourceKey<Structure> structure, in
         return "filled_map." + FarmersElation.MOD_ID + "." + name;
     }
 
+    /** 지도 위 구조물 표시 (대표 산물 모양). */
+    public net.minecraft.core.Holder<net.minecraft.world.level.saveddata.maps.MapDecorationType> decoration() {
+        return me.moonscenty.farmerselation.registry.ModMapDecorations.BY_MAP.get(name);
+    }
+
     public static ModStructureMaps byName(String name) {
         return ALL.stream().filter(map -> map.name.equals(name)).findFirst().orElseThrow();
     }
