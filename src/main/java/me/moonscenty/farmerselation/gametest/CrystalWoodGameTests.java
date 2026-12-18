@@ -137,4 +137,85 @@ public final class CrystalWoodGameTests {
         helper.assertTrue(slabs == 2, "반 블록 둘: " + slabs);
         helper.succeed();
     }
+
+    /** 표지판·매다는 표지판·보트·상자 보트도 바닐라 나무와 같은 제작법. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalSignsAndBoatsCraft(GameTestHelper helper) {
+        ItemStack p = new ItemStack(ModItems.CRYSTAL_PLANKS.get());
+        ItemStack e = ItemStack.EMPTY;
+        ItemStack stick = new ItemStack(Items.STICK);
+        ItemStack sign = craft(helper, 3, 3, p, p, p, p, p, p, e, stick, e);
+        helper.assertTrue(sign.is(ModItems.CRYSTAL_SIGN.get()) && sign.getCount() == 3, "표지판 셋: " + sign);
+        ItemStack chain = new ItemStack(Items.CHAIN);
+        ItemStack log = new ItemStack(ModItems.STRIPPED_CRYSTAL_LOG.get());
+        ItemStack hanging = craft(helper, 3, 3, chain, e, chain, log, log, log, log, log, log);
+        helper.assertTrue(hanging.is(ModItems.CRYSTAL_HANGING_SIGN.get()) && hanging.getCount() == 6, "매다는 표지판 여섯: " + hanging);
+        ItemStack boat = craft(helper, 3, 2, p, e, p, p, p, p);
+        helper.assertTrue(boat.is(ModItems.CRYSTAL_BOAT.get()) && boat.getCount() == 1, "보트: " + boat);
+        ItemStack chestBoat = craft(helper, 2, 1, new ItemStack(Items.CHEST), new ItemStack(ModItems.CRYSTAL_BOAT.get()));
+        helper.assertTrue(chestBoat.is(ModItems.CRYSTAL_CHEST_BOAT.get()), "상자 보트: " + chestBoat);
+        helper.assertTrue(sign.is(ItemTags.SIGNS) && hanging.is(ItemTags.HANGING_SIGNS) && boat.is(ItemTags.BOATS)
+                && chestBoat.is(ItemTags.CHEST_BOATS), "바닐라 표지판·보트 태그");
+        helper.assertTrue(sign.is(ItemTags.NON_FLAMMABLE_WOOD), "표지판도 타지 않는 나무");
+        helper.succeed();
+    }
+
+    /** 네 가지 표지판 블록 모두 바닐라 표지판 블록 엔티티를 받아 글을 쓸 수 있고, 벽 표지판을 부수면 표지판이 떨어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalSignsHoldSignBlockEntity(GameTestHelper helper) {
+        List<Block> signs = List.of(ModBlocks.CRYSTAL_SIGN.get(), ModBlocks.CRYSTAL_WALL_SIGN.get(),
+                ModBlocks.CRYSTAL_HANGING_SIGN.get(), ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get());
+        for (int i = 0; i < signs.size(); i++) {
+            BlockPos pos = new BlockPos(i, 1, 0);
+            helper.setBlock(pos, signs.get(i));
+            var be = helper.getBlockEntity(pos);
+            helper.assertTrue(be instanceof net.minecraft.world.level.block.entity.SignBlockEntity, signs.get(i) + " 표지판 블록 엔티티: " + be);
+            helper.assertTrue(be.getType().isValid(helper.getBlockState(pos)), signs.get(i) + " 블록 엔티티 종류가 받아들인다");
+        }
+        helper.assertTrue(helper.getBlockEntity(new BlockPos(2, 1, 0)) instanceof net.minecraft.world.level.block.entity.HangingSignBlockEntity,
+                "매다는 표지판은 매다는 표지판 블록 엔티티");
+        helper.assertTrue(ModBlocks.CRYSTAL_WALL_SIGN.get().defaultBlockState().is(BlockTags.WALL_SIGNS), "벽 표지판 태그");
+        helper.assertTrue(new ItemStack(ModItems.CRYSTAL_SIGN.get()).getHoverName().getString()
+                .equals(new ItemStack(ModBlocks.CRYSTAL_WALL_SIGN.get().asItem()).getHoverName().getString()), "벽 표지판도 표지판 아이템");
+
+        ServerLevel level = helper.getLevel();
+        BlockPos wall = new BlockPos(1, 1, 0);
+        level.destroyBlock(helper.absolutePos(wall), true);
+        BlockPos wallHanging = new BlockPos(3, 1, 0);
+        level.destroyBlock(helper.absolutePos(wallHanging), true);
+        var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(wall)).inflate(4));
+        helper.assertTrue(drops.stream().anyMatch(d -> d.getItem().is(ModItems.CRYSTAL_SIGN.get())), "벽 표지판 -> 표지판");
+        helper.assertTrue(drops.stream().anyMatch(d -> d.getItem().is(ModItems.CRYSTAL_HANGING_SIGN.get())), "벽 매다는 표지판 -> 매다는 표지판");
+        helper.succeed();
+    }
+
+    /** 수정나무 보트 종류: 바닐라 보트 엔티티가 그 종류로 수정나무 보트를 떨어뜨리고, 발사기가 보트를 띄운다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void crystalBoatTypeDropsCrystalBoat(GameTestHelper helper) {
+        var type = me.moonscenty.farmerselation.registry.ModBoatTypes.CRYSTAL.getValue();
+        helper.assertTrue(net.minecraft.world.entity.vehicle.Boat.Type.byName(FarmersElation.MOD_ID + ":crystal") == type, "이름으로 찾는 보트 종류");
+        helper.assertTrue(type.getPlanks() == ModBlocks.CRYSTAL_PLANKS.get(), "부서지면 수정나무 판자");
+        ServerLevel level = helper.getLevel();
+        var boat = new net.minecraft.world.entity.vehicle.Boat(net.minecraft.world.entity.EntityType.BOAT, level);
+        boat.setVariant(type);
+        helper.assertTrue(boat.getDropItem() == ModItems.CRYSTAL_BOAT.get(), "보트 -> 수정나무 보트: " + boat.getDropItem());
+        var chestBoat = new net.minecraft.world.entity.vehicle.ChestBoat(net.minecraft.world.entity.EntityType.CHEST_BOAT, level);
+        chestBoat.setVariant(type);
+        helper.assertTrue(chestBoat.getDropItem() == ModItems.CRYSTAL_CHEST_BOAT.get(), "상자 보트 -> 수정나무 상자 보트: " + chestBoat.getDropItem());
+        helper.assertTrue(boat.getName().getString().equals(new ItemStack(ModItems.CRYSTAL_BOAT.get()).getHoverName().getString()), "보트 이름");
+
+        // 발사기 앞 물에 수정나무 보트가 뜬다.
+        BlockPos dispenser = new BlockPos(1, 1, 2);
+        helper.setBlock(dispenser, net.minecraft.world.level.block.Blocks.DISPENSER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DispenserBlock.FACING, Direction.EAST));
+        helper.setBlock(dispenser.east(), net.minecraft.world.level.block.Blocks.WATER);
+        var be = (net.minecraft.world.level.block.entity.DispenserBlockEntity) helper.getBlockEntity(dispenser);
+        be.setItem(0, new ItemStack(ModItems.CRYSTAL_BOAT.get()));
+        helper.setBlock(dispenser.north(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK);
+        helper.succeedWhen(() -> {
+            var boats = level.getEntitiesOfClass(net.minecraft.world.entity.vehicle.Boat.class, new AABB(helper.absolutePos(dispenser)).inflate(4));
+            helper.assertTrue(boats.stream().anyMatch(b -> b.getVariant() == type && !(b instanceof net.minecraft.world.entity.vehicle.ChestBoat)),
+                    "발사기가 띄운 수정나무 보트: " + boats);
+        });
+    }
 }

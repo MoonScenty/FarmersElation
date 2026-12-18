@@ -71,7 +71,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CRYSTAL_LOG.get());
         for (var block : java.util.List.of(ModBlocks.CRYSTAL_WOOD, ModBlocks.STRIPPED_CRYSTAL_LOG, ModBlocks.STRIPPED_CRYSTAL_WOOD,
                 ModBlocks.CRYSTAL_PLANKS, ModBlocks.CRYSTAL_STAIRS, ModBlocks.CRYSTAL_FENCE, ModBlocks.CRYSTAL_FENCE_GATE,
-                ModBlocks.CRYSTAL_TRAPDOOR, ModBlocks.CRYSTAL_PRESSURE_PLATE, ModBlocks.CRYSTAL_BUTTON)) {
+                ModBlocks.CRYSTAL_TRAPDOOR, ModBlocks.CRYSTAL_PRESSURE_PLATE, ModBlocks.CRYSTAL_BUTTON,
+                ModBlocks.CRYSTAL_SIGN, ModBlocks.CRYSTAL_HANGING_SIGN)) {
             dropSelf(block.get());
         }
         add(ModBlocks.CRYSTAL_SLAB.get(), this::createSlabItemTable);

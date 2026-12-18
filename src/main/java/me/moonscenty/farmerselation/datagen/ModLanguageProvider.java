@@ -684,6 +684,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CRYSTAL_TRAPDOOR.get(), "Crystal Trapdoor");
             add(ModBlocks.CRYSTAL_PRESSURE_PLATE.get(), "Crystal Pressure Plate");
             add(ModBlocks.CRYSTAL_BUTTON.get(), "Crystal Button");
+            add(ModBlocks.CRYSTAL_SIGN.get(), "Crystal Sign");
+            add(ModBlocks.CRYSTAL_HANGING_SIGN.get(), "Crystal Hanging Sign");
+            add(ModItems.CRYSTAL_BOAT.get(), "Crystal Boat");
+            add(ModItems.CRYSTAL_CHEST_BOAT.get(), "Crystal Boat with Chest");
             add(ModItems.STARLIGHT_FLOUR.get(), "Starlight Flour");
             add(ModItems.VOID_SUGAR.get(), "Void Sugar");
             add(ModItems.CHORUS_SYRUP.get(), "Chorus Syrup");
@@ -1298,6 +1302,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CRYSTAL_TRAPDOOR.get(), "수정나무 다락문");
             add(ModBlocks.CRYSTAL_PRESSURE_PLATE.get(), "수정나무 압력판");
             add(ModBlocks.CRYSTAL_BUTTON.get(), "수정나무 버튼");
+            add(ModBlocks.CRYSTAL_SIGN.get(), "수정나무 표지판");
+            add(ModBlocks.CRYSTAL_HANGING_SIGN.get(), "수정나무 매다는 표지판");
+            add(ModItems.CRYSTAL_BOAT.get(), "수정나무 보트");
+            add(ModItems.CRYSTAL_CHEST_BOAT.get(), "상자가 실린 수정나무 보트");
             add(ModItems.STARLIGHT_FLOUR.get(), "별빛 밀가루");
             add(ModItems.VOID_SUGAR.get(), "공허 설탕");
             add(ModItems.CHORUS_SYRUP.get(), "코러스 시럽");

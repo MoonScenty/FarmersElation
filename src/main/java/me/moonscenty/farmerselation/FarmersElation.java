@@ -47,7 +47,20 @@ public final class FarmersElation {
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.VOID_FERTILIZER.get());
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.SOUL_FERTILIZER.get());
             DimensionFertilizerItem.registerDispenseBehavior(ModItems.STARLIGHT_FERTILIZER.get());
+            // 수정나무 보트도 바닐라 보트처럼 발사기가 물 위에 띄운다.
+            var crystalBoat = me.moonscenty.farmerselation.registry.ModBoatTypes.CRYSTAL.getValue();
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.CRYSTAL_BOAT.get(),
+                    new net.minecraft.core.dispenser.BoatDispenseItemBehavior(crystalBoat));
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.CRYSTAL_CHEST_BOAT.get(),
+                    new net.minecraft.core.dispenser.BoatDispenseItemBehavior(crystalBoat, true));
         }));
+        // 수정나무 표지판을 바닐라 표지판 블록 엔티티에 끼운다 (글 쓰기·렌더러를 그대로 쓴다).
+        modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> {
+            event.modify(net.minecraft.world.level.block.entity.BlockEntityType.SIGN,
+                    ModBlocks.CRYSTAL_SIGN.get(), ModBlocks.CRYSTAL_WALL_SIGN.get());
+            event.modify(net.minecraft.world.level.block.entity.BlockEntityType.HANGING_SIGN,
+                    ModBlocks.CRYSTAL_HANGING_SIGN.get(), ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get());
+        });
 
         // 괭이로 현무암을 갈면 화산 토양이 된다.
         NeoForge.EVENT_BUS.addListener(VolcanicSoilBlock::tillBasalt);

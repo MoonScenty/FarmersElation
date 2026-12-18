@@ -79,6 +79,13 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.CRYSTAL_DOOR.get(), ModBlocks.CRYSTAL_TRAPDOOR.get(), ModBlocks.CRYSTAL_PRESSURE_PLATE.get(),
                 ModBlocks.CRYSTAL_BUTTON.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_LOG.get(), ModBlocks.ENDER_HIVE.get());
+        // 수정나무 표지판 (벽 표지판은 표지판과 같은 전리품을 쓴다).
+        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.CRYSTAL_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(ModBlocks.CRYSTAL_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.CRYSTAL_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.CRYSTAL_SIGN.get(), ModBlocks.CRYSTAL_WALL_SIGN.get(),
+                ModBlocks.CRYSTAL_HANGING_SIGN.get(), ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get());
         tag(BlockTags.LEAVES).add(ModBlocks.CRYSTAL_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.CRYSTAL_LEAVES.get());
 

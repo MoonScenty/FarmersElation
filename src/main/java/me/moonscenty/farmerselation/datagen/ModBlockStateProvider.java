@@ -738,6 +738,13 @@ final class ModBlockStateProvider extends BlockStateProvider {
         itemModels().fenceInventory("crystal_fence", planks);
         itemModels().buttonInventory("crystal_button", planks);
         itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_DOOR.get());
+        // 표지판: 블록 모델은 부서질 때 조각(particle)만 쓰고, 그림은 표지판 렌더러가 그린다.
+        signBlock(ModBlocks.CRYSTAL_SIGN.get(), ModBlocks.CRYSTAL_WALL_SIGN.get(), planks);
+        hangingSignBlock(ModBlocks.CRYSTAL_HANGING_SIGN.get(), ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get(), stripped);
+        itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_SIGN.get());
+        itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_HANGING_SIGN.get());
+        itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_BOAT.get());
+        itemModels().basicItem(me.moonscenty.farmerselation.registry.ModItems.CRYSTAL_CHEST_BOAT.get());
     }
 
     /** FD 파이 틀 모델 넷(통 파이, 먹은 조각 1~3)과 방향 상태. 윗면은 block/&lt;name&gt;_top, 단면은 block/&lt;name&gt;_inner. */

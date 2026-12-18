@@ -28,8 +28,12 @@ public final class ClientSetup {
     /** 병입 와인: 품종 번호로 품종별 병 모양 모델을 고른다 ({@link WineBottleShape}). */
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(ModItems.BOTTLED_WINE.get(), WineBottleShape.PROPERTY,
-                (stack, level, entity, seed) -> WineBottleShape.value(stack)));
+        event.enqueueWork(() -> {
+            ItemProperties.register(ModItems.BOTTLED_WINE.get(), WineBottleShape.PROPERTY,
+                    (stack, level, entity, seed) -> WineBottleShape.value(stack));
+            // 수정나무 표지판 그림을 표지판 아틀라스 목록에 더한다.
+            net.minecraft.client.renderer.Sheets.addWoodType(me.moonscenty.farmerselation.registry.ModBlocks.CRYSTAL_WOOD_TYPE);
+        });
     }
 
     @SubscribeEvent

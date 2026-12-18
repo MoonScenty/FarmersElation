@@ -12,6 +12,8 @@
     "farmerselation:crystal_door",
     "farmerselation:crystal_trapdoor",
     "farmerselation:crystal_pressure_plate",
-    "farmerselation:crystal_button"
+    "farmerselation:crystal_button",
+    "farmerselation:crystal_sign",
+    "farmerselation:crystal_hanging_sign"
   ]
 }

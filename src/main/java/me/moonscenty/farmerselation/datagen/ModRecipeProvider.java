@@ -170,6 +170,10 @@ final class ModRecipeProvider extends RecipeProvider {
         trapdoorBuilder(ModItems.CRYSTAL_TRAPDOOR.get(), crystalPlanks).group("wooden_trapdoor").unlockedBy("has_planks", hasPlanks).save(output);
         pressurePlate(output, ModItems.CRYSTAL_PRESSURE_PLATE.get(), ModItems.CRYSTAL_PLANKS.get());
         buttonBuilder(ModItems.CRYSTAL_BUTTON.get(), crystalPlanks).group("wooden_button").unlockedBy("has_planks", hasPlanks).save(output);
+        signBuilder(ModItems.CRYSTAL_SIGN.get(), crystalPlanks).group("wooden_sign").unlockedBy("has_planks", hasPlanks).save(output);
+        hangingSign(output, ModItems.CRYSTAL_HANGING_SIGN.get(), ModItems.STRIPPED_CRYSTAL_LOG.get());
+        woodenBoat(output, ModItems.CRYSTAL_BOAT.get(), ModItems.CRYSTAL_PLANKS.get());
+        chestBoat(output, ModItems.CRYSTAL_CHEST_BOAT.get(), ModItems.CRYSTAL_BOAT.get());
 
         // 온실 유리: 유리 여덟로 그 차원 재료 하나를 둘러 여덟 장 (네더는 마그마 크림, 엔드는 튀긴 코러스 열매).
         // 그 차원에 가야 얻는 재료라 차원에 가지 않고 특산물을 키우는 길은 막힌다 (설계 문서 8.3).

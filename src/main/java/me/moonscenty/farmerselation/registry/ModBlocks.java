@@ -164,7 +164,7 @@ public final class ModBlocks {
                     () -> ModBlocks.STRIPPED_CRYSTAL_LOG.get()));
     /**
      * 수정나무 목재 세트: 진홍빛 나무처럼 불에 타지 않고, 소리·문 여닫기도 진홍빛 나무와 같다 (BlockSetType·WoodType CRIMSON).
-     * 원목·목재는 도끼로 껍질을 벗긴다. 표지판·보트는 없다.
+     * 원목·목재는 도끼로 껍질을 벗긴다. 표지판·매다는 표지판은 수정나무 무늬(WoodType farmerselation:crystal)로 그린다.
      */
     public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_WOOD = BLOCKS.register("crystal_wood",
             () -> new StrippableLogBlock(Block.Properties.ofFullCopy(Blocks.CRIMSON_HYPHAE).mapColor(MapColor.COLOR_PURPLE),
@@ -191,6 +191,22 @@ public final class ModBlocks {
             () -> new PressurePlateBlock(BlockSetType.CRIMSON, Block.Properties.ofFullCopy(Blocks.CRIMSON_PRESSURE_PLATE).mapColor(MapColor.COLOR_MAGENTA)));
     public static final DeferredBlock<ButtonBlock> CRYSTAL_BUTTON = BLOCKS.register("crystal_button",
             () -> new ButtonBlock(BlockSetType.CRIMSON, 30, Block.Properties.ofFullCopy(Blocks.CRIMSON_BUTTON)));
+    /** 수정나무 표지판 무늬: 소리와 여닫기는 진홍빛 나무와 같고, 그림은 textures/entity/signs/crystal 이다. */
+    public static final WoodType CRYSTAL_WOOD_TYPE = WoodType.register(new WoodType(FarmersElation.MOD_ID + ":crystal", BlockSetType.CRIMSON,
+            SoundType.NETHER_WOOD, SoundType.NETHER_WOOD_HANGING_SIGN,
+            net.minecraft.sounds.SoundEvents.NETHER_WOOD_FENCE_GATE_CLOSE, net.minecraft.sounds.SoundEvents.NETHER_WOOD_FENCE_GATE_OPEN));
+    public static final DeferredBlock<net.minecraft.world.level.block.StandingSignBlock> CRYSTAL_SIGN = BLOCKS.register("crystal_sign",
+            () -> new net.minecraft.world.level.block.StandingSignBlock(CRYSTAL_WOOD_TYPE,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_SIGN).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<net.minecraft.world.level.block.WallSignBlock> CRYSTAL_WALL_SIGN = BLOCKS.register("crystal_wall_sign",
+            () -> new net.minecraft.world.level.block.WallSignBlock(CRYSTAL_WOOD_TYPE,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_WALL_SIGN).mapColor(MapColor.COLOR_MAGENTA).dropsLike(CRYSTAL_SIGN.get())));
+    public static final DeferredBlock<net.minecraft.world.level.block.CeilingHangingSignBlock> CRYSTAL_HANGING_SIGN = BLOCKS.register("crystal_hanging_sign",
+            () -> new net.minecraft.world.level.block.CeilingHangingSignBlock(CRYSTAL_WOOD_TYPE,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_HANGING_SIGN).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final DeferredBlock<net.minecraft.world.level.block.WallHangingSignBlock> CRYSTAL_WALL_HANGING_SIGN = BLOCKS.register("crystal_wall_hanging_sign",
+            () -> new net.minecraft.world.level.block.WallHangingSignBlock(CRYSTAL_WOOD_TYPE,
+                    Block.Properties.ofFullCopy(Blocks.CRIMSON_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_MAGENTA).dropsLike(CRYSTAL_HANGING_SIGN.get())));
     public static final DeferredBlock<LeavesBlock> CRYSTAL_LEAVES = BLOCKS.register("crystal_leaves",
             () -> new LeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_PURPLE)));
     public static final DeferredBlock<FruitLeavesBlock> VOID_APPLE_LEAVES = BLOCKS.register("void_apple_leaves",

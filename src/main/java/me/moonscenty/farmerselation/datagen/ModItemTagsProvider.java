@@ -112,7 +112,12 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.NON_FLAMMABLE_WOOD).add(ModItems.CRYSTAL_LOG.get(), ModItems.CRYSTAL_WOOD.get(), ModItems.STRIPPED_CRYSTAL_LOG.get(),
                 ModItems.STRIPPED_CRYSTAL_WOOD.get(), ModItems.CRYSTAL_PLANKS.get(), ModItems.CRYSTAL_STAIRS.get(), ModItems.CRYSTAL_SLAB.get(),
                 ModItems.CRYSTAL_FENCE.get(), ModItems.CRYSTAL_FENCE_GATE.get(), ModItems.CRYSTAL_DOOR.get(), ModItems.CRYSTAL_TRAPDOOR.get(),
-                ModItems.CRYSTAL_PRESSURE_PLATE.get(), ModItems.CRYSTAL_BUTTON.get());
+                ModItems.CRYSTAL_PRESSURE_PLATE.get(), ModItems.CRYSTAL_BUTTON.get(), ModItems.CRYSTAL_SIGN.get(),
+                ModItems.CRYSTAL_HANGING_SIGN.get());
+        tag(ItemTags.SIGNS).add(ModItems.CRYSTAL_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(ModItems.CRYSTAL_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(ModItems.CRYSTAL_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(ModItems.CRYSTAL_CHEST_BOAT.get());
         tag(Tags.Items.FOODS_FRUIT).add(ModItems.ORANGE.get(), ModItems.OLIVE.get(), ModItems.LEMON.get(),
                 ModItems.PEACH.get(), ModItems.PEAR.get(), ModItems.CHERRY.get(), ModItems.CRIMSON_APPLE.get(),
                 ModItems.VOID_APPLE.get(), ModItems.STARLIGHT_APPLE.get());

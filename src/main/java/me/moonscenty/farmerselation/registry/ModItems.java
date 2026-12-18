@@ -150,6 +150,16 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CRYSTAL_TRAPDOOR = blockItem("crystal_trapdoor", () -> ModBlocks.CRYSTAL_TRAPDOOR.get());
     public static final DeferredItem<BlockItem> CRYSTAL_PRESSURE_PLATE = blockItem("crystal_pressure_plate", () -> ModBlocks.CRYSTAL_PRESSURE_PLATE.get());
     public static final DeferredItem<BlockItem> CRYSTAL_BUTTON = blockItem("crystal_button", () -> ModBlocks.CRYSTAL_BUTTON.get());
+    public static final DeferredItem<net.minecraft.world.item.SignItem> CRYSTAL_SIGN = ITEMS.register("crystal_sign",
+            () -> new net.minecraft.world.item.SignItem(new Item.Properties().stacksTo(16), ModBlocks.CRYSTAL_SIGN.get(), ModBlocks.CRYSTAL_WALL_SIGN.get()));
+    public static final DeferredItem<net.minecraft.world.item.HangingSignItem> CRYSTAL_HANGING_SIGN = ITEMS.register("crystal_hanging_sign",
+            () -> new net.minecraft.world.item.HangingSignItem(ModBlocks.CRYSTAL_HANGING_SIGN.get(), ModBlocks.CRYSTAL_WALL_HANGING_SIGN.get(),
+                    new Item.Properties().stacksTo(16)));
+    /** 수정나무 보트: 보트 종류 farmerselation:crystal 은 META-INF/enumextensions.json 으로 Boat.Type 에 더한다 (ModBoatTypes). */
+    public static final DeferredItem<net.minecraft.world.item.BoatItem> CRYSTAL_BOAT = ITEMS.register("crystal_boat",
+            () -> new net.minecraft.world.item.BoatItem(false, ModBoatTypes.CRYSTAL.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<net.minecraft.world.item.BoatItem> CRYSTAL_CHEST_BOAT = ITEMS.register("crystal_chest_boat",
+            () -> new net.minecraft.world.item.BoatItem(true, ModBoatTypes.CRYSTAL.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> VOID_APPLE_SAPLING = blockItem("void_apple_sapling", () -> ModBlocks.VOID_APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> VOID_APPLE_LEAVES = blockItem("void_apple_leaves", () -> ModBlocks.VOID_APPLE_LEAVES.get());
     public static final DeferredItem<BlockItem> STARLIGHT_APPLE_SAPLING = blockItem("starlight_apple_sapling",
