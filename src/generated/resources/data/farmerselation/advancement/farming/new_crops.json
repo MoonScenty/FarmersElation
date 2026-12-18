@@ -1,0 +1,45 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:garlic",
+              "farmerselation:chili_pepper",
+              "farmerselation:corn",
+              "farmerselation:barley",
+              "farmerselation:soybean",
+              "farmerselation:strawberry",
+              "farmerselation:napa_cabbage",
+              "farmerselation:radish",
+              "farmerselation:green_onion",
+              "farmerselation:ginger",
+              "farmerselation:cucumber"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.new_crops.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:corn"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.new_crops.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:iron_sickle",
+              "farmerselation:golden_sickle",
+              "farmerselation:diamond_sickle",
+              "farmerselation:netherite_sickle"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.sickle.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:iron_sickle"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.sickle.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

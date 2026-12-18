@@ -1,0 +1,38 @@
+{
+  "parent": "farmerselation:cooking/aged_cheese",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:wine_braised_beef",
+              "farmerselation:cheese_platter",
+              "farmerselation:seafood_platter"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.feast.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:cheese_platter"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.feast.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

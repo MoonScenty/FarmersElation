@@ -1,0 +1,45 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:red_grape",
+              "farmerselation:white_grape",
+              "farmerselation:black_grape",
+              "farmerselation:pink_grape",
+              "farmerselation:muscat_grape",
+              "farmerselation:golden_grape",
+              "farmerselation:frost_grape",
+              "farmerselation:crimson_grape",
+              "farmerselation:soul_grape",
+              "farmerselation:void_grape",
+              "farmerselation:starlight_grape"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.grapes.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:black_grape"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.grapes.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

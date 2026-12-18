@@ -1,0 +1,52 @@
+{
+  "parent": "farmerselation:end/end_soil",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:void_potato",
+              "farmerselation:chorus_tomato",
+              "farmerselation:moonlight_carrot",
+              "farmerselation:starlight_wheat",
+              "farmerselation:void_rice",
+              "farmerselation:ender_pepper",
+              "farmerselation:moonlight_berry",
+              "farmerselation:void_berry",
+              "farmerselation:starlight_strawberry",
+              "farmerselation:void_mushroom",
+              "farmerselation:galaxy_mushroom",
+              "farmerselation:starflower_herb",
+              "farmerselation:gravity_pumpkin",
+              "farmerselation:starlight_melon",
+              "farmerselation:crystal_lotus_root",
+              "farmerselation:dragon_berry",
+              "farmerselation:void_apple",
+              "farmerselation:starlight_apple"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.end_crops.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:void_potato"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.end_crops.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

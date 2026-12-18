@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:end_soil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.end_soil.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:end_soil"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.end_soil.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

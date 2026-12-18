@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:brewing/grapes",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bottled_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.bottled_wine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:bottled_wine"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.bottled_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

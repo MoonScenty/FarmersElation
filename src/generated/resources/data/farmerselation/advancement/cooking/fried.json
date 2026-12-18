@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:cooking/flour",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:french_fries",
+              "farmerselation:fried_chicken",
+              "farmerselation:onion_rings",
+              "farmerselation:donut",
+              "farmerselation:popcorn"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.fried.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:fried_chicken"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.fried.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

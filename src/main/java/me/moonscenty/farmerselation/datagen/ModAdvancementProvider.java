@@ -8,6 +8,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.advancement.WineGradePredicate;
+import me.moonscenty.farmerselation.item.WineGrade;
+import me.moonscenty.farmerselation.registry.ModItemSubPredicates;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.world.ModStructures;
 import net.minecraft.advancements.AdvancementHolder;
@@ -15,6 +18,8 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.HolderGetter;
@@ -31,8 +36,12 @@ import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
- * 이 모드의 발전과제 탭 (설계 문서 12.3). 뿌리는 들어오자마자 받고, 구조물 여덟 곳은 처음 들어서면 받는다.
- * 여덟 곳을 모두 찾으면 도전 과제(경험치 100). 구조물 안에 섰는지는 바닐라 위치 조건(structure)으로 잰다.
+ * 이 모드의 발전과제 탭. 뿌리는 들어오자마자 받는다.
+ * <ul>
+ *   <li>탐험 (설계 문서 12.3): 구조물 여덟 곳은 처음 들어서면 받고, 모두 찾으면 도전 과제(경험치 100).
+ *       구조물 안에 섰는지는 바닐라 위치 조건(structure)으로 잰다.</li>
+ *   <li>농사·요리·양조·네더·엔드 (설계 문서 12.4): 진행 단계마다 대표 산물을 얻으면 받는다.</li>
+ * </ul>
  */
 final class ModAdvancementProvider extends AdvancementProvider {
     static final ResourceLocation ROOT = FarmersElation.id("root");
@@ -88,6 +97,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                     .addCriterion("entered", entered)
                     .save(saver, discovery.id(), fileHelper));
         }
+        progression(root, saver, fileHelper);
         var all = net.minecraft.advancements.Advancement.Builder.advancement()
                 .parent(saved.get("ancient_greenhouse"))
                 .display(Items.FILLED_MAP, Component.translatable(titleKey("all_structures")),
@@ -96,5 +106,138 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 .requirements(AdvancementRequirements.Strategy.AND);
         criteria.forEach(all::addCriterion);
         all.save(saver, ALL_STRUCTURES, fileHelper);
+    }
+
+    /** 얻으면 받는 발전과제 하나 (아무거나 하나). id는 갈래/이름, 번역 키는 이름. */
+    private static AdvancementHolder obtain(AdvancementHolder parent, String branch, String name, ItemLike icon, AdvancementType type,
+                                            int xp, Consumer<AdvancementHolder> saver, ExistingFileHelper fileHelper,
+                                            ItemPredicate.Builder... any) {
+        var builder = net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(parent)
+                .display(icon, Component.translatable(titleKey(name)), Component.translatable(descriptionKey(name)), null, type,
+                        true, true, false)
+                .requirements(AdvancementRequirements.Strategy.OR);
+        for (int i = 0; i < any.length; i++) {
+            builder.addCriterion("has_" + i, InventoryChangeTrigger.TriggerInstance.hasItems(any[i]));
+        }
+        if (xp > 0) {
+            builder.rewards(AdvancementRewards.Builder.experience(xp));
+        }
+        return builder.save(saver, FarmersElation.id(branch + "/" + name), fileHelper);
+    }
+
+    private static ItemPredicate.Builder anyOf(ItemLike... items) {
+        return ItemPredicate.Builder.item().of(items);
+    }
+
+    @SafeVarargs
+    private static ItemLike[] items(Supplier<? extends ItemLike>... items) {
+        ItemLike[] out = new ItemLike[items.length];
+        for (int i = 0; i < items.length; i++) {
+            out[i] = items[i].get();
+        }
+        return out;
+    }
+
+    /** 와인 등급 이상의 병입 와인. */
+    private static ItemPredicate.Builder wineAtLeast(WineGrade grade) {
+        return ItemPredicate.Builder.item().of(ModItems.BOTTLED_WINE.get())
+                .withSubPredicate(ModItemSubPredicates.WINE_GRADE.get(), new WineGradePredicate(grade));
+    }
+
+    /** 오버월드 새 작물 (설계 문서 4장). 모두 모으는 도전 과제에도 쓴다. */
+    static List<Supplier<? extends ItemLike>> overworldCrops() {
+        return List.of(ModItems.GARLIC, ModItems.CHILI_PEPPER, ModItems.CORN, ModItems.BARLEY, ModItems.SOYBEAN, ModItems.STRAWBERRY,
+                ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER);
+    }
+
+    /**
+     * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
+     * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
+     */
+    private static void progression(AdvancementHolder root, Consumer<AdvancementHolder> saver, ExistingFileHelper fh) {
+        AdvancementType task = AdvancementType.TASK;
+        AdvancementType goal = AdvancementType.GOAL;
+        AdvancementType challenge = AdvancementType.CHALLENGE;
+        // 농사
+        AdvancementHolder crops = obtain(root, "farming", "new_crops", ModItems.CORN.get(), task, 0, saver, fh,
+                anyOf(overworldCrops().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY)));
+        obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
+        var everyField = net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(crops)
+                .display(ModItems.BARLEY_BAG.get(), Component.translatable(titleKey("every_field")),
+                        Component.translatable(descriptionKey("every_field")), null, challenge, true, true, false)
+                .rewards(AdvancementRewards.Builder.experience(50))
+                .requirements(AdvancementRequirements.Strategy.AND);
+        for (Supplier<? extends ItemLike> crop : overworldCrops()) {
+            everyField.addCriterion(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(crop.get().asItem()).getPath(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(crop.get()));
+        }
+        everyField.save(saver, FarmersElation.id("farming/every_field"), fh);
+
+        // 요리
+        AdvancementHolder flour = obtain(root, "cooking", "flour", ModItems.WHEAT_FLOUR.get(), task, 0, saver, fh,
+                anyOf(ModItems.WHEAT_FLOUR.get(), ModItems.ASH_FLOUR.get(), ModItems.STARLIGHT_FLOUR.get()));
+        obtain(flour, "cooking", "pizza", ModItems.CHEESE_PIZZA.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.CHEESE_PIZZA, ModItems.MUSHROOM_PIZZA, ModItems.SMOKED_MEAT_PIZZA)));
+        obtain(flour, "cooking", "fried", ModItems.FRIED_CHICKEN.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.FRENCH_FRIES, ModItems.FRIED_CHICKEN, ModItems.ONION_RINGS, ModItems.DONUT, ModItems.POPCORN)));
+        AdvancementHolder fermented = obtain(root, "cooking", "fermented", ModItems.KIMCHI.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.KIMCHI, ModItems.KKAKDUGI, ModItems.PICKLE, ModItems.DOENJANG, ModItems.GOCHUJANG,
+                        ModItems.SOY_SAUCE)));
+        AdvancementHolder cheese = obtain(fermented, "cooking", "aged_cheese", ModItems.AGED_CHEESE_WHEEL.get(), task, 0, saver, fh,
+                anyOf(ModItems.AGED_CHEESE_WHEEL.get()));
+        obtain(cheese, "cooking", "feast", ModItems.CHEESE_PLATTER.get(), goal, 0, saver, fh,
+                anyOf(items(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER)));
+
+        // 양조
+        AdvancementHolder grapes = obtain(root, "brewing", "grapes", ModItems.BLACK_GRAPE.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.RED_GRAPE, ModItems.WHITE_GRAPE, ModItems.BLACK_GRAPE, ModItems.PINK_GRAPE, ModItems.MUSCAT_GRAPE,
+                        ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.CRIMSON_GRAPE, ModItems.SOUL_GRAPE, ModItems.VOID_GRAPE,
+                        ModItems.STARLIGHT_GRAPE)));
+        AdvancementHolder wine = obtain(grapes, "brewing", "bottled_wine", ModItems.BOTTLED_WINE.get(), task, 0, saver, fh,
+                anyOf(ModItems.BOTTLED_WINE.get()));
+        AdvancementHolder vintage = obtain(wine, "brewing", "vintage_wine", ModItems.WINE_RACK.get(), goal, 0, saver, fh,
+                wineAtLeast(WineGrade.VINTAGE));
+        obtain(vintage, "brewing", "legendary_wine", ModItems.CRYSTAL_AGING_BARREL.get(), challenge, 100, saver, fh,
+                wineAtLeast(WineGrade.LEGENDARY));
+
+        // 네더
+        AdvancementHolder volcanic = obtain(root, "nether", "volcanic_soil", ModItems.VOLCANIC_SOIL.get(), task, 0, saver, fh,
+                anyOf(ModItems.VOLCANIC_SOIL.get()));
+        AdvancementHolder netherCrops = obtain(volcanic, "nether", "nether_crops", ModItems.FLAME_PEPPER.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.FLAME_PEPPER, ModItems.MAGMA_TOMATO, ModItems.ASH_POTATO, ModItems.ASH_WHEAT, ModItems.BLAZE_CORN,
+                        ModItems.INFERNAL_DATE, ModItems.ASH_MUSHROOM, ModItems.INFERNAL_PUMPKIN, ModItems.LAVA_MELON,
+                        ModItems.SOUL_CARROT, ModItems.SOUL_BERRY, ModItems.GHOST_MUSHROOM, ModItems.CRIMSON_APPLE,
+                        ModItems.BLOOD_ONION, ModItems.WARPED_CUCUMBER, ModItems.WARPED_CABBAGE, ModItems.BLUE_FLAME_PEPPER)));
+        obtain(netherCrops, "nether", "nether_greenhouse", ModItems.NETHER_GREENHOUSE_GLASS.get(), task,
+                0, saver, fh, anyOf(ModItems.NETHER_GREENHOUSE_GLASS.get()));
+
+        // 엔드
+        AdvancementHolder endSoil = obtain(root, "end", "end_soil", ModItems.END_SOIL.get(), task, 0, saver, fh,
+                anyOf(ModItems.END_SOIL.get()));
+        AdvancementHolder endCrops = obtain(endSoil, "end", "end_crops", ModItems.VOID_POTATO.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.VOID_POTATO, ModItems.CHORUS_TOMATO, ModItems.MOONLIGHT_CARROT, ModItems.STARLIGHT_WHEAT,
+                        ModItems.VOID_RICE, ModItems.ENDER_PEPPER, ModItems.MOONLIGHT_BERRY, ModItems.VOID_BERRY,
+                        ModItems.STARLIGHT_STRAWBERRY, ModItems.VOID_MUSHROOM, ModItems.GALAXY_MUSHROOM, ModItems.STARFLOWER_HERB,
+                        ModItems.GRAVITY_PUMPKIN, ModItems.STARLIGHT_MELON, ModItems.CRYSTAL_LOTUS_ROOT, ModItems.DRAGON_BERRY,
+                        ModItems.VOID_APPLE, ModItems.STARLIGHT_APPLE)));
+        obtain(endCrops, "end", "end_special_meal", ModItems.END_SPECIAL_MEAL.get(), goal, 0, saver, fh,
+                anyOf(ModItems.END_SPECIAL_MEAL.get()));
+        AdvancementHolder endGlass = obtain(endCrops, "end", "end_greenhouse", ModItems.END_GREENHOUSE_GLASS.get(), task, 0, saver, fh,
+                anyOf(ModItems.END_GREENHOUSE_GLASS.get()));
+
+        // 최종: 두 차원 온실 유리를 모두 갖춘다
+        net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(endGlass)
+                .display(ModItems.END_GREENHOUSE_GLASS.get(), Component.translatable(titleKey("two_greenhouses")),
+                        Component.translatable(descriptionKey("two_greenhouses")), null, goal, true, true, false)
+                .addCriterion("nether_glass", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.NETHER_GREENHOUSE_GLASS.get()))
+                .addCriterion("end_glass", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.END_GREENHOUSE_GLASS.get()))
+                .requirements(AdvancementRequirements.Strategy.AND)
+                .save(saver, FarmersElation.id("end/two_greenhouses"), fh);
     }
 }

@@ -1,0 +1,42 @@
+{
+  "parent": "farmerselation:brewing/vintage_wine",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bottled_wine",
+            "predicates": {
+              "farmerselation:wine_grade": {
+                "min": "legendary"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.legendary_wine.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:crystal_aging_barrel"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.legendary_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

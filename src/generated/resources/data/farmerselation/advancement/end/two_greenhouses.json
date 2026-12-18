@@ -1,0 +1,47 @@
+{
+  "parent": "farmerselation:end/end_greenhouse",
+  "criteria": {
+    "end_glass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:end_greenhouse_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "nether_glass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:nether_greenhouse_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.two_greenhouses.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:end_greenhouse_glass"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.two_greenhouses.title"
+    }
+  },
+  "requirements": [
+    [
+      "nether_glass"
+    ],
+    [
+      "end_glass"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

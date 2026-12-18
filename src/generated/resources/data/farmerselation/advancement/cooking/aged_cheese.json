@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:cooking/fermented",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:aged_cheese_wheel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.aged_cheese.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:aged_cheese_wheel"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.aged_cheese.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

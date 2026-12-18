@@ -1,0 +1,40 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:orange",
+              "farmerselation:olive",
+              "farmerselation:lemon",
+              "farmerselation:peach",
+              "farmerselation:pear",
+              "farmerselation:cherry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.fruit.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:orange"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.fruit.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

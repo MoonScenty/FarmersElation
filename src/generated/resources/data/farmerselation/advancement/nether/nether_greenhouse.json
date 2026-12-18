@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:nether/nether_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:nether_greenhouse_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.nether_greenhouse.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:nether_greenhouse_glass"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.nether_greenhouse.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

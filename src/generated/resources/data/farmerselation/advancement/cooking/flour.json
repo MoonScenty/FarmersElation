@@ -1,0 +1,37 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:wheat_flour",
+              "farmerselation:ash_flour",
+              "farmerselation:starlight_flour"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.flour.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:wheat_flour"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.flour.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

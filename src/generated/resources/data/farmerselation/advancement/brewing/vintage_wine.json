@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:brewing/bottled_wine",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bottled_wine",
+            "predicates": {
+              "farmerselation:wine_grade": {
+                "min": "vintage"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.vintage_wine.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:wine_rack"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.vintage_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

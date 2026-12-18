@@ -1,0 +1,37 @@
+{
+  "parent": "farmerselation:cooking/flour",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:cheese_pizza",
+              "farmerselation:mushroom_pizza",
+              "farmerselation:smoked_meat_pizza"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.pizza.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:cheese_pizza"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.pizza.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

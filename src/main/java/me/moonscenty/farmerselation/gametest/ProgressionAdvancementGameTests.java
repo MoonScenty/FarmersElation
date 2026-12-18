@@ -1,0 +1,141 @@
+package me.moonscenty.farmerselation.gametest;
+
+import java.util.List;
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.item.WineGrade;
+import me.moonscenty.farmerselation.registry.ModDataComponents;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** 농사·요리·양조·네더·엔드 진행 발전과제 (설계 문서 12.4): 대표 산물을 얻으면 받고, 와인은 숙성 등급을 잰다. */
+@GameTestHolder(FarmersElation.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class ProgressionAdvancementGameTests {
+    private static final List<String> IDS = List.of("farming/new_crops", "farming/fruit", "farming/sickle", "farming/every_field",
+            "cooking/flour", "cooking/pizza", "cooking/fried", "cooking/fermented", "cooking/aged_cheese", "cooking/feast",
+            "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
+            "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
+            "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
+    private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
+            ModItems.BARLEY.get(), ModItems.SOYBEAN.get(), ModItems.STRAWBERRY.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(),
+            ModItems.GREEN_ONION.get(), ModItems.GINGER.get(), ModItems.CUCUMBER.get());
+
+    private ProgressionAdvancementGameTests() {
+    }
+
+    private static AdvancementHolder advancement(GameTestHelper helper, String path) {
+        ResourceLocation id = FarmersElation.id(path);
+        AdvancementHolder holder = helper.getLevel().getServer().getAdvancements().get(id);
+        helper.assertTrue(holder != null, "발전과제가 있다: " + id);
+        return holder;
+    }
+
+    /**
+     * 레벨·접속 목록에 넣지 않은 플레이어 (넣으면 다른 모드가 접속 패킷을 보내려다 테스트가 깨진다).
+     * 레시피 해금 발전과제가 패킷을 보내므로, 바닐라 가짜 플레이어처럼 빈 채널에 물린 연결을 붙인다.
+     */
+    private static ServerPlayer player(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "farmer");
+        ServerPlayer player = new ServerPlayer(server, helper.getLevel(), profile,
+                net.minecraft.server.level.ClientInformation.createDefault());
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(server, connection, player,
+                net.minecraft.server.network.CommonListenerCookie.createInitial(profile, false));
+        return player;
+    }
+
+    /** 아이템을 손에 넣은 것처럼 인벤토리 변화 조건을 건드린다. */
+    private static void obtain(ServerPlayer player, ItemStack stack) {
+        player.getInventory().add(stack.copy());
+        CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), stack);
+    }
+
+    private static boolean done(ServerPlayer player, AdvancementHolder holder) {
+        return player.getAdvancements().getOrStartProgress(holder).isDone();
+    }
+
+    private static ItemStack wine(WineGrade grade) {
+        ItemStack bottle = new ItemStack(ModItems.BOTTLED_WINE.get());
+        bottle.set(ModDataComponents.GRAPE.get(), ModItems.RED_GRAPE.get());
+        bottle.set(ModDataComponents.WINE_AGE.get(), grade.ticks());
+        return bottle;
+    }
+
+    /** 스물두 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
+        ResourceLocation root = FarmersElation.id("root");
+        for (String path : IDS) {
+            AdvancementHolder holder = advancement(helper, path);
+            helper.assertTrue(holder.value().display().isPresent(), "보이는 발전과제: " + path);
+            ResourceLocation at = holder.id();
+            for (int depth = 0; depth < 8 && !at.equals(root); depth++) {
+                at = advancement(helper, at.getPath()).value().parent().orElseThrow();
+            }
+            helper.assertTrue(at.equals(root), "뿌리에 닿는다: " + path);
+        }
+        helper.succeed();
+    }
+
+    /** 새 작물 하나로 첫 과제를 받고, 열한 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void everyFieldNeedsAllElevenCrops(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        AdvancementHolder first = advancement(helper, "farming/new_crops");
+        AdvancementHolder every = advancement(helper, "farming/every_field");
+        obtain(player, new ItemStack(ModItems.GARLIC.get()));
+        helper.assertTrue(done(player, first), "마늘로 첫 과제");
+        for (int i = 1; i < OVERWORLD_CROPS.size() - 1; i++) {
+            obtain(player, new ItemStack(OVERWORLD_CROPS.get(i)));
+        }
+        helper.assertFalse(done(player, every), "열 가지로는 아직");
+        int xp = player.totalExperience;
+        obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
+        helper.assertTrue(done(player, every), "열한 가지를 모두");
+        helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
+        helper.succeed();
+    }
+
+    /** 고급 와인으로는 빈티지를 못 받고, 빈티지 와인은 빈티지만, 전설 와인은 전설까지 받는다 (경험치 100). */
+    @GameTest(template = "empty_5x4x5")
+    public static void wineAdvancementsMeasureGrade(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        AdvancementHolder bottled = advancement(helper, "brewing/bottled_wine");
+        AdvancementHolder vintage = advancement(helper, "brewing/vintage_wine");
+        AdvancementHolder legendary = advancement(helper, "brewing/legendary_wine");
+        obtain(player, wine(WineGrade.FINE));
+        helper.assertTrue(done(player, bottled) && !done(player, vintage), "고급 와인: 병입만");
+        obtain(player, new ItemStack(ModItems.BOTTLED_WINE.get()));
+        helper.assertFalse(done(player, vintage), "숙성일 없는 병은 빈티지가 아니다");
+        obtain(player, wine(WineGrade.VINTAGE));
+        helper.assertTrue(done(player, vintage) && !done(player, legendary), "빈티지 와인: 빈티지까지");
+        int xp = player.totalExperience;
+        obtain(player, wine(WineGrade.LEGENDARY));
+        helper.assertTrue(done(player, legendary), "전설 와인");
+        helper.assertTrue(player.totalExperience >= xp + 100, "경험치 100");
+        helper.succeed();
+    }
+
+    /** 온실 유리 하나로는 "세 차원, 한 농장"을 못 받고, 둘을 모두 갖추면 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void twoGreenhousesNeedsBothGlasses(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        AdvancementHolder both = advancement(helper, "end/two_greenhouses");
+        obtain(player, new ItemStack(ModItems.NETHER_GREENHOUSE_GLASS.get()));
+        helper.assertTrue(done(player, advancement(helper, "nether/nether_greenhouse")) && !done(player, both), "네더 유리만");
+        obtain(player, new ItemStack(ModItems.END_GREENHOUSE_GLASS.get()));
+        helper.assertTrue(done(player, both), "두 유리 모두");
+        helper.succeed();
+    }
+}

@@ -1,0 +1,167 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "barley": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chili_pepper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:chili_pepper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "corn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:corn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cucumber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cucumber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "garlic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:garlic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ginger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:ginger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "green_onion": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:green_onion"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "napa_cabbage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:napa_cabbage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "radish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:radish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "soybean": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:soybean"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:strawberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_field.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:barley_bag"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_field.title"
+    }
+  },
+  "requirements": [
+    [
+      "garlic"
+    ],
+    [
+      "chili_pepper"
+    ],
+    [
+      "corn"
+    ],
+    [
+      "barley"
+    ],
+    [
+      "soybean"
+    ],
+    [
+      "strawberry"
+    ],
+    [
+      "napa_cabbage"
+    ],
+    [
+      "radish"
+    ],
+    [
+      "green_onion"
+    ],
+    [
+      "ginger"
+    ],
+    [
+      "cucumber"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

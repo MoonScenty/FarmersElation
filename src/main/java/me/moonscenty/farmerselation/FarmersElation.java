@@ -14,6 +14,7 @@ import me.moonscenty.farmerselation.registry.ModCreativeTabs;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModLootModifiers;
+import me.moonscenty.farmerselation.registry.ModItemSubPredicates;
 import me.moonscenty.farmerselation.registry.ModPlacementModifiers;
 import me.moonscenty.farmerselation.registry.ModStructureTypes;
 import me.moonscenty.farmerselation.registry.ModRecipes;
@@ -40,6 +41,7 @@ public final class FarmersElation {
         ModCreativeTabs.register(modEventBus);
         ModPlacementModifiers.register(modEventBus);
         ModStructureTypes.register(modEventBus);
+        ModItemSubPredicates.register(modEventBus);
         ModLootModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);

@@ -1,0 +1,51 @@
+{
+  "parent": "farmerselation:nether/volcanic_soil",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:flame_pepper",
+              "farmerselation:magma_tomato",
+              "farmerselation:ash_potato",
+              "farmerselation:ash_wheat",
+              "farmerselation:blaze_corn",
+              "farmerselation:infernal_date",
+              "farmerselation:ash_mushroom",
+              "farmerselation:infernal_pumpkin",
+              "farmerselation:lava_melon",
+              "farmerselation:soul_carrot",
+              "farmerselation:soul_berry",
+              "farmerselation:ghost_mushroom",
+              "farmerselation:crimson_apple",
+              "farmerselation:blood_onion",
+              "farmerselation:warped_cucumber",
+              "farmerselation:warped_cabbage",
+              "farmerselation:blue_flame_pepper"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.nether_crops.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:flame_pepper"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.nether_crops.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

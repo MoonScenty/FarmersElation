@@ -1,0 +1,40 @@
+{
+  "parent": "farmerselation:root",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:kimchi",
+              "farmerselation:kkakdugi",
+              "farmerselation:pickle",
+              "farmerselation:doenjang",
+              "farmerselation:gochujang",
+              "farmerselation:soy_sauce"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.fermented.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:kimchi"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.fermented.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
