@@ -136,4 +136,18 @@ public final class VineyardGameTests {
         helper.assertTrue(grape && cutting, "포도: " + grape + ", 삽목: " + cutting);
         helper.succeed();
     }
+
+    /** 포도 농장 헛간 곁에 농부 한 명이 서 있고, 사라지지 않으며, 곧 퇴비통을 일터로 잡는다. */
+    @GameTest(template = "vineyard/vineyard", timeoutTicks = 800)
+    public static void vineyardHasFarmer(GameTestHelper helper) {
+        helper.succeedWhen(() -> {
+            var villagers = helper.getEntities(net.minecraft.world.entity.EntityType.VILLAGER);
+            helper.assertTrue(villagers.size() == 1, "주민 한 명: " + villagers.size());
+            var farmer = villagers.get(0);
+            helper.assertTrue(farmer.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FARMER
+                    && farmer.isPersistenceRequired(), "농부, 사라지지 않음: " + farmer.getVillagerData());
+            helper.assertTrue(farmer.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isPresent(),
+                    "퇴비통을 일터로 잡는다");
+        });
+    }
 }

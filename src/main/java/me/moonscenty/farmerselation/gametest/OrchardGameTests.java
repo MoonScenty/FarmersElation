@@ -139,4 +139,18 @@ public final class OrchardGameTests {
         helper.assertTrue(fruit && saplings >= 10, "과일: " + fruit + ", 묘목 10묶음 이상: " + saplings);
         helper.succeed();
     }
+
+    /** 과수원 가운데 농부 한 명이 서 있고, 사라지지 않으며, 곧 퇴비통을 일터로 잡는다. */
+    @GameTest(template = "orchard/orchard", timeoutTicks = 800)
+    public static void orchardHasFarmer(GameTestHelper helper) {
+        helper.succeedWhen(() -> {
+            var villagers = helper.getEntities(net.minecraft.world.entity.EntityType.VILLAGER);
+            helper.assertTrue(villagers.size() == 1, "주민 한 명: " + villagers.size());
+            var farmer = villagers.get(0);
+            helper.assertTrue(farmer.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FARMER
+                    && farmer.isPersistenceRequired(), "농부, 사라지지 않음: " + farmer.getVillagerData());
+            helper.assertTrue(farmer.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isPresent(),
+                    "퇴비통을 일터로 잡는다");
+        });
+    }
 }

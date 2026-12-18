@@ -119,4 +119,18 @@ public final class WindmillGameTests {
         helper.assertTrue(grain && flour >= 3, "곡물: " + grain + ", 밀가루 3묶음 이상: " + flour);
         helper.succeed();
     }
+
+    /** 풍차 방앗간 마당에 농부 한 명이 서 있고, 사라지지 않으며, 곧 퇴비통을 일터로 잡는다. */
+    @GameTest(template = "windmill/windmill", timeoutTicks = 800)
+    public static void windmillHasFarmer(GameTestHelper helper) {
+        helper.succeedWhen(() -> {
+            var villagers = helper.getEntities(net.minecraft.world.entity.EntityType.VILLAGER);
+            helper.assertTrue(villagers.size() == 1, "주민 한 명: " + villagers.size());
+            var farmer = villagers.get(0);
+            helper.assertTrue(farmer.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FARMER
+                    && farmer.isPersistenceRequired(), "농부, 사라지지 않음: " + farmer.getVillagerData());
+            helper.assertTrue(farmer.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isPresent(),
+                    "퇴비통을 일터로 잡는다");
+        });
+    }
 }
