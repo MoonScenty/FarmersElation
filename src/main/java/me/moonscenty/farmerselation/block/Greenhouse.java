@@ -1,7 +1,7 @@
 package me.moonscenty.farmerselation.block;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.config.ServerConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -48,7 +48,7 @@ public final class Greenhouse {
 
     /** 이 자리에서 그 차원 작물이 자랄 수 있는지: 고향 차원이거나, 위에 그 차원의 온실 유리가 있다. */
     public static boolean allowsGrowth(Climate climate, BlockGetter level, BlockPos pos) {
-        if (!CommonConfig.dimensionalCropsNeedGreenhouse()) {
+        if (!ServerConfig.dimensionalCropsNeedGreenhouse()) {
             return true;
         }
         ResourceKey<Level> dimension = dimension(level);

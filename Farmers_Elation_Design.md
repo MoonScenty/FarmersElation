@@ -646,7 +646,7 @@ flowchart LR
 - 조건이 맞지 않으면 작물은 사라지지 않고 성장만 멈춘다. 온실 유리를 치우면 다시 성장이 멈춘다.
 - 오버월드 작물과 일반 포도 품종에는 차원 제한이 없으므로 온실 유리가 필요 없다.
 - 온실 유리는 일반 유리처럼 투명하고, 부수면 그대로 회수된다. 블록 태그 `farmerselation:nether_greenhouse_glass`, `farmerselation:end_greenhouse_glass`로 판정하므로 데이터팩에서 다른 블록을 온실 유리로 추가할 수 있다.
-- 공통 설정 `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 모든 차원에서 자란다.
+- 서버 설정 `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 모든 차원에서 자란다.
 - 온실 유리 재료(마그마 크림, 튀긴 코러스 열매)는 해당 차원을 방문해야 안정적으로 얻을 수 있어, 차원에 들어가지 않고 특산품을 확보하는 진행 우회를 막는다.
 
 향후 확장으로 검토할 항목은 다음과 같다.
@@ -1073,7 +1073,7 @@ src/generated/resources/            datagen 출력
 
 ### 17.2 설정 항목
 
-실제 설정 파일은 `config/farmerselation-common.toml`(공통 설정)이다.
+설정 파일은 두 개다. 공통 설정 `config/farmerselation-common.toml`은 서버·클라이언트가 각자 읽는다.
 
 ```toml
 [worldgen]
@@ -1084,10 +1084,16 @@ wildCropFrequencyMultiplier = 1.0   # 0.0~10.0
 volcanicSoilTrampling = true
 endSoilTrampling = true
 netherFarmlandTrampling = true
-dimensionalCropsNeedGreenhouse = true
 
 [compatibility]
 enableOptionalMobDrops = true
+```
+
+서버 설정 `<월드>/serverconfig/farmerselation-server.toml`은 월드마다 따로 있고, NeoForge가 접속한 클라이언트에 그대로 보낸다. 클라이언트도 같은 판정을 보여 줘야 하는 규칙(Jade 성장 조건 안내)을 여기 둔다. 모든 월드의 기본값은 `defaultconfigs/farmerselation-server.toml`로 정한다.
+
+```toml
+[farming]
+dimensionalCropsNeedGreenhouse = true
 ```
 
 `enableOptionalMobDrops`는 스트라이더·호글린 추가 드롭(6.4)을 켠다. `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 온실 유리 없이 모든 차원에서 자란다. 추후 후보는 `cropGrowthMultiplier`, `allowCrossDimensionGrowing`, `netherHeatRange`·`endEnergyRange`(지금은 가로 4칸·위 1칸 고정), `fermentationTimeMultiplier`, `agingTimeMultiplier`, `enableWineFoodEffects`, `enableFruitTrees`, `enableStructures`, `enableCreateIntegration`이다. 언로드된 청크에서의 숙성(진행)과 서버가 꺼진 동안의 숙성(진행 안 함)은 설정 없이 고정이다. 이미 저장된 아이템과 블록을 제거하는 방식의 비활성화는 피하고, 레시피 및 생성 여부를 조절하는 설정을 우선한다.

@@ -5,6 +5,7 @@ import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.config.ServerConfig;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -40,6 +41,7 @@ public final class FarmersElation {
         ModLootModifiers.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         modEventBus.addListener(ModCapabilities::register);
         // 차원 비료도 뼛가루처럼 발사기로 뿌린다.
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {

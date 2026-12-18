@@ -8,7 +8,9 @@ import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
-import me.moonscenty.farmerselation.config.CommonConfig;
+import me.moonscenty.farmerselation.block.GrowthConditions;
+import me.moonscenty.farmerselation.config.ServerConfig;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import me.moonscenty.farmerselation.item.DimensionFertilizerItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -137,19 +139,32 @@ public final class GreenhouseGameTests {
         helper.succeed();
     }
 
-    /** 설정(dimensionalCropsNeedGreenhouse)을 끄면 유리 없이도 어느 차원에서나 자란다. */
+    /**
+     * 설정(dimensionalCropsNeedGreenhouse)을 끄면 유리 없이도 어느 차원에서나 자란다. 이 설정은 서버 설정이라
+     * 접속한 클라이언트도 같은 값을 받고, Jade 성장 조건 안내도 온실 줄을 빼고 보인다.
+     */
     @GameTest(template = "empty_5x4x5")
     public static void greenhouseRuleCanBeTurnedOff(GameTestHelper helper) {
         helper.setBlock(SOIL, ModBlocks.END_SOIL.get().defaultBlockState().setValue(EndSoilBlock.ENERGY, EndSoilBlock.MAX_ENERGY));
         helper.setBlock(CROP, ModBlocks.VOID_POTATO_CROP.get());
-        boolean before = CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.get();
-        CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(false);
+        helper.assertTrue(ServerConfig.SPEC.isLoaded(), "서버 설정이 읽혀 있어야 함");
+        helper.assertTrue(greenhouseHint(helper), "설정이 켜져 있으면 온실 안내가 보인다");
+        boolean before = ServerConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.get();
+        ServerConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(false);
         try {
+            helper.assertFalse(greenhouseHint(helper), "설정을 끄면 온실 안내가 없다");
             helper.assertTrue(fertilize(helper), "설정을 끄면 유리 없이도 공허 비료가 듣는다");
         } finally {
-            CommonConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(before);
+            ServerConfig.DIMENSIONAL_CROPS_NEED_GREENHOUSE.set(before);
         }
         helper.succeed();
+    }
+
+    private static boolean greenhouseHint(GameTestHelper helper) {
+        BlockPos abs = helper.absolutePos(CROP);
+        return GrowthConditions.describe(helper.getLevel(), abs, helper.getLevel().getBlockState(abs)).stream()
+                .anyMatch(line -> line.getContents() instanceof TranslatableContents t
+                        && t.getKey().equals(GrowthConditions.END_GREENHOUSE_KEY));
     }
 
     /** 유리 여덟로 마그마 크림(네더)이나 튀긴 코러스 열매(엔드)를 둘러 여덟 장. 그냥 부숴도 그대로 나온다. */

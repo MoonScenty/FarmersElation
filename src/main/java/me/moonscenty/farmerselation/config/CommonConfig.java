@@ -5,6 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * 공통(서버·클라이언트 공유) 설정. 항목은 설계 문서 17.2절을 기준으로 추가한다.
  * 항목마다 lang 파일에 {@code farmerselation.configuration.<key>} 번역 키를 함께 넣는다.
+ * 클라이언트도 같은 값을 알아야 하는 규칙(온실)은 서버가 접속한 클라이언트에 보내 주는 {@link ServerConfig}에 둔다.
  */
 public final class CommonConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -40,10 +41,6 @@ public final class CommonConfig {
     public static final ModConfigSpec.BooleanValue NETHER_FARMLAND_TRAMPLING = BUILDER
             .comment("Jumping or falling onto Crimson or Warped Farmland turns it back into Nylium, like vanilla Farmland.")
             .define("netherFarmlandTrampling", true);
-    public static final ModConfigSpec.BooleanValue DIMENSIONAL_CROPS_NEED_GREENHOUSE = BUILDER
-            .comment("Nether crops grow only in the Nether and End crops only in the End, unless a matching",
-                    "Greenhouse Glass is within 16 blocks above the crop. Turn off to let them grow in any dimension.")
-            .define("dimensionalCropsNeedGreenhouse", true);
 
     static {
         BUILDER.pop();
@@ -80,11 +77,6 @@ public final class CommonConfig {
     /** 진홍빛·뒤틀린 경작지가 밟히면 나일리움으로 돌아가는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
     public static boolean netherFarmlandTrampling() {
         return !SPEC.isLoaded() || NETHER_FARMLAND_TRAMPLING.get();
-    }
-
-    /** 차원 작물이 고향 차원 밖에서 온실 유리를 요구하는지. 설정이 아직 안 읽혔으면 기본값(켜짐). */
-    public static boolean dimensionalCropsNeedGreenhouse() {
-        return !SPEC.isLoaded() || DIMENSIONAL_CROPS_NEED_GREENHOUSE.get();
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
