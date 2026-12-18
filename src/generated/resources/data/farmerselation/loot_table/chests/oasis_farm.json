@@ -242,14 +242,14 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "farmerselation:orchard",
-              "destination": "farmerselation:on_orchard_maps",
+              "decoration": "farmerselation:drying_yard",
+              "destination": "farmerselation:on_drying_yard_maps",
               "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:set_name",
               "name": {
-                "translate": "filled_map.farmerselation.orchard"
+                "translate": "filled_map.farmerselation.drying_yard"
               },
               "target": "item_name"
             }

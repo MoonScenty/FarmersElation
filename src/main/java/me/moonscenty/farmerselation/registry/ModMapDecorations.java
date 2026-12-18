@@ -22,11 +22,12 @@ public final class ModMapDecorations {
     public static final DeferredHolder<MapDecorationType, MapDecorationType> WINDMILL = register("windmill", 0xA07A44);
     public static final DeferredHolder<MapDecorationType, MapDecorationType> BAKERY = register("bakery", 0xD9A23A);
     public static final DeferredHolder<MapDecorationType, MapDecorationType> OASIS_FARM = register("oasis_farm", 0xC2A35A);
+    public static final DeferredHolder<MapDecorationType, MapDecorationType> DRYING_YARD = register("drying_yard", 0x9C5A2E);
 
     /** 지도 이름(ModStructureMaps.name)별 표시. */
     public static final Map<String, DeferredHolder<MapDecorationType, MapDecorationType>> BY_MAP = Map.of(
             "vineyard", VINEYARD, "winery", WINERY, "orchard", ORCHARD, "windmill", WINDMILL, "bakery", BAKERY,
-            "oasis_farm", OASIS_FARM);
+            "oasis_farm", OASIS_FARM, "drying_yard", DRYING_YARD);
 
     private ModMapDecorations() {
     }

@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:explore/oasis_farm",
+  "criteria": {
+    "entered": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "farmerselation:drying_yard"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.drying_yard.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:dried_date"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.drying_yard.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

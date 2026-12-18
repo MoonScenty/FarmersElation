@@ -25,7 +25,8 @@ public record ModStructureMaps(String name, ResourceKey<Structure> structure, in
             new ModStructureMaps("vineyard", ModStructures.VINEYARD, 4, 12, "winery"),
             new ModStructureMaps("bakery", ModStructures.BAKERY, 4, 12, "vineyard"),
             new ModStructureMaps("winery", ModStructures.WINERY, 5, 14, "oasis_farm"),
-            new ModStructureMaps("oasis_farm", ModStructures.OASIS_FARM, 4, 12, "orchard"));
+            new ModStructureMaps("oasis_farm", ModStructures.OASIS_FARM, 4, 12, "drying_yard"),
+            new ModStructureMaps("drying_yard", ModStructures.DRYING_YARD, 3, 10, "orchard"));
 
     /** 거래 한 번에 파는 횟수와 주민이 얻는 경험치 (바닐라 지도 제작자의 탐험 지도와 같다). */
     public static final int MAX_USES = 12;

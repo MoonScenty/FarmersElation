@@ -49,6 +49,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "drying_yard": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "farmerselation:drying_yard"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "oasis_farm": {
       "conditions": {
         "player": [
@@ -177,6 +193,9 @@
     ],
     [
       "oasis_farm"
+    ],
+    [
+      "drying_yard"
     ],
     [
       "abandoned_nether_farm"

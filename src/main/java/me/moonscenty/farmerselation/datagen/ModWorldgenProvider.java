@@ -351,7 +351,10 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     ModStructures.BAKERY_TEMPLATE, ModStructures.HAS_BAKERY, 44, 18, 1_093_518_847),
             // 오아시스 농장: 사막에만 나서 격자를 조금 촘촘히 한다. 맨 아래 사암 받침층은 땅속에 묻는다.
             new SurfaceStructure(ModStructures.OASIS_FARM, ModStructures.OASIS_FARM_SET, ModStructures.OASIS_FARM_POOL,
-                    ModStructures.OASIS_FARM_TEMPLATE, ModStructures.HAS_OASIS_FARM, 32, 12, 1_318_377_401, -1));
+                    ModStructures.OASIS_FARM_TEMPLATE, ModStructures.HAS_OASIS_FARM, 32, 12, 1_318_377_401, -1),
+            // 사암 건조장: 사막에만 난다. 바닥이 사암이라 받침층이 없다.
+            new SurfaceStructure(ModStructures.DRYING_YARD, ModStructures.DRYING_YARD_SET, ModStructures.DRYING_YARD_POOL,
+                    ModStructures.DRYING_YARD_TEMPLATE, ModStructures.HAS_DRYING_YARD, 36, 14, 1_602_993_151));
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         for (FruitTreeSet tree : FruitTreeSet.ALL) {

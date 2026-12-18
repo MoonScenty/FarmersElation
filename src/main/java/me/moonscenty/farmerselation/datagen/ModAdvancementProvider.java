@@ -38,7 +38,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 /**
  * 이 모드의 발전과제 탭. 뿌리는 들어오자마자 받는다.
  * <ul>
- *   <li>탐험 (설계 문서 12.3): 구조물 아홉 곳은 처음 들어서면 받고, 모두 찾으면 도전 과제(경험치 100).
+ *   <li>탐험 (설계 문서 12.3): 구조물 열 곳은 처음 들어서면 받고, 모두 찾으면 도전 과제(경험치 100).
  *       구조물 안에 섰는지는 바닐라 위치 조건(structure)으로 잰다.</li>
  *   <li>농사·요리·양조·네더·엔드 (설계 문서 12.4): 진행 단계마다 대표 산물을 얻으면 받는다.</li>
  * </ul>
@@ -61,6 +61,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
             new Discovery("windmill", ModStructures.WINDMILL, ModItems.MILLSTONE, null),
             new Discovery("bakery", ModStructures.BAKERY, ModItems.CHERRY_PIE, "windmill"),
             new Discovery("oasis_farm", ModStructures.OASIS_FARM, ModItems.DATE, null),
+            new Discovery("drying_yard", ModStructures.DRYING_YARD, ModItems.DRIED_DATE, "oasis_farm"),
             new Discovery("abandoned_nether_farm", ModStructures.ABANDONED_NETHER_FARM, ModItems.ASH_POTATO, null),
             new Discovery("soul_brewery", ModStructures.SOUL_BREWERY, ModItems.SOUL_GRAPE, "abandoned_nether_farm"),
             new Discovery("ancient_greenhouse", ModStructures.ANCIENT_GREENHOUSE, ModItems.STARLIGHT_APPLE, null));

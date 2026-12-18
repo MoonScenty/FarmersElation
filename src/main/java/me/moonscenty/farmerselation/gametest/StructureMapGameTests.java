@@ -32,11 +32,11 @@ public final class StructureMapGameTests {
     private StructureMapGameTests() {
     }
 
-    /** 지도 여섯 장의 구조물 태그가 저마다 그 구조물 하나를 가리킨다. */
+    /** 지도 일곱 장의 구조물 태그가 저마다 그 구조물 하나를 가리킨다. */
     @GameTest(template = "empty_5x4x5")
     public static void mapTagsPointAtStructures(GameTestHelper helper) {
         Registry<Structure> structures = helper.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE);
-        helper.assertTrue(ModStructureMaps.ALL.size() == 6, "오버월드 구조물 여섯");
+        helper.assertTrue(ModStructureMaps.ALL.size() == 7, "오버월드 구조물 일곱");
         for (ModStructureMaps map : ModStructureMaps.ALL) {
             var tagged = structures.getTag(map.tag()).orElseThrow();
             helper.assertTrue(tagged.size() == 1 && tagged.get(0).is(map.structure()), "태그 " + map.tag().location() + ": " + tagged);
@@ -44,11 +44,11 @@ public final class StructureMapGameTests {
         helper.succeed();
     }
 
-    /** 농부 주민은 숙련에 과수원·풍차, 전문가에 포도 농장·제과점·오아시스 농장, 장인에 와인 양조장 지도를 판다. 다른 단계와 다른 직업에는 없다. */
+    /** 농부 주민은 숙련에 과수원·풍차·사암 건조장, 전문가에 포도 농장·제과점·오아시스 농장, 장인에 와인 양조장 지도를 판다. 다른 단계와 다른 직업에는 없다. */
     @GameTest(template = "empty_5x4x5")
     public static void farmerSellsStructureMaps(GameTestHelper helper) {
         var farmer = VillagerTrades.TRADES.get(VillagerProfession.FARMER);
-        Map<Integer, Integer> expected = Map.of(1, 0, 2, 0, 3, 2, 4, 3, 5, 1);
+        Map<Integer, Integer> expected = Map.of(1, 0, 2, 0, 3, 3, 4, 3, 5, 1);
         expected.forEach((level, count) -> {
             long maps = farmer.get(level.intValue()).length == 0 ? 0
                     : java.util.Arrays.stream(farmer.get(level.intValue()))
@@ -86,7 +86,7 @@ public final class StructureMapGameTests {
     }
 
     /**
-     * 지도 여섯 장마다 제 표시(대표 산물 모양)를 단다: 표시 종류가 등록되어 있고 그림 파일이 있으며, 바닐라 저택 표시처럼
+     * 지도 일곱 장마다 제 표시(대표 산물 모양)를 단다: 표시 종류가 등록되어 있고 그림 파일이 있으며, 바닐라 저택 표시처럼
      * 탐험 지도 표시이고 액자 지도에도 보이며 지도 아이템 무늬를 서로 다른 색으로 물들인다. 농부 거래와 구조물 상자 지도 모두 이 표시를 쓴다.
      */
     @GameTest(template = "empty_5x4x5")

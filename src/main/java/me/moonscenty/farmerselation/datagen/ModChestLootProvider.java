@@ -34,6 +34,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
     static final ResourceKey<LootTable> BAKERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.BAKERY_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
     static final ResourceKey<LootTable> OASIS_FARM = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.OASIS_FARM_CHEST);
+    static final ResourceKey<LootTable> DRYING_YARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.DRYING_YARD_CHEST);
     static final ResourceKey<LootTable> SOUL_BREWERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.SOUL_BREWERY_CHEST);
     static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
             ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ANCIENT_GREENHOUSE_CHEST);
@@ -89,6 +90,22 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 사암 건조장: 말린 과일 위주 3~5묶음 (말린 대추야자·무화과, 생과일과 씨앗, 무화과 잼), 갈무리 1~2묶음 (강정, 설탕, 병, 꿀, 드물게 건조대).
+        output.accept(DRYING_YARD, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.DRIED_DATE.get(), 2, 6, 8))
+                        .add(count(ModItems.DRIED_FIG.get(), 2, 6, 8))
+                        .add(count(ModItems.DATE.get(), 2, 5, 5))
+                        .add(count(ModItems.FIG.get(), 2, 5, 5))
+                        .add(count(ModItems.FIG_JAM.get(), 1, 2, 3))
+                        .add(count(ModItems.DATE_PIT.get(), 2, 4, 3))
+                        .add(count(ModItems.FIG_SEEDS.get(), 2, 4, 3)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
+                        .add(count(ModItems.DATE_HONEY_BAR.get(), 1, 3, 5))
+                        .add(count(Items.SUGAR, 2, 5, 4))
+                        .add(count(Items.GLASS_BOTTLE, 2, 4, 4))
+                        .add(count(Items.HONEY_BOTTLE, 1, 2, 2))
+                        .add(count(ModItems.DRYING_RACK.get(), 1, 1, 1))));
         // 오아시스 농장: 사막 작물 3~5묶음 (씨앗·수확물), 사막 작물 요리 1~2개 (말린 과일, 주스, 강정), 뼛가루.
         output.accept(OASIS_FARM, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))

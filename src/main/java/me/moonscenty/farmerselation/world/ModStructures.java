@@ -106,6 +106,15 @@ public final class ModStructures {
     public static final TagKey<Biome> HAS_OASIS_FARM = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/oasis_farm"));
     public static final ResourceLocation OASIS_FARM_CHEST = FarmersElation.id("chests/oasis_farm");
 
+    /** 사암 건조장: 사암 담장 안뜰에 건조대 두 줄(대추야자·무화과), 줄무늬 그늘막 창고(통, 농산물 상자, 압착기, 보존 항아리). */
+    public static final ResourceKey<Structure> DRYING_YARD = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("drying_yard"));
+    public static final ResourceKey<StructureSet> DRYING_YARD_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("drying_yard"));
+    public static final ResourceKey<StructureTemplatePool> DRYING_YARD_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("drying_yard/start"));
+    public static final ResourceLocation DRYING_YARD_TEMPLATE = FarmersElation.id("drying_yard/drying_yard");
+    public static final TagKey<Biome> HAS_DRYING_YARD = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/drying_yard"));
+    public static final ResourceLocation DRYING_YARD_CHEST = FarmersElation.id("chests/drying_yard");
+
     private ModStructures() {
     }
 }
