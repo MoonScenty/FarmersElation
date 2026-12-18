@@ -165,4 +165,18 @@ public final class SoulBreweryGameTests {
         helper.assertTrue(wines >= 10, "10번에 와인 10병 이상: " + wines);
         helper.succeed();
     }
+
+    /** 영혼 양조장에도 와인 양조사 한 명이 서 있고, 진홍·뒤틀린 숙성통을 일터로 잡는다. */
+    @GameTest(template = "soul_brewery/soul_brewery", timeoutTicks = 800)
+    public static void soulBreweryHasVintner(GameTestHelper helper) {
+        helper.succeedWhen(() -> {
+            var villagers = helper.getEntities(net.minecraft.world.entity.EntityType.VILLAGER);
+            helper.assertTrue(villagers.size() == 1, "주민 한 명: " + villagers.size());
+            var vintner = villagers.get(0);
+            helper.assertTrue(vintner.getVillagerData().getProfession() == me.moonscenty.farmerselation.registry.ModVillagers.VINTNER.get()
+                    && vintner.isPersistenceRequired(), "와인 양조사, 사라지지 않음: " + vintner.getVillagerData());
+            helper.assertTrue(vintner.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isPresent(),
+                    "숙성통을 일터로 잡는다");
+        });
+    }
 }

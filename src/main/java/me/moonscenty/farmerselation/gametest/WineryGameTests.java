@@ -124,4 +124,18 @@ public final class WineryGameTests {
         helper.assertTrue(wines >= 10, "10번에 와인 10병 이상: " + wines);
         helper.succeed();
     }
+
+    /** 와인 양조사 한 명이 서 있고, 사라지지 않으며, 곧 숙성통을 일터로 잡는다. */
+    @GameTest(template = "winery/winery", timeoutTicks = 800)
+    public static void wineryHasVintner(GameTestHelper helper) {
+        helper.succeedWhen(() -> {
+            var villagers = helper.getEntities(net.minecraft.world.entity.EntityType.VILLAGER);
+            helper.assertTrue(villagers.size() == 1, "주민 한 명: " + villagers.size());
+            var vintner = villagers.get(0);
+            helper.assertTrue(vintner.getVillagerData().getProfession() == me.moonscenty.farmerselation.registry.ModVillagers.VINTNER.get()
+                    && vintner.isPersistenceRequired(), "와인 양조사, 사라지지 않음: " + vintner.getVillagerData());
+            helper.assertTrue(vintner.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE).isPresent(),
+                    "숙성통을 일터로 잡는다");
+        });
+    }
 }
