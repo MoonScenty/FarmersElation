@@ -18,7 +18,8 @@ import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
 /**
  * 주민 거래 (설계 문서 12.6, 12.7, 12.8). 와인 양조사는 포도를 사들이고 양조 재료와 등급별 와인을, 요리사는 재료를 사들이고 요리를 판다. 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
- * 방랑 상인은 과일나무 묘목·포도 삽목을 흔히, 네더·엔드 씨앗을 드물게 판다. 모두 그 단계의 거래 후보에 더해진다.
+ * 사막 옷을 입은 농부만 사막 작물을 사들이고 그 씨앗과 말린 과일을 판다.
+ * 방랑 상인은 과일나무 묘목·포도 삽목·사막 작물 씨앗을 흔히, 네더·엔드 씨앗을 드물게 판다. 모두 그 단계의 거래 후보에 더해진다.
  */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID)
 public final class ModVillagerTrades {
@@ -63,6 +64,17 @@ public final class ModVillagerTrades {
             new Sell(4, ModItems.GRAPE_CUTTING, ModItems.RED_GRAPE, 4, 2), new Sell(4, ModItems.GRAPE_CUTTING, ModItems.WHITE_GRAPE, 4, 2),
             new Sell(5, ModItems.GRAPE_CUTTING, ModItems.MUSCAT_GRAPE, 8, 2), new Sell(5, ModItems.GRAPE_CUTTING, ModItems.GOLDEN_GRAPE, 12, 1));
 
+    /** 사막 농부만 하는 거래 (설계 문서 12.6): 신참·견습은 사막 작물을 사고, 견습은 씨앗을, 숙련은 말린 과일을, 전문가는 꿀 강정을 판다. */
+    public static final List<Buy> DESERT_FARMER_BUYS = List.of(
+            new Buy(1, ModItems.DATE, 16), new Buy(1, ModItems.ALOE, 12),
+            new Buy(2, ModItems.FIG, 14), new Buy(2, ModItems.DRAGON_FRUIT, 10));
+
+    public static final List<Sell> DESERT_FARMER_SELLS = List.of(
+            new Sell(2, ModItems.DATE_PIT, null, 1, 4), new Sell(2, ModItems.FIG_SEEDS, null, 1, 4),
+            new Sell(2, ModItems.DRAGON_FRUIT_SEEDS, null, 1, 4),
+            new Sell(3, ModItems.DRIED_DATE, null, 1, 6), new Sell(3, ModItems.DRIED_FIG, null, 1, 6),
+            new Sell(4, ModItems.DATE_HONEY_BAR, null, 1, 3));
+
     public static final List<Sell> WANDERER_SELLS = List.of(
             new Sell(0, ModItems.APPLE_SAPLING, null, 5, 1), new Sell(0, ModItems.ORANGE_SAPLING, null, 5, 1),
             new Sell(0, ModItems.LEMON_SAPLING, null, 5, 1), new Sell(0, ModItems.PEACH_SAPLING, null, 5, 1),
@@ -70,6 +82,8 @@ public final class ModVillagerTrades {
             new Sell(0, ModItems.OLIVE_SAPLING, null, 5, 1),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.BLACK_GRAPE, 3, 2), new Sell(0, ModItems.GRAPE_CUTTING, ModItems.PINK_GRAPE, 3, 2),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.FROST_GRAPE, 3, 2),
+            new Sell(0, ModItems.DATE_PIT, null, 2, 3), new Sell(0, ModItems.FIG_SEEDS, null, 2, 3),
+            new Sell(0, ModItems.DRAGON_FRUIT_SEEDS, null, 2, 3), new Sell(0, ModItems.ALOE, null, 2, 2),
             new Sell(1, ModItems.FLAME_PEPPER_SEEDS, null, 10, 2), new Sell(1, ModItems.MAGMA_TOMATO_SEEDS, null, 10, 2),
             new Sell(1, ModItems.STARLIGHT_WHEAT_SEEDS, null, 12, 2), new Sell(1, ModItems.CHORUS_TOMATO_SEEDS, null, 12, 2));
 
@@ -122,6 +136,7 @@ public final class ModVillagerTrades {
             return;
         }
         add(trades, FARMER_BUYS, FARMER_SELLS);
+        add(trades, DESERT_FARMER_BUYS, DESERT_FARMER_SELLS, true);
         for (ModStructureMaps map : ModStructureMaps.ALL) {
             trades.get(map.level()).add(new VillagerTrades.TreasureMapForEmeralds(map.emeralds(), map.tag(),
                     map.translationKey(), map.decoration(), ModStructureMaps.MAX_USES, ModStructureMaps.VILLAGER_XP));
@@ -130,13 +145,30 @@ public final class ModVillagerTrades {
 
     private static void add(it.unimi.dsi.fastutil.ints.Int2ObjectMap<List<VillagerTrades.ItemListing>> trades, List<Buy> buys,
                             List<Sell> sells) {
+        add(trades, buys, sells, false);
+    }
+
+    private static void add(it.unimi.dsi.fastutil.ints.Int2ObjectMap<List<VillagerTrades.ItemListing>> trades, List<Buy> buys,
+                            List<Sell> sells, boolean desertOnly) {
         for (Buy buy : buys) {
-            trades.get(buy.level()).add(new VillagerTrades.EmeraldForItems(buy.item().get(), buy.count(), BUY_USES, XP[buy.level()]));
+            VillagerTrades.ItemListing listing = new VillagerTrades.EmeraldForItems(buy.item().get(), buy.count(), BUY_USES, XP[buy.level()]);
+            trades.get(buy.level()).add(desertOnly ? desertOnly(listing) : listing);
         }
         for (Sell sell : sells) {
-            trades.get(sell.level()).add(new VillagerTrades.ItemsForEmeralds(sell.stack(), sell.emeralds(), sell.count(), SELL_USES,
-                    XP[sell.level()] / 2, 0.05F));
+            VillagerTrades.ItemListing listing = new VillagerTrades.ItemsForEmeralds(sell.stack(), sell.emeralds(), sell.count(), SELL_USES,
+                    XP[sell.level()] / 2, 0.05F);
+            trades.get(sell.level()).add(desertOnly ? desertOnly(listing) : listing);
         }
+    }
+
+    /**
+     * 사막 주민에게만 거래를 내놓는다. 다른 주민에게는 거래가 없어(null) 바닐라가 그 후보를 건너뛰고 다른 후보를 뽑으므로,
+     * 다른 농부의 거래 수는 줄지 않는다.
+     */
+    static VillagerTrades.ItemListing desertOnly(VillagerTrades.ItemListing listing) {
+        return (trader, random) -> trader instanceof net.minecraft.world.entity.npc.VillagerDataHolder holder
+                && holder.getVillagerData().getType() == net.minecraft.world.entity.npc.VillagerType.DESERT
+                ? listing.getOffer(trader, random) : null;
     }
 
     /** 방랑 상인: 흔한 것은 8회, 드문 것은 4회 판다 (바닐라 방랑 상인의 묘목·희귀 거래와 같은 띠). */

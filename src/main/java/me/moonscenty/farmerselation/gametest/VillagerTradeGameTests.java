@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -28,7 +29,12 @@ public final class VillagerTradeGameTests {
     }
 
     private static List<MerchantOffer> offers(GameTestHelper helper, VillagerTrades.ItemListing[] listings) {
+        return offers(helper, listings, VillagerType.PLAINS);
+    }
+
+    private static List<MerchantOffer> offers(GameTestHelper helper, VillagerTrades.ItemListing[] listings, VillagerType type) {
         Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(2, 1, 2));
+        villager.setVillagerData(villager.getVillagerData().setType(type));
         RandomSource random = RandomSource.create(1);
         List<MerchantOffer> out = new ArrayList<>();
         for (VillagerTrades.ItemListing listing : listings) {
@@ -73,13 +79,42 @@ public final class VillagerTradeGameTests {
         helper.succeed();
     }
 
-    /** 방랑 상인의 흔한 거래에 과일나무 묘목·삽목이, 드문 거래에 화염고추·별빛밀 씨앗이 있다. */
+    /**
+     * 사막 농부만 사막 작물을 거래한다: 신참은 대추야자 16개, 견습은 무화과를 사고 대추야자 씨·무화과·용과 씨앗을, 숙련은 말린 과일을,
+     * 전문가는 꿀 강정을 판다. 평원 농부에게는 사막 작물 거래가 하나도 없다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void onlyDesertFarmerTradesDesertCrops(GameTestHelper helper) {
+        var farmer = VillagerTrades.TRADES.get(VillagerProfession.FARMER);
+        helper.assertTrue(buys(offers(helper, farmer.get(1), VillagerType.DESERT), ModItems.DATE.get(), 16)
+                && buys(offers(helper, farmer.get(1), VillagerType.DESERT), ModItems.ALOE.get(), 12), "사막 신참: 대추야자·알로에");
+        List<MerchantOffer> apprentice = offers(helper, farmer.get(2), VillagerType.DESERT);
+        helper.assertTrue(buys(apprentice, ModItems.FIG.get(), 14) && sells(apprentice, ModItems.DATE_PIT.get())
+                && sells(apprentice, ModItems.FIG_SEEDS.get()) && sells(apprentice, ModItems.DRAGON_FRUIT_SEEDS.get()), "사막 견습: 무화과, 씨앗");
+        List<MerchantOffer> journeyman = offers(helper, farmer.get(3), VillagerType.DESERT);
+        helper.assertTrue(sells(journeyman, ModItems.DRIED_DATE.get()) && sells(journeyman, ModItems.DRIED_FIG.get()), "사막 숙련: 말린 과일");
+        helper.assertTrue(sells(offers(helper, farmer.get(4), VillagerType.DESERT), ModItems.DATE_HONEY_BAR.get()), "사막 전문가: 꿀 강정");
+        List<Item> desert = List.of(ModItems.DATE.get(), ModItems.ALOE.get(), ModItems.FIG.get(), ModItems.DRAGON_FRUIT.get(),
+                ModItems.DATE_PIT.get(), ModItems.FIG_SEEDS.get(), ModItems.DRAGON_FRUIT_SEEDS.get(), ModItems.DRIED_DATE.get(),
+                ModItems.DRIED_FIG.get(), ModItems.DATE_HONEY_BAR.get());
+        for (VillagerType type : List.of(VillagerType.PLAINS, VillagerType.SAVANNA, VillagerType.SNOW)) {
+            List<MerchantOffer> all = offers(helper, farmer.values().stream().flatMap(Arrays::stream)
+                    .toArray(VillagerTrades.ItemListing[]::new), type);
+            helper.assertTrue(all.stream().noneMatch(o -> desert.stream().anyMatch(item -> o.getCostA().is(item) || o.getResult().is(item))),
+                    "사막이 아닌 농부는 사막 작물을 거래하지 않는다: " + type);
+        }
+        helper.succeed();
+    }
+
+    /** 방랑 상인의 흔한 거래에 과일나무 묘목·삽목·사막 작물 씨앗이, 드문 거래에 화염고추·별빛밀 씨앗이 있다. */
     @GameTest(template = "empty_5x4x5")
     public static void wandererSellsSaplingsAndDimensionSeeds(GameTestHelper helper) {
         List<MerchantOffer> generic = offers(helper, VillagerTrades.WANDERING_TRADER_TRADES.get(1));
         List<MerchantOffer> rare = offers(helper, VillagerTrades.WANDERING_TRADER_TRADES.get(2));
         helper.assertTrue(sells(generic, ModItems.PEACH_SAPLING.get()) && sells(generic, ModItems.OLIVE_SAPLING.get()), "흔한: 묘목");
         helper.assertTrue(sellsCutting(generic, ModItems.FROST_GRAPE.get()), "흔한: 서리포도 삽목");
+        helper.assertTrue(sells(generic, ModItems.DATE_PIT.get()) && sells(generic, ModItems.FIG_SEEDS.get())
+                && sells(generic, ModItems.DRAGON_FRUIT_SEEDS.get()) && sells(generic, ModItems.ALOE.get()), "흔한: 사막 작물 씨앗");
         helper.assertTrue(sells(rare, ModItems.FLAME_PEPPER_SEEDS.get()) && sells(rare, ModItems.STARLIGHT_WHEAT_SEEDS.get()),
                 "드문: 차원 씨앗");
         helper.assertFalse(sells(generic, ModItems.FLAME_PEPPER_SEEDS.get()), "차원 씨앗은 흔한 거래에 없다");
