@@ -24,6 +24,7 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
  * 마을 직업 집 (설계 문서 12.9): 바닐라 마을 다섯 종의 집 풀(minecraft:village/&lt;마을&gt;/houses)에 와인 양조사 집과
  * 요리사 집을 끼워 넣는다. 집 틀은 structure/village/&lt;마을&gt;/&lt;직업&gt;_house.nbt이고, 바닐라 집처럼 길과 이어지는
  * 입구 직소와 마을 주민을 부르는 바닥 직소를 가진다. 불려 온 무직 주민이 숙성통이나 화덕을 일터로 잡아 직업을 얻는다.
+ * 사막 마을 집 풀에는 사막 작물 밭(structure/village/desert/desert_crop_farm.nbt)도 더한다: 돋운 모래 화단 둘에 사막 작물 넷.
  * 풀은 데이터팩 레지스트리라 서버가 뜰 때마다 레지스트리의 풀 객체에 바로 더한다 (바닐라 풀 파일을 덮어쓰지 않아 다른 모드와 겹치지 않는다).
  */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID)
@@ -32,6 +33,8 @@ public final class ModVillageHouses {
     public static final int WEIGHT = 2;
     public static final List<String> VILLAGES = List.of("plains", "desert", "savanna", "snowy", "taiga");
     public static final List<String> PROFESSIONS = List.of("vintner", "chef");
+    /** 사막 마을의 사막 작물 밭. 직업 집과 같은 무게로, 바닐라 사막 밭과 함께 나온다. */
+    public static final ResourceLocation DESERT_CROP_FARM = FarmersElation.id("village/desert/desert_crop_farm");
 
     private ModVillageHouses() {
     }
@@ -72,6 +75,10 @@ public final class ModVillageHouses {
                 StructurePoolElement element = StructurePoolElement.legacy(template(village, profession).toString(), processorList)
                         .apply(StructureTemplatePool.Projection.RIGID);
                 add(pool, element, WEIGHT);
+            }
+            if (village.equals("desert") && !contains(pool, DESERT_CROP_FARM)) {
+                add(pool, StructurePoolElement.legacy(DESERT_CROP_FARM.toString(), processorList)
+                        .apply(StructureTemplatePool.Projection.RIGID), WEIGHT);
             }
         }
     }

@@ -82,6 +82,72 @@ public final class VillageHouseGameTests {
         helper.succeed();
     }
 
+    /** 사막 마을 집 풀에만 사막 작물 밭이 직업 집과 같은 무게로 들어 있고, 틀은 바닐라 집과 같은 입구 직소로 길에 붙는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void desertVillagePoolHoldsCropFarm(GameTestHelper helper) {
+        var pools = helper.getLevel().registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
+        for (String village : ModVillageHouses.VILLAGES) {
+            int count = ModVillageHouses.count(pools.getOrThrow(ModVillageHouses.housesPool(village)), ModVillageHouses.DESERT_CROP_FARM);
+            helper.assertTrue(count == (village.equals("desert") ? ModVillageHouses.WEIGHT : 0), village + " 사막 작물 밭: " + count);
+        }
+        ModVillageHouses.addHouses(helper.getLevel().registryAccess());
+        helper.assertTrue(ModVillageHouses.count(pools.getOrThrow(ModVillageHouses.housesPool("desert")), ModVillageHouses.DESERT_CROP_FARM)
+                == ModVillageHouses.WEIGHT, "한 번만");
+        StructureTemplate template = helper.getLevel().getStructureManager().get(ModVillageHouses.DESERT_CROP_FARM).orElseThrow();
+        var entrance = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.JIGSAW, true).stream()
+                .filter(j -> j.pos().equals(new BlockPos(0, 0, 4))).findFirst().orElse(null);
+        helper.assertTrue(entrance != null && "minecraft:building_entrance".equals(entrance.nbt().getString("name"))
+                && entrance.state().getValue(JigsawBlock.ORIENTATION).getSerializedName().equals("west_up"), "입구 직소");
+        helper.assertTrue(template.getSize().equals(new net.minecraft.core.Vec3i(9, 4, 9)), "9x4x9: " + template.getSize());
+        helper.succeed();
+    }
+
+    /** 사막 작물 밭 틀을 놓으면 사암 위 모래 화단 둘에 사막 작물 넷이 여섯 포기씩 남아 있고, 길 끝에 퇴비통이 있다. */
+    @GameTest(template = "village/desert/desert_crop_farm", timeoutTicks = 100)
+    public static void desertCropFarmTemplateStands(GameTestHelper helper) {
+        helper.runAfterDelay(40, () -> {
+            java.util.Map<Block, Integer> crops = new java.util.HashMap<>();
+            for (int x = 2; x <= 7; x++) {
+                for (int z : new int[]{1, 2, 6, 7}) {
+                    helper.assertBlockPresent(Blocks.SAND, new BlockPos(x, 2, z));
+                    helper.assertBlockPresent(Blocks.SANDSTONE, new BlockPos(x, 1, z));
+                    crops.merge(helper.getBlockState(new BlockPos(x, 3, z)).getBlock(), 1, Integer::sum);
+                }
+            }
+            for (Block crop : List.of(ModBlocks.DATE_CROP.get(), ModBlocks.DRAGON_FRUIT_CROP.get(), ModBlocks.FIG_CROP.get(),
+                    ModBlocks.ALOE_CROP.get())) {
+                helper.assertTrue(crops.getOrDefault(crop, 0) == 6, crop + " 여섯 포기: " + crops);
+            }
+            helper.assertBlockPresent(Blocks.COMPOSTER, new BlockPos(8, 2, 4));
+            helper.succeed();
+        });
+    }
+
+    /** 사막 마을을 여러 번 지어 보면 사막 작물 밭이 실제로 길에 붙어 지어진다. */
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void desertVillageBuildsCropFarm(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+        var village = access.registryOrThrow(Registries.STRUCTURE).getOrThrow(BuiltinStructures.VILLAGE_DESERT);
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        String farm = ModVillageHouses.DESERT_CROP_FARM.toString();
+        int farms = 0;
+        int villages = 0;
+        for (int i = 0; i < 48 && farms == 0; i++) {
+            StructureStart start = village.generate(access, generator, generator.getBiomeSource(), level.getChunkSource().randomState(),
+                    level.getStructureManager(), level.getSeed() + i * 7919L, new ChunkPos(i * 40, 0), 0, level, biome -> true);
+            if (!start.isValid()) {
+                continue;
+            }
+            villages++;
+            for (StructurePiece piece : start.getPieces()) {
+                farms += piece instanceof PoolElementStructurePiece pooled && pooled.getElement().toString().contains(farm) ? 1 : 0;
+            }
+        }
+        helper.assertTrue(farms > 0, "사막 마을 " + villages + "곳에서 사막 작물 밭 " + farms);
+        helper.succeed();
+    }
+
     /** 평원 마을을 여러 번 지어 보면 새 직업 집이 실제로 길에 붙어 지어진다. */
     @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
     public static void plainsVillageBuildsNewHouses(GameTestHelper helper) {
