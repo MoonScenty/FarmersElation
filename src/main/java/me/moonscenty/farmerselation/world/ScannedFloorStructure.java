@@ -24,19 +24,20 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 
 /**
- * 동굴 바닥 구조물 (네더처럼 천장이 막혀 지표 높이맵을 쓸 수 없는 곳). 청크 가운데 기둥을 scan_from 높이에서 아래로 훑어
+ * 훑어 찾은 바닥 구조물. 네더처럼 천장이 막혀 지표 높이맵을 쓸 수 없는 곳이나, 엔드처럼 바닥 없는 공허가 섞인 곳
+ * (높이맵이 공허 바닥을 가리킨다)에 쓴다. 청크 가운데 기둥을 scan_from 높이에서 아래로 훑어
  * 단단한 바닥 위로 headroom칸이 비어 있는 바닥을 차례로 시험하고, 네 귀퉁이(half_width칸 떨어진 기둥)의 바닥도
  * {@value #MAX_SLOPE}칸 안쪽 높이인 첫 바닥에 틀 하나를 아무렇게나 돌려 가운데 맞춰 놓는다. 바닥은 용암 바다(해수면)보다 높아야 한다.
  * 틀 맨 아래 층이 바닥 블록을 대신한다 (오버월드 지면 구조물과 같다). 시작 풀에서 틀 하나만 고르고 지그소 연결은 따르지 않는다.
  */
-public class NetherFloorStructure extends Structure {
-    public static final MapCodec<NetherFloorStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+public class ScannedFloorStructure extends Structure {
+    public static final MapCodec<ScannedFloorStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             settingsCodec(instance),
             StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s -> s.startPool),
             HeightProvider.CODEC.fieldOf("scan_from").forGetter(s -> s.scanFrom),
             Codec.intRange(1, 32).fieldOf("headroom").forGetter(s -> s.headroom),
             Codec.intRange(0, 16).fieldOf("half_width").forGetter(s -> s.halfWidth)
-    ).apply(instance, NetherFloorStructure::new));
+    ).apply(instance, ScannedFloorStructure::new));
 
     /** 귀퉁이 바닥이 가운데 바닥과 이만큼까지 높낮이가 달라도 된다 (나머지는 지형 맞춤이 메운다). */
     private static final int MAX_SLOPE = 3;
@@ -46,7 +47,7 @@ public class NetherFloorStructure extends Structure {
     private final int headroom;
     private final int halfWidth;
 
-    public NetherFloorStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, HeightProvider scanFrom,
+    public ScannedFloorStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, HeightProvider scanFrom,
                                 int headroom, int halfWidth) {
         super(settings);
         this.startPool = startPool;
@@ -127,6 +128,6 @@ public class NetherFloorStructure extends Structure {
 
     @Override
     public StructureType<?> type() {
-        return ModStructureTypes.NETHER_FLOOR.get();
+        return ModStructureTypes.SCANNED_FLOOR.get();
     }
 }

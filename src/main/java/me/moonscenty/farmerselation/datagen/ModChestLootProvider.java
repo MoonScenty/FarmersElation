@@ -24,6 +24,8 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
+    static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
+            ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ANCIENT_GREENHOUSE_CHEST);
     static final ResourceKey<LootTable> ABANDONED_NETHER_FARM =
             ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ABANDONED_NETHER_FARM_CHEST);
 
@@ -70,6 +72,33 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.ASH_FLOUR.get(), 1, 4, 4))
                         .add(count(Items.MAGMA_BLOCK, 1, 3, 4))
                         .add(count(ModItems.LAVA_IRRIGATION_CHANNEL.get(), 1, 2, 2))));
+        // 고대 온실: 엔드 작물 씨앗·수확물 (은하버섯·중력호박·별빛멜론 씨앗·수정연근·드래곤베리는 드묾), 공허·별빛 비료,
+        // 코러스 퇴비, 가끔 엔드 과일나무 묘목이나 엔드 온실 유리.
+        output.accept(ANCIENT_GREENHOUSE, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.CHORUS_TOMATO_SEEDS.get(), 2, 5, 10))
+                        .add(count(ModItems.STARLIGHT_WHEAT_SEEDS.get(), 2, 5, 10))
+                        .add(count(ModItems.ENDER_PEPPER_SEEDS.get(), 2, 4, 8))
+                        .add(count(ModItems.MOONLIGHT_CARROT.get(), 1, 4, 8))
+                        .add(count(ModItems.VOID_RICE.get(), 1, 4, 8))
+                        .add(count(ModItems.VOID_POTATO.get(), 1, 4, 8))
+                        .add(count(ModItems.STARLIGHT_STRAWBERRY_SEEDS.get(), 1, 3, 5))
+                        .add(count(ModItems.MOONLIGHT_BERRY.get(), 1, 3, 5))
+                        .add(count(ModItems.VOID_BERRY.get(), 1, 3, 5))
+                        .add(count(ModItems.STARFLOWER_HERB.get(), 1, 3, 4))
+                        .add(count(ModItems.GALAXY_MUSHROOM.get(), 1, 2, 2))
+                        .add(count(ModItems.GRAVITY_PUMPKIN_SEEDS.get(), 1, 2, 2))
+                        .add(count(ModItems.STARLIGHT_MELON_SEEDS.get(), 1, 2, 2))
+                        .add(count(ModItems.CRYSTAL_LOTUS_ROOT.get(), 1, 2, 2))
+                        .add(count(ModItems.DRAGON_BERRY.get(), 1, 1, 1)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
+                        .add(count(ModItems.VOID_FERTILIZER.get(), 2, 6, 8))
+                        .add(count(ModItems.STARLIGHT_FERTILIZER.get(), 1, 3, 4))
+                        .add(count(ModItems.CHORUS_COMPOST.get(), 1, 3, 6))
+                        .add(count(Items.CHORUS_FRUIT, 2, 6, 6))
+                        .add(count(ModItems.VOID_APPLE_SAPLING.get(), 1, 1, 2))
+                        .add(count(ModItems.STARLIGHT_APPLE_SAPLING.get(), 1, 1, 2))
+                        .add(count(ModItems.END_GREENHOUSE_GLASS.get(), 2, 6, 3))));
     }
 
     /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크. */

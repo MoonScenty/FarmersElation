@@ -48,6 +48,18 @@ public final class ModStructures {
             TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/abandoned_nether_farm"));
     public static final ResourceLocation ABANDONED_NETHER_FARM_CHEST = FarmersElation.id("chests/abandoned_nether_farm");
 
+    /** 고대 온실: 엔드 바깥 섬의 엔드 온실 유리 건물. 엔드 토양 밭, 충전이 조금 남은 엔드 에너지 결정, 엔드 작물, 희귀 엔드 종자 상자. */
+    public static final ResourceKey<Structure> ANCIENT_GREENHOUSE =
+            ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("ancient_greenhouse"));
+    public static final ResourceKey<StructureSet> ANCIENT_GREENHOUSE_SET =
+            ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("ancient_greenhouse"));
+    public static final ResourceKey<StructureTemplatePool> ANCIENT_GREENHOUSE_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("ancient_greenhouse/start"));
+    public static final ResourceLocation ANCIENT_GREENHOUSE_TEMPLATE = FarmersElation.id("ancient_greenhouse/ancient_greenhouse");
+    public static final TagKey<Biome> HAS_ANCIENT_GREENHOUSE =
+            TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/ancient_greenhouse"));
+    public static final ResourceLocation ANCIENT_GREENHOUSE_CHEST = FarmersElation.id("chests/ancient_greenhouse");
+
     private ModStructures() {
     }
 }

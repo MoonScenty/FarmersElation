@@ -1,5 +1,5 @@
 {
-  "type": "farmerselation:nether_floor",
+  "type": "farmerselation:scanned_floor",
   "biomes": "#farmerselation:has_structure/abandoned_nether_farm",
   "half_width": 5,
   "headroom": 5,

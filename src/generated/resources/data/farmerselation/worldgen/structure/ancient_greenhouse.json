@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:scanned_floor",
+  "biomes": "#farmerselation:has_structure/ancient_greenhouse",
+  "half_width": 5,
+  "headroom": 6,
+  "scan_from": {
+    "absolute": 120
+  },
+  "spawn_overrides": {},
+  "start_pool": "farmerselation:ancient_greenhouse/start",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

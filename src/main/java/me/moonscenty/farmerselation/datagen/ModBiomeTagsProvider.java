@@ -29,6 +29,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
                 Biomes.MEADOW, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
         // 버려진 네더 농장: 화산 토양 작물이 나는 네더 황무지와 현무암 삼각주.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ABANDONED_NETHER_FARM).add(Biomes.NETHER_WASTES, Biomes.BASALT_DELTAS);
+        // 고대 온실: 엔드 바깥 섬의 고지와 중부 (가운데 섬과 작은 섬 무리는 뺀다).
+        tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ANCIENT_GREENHOUSE).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
         // 와인 양조장: 평원, 해바라기 평원, 사바나.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_WINERY).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
                 Biomes.SAVANNA);
