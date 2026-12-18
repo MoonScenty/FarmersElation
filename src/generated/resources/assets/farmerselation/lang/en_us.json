@@ -343,6 +343,7 @@
   "config.jade.plugin_farmerselation.wine_glass": "Wine Glass",
   "config.jade.plugin_farmerselation.wine_rack": "Wine Rack",
   "config.jade.plugin_farmerselation.yeast_cultivator": "Yeast Cultivator",
+  "entity.minecraft.villager.farmerselation.chef": "Chef",
   "entity.minecraft.villager.farmerselation.vintner": "Vintner",
   "farmerselation.configuration.compatibility": "Compatibility",
   "farmerselation.configuration.dimensionalCropsNeedGreenhouse": "Dimensional Crops Need Their Dimension or a Greenhouse",

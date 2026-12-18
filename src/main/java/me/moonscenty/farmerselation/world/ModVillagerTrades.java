@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
 /**
- * 주민 거래 (설계 문서 12.6, 12.7). 와인 양조사는 포도를 사들이고 양조 재료와 등급별 와인을 판다. 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
+ * 주민 거래 (설계 문서 12.6, 12.7, 12.8). 와인 양조사는 포도를 사들이고 양조 재료와 등급별 와인을, 요리사는 재료를 사들이고 요리를 판다. 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
  * 방랑 상인은 과일나무 묘목·포도 삽목을 흔히, 네더·엔드 씨앗을 드물게 판다. 모두 그 단계의 거래 후보에 더해진다.
  */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID)
@@ -87,6 +87,19 @@ public final class ModVillagerTrades {
             Sell.wine(4, ModItems.WHITE_GRAPE, WineGrade.AGED, 10), Sell.wine(4, ModItems.BLACK_GRAPE, WineGrade.AGED, 10),
             Sell.wine(5, ModItems.MUSCAT_GRAPE, WineGrade.FINE, 18), Sell.wine(5, ModItems.GOLDEN_GRAPE, WineGrade.FINE, 24));
 
+    /** 요리사 (설계 문서 12.8): 밀가루·달걀·버터 같은 재료를 사들이고, 간식에서 시작해 단계가 오를수록 큰 요리와 연회 요리를 판다. */
+    public static final List<Buy> CHEF_BUYS = List.of(
+            new Buy(1, ModItems.WHEAT_FLOUR, 12), new Buy(1, () -> net.minecraft.world.item.Items.EGG, 16),
+            new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 8),
+            new Buy(3, ModItems.KIMCHI, 4), new Buy(4, ModItems.AGED_CHEESE_WHEEL, 1));
+
+    public static final List<Sell> CHEF_SELLS = List.of(
+            new Sell(1, ModItems.STEAMED_BUN, null, 1, 3), new Sell(1, ModItems.POPCORN, null, 1, 4),
+            new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
+            new Sell(3, ModItems.CHEESE_PIZZA, null, 3, 1), new Sell(3, ModItems.FRIED_CHICKEN, null, 2, 1),
+            new Sell(4, ModItems.BULGOGI, null, 4, 1), new Sell(4, ModItems.CHERRY_PIE, null, 5, 1),
+            new Sell(5, ModItems.CHEESE_PLATTER_BLOCK, null, 16, 1), new Sell(5, ModItems.WINE_BRAISED_BEEF_BLOCK, null, 16, 1));
+
     /** 바닐라 농부 값: 사들이기 16회, 파는 것 12회. 주민 경험치는 단계마다 바닐라 값(2, 10, 20, 30, 30)을 따른다. */
     private static final int BUY_USES = 16;
     private static final int SELL_USES = 12;
@@ -100,6 +113,10 @@ public final class ModVillagerTrades {
         var trades = event.getTrades();
         if (event.getType() == ModVillagers.VINTNER.get()) {
             add(trades, VINTNER_BUYS, VINTNER_SELLS);
+            return;
+        }
+        if (event.getType() == ModVillagers.CHEF.get()) {
+            add(trades, CHEF_BUYS, CHEF_SELLS);
             return;
         }
         if (event.getType() != VillagerProfession.FARMER) {

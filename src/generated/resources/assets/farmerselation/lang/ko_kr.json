@@ -343,6 +343,7 @@
   "config.jade.plugin_farmerselation.wine_glass": "와인잔",
   "config.jade.plugin_farmerselation.wine_rack": "와인 보관대",
   "config.jade.plugin_farmerselation.yeast_cultivator": "효모 배양통",
+  "entity.minecraft.villager.farmerselation.chef": "요리사",
   "entity.minecraft.villager.farmerselation.vintner": "와인 양조사",
   "farmerselation.configuration.compatibility": "호환성",
   "farmerselation.configuration.dimensionalCropsNeedGreenhouse": "차원 작물은 제 차원이나 온실 유리 아래에서만 자람",

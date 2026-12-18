@@ -16,8 +16,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * 주민 직업 (설계 문서 12.7). 와인 양조사는 숙성통 여섯 종(참나무, 자작나무, 짙은 참나무, 진홍, 뒤틀린, 수정)을 일터로 쓴다.
- * 일터 태그(minecraft:acquirable_job_site)에 들어 있어야 무직 주민이 숙성통을 찾아가 직업을 얻는다.
+ * 주민 직업 (설계 문서 12.7, 12.8). 와인 양조사는 숙성통 여섯 종(참나무, 자작나무, 짙은 참나무, 진홍, 뒤틀린, 수정)을,
+ * 요리사는 화덕을 일터로 쓴다. 일터 태그(minecraft:acquirable_job_site)에 들어 있어야 무직 주민이 일터를 찾아가 직업을 얻는다.
  */
 public final class ModVillagers {
     public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, FarmersElation.MOD_ID);
@@ -32,6 +32,15 @@ public final class ModVillagers {
     public static final DeferredHolder<VillagerProfession, VillagerProfession> VINTNER = PROFESSIONS.register("vintner",
             () -> new VillagerProfession("vintner", poi -> poi.is(VINTNER_POI.getKey()), poi -> poi.is(VINTNER_POI.getKey()),
                     ImmutableSet.of(), ImmutableSet.of(), SoundEvents.BARREL_OPEN));
+
+    /** 요리사 일터: 화덕의 모든 상태 (불 켜짐·꺼짐, 네 방향). */
+    public static final DeferredHolder<PoiType, PoiType> CHEF_POI = POI_TYPES.register("chef",
+            () -> new PoiType(Set.copyOf(ModBlocks.BAKING_OVEN.get().getStateDefinition().getPossibleStates()), 1, 1));
+
+    /** 요리사. 일할 때 훈연기처럼 지글거리는 소리를 낸다. */
+    public static final DeferredHolder<VillagerProfession, VillagerProfession> CHEF = PROFESSIONS.register("chef",
+            () -> new VillagerProfession("chef", poi -> poi.is(CHEF_POI.getKey()), poi -> poi.is(CHEF_POI.getKey()),
+                    ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER));
 
     private ModVillagers() {
     }
