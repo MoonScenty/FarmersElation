@@ -214,4 +214,33 @@ public final class EndDishGameTests {
         helper.assertFalse(starDrinker.hasEffect(MobEffects.SLOW_FALLING), "별빛 와인은 느린 낙하가 없다");
         helper.succeed();
     }
+
+    // 남은 엔드 재료 요리: 코러스 토마토·엔더 향신료, 은하버섯·수정 소금, 수정연근·공허 식초가 쓰인다.
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void chorusTomatoPastaCooksInPot(GameTestHelper helper) {
+        cooks(helper, ModItems.CHORUS_TOMATO_PASTA.get(), s(ModItems.RAW_NOODLES.get()), s(ModItems.CHORUS_TOMATO.get()),
+                s(ModItems.CHORUS_TOMATO.get()), s(ModItems.ENDER_SPICE.get()));
+    }
+
+    @GameTest(template = "empty_5x4x5", timeoutTicks = 400)
+    public static void galaxyMushroomRisottoCooksInPot(GameTestHelper helper) {
+        cooks(helper, ModItems.GALAXY_MUSHROOM_RISOTTO.get(), s(ModItems.VOID_RICE.get()), s(ModItems.GALAXY_MUSHROOM.get()),
+                s(ModItems.GALAXY_MUSHROOM.get()), s(ModItems.CRYSTAL_SALT.get()),
+                s(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get()));
+    }
+
+    /** 파스타는 점프 강화 1분, 리조또는 행운 3분 (그릇이 남는다), 절임은 공허 식초·수정 소금으로 둘을 만들고 저항 30초. */
+    @GameTest(template = "empty_5x4x5")
+    public static void leftoverEndIngredientDishes(GameTestHelper helper) {
+        eats(helper, ModItems.CHORUS_TOMATO_PASTA.get(), MobEffects.JUMP, ModItems.DIMENSION_MEAL_EFFECT_TICKS, Items.BOWL);
+        eats(helper, ModItems.GALAXY_MUSHROOM_RISOTTO.get(), MobEffects.LUCK, FoodValues.MEDIUM_DURATION, Items.BOWL);
+        eats(helper, ModItems.CRYSTAL_LOTUS_PICKLE.get(), MobEffects.DAMAGE_RESISTANCE, FoodValues.BRIEF_DURATION, null);
+        for (Item soup : List.of(ModItems.CHORUS_TOMATO_PASTA.get(), ModItems.GALAXY_MUSHROOM_RISOTTO.get())) {
+            helper.assertTrue(new ItemStack(soup).is(Tags.Items.FOODS_SOUP), soup + " 수프 태그");
+        }
+        ItemStack pickle = craft(helper, 2, 2, s(ModItems.CRYSTAL_LOTUS_ROOT.get()), s(ModItems.CRYSTAL_LOTUS_ROOT.get()),
+                s(ModItems.VOID_VINEGAR.get()), s(ModItems.CRYSTAL_SALT.get()));
+        helper.assertTrue(pickle.is(ModItems.CRYSTAL_LOTUS_PICKLE.get()) && pickle.getCount() == 2, "수정연근 절임 둘: " + pickle);
+        helper.succeed();
+    }
 }

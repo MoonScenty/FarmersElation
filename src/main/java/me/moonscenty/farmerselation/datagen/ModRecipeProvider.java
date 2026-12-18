@@ -836,6 +836,28 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.VOID_RICE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/end_special_meal"));
+        // 남은 엔드 재료 요리: 코러스 토마토·엔더 향신료 파스타, 은하버섯·수정 소금 리조또, 수정연근·공허 식초 절임.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHORUS_TOMATO_PASTA.get(), 1, 200, 1.0F)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.CHORUS_TOMATO.get(), 2)
+                .addIngredient(ModItems.ENDER_SPICE.get())
+                .unlockedByAnyIngredient(ModItems.CHORUS_TOMATO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/chorus_tomato_pasta"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.GALAXY_MUSHROOM_RISOTTO.get(), 1, 200, 1.5F)
+                .addIngredient(ModItems.VOID_RICE.get())
+                .addIngredient(ModItems.GALAXY_MUSHROOM.get(), 2)
+                .addIngredient(ModItems.CRYSTAL_SALT.get())
+                .addIngredient(Tags.Items.DRINKS_MILK)
+                .unlockedByAnyIngredient(ModItems.GALAXY_MUSHROOM.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/galaxy_mushroom_risotto"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CRYSTAL_LOTUS_PICKLE.get(), 2)
+                .requires(ModItems.CRYSTAL_LOTUS_ROOT.get(), 2)
+                .requires(ModItems.VOID_VINEGAR.get())
+                .requires(ModItems.CRYSTAL_SALT.get())
+                .unlockedBy("has_void_vinegar", has(ModItems.VOID_VINEGAR.get()))
+                .save(output);
         // 코러스 과일 샐러드: 뒤틀린 채소 샐러드처럼 그릇에 담는 무형 제작.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHORUS_FRUIT_SALAD.get())
                 .requires(Items.CHORUS_FRUIT)

@@ -121,7 +121,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.MAGMA_TOMATO_PASTA.get(), ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(),
                 ModItems.SOUL_MUSHROOM_STEW.get(), ModItems.INFERNAL_PUMPKIN_SOUP.get(),
                 ModItems.VOID_MUSHROOM_STEW.get(), ModItems.GRAVITY_PUMPKIN_SOUP.get(), ModItems.ENDER_PEPPER_FRIED_RICE.get(),
-                ModItems.END_SPECIAL_MEAL.get(),
+                ModItems.END_SPECIAL_MEAL.get(), ModItems.CHORUS_TOMATO_PASTA.get(), ModItems.GALAXY_MUSHROOM_RISOTTO.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());

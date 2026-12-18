@@ -711,6 +711,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.VOID_ICE_CREAM.get(), "Void Ice Cream");
             add(ModItems.CHORUS_JELLY.get(), "Chorus Jelly");
             add(ModItems.END_SPECIAL_MEAL.get(), "End Special Set Meal");
+            add(ModItems.CHORUS_TOMATO_PASTA.get(), "Chorus Tomato Pasta");
+            add(ModItems.GALAXY_MUSHROOM_RISOTTO.get(), "Galaxy Mushroom Risotto");
+            add(ModItems.CRYSTAL_LOTUS_PICKLE.get(), "Pickled Crystal Lotus Root");
             add(ModBlocks.ENDER_HIVE.get(), "Ender Hive");
             add("block.farmerselation.ender_hive.end_only", "The Ender Hive can only be placed in the End");
             add(ModItems.STARLIGHT_HONEY_BOTTLE.get(), "Starlight Honey Bottle");
@@ -1322,6 +1325,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.VOID_ICE_CREAM.get(), "공허 아이스크림");
             add(ModItems.CHORUS_JELLY.get(), "코러스 젤리");
             add(ModItems.END_SPECIAL_MEAL.get(), "엔드 특선 정식");
+            add(ModItems.CHORUS_TOMATO_PASTA.get(), "코러스 토마토 파스타");
+            add(ModItems.GALAXY_MUSHROOM_RISOTTO.get(), "은하버섯 리조또");
+            add(ModItems.CRYSTAL_LOTUS_PICKLE.get(), "수정연근 절임");
             add(ModBlocks.ENDER_HIVE.get(), "엔더 벌통");
             add("block.farmerselation.ender_hive.end_only", "엔더 벌통은 엔드에서만 놓을 수 있습니다");
             add(ModItems.STARLIGHT_HONEY_BOTTLE.get(), "별빛 꿀");

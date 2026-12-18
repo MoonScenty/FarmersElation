@@ -1,0 +1,26 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.5,
+  "ingredients": [
+    {
+      "item": "farmerselation:void_rice"
+    },
+    {
+      "item": "farmerselation:galaxy_mushroom"
+    },
+    {
+      "item": "farmerselation:galaxy_mushroom"
+    },
+    {
+      "item": "farmerselation:crystal_salt"
+    },
+    {
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:galaxy_mushroom_risotto"
+  }
+}

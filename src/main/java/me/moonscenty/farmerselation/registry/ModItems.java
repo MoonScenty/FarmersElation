@@ -654,6 +654,21 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, FoodValues.MEDIUM_DURATION), 1.0F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+    /** 코러스 토마토 파스타: FD 조리 냄비에 생면, 코러스 토마토 둘, 엔더 향신료. 점프 강화 1분. */
+    public static final DeferredItem<ConsumableItem> CHORUS_TOMATO_PASTA = dimensionMeal("chorus_tomato_pasta", MobEffects.JUMP);
+    /**
+     * 은하버섯 리조또: FD 조리 냄비에 공허쌀, 은하버섯 둘, 수정 소금, 우유. 드문 버섯이 든 만큼 든든하고(14, 0.9)
+     * 행운이 3분 간다.
+     */
+    public static final DeferredItem<ConsumableItem> GALAXY_MUSHROOM_RISOTTO = ITEMS.register("galaxy_mushroom_risotto",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.9F)
+                            .effect(() -> new MobEffectInstance(MobEffects.LUCK, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()).rarity(net.minecraft.world.item.Rarity.UNCOMMON), true));
+    /** 수정연근 절임: 수정연근 둘을 공허 식초와 수정 소금에 바로 절인다. 뒤틀린 오이 절임처럼 빨리 먹고, 저항 30초. */
+    public static final DeferredItem<Item> CRYSTAL_LOTUS_PICKLE = ITEMS.registerSimpleItem("crystal_lotus_pickle",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, FoodValues.BRIEF_DURATION), 1.0F).build()));
     /** 불꽃옥수수: 옥수수처럼 알갱이를 심는다. 날로는 못 먹는다. */
     public static final DeferredItem<Item> BLAZE_CORN = ITEMS.registerSimpleItem("blaze_corn");
     public static final DeferredItem<ItemNameBlockItem> BLAZE_CORN_KERNELS = seed("blaze_corn_kernels", () -> ModBlocks.BLAZE_CORN_CROP.get());

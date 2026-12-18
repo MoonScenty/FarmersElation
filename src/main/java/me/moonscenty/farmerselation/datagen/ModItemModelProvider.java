@@ -71,7 +71,7 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.CHORUS_FRUIT_SALAD, ModItems.VOID_POTATO_FRIES, ModItems.RAW_STARLIGHT_CROISSANT, ModItems.STARLIGHT_CROISSANT,
                 ModItems.STARLIGHT_BERRY_PIE, ModItems.STARLIGHT_BERRY_PIE_SLICE, ModItems.GALAXY_CAKE, ModItems.GALAXY_CAKE_SLICE,
                 ModItems.DRAGON_BERRY_TART, ModItems.STARLIGHT_ICE_CREAM, ModItems.VOID_ICE_CREAM, ModItems.CHORUS_JELLY,
-                ModItems.END_SPECIAL_MEAL)) {
+                ModItems.END_SPECIAL_MEAL, ModItems.CHORUS_TOMATO_PASTA, ModItems.GALAXY_MUSHROOM_RISOTTO, ModItems.CRYSTAL_LOTUS_PICKLE)) {
             basicItem(item.get());
         }
         basicItem(ModItems.SOUL_BERRY_PIE_SLICE.get());
