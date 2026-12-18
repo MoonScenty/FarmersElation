@@ -391,6 +391,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
             simpleBlockItem(block, model);
         }
 
+        // 사막 작물 장식: 매다는 송이·줄은 cross 모델, 알로에 화분은 바닐라 화분 틀에 다 자란 알로에.
+        hangingProduce(ModBlocks.DATE_BUNCH.get());
+        hangingProduce(ModBlocks.DRIED_FIG_STRING.get());
+        simpleBlock(ModBlocks.POTTED_ALOE.get(), models().withExistingParent("potted_aloe", mcLoc("block/flower_pot_cross"))
+                .texture("plant", modLoc("block/aloe_crop_stage3")).renderType("cutout"));
+
         // 줄기 작물(네더·엔드): 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
         // (바닐라 줄기는 블록 색 처리로 물들지만, 우리 줄기는 색 처리 없이 그림 색 그대로 보인다).
         for (String name : List.of("infernal_pumpkin", "lava_melon", "gravity_pumpkin", "starlight_melon")) {
@@ -669,6 +675,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void sapling(Block block) {
+        String name = name(block);
+        simpleBlock(block, models().cross(name, modLoc("block/" + name)).renderType("cutout"));
+    }
+
+    private void hangingProduce(Block block) {
         String name = name(block);
         simpleBlock(block, models().cross(name, modLoc("block/" + name)).renderType("cutout"));
     }

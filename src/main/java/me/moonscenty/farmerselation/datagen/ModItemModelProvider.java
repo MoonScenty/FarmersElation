@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.datagen;
 
+import java.util.List;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.item.WineBottleShape;
@@ -30,6 +31,11 @@ final class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
         }
 
+        // 매다는 사막 작물 장식은 블록 텍스처를 아이템 그림으로 쓴다.
+        for (Item hanging : List.of(ModItems.DATE_BUNCH.get(), ModItems.DRIED_FIG_STRING.get())) {
+            String name = BuiltInRegistries.ITEM.getKey(hanging).getPath();
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+        }
         basicItem(ModItems.WHEAT_FLOUR.get());
         basicItem(ModItems.RAISINS.get());
         basicItem(ModItems.JERKY.get());

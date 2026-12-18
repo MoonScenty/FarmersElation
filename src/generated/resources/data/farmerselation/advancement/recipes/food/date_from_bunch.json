@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_date_bunch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:date_bunch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:date_from_bunch"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_date_bunch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:date_from_bunch"
+    ]
+  }
+}

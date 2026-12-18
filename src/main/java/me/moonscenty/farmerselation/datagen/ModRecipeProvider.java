@@ -1212,6 +1212,28 @@ final class ModRecipeProvider extends RecipeProvider {
                     .unlockedBy("has_" + BuiltInRegistries.BLOCK.getKey(block).getPath(), has(block))
                     .save(output, FarmersElation.id(set.produceName() + "_from_" + (set.crate() ? "crate" : "bag")));
         }
+        // 사막 작물 장식: 실에 대추야자 여섯을 묶은 송이, 실에 말린 무화과 셋을 꿴 줄. 다시 풀면 과일만 돌아온다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.DATE_BUNCH.get())
+                .requires(Items.STRING)
+                .requires(ModItems.DATE.get(), 6)
+                .unlockedBy("has_date", has(ModItems.DATE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DATE.get(), 6)
+                .requires(ModItems.DATE_BUNCH.get())
+                .unlockedBy("has_date_bunch", has(ModItems.DATE_BUNCH.get()))
+                .save(output, FarmersElation.id("date_from_bunch"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DRIED_FIG_STRING.get(), 2)
+                .pattern("S")
+                .pattern("F")
+                .pattern("F")
+                .define('S', Items.STRING)
+                .define('F', ModItems.DRIED_FIG.get())
+                .unlockedBy("has_dried_fig", has(ModItems.DRIED_FIG.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DRIED_FIG.get())
+                .requires(ModItems.DRIED_FIG_STRING.get())
+                .unlockedBy("has_dried_fig_string", has(ModItems.DRIED_FIG_STRING.get()))
+                .save(output, FarmersElation.id("dried_fig_from_string"));
         // 과일 수확기: 막대기 둘이 긴 자루, 실 둘이 바구니, 철 주괴가 갈퀴 (오른쪽 위로 뻗는다).
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FRUIT_PICKER.get())
                 .pattern(" TI")

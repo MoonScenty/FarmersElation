@@ -96,6 +96,9 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BAKING_OVEN.get());
         dropSelf(ModBlocks.STEAMER.get());
         dropSelf(ModBlocks.DRYING_RACK.get());
+        dropSelf(ModBlocks.DATE_BUNCH.get());
+        dropSelf(ModBlocks.DRIED_FIG_STRING.get());
+        dropPottedContents(ModBlocks.POTTED_ALOE.get());
         dropSelf(ModBlocks.MORTAR.get());
         dropSelf(ModBlocks.FOOD_PRESS.get());
         dropSelf(ModBlocks.DEEP_FRYER.get());

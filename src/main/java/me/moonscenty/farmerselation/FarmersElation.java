@@ -63,6 +63,9 @@ public final class FarmersElation {
                     new net.minecraft.core.dispenser.BoatDispenseItemBehavior(crystalBoat));
             net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.CRYSTAL_CHEST_BOAT.get(),
                     new net.minecraft.core.dispenser.BoatDispenseItemBehavior(crystalBoat, true));
+            // 빈 화분에 알로에를 심으면 알로에 화분이 된다.
+            ((net.minecraft.world.level.block.FlowerPotBlock) net.minecraft.world.level.block.Blocks.FLOWER_POT)
+                    .addPlant(ModBlocks.ALOE_CROP.getId(), ModBlocks.POTTED_ALOE);
         }));
         // 수정나무 표지판을 바닐라 표지판 블록 엔티티에 끼운다 (글 쓰기·렌더러를 그대로 쓴다).
         modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> {

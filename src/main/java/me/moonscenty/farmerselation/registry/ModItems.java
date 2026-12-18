@@ -990,6 +990,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DRAGON_FRUIT_CRATE = blockItem("dragon_fruit_crate", () -> ModBlocks.DRAGON_FRUIT_CRATE.get());
     public static final DeferredItem<BlockItem> FIG_CRATE = blockItem("fig_crate", () -> ModBlocks.FIG_CRATE.get());
     public static final DeferredItem<BlockItem> ALOE_CRATE = blockItem("aloe_crate", () -> ModBlocks.ALOE_CRATE.get());
+    public static final DeferredItem<BlockItem> DATE_BUNCH = blockItem("date_bunch", () -> ModBlocks.DATE_BUNCH.get());
+    public static final DeferredItem<BlockItem> DRIED_FIG_STRING = blockItem("dried_fig_string", () -> ModBlocks.DRIED_FIG_STRING.get());
     public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
     public static final DeferredItem<BlockItem> CHORUS_TOMATO_CRATE = blockItem("chorus_tomato_crate", () -> ModBlocks.CHORUS_TOMATO_CRATE.get());

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "farmerselation:dried_fig"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "S",
+    "F",
+    "F"
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:dried_fig_string"
+  }
+}

@@ -65,6 +65,7 @@ import me.moonscenty.farmerselation.block.AgingBarrelBlock;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.block.SteamerBlock;
 import me.moonscenty.farmerselation.block.DryingRackBlock;
+import me.moonscenty.farmerselation.block.HangingProduceBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
 import me.moonscenty.farmerselation.world.ModTreeFeatures;
@@ -786,6 +787,14 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> DRAGON_FRUIT_CRATE = crate("dragon_fruit_crate");
     public static final DeferredBlock<Block> FIG_CRATE = crate("fig_crate");
     public static final DeferredBlock<Block> ALOE_CRATE = crate("aloe_crate");
+    // 사막 작물 장식 (설계 문서 4.1): 천장에 매다는 대추야자 송이·말린 무화과 줄, 화분에 심은 알로에.
+    public static final DeferredBlock<HangingProduceBlock> DATE_BUNCH = BLOCKS.register("date_bunch",
+            () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.COLOR_BROWN)));
+    public static final DeferredBlock<HangingProduceBlock> DRIED_FIG_STRING = BLOCKS.register("dried_fig_string",
+            () -> new HangingProduceBlock(Block.box(5, 0, 5, 11, 16, 11), true, hangingProduce(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> POTTED_ALOE = BLOCKS.register("potted_aloe",
+            () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
+                    ALOE_CROP, Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));
     public static final DeferredBlock<Block> MAGMA_TOMATO_CRATE = crate("magma_tomato_crate");
     public static final DeferredBlock<Block> ASH_POTATO_CRATE = crate("ash_potato_crate");
     public static final DeferredBlock<Block> GOLDEN_ROOT_CRATE = crate("golden_root_crate");
@@ -983,6 +992,11 @@ public final class ModBlocks {
                                                             int seconds) {
         return BLOCKS.register(name, () -> new DimensionWildCropBlock(GrapeVineBlock.END_SOIL, effect, seconds,
                 Block.Properties.ofFullCopy(Blocks.TALL_GRASS).mapColor(MapColor.COLOR_PURPLE)));
+    }
+
+    private static Block.Properties hangingProduce(MapColor color) {
+        return Block.Properties.of().mapColor(color).noCollission().instabreak().sound(SoundType.HANGING_ROOTS).noOcclusion()
+                .pushReaction(PushReaction.DESTROY);
     }
 
     private static DeferredBlock<Block> crate(String name) {
