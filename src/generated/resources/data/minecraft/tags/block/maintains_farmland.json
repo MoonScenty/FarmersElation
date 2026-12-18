@@ -40,6 +40,14 @@
     "farmerselation:galaxy_mushroom_crop",
     "farmerselation:starflower_herb_crop",
     "farmerselation:crystal_lotus_root_crop",
-    "farmerselation:dragon_berry_crop"
+    "farmerselation:dragon_berry_crop",
+    "farmerselation:infernal_pumpkin_stem",
+    "farmerselation:attached_infernal_pumpkin_stem",
+    "farmerselation:lava_melon_stem",
+    "farmerselation:attached_lava_melon_stem",
+    "farmerselation:gravity_pumpkin_stem",
+    "farmerselation:attached_gravity_pumpkin_stem",
+    "farmerselation:starlight_melon_stem",
+    "farmerselation:attached_starlight_melon_stem"
   ]
 }

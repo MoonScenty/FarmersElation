@@ -166,6 +166,11 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(VolcanicSoilBlock.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(),
                 ModBlocks.LAVA_MELON_STEM.get(), ModBlocks.ATTACHED_LAVA_MELON_STEM.get());
         tag(BlockTags.CROPS).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.LAVA_MELON_STEM.get());
+        // 차원 줄기 작물도 바닐라 호박·수박 줄기처럼 땅을 붙잡는다: 땅의 기운이 다 빠져도 줄기가 있으면 돌로 돌아가지 않는다.
+        tag(BlockTags.MAINTAINS_FARMLAND).add(ModBlocks.INFERNAL_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_INFERNAL_PUMPKIN_STEM.get(),
+                ModBlocks.LAVA_MELON_STEM.get(), ModBlocks.ATTACHED_LAVA_MELON_STEM.get(),
+                ModBlocks.GRAVITY_PUMPKIN_STEM.get(), ModBlocks.ATTACHED_GRAVITY_PUMPKIN_STEM.get(),
+                ModBlocks.STARLIGHT_MELON_STEM.get(), ModBlocks.ATTACHED_STARLIGHT_MELON_STEM.get());
         tag(me.moonscenty.farmerselation.block.DimensionStemBlock.NETHER_FRUIT_GROUND).addTag(VolcanicSoilBlock.SOILS)
                 .addTag(BlockTags.BASE_STONE_NETHER);
         // 바닐라 호박·수박처럼 도끼로 캔다.
