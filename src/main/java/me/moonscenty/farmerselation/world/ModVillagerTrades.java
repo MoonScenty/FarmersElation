@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.function.Supplier;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
+import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModVillagers;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
@@ -16,7 +18,7 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
 /**
- * 주민 거래 (설계 문서 12.6). 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
+ * 주민 거래 (설계 문서 12.6, 12.7). 와인 양조사는 포도를 사들이고 양조 재료와 등급별 와인을 판다. 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
  * 방랑 상인은 과일나무 묘목·포도 삽목을 흔히, 네더·엔드 씨앗을 드물게 판다. 모두 그 단계의 거래 후보에 더해진다.
  */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID)
@@ -26,11 +28,23 @@ public final class ModVillagerTrades {
     }
 
     /** 농부·방랑 상인이 파는 것: 단계(방랑 상인은 0 흔함, 1 드묾), 아이템, 에메랄드 값, 받는 수. 포도 삽목은 품종을 단다. */
-    public record Sell(int level, Supplier<? extends Item> item, Supplier<? extends Item> grape, int emeralds, int count) {
+    public record Sell(int level, Supplier<? extends Item> item, Supplier<? extends Item> grape, WineGrade grade, int emeralds, int count) {
+        public Sell(int level, Supplier<? extends Item> item, Supplier<? extends Item> grape, int emeralds, int count) {
+            this(level, item, grape, null, emeralds, count);
+        }
+
+        /** 병입 와인 한 병: 그 품종·등급 (숙성 틱은 그 등급이 되는 최솟값). */
+        static Sell wine(int level, Supplier<? extends Item> grape, WineGrade grade, int emeralds) {
+            return new Sell(level, ModItems.BOTTLED_WINE, grape, grade, emeralds, 1);
+        }
+
         ItemStack stack() {
             ItemStack stack = new ItemStack(item.get(), count);
             if (grape != null) {
                 stack.set(ModDataComponents.GRAPE.get(), grape.get());
+            }
+            if (grade != null) {
+                stack.set(ModDataComponents.WINE_AGE.get(), grade.ticks());
             }
             return stack;
         }
@@ -60,6 +74,19 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.FLAME_PEPPER_SEEDS, null, 10, 2), new Sell(1, ModItems.MAGMA_TOMATO_SEEDS, null, 10, 2),
             new Sell(1, ModItems.STARLIGHT_WHEAT_SEEDS, null, 12, 2), new Sell(1, ModItems.CHORUS_TOMATO_SEEDS, null, 12, 2));
 
+    /** 와인 양조사 (설계 문서 12.7): 포도를 사들이고, 코르크·병·효모·포도즙에서 시작해 단계가 오를수록 더 오래 묵은 와인을 판다. */
+    public static final List<Buy> VINTNER_BUYS = List.of(
+            new Buy(1, ModItems.RED_GRAPE, 20), new Buy(1, ModItems.WHITE_GRAPE, 20),
+            new Buy(2, ModItems.BLACK_GRAPE, 16), new Buy(2, ModItems.PINK_GRAPE, 16),
+            new Buy(3, ModItems.MUSCAT_GRAPE, 12), new Buy(4, ModItems.RAISINS, 16));
+
+    public static final List<Sell> VINTNER_SELLS = List.of(
+            new Sell(1, ModItems.CORK, null, 1, 6), new Sell(1, ModItems.EMPTY_WINE_BOTTLE, null, 1, 3),
+            new Sell(2, ModItems.YEAST, null, 2, 4), new Sell(2, ModItems.GRAPE_JUICE, ModItems.WHITE_GRAPE, 1, 1),
+            new Sell(3, ModItems.WINE_GLASS, null, 1, 2), Sell.wine(3, ModItems.RED_GRAPE, WineGrade.COMMON, 5),
+            Sell.wine(4, ModItems.WHITE_GRAPE, WineGrade.AGED, 10), Sell.wine(4, ModItems.BLACK_GRAPE, WineGrade.AGED, 10),
+            Sell.wine(5, ModItems.MUSCAT_GRAPE, WineGrade.FINE, 18), Sell.wine(5, ModItems.GOLDEN_GRAPE, WineGrade.FINE, 24));
+
     /** 바닐라 농부 값: 사들이기 16회, 파는 것 12회. 주민 경험치는 단계마다 바닐라 값(2, 10, 20, 30, 30)을 따른다. */
     private static final int BUY_USES = 16;
     private static final int SELL_USES = 12;
@@ -70,20 +97,29 @@ public final class ModVillagerTrades {
 
     @SubscribeEvent
     public static void addVillagerTrades(VillagerTradesEvent event) {
+        var trades = event.getTrades();
+        if (event.getType() == ModVillagers.VINTNER.get()) {
+            add(trades, VINTNER_BUYS, VINTNER_SELLS);
+            return;
+        }
         if (event.getType() != VillagerProfession.FARMER) {
             return;
         }
-        var trades = event.getTrades();
-        for (Buy buy : FARMER_BUYS) {
-            trades.get(buy.level()).add(new VillagerTrades.EmeraldForItems(buy.item().get(), buy.count(), BUY_USES, XP[buy.level()]));
-        }
-        for (Sell sell : FARMER_SELLS) {
-            trades.get(sell.level()).add(new VillagerTrades.ItemsForEmeralds(sell.stack(), sell.emeralds(), sell.count(), SELL_USES,
-                    XP[sell.level()] / 2, 0.05F));
-        }
+        add(trades, FARMER_BUYS, FARMER_SELLS);
         for (ModStructureMaps map : ModStructureMaps.ALL) {
             trades.get(map.level()).add(new VillagerTrades.TreasureMapForEmeralds(map.emeralds(), map.tag(),
                     map.translationKey(), MapDecorationTypes.RED_X, ModStructureMaps.MAX_USES, ModStructureMaps.VILLAGER_XP));
+        }
+    }
+
+    private static void add(it.unimi.dsi.fastutil.ints.Int2ObjectMap<List<VillagerTrades.ItemListing>> trades, List<Buy> buys,
+                            List<Sell> sells) {
+        for (Buy buy : buys) {
+            trades.get(buy.level()).add(new VillagerTrades.EmeraldForItems(buy.item().get(), buy.count(), BUY_USES, XP[buy.level()]));
+        }
+        for (Sell sell : sells) {
+            trades.get(sell.level()).add(new VillagerTrades.ItemsForEmeralds(sell.stack(), sell.emeralds(), sell.count(), SELL_USES,
+                    XP[sell.level()] / 2, 0.05F));
         }
     }
 

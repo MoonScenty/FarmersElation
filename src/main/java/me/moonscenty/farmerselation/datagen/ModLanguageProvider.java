@@ -26,6 +26,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    /** 주민 직업 이름 키 (바닐라는 다른 모드 직업을 entity.minecraft.villager.&lt;모드&gt;.&lt;직업&gt;로 찾는다). */
+    static final String VINTNER = "entity.minecraft.villager." + FarmersElation.MOD_ID + ".vintner";
+
     /** 구조물 탐험 지도 이름: 이름, 지도 이름 순으로 줄줄이 (ModStructureMaps). */
     protected void structureMaps(String... nameAndTitle) {
         for (int i = 0; i < nameAndTitle.length; i += 2) {
@@ -285,6 +288,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("Farmer's Elation", "Farmer's Elation Configs");
+            add(VINTNER, "Vintner");
             structureMaps("orchard", "Orchard Explorer Map", "windmill", "Windmill Explorer Map", "vineyard", "Vineyard Explorer Map",
                     "bakery", "Bakery Explorer Map", "winery", "Winery Explorer Map");
             advancements(
@@ -949,6 +953,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
         @Override
         protected void addTranslations() {
             general("파머스 일레이션", "파머스 일레이션 설정");
+            add(VINTNER, "와인 양조사");
             structureMaps("orchard", "과수원 탐험 지도", "windmill", "풍차 방앗간 탐험 지도", "vineyard", "포도 농장 탐험 지도",
                     "bakery", "제과점 탐험 지도", "winery", "와인 양조장 탐험 지도");
             advancements(
