@@ -33,6 +33,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
     static final ResourceKey<LootTable> WINDMILL = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINDMILL_CHEST);
     static final ResourceKey<LootTable> BAKERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.BAKERY_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
+    static final ResourceKey<LootTable> OASIS_FARM = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.OASIS_FARM_CHEST);
     static final ResourceKey<LootTable> SOUL_BREWERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.SOUL_BREWERY_CHEST);
     static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
             ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ANCIENT_GREENHOUSE_CHEST);
@@ -88,6 +89,23 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 오아시스 농장: 사막 작물 3~5묶음 (씨앗·수확물), 사막 작물 요리 1~2개 (말린 과일, 주스, 강정), 뼛가루.
+        output.accept(OASIS_FARM, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.DATE.get(), 2, 6, 8))
+                        .add(count(ModItems.DATE_PIT.get(), 2, 5, 8))
+                        .add(count(ModItems.DRAGON_FRUIT.get(), 1, 4, 6))
+                        .add(count(ModItems.DRAGON_FRUIT_SEEDS.get(), 2, 5, 6))
+                        .add(count(ModItems.FIG.get(), 2, 5, 6))
+                        .add(count(ModItems.FIG_SEEDS.get(), 2, 5, 6))
+                        .add(count(ModItems.ALOE.get(), 1, 4, 6))
+                        .add(count(Items.BONE_MEAL, 2, 6, 4)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
+                        .add(count(ModItems.DRIED_DATE.get(), 2, 6, 6))
+                        .add(count(ModItems.DRIED_FIG.get(), 2, 6, 6))
+                        .add(count(ModItems.DATE_HONEY_BAR.get(), 1, 3, 4))
+                        .add(count(ModItems.ALOE_JUICE.get(), 1, 2, 3))
+                        .add(count(ModItems.DRAGON_FRUIT_JUICE.get(), 1, 2, 3))));
         // 제과점: 재료 3~5묶음 (밀가루, FD 밀가루 반죽, 효모, 버터, 설탕, 달걀, 우유), 구운 것 2~3개 (빵, 쿠키, 파이).
         output.accept(BAKERY, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))

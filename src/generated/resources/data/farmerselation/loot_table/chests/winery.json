@@ -266,14 +266,14 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "farmerselation:orchard",
-              "destination": "farmerselation:on_orchard_maps",
+              "decoration": "farmerselation:oasis_farm",
+              "destination": "farmerselation:on_oasis_farm_maps",
               "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:set_name",
               "name": {
-                "translate": "filled_map.farmerselation.orchard"
+                "translate": "filled_map.farmerselation.oasis_farm"
               },
               "target": "item_name"
             }

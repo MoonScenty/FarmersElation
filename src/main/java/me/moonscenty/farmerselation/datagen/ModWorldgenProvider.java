@@ -277,7 +277,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             context.register(s.structure(), new JigsawStructure(
                     new Structure.StructureSettings(biomes.getOrThrow(s.biomes()), Map.of(),
                             GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN),
-                    pools.getOrThrow(s.pool()), 1, ConstantHeight.of(VerticalAnchor.absolute(0)), false,
+                    pools.getOrThrow(s.pool()), 1, ConstantHeight.of(VerticalAnchor.absolute(s.startY())), false,
                     Heightmap.Types.WORLD_SURFACE_WG));
         }
         for (FloorStructure s : FLOOR_STRUCTURES) {
@@ -300,10 +300,17 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
         }
     }
 
-    /** 틀 하나짜리 지면 구조물. spacing 청크 격자마다 한 번 시도하고, 서로 separation 청크 이상 떨어진다 (마을은 34·8). */
+    /**
+     * 틀 하나짜리 지면 구조물. spacing 청크 격자마다 한 번 시도하고, 서로 separation 청크 이상 떨어진다 (마을은 34·8).
+     * 틀 맨 아래층이 지표 블록 자리에 놓이고, startY만큼 더 올리거나(+) 내린다(-). 땅속 받침층이 있는 틀은 -1.
+     */
     record SurfaceStructure(ResourceKey<Structure> structure, ResourceKey<StructureSet> set,
                             ResourceKey<StructureTemplatePool> pool, net.minecraft.resources.ResourceLocation template,
-                            TagKey<Biome> biomes, int spacing, int separation, int salt) {
+                            TagKey<Biome> biomes, int spacing, int separation, int salt, int startY) {
+        SurfaceStructure(ResourceKey<Structure> structure, ResourceKey<StructureSet> set, ResourceKey<StructureTemplatePool> pool,
+                         net.minecraft.resources.ResourceLocation template, TagKey<Biome> biomes, int spacing, int separation, int salt) {
+            this(structure, set, pool, template, biomes, spacing, separation, salt, 0);
+        }
     }
 
     /**
@@ -341,7 +348,10 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new SurfaceStructure(ModStructures.WINDMILL, ModStructures.WINDMILL_SET, ModStructures.WINDMILL_POOL,
                     ModStructures.WINDMILL_TEMPLATE, ModStructures.HAS_WINDMILL, 40, 16, 1_627_404_119),
             new SurfaceStructure(ModStructures.BAKERY, ModStructures.BAKERY_SET, ModStructures.BAKERY_POOL,
-                    ModStructures.BAKERY_TEMPLATE, ModStructures.HAS_BAKERY, 44, 18, 1_093_518_847));
+                    ModStructures.BAKERY_TEMPLATE, ModStructures.HAS_BAKERY, 44, 18, 1_093_518_847),
+            // 오아시스 농장: 사막에만 나서 격자를 조금 촘촘히 한다. 맨 아래 사암 받침층은 땅속에 묻는다.
+            new SurfaceStructure(ModStructures.OASIS_FARM, ModStructures.OASIS_FARM_SET, ModStructures.OASIS_FARM_POOL,
+                    ModStructures.OASIS_FARM_TEMPLATE, ModStructures.HAS_OASIS_FARM, 32, 12, 1_318_377_401, -1));
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         for (FruitTreeSet tree : FruitTreeSet.ALL) {

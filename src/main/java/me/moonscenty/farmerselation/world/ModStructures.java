@@ -97,6 +97,15 @@ public final class ModStructures {
     public static final TagKey<Biome> HAS_SOUL_BREWERY = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/soul_brewery"));
     public static final ResourceLocation SOUL_BREWERY_CHEST = FarmersElation.id("chests/soul_brewery");
 
+    /** 오아시스 농장: 사막의 작은 연못(야자수 둘)을 둘러싼 모래 밭. 사막 작물 넷, 줄무늬 그늘막 아래 건조대와 상자, 농산물 상자 더미. */
+    public static final ResourceKey<Structure> OASIS_FARM = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("oasis_farm"));
+    public static final ResourceKey<StructureSet> OASIS_FARM_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("oasis_farm"));
+    public static final ResourceKey<StructureTemplatePool> OASIS_FARM_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("oasis_farm/start"));
+    public static final ResourceLocation OASIS_FARM_TEMPLATE = FarmersElation.id("oasis_farm/oasis_farm");
+    public static final TagKey<Biome> HAS_OASIS_FARM = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/oasis_farm"));
+    public static final ResourceLocation OASIS_FARM_CHEST = FarmersElation.id("chests/oasis_farm");
+
     private ModStructures() {
     }
 }

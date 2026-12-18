@@ -22,11 +22,11 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** 구조물 발견 발전과제 (설계 문서 12.3): 구조물 안에 들어서면 받고, 여덟 곳을 모두 받으면 도전 과제가 끝난다. */
+/** 구조물 발견 발전과제 (설계 문서 12.3): 구조물 안에 들어서면 받고, 아홉 곳을 모두 받으면 도전 과제가 끝난다. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class StructureAdvancementGameTests {
-    private static final List<String> NAMES = List.of("vineyard", "winery", "orchard", "windmill", "bakery",
+    private static final List<String> NAMES = List.of("vineyard", "winery", "orchard", "windmill", "bakery", "oasis_farm",
             "abandoned_nether_farm", "soul_brewery", "ancient_greenhouse");
 
     private StructureAdvancementGameTests() {
@@ -50,7 +50,7 @@ public final class StructureAdvancementGameTests {
         }
         AdvancementHolder all = advancement(helper, FarmersElation.id("explore/all_structures"));
         helper.assertTrue(all.value().display().orElseThrow().getType() == AdvancementType.CHALLENGE, "도전 과제");
-        helper.assertTrue(all.value().requirements().size() == NAMES.size(), "여덟 조건을 모두: " + all.value().requirements());
+        helper.assertTrue(all.value().requirements().size() == NAMES.size(), "아홉 조건을 모두: " + all.value().requirements());
         helper.assertTrue(all.value().criteria().keySet().containsAll(NAMES), "조건 이름: " + all.value().criteria().keySet());
         helper.succeed();
     }

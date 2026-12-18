@@ -49,6 +49,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "oasis_farm": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "farmerselation:oasis_farm"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "orchard": {
       "conditions": {
         "player": [
@@ -158,6 +174,9 @@
     ],
     [
       "bakery"
+    ],
+    [
+      "oasis_farm"
     ],
     [
       "abandoned_nether_farm"
