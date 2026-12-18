@@ -426,6 +426,18 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GLASS_OF_WINE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/wine_braised_beef_block"));
+        // 연회 음식: 치즈 플래터. 제작대에서 나무 반 블록 위에 치즈 조각 둘, 포도, 빵 둘, 훈제 소고기를 올린다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHEESE_PLATTER_BLOCK.get())
+                .pattern("CGC")
+                .pattern("BMB")
+                .pattern(" S ")
+                .define('C', ModItems.CHEESE_SLICE.get())
+                .define('G', GrapeBasketBlockEntity.GRAPES)
+                .define('B', Items.BREAD)
+                .define('M', ModItems.SMOKED_BEEF.get())
+                .define('S', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output, FarmersElation.id("cheese_platter_block"));
         // 복숭아 콤포트: 복숭아 둘을 설탕에 졸여 그릇에 (FD 디저트처럼 200틱, 경험치 1).
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PEACH_COMPOTE.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.PEACH.get(), 2)

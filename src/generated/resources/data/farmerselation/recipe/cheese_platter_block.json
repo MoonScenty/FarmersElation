@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "C": {
+      "item": "farmerselation:cheese_slice"
+    },
+    "G": {
+      "tag": "farmerselation:grapes"
+    },
+    "M": {
+      "item": "farmerselation:smoked_beef"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "BMB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:cheese_platter_block"
+  }
+}

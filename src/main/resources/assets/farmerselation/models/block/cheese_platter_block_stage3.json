@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "board": "minecraft:block/stripped_oak_log",
+    "board_end": "minecraft:block/stripped_oak_log_top",
+    "cheese_top": "farmerselation:block/aged_cheese_wheel_top",
+    "cheese_rind": "farmerselation:block/aged_cheese_wheel_side",
+    "cheese_inner": "farmerselation:block/aged_cheese_wheel_inner",
+    "grapes": "farmerselation:block/cheese_platter_grapes",
+    "crust": "farmerselation:block/pizza_side",
+    "crumb": "farmerselation:block/pizza_inner",
+    "meat": "farmerselation:block/cheese_platter_meat",
+    "particle": "farmerselation:block/aged_cheese_wheel_top"
+  },
+  "elements": [
+    {
+      "name": "판",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        1.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#board"
+        },
+        "south": {
+          "texture": "#board"
+        },
+        "east": {
+          "texture": "#board_end"
+        },
+        "west": {
+          "texture": "#board_end"
+        },
+        "up": {
+          "texture": "#board"
+        },
+        "down": {
+          "texture": "#board",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "치즈",
+      "from": [
+        3,
+        1.5,
+        3
+      ],
+      "to": [
+        7.5,
+        5,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cheese_rind"
+        },
+        "west": {
+          "texture": "#cheese_rind"
+        },
+        "south": {
+          "texture": "#cheese_inner"
+        },
+        "east": {
+          "texture": "#cheese_inner"
+        },
+        "up": {
+          "texture": "#cheese_top"
+        }
+      }
+    }
+  ]
+}

@@ -876,6 +876,15 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
 
+    /** 치즈 플래터 연회 블록 (제작대: 치즈 조각 둘, 포도, 빵 둘, 훈제 소고기, 나무 반 블록). FD 연회 블록처럼 하나씩만 든다. */
+    public static final DeferredItem<BlockItem> CHEESE_PLATTER_BLOCK = ITEMS.register("cheese_platter_block",
+            () -> new BlockItem(ModBlocks.CHEESE_PLATTER_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    /** 치즈 플래터 한 몫: 그릇 없이 손으로 집는다. 12, 0.75에 편안함 5분 (소고기찜은 영양, 플래터는 편안함). */
+    public static final DeferredItem<ConsumableItem> CHEESE_PLATTER = ITEMS.register("cheese_platter",
+            () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.75F)
+                    .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
+                    .build()), true));
+
     public static final DeferredItem<BlockItem> FERTILIZER_SPREADER = blockItem("fertilizer_spreader",
             () -> ModBlocks.FERTILIZER_SPREADER.get());
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */

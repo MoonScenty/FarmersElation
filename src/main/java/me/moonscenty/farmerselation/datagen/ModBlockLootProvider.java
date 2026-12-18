@@ -195,6 +195,12 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full).add(LootItem.lootTableItem(feast)))
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).when(full.invert())
                         .add(LootItem.lootTableItem(Items.BOWL))));
+        // 치즈 플래터: 다 찬 채로 부수면 그대로, 집어 가기 시작했으면 남은 것도 판도 나오지 않는다 (판은 제작 재료인 반 블록이라 종류를 모른다).
+        Block platter = ModBlocks.CHEESE_PLATTER_BLOCK.get();
+        add(platter, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(platter)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FeastBlock.SERVINGS, 4)))
+                .add(LootItem.lootTableItem(platter))));
     }
 
     /** 칼로 잘라 먹는 블록(숙성 치즈 덩이, 피자): 자르지 않은 채 부수면 그대로, 자르기 시작했으면 남은 조각 수만큼 조각. */

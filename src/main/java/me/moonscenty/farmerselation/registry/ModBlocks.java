@@ -816,6 +816,10 @@ public final class ModBlocks {
     public static final DeferredBlock<FeastBlock> WINE_BRAISED_BEEF_BLOCK = BLOCKS.register("wine_braised_beef_block",
             () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
                     () -> ModItems.WINE_BRAISED_BEEF.get(), true));
+    /** 치즈 플래터: 나무 판에 숙성 치즈, 포도, 빵, 훈제 소고기. 빈손으로 한 몫씩 집어 가고(4인분), 다 먹으면 판만 남는다. */
+    public static final DeferredBlock<FeastBlock> CHEESE_PLATTER_BLOCK = BLOCKS.register("cheese_platter_block",
+            () -> new FeastBlock(Block.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD),
+                    () -> ModItems.CHEESE_PLATTER.get(), true));
 
     /** 비료 살포기: 통에 든 비료를 둘레 작물에 2초마다 하나씩 뿌린다 ({@link FertilizerSpreaderBlock}). */
     public static final DeferredBlock<FertilizerSpreaderBlock> FERTILIZER_SPREADER = BLOCKS.register("fertilizer_spreader",

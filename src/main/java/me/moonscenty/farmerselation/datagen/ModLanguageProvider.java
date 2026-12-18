@@ -575,6 +575,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.INFERNAL_SPICY_STEW.get(), "Infernal Spicy Stew");
             add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "Wine-Braised Beef");
             add(ModItems.WINE_BRAISED_BEEF.get(), "Bowl of Wine-Braised Beef");
+            add(ModItems.CHEESE_PLATTER_BLOCK.get(), "Cheese Platter");
+            add(ModItems.CHEESE_PLATTER.get(), "Cheese Platter Serving");
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
@@ -1199,6 +1201,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.INFERNAL_SPICY_STEW.get(), "지옥의 매운 스튜");
             add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), "포도주 소고기찜");
             add(ModItems.WINE_BRAISED_BEEF.get(), "포도주 소고기찜 한 그릇");
+            add(ModItems.CHEESE_PLATTER_BLOCK.get(), "치즈 플래터");
+            add(ModItems.CHEESE_PLATTER.get(), "치즈 플래터 한 몫");
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");

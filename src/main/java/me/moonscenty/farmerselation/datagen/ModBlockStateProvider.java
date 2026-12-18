@@ -292,15 +292,9 @@ final class ModBlockStateProvider extends BlockStateProvider {
         });
         simpleBlockItem(ModBlocks.FERTILIZER_SPREADER.get(), emptySpreader);
 
-        // 연회 음식: 남은 인분(4 → 단계 0, 1 → 단계 3, 0 → 빈 냄비)과 놓은 방향.
-        getVariantBuilder(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get()).forAllStates(state -> {
-            int servings = state.getValue(FeastBlock.SERVINGS);
-            String suffix = servings == 0 ? "leftovers" : "stage" + (4 - servings);
-            return ConfiguredModel.builder()
-                    .modelFile(models().getExistingFile(modLoc("block/wine_braised_beef_block_" + suffix)))
-                    .rotationY(((int) state.getValue(FeastBlock.FACING).toYRot() + 180) % 360)
-                    .build();
-        });
+        // 연회 음식: 남은 인분(4 → 단계 0, 1 → 단계 3, 0 → 빈 냄비·빈 판)과 놓은 방향.
+        feast(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), "wine_braised_beef_block");
+        feast(ModBlocks.CHEESE_PLATTER_BLOCK.get(), "cheese_platter_block");
 
         // 파이(체리, 영혼베리): FD 파이 틀(통 파이, 한 조각·두 조각·세 조각 먹은 모양)에 그 파이 윗면·단면. 바닥·옆은 FD 파이 그대로.
         ResourceLocation pieBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_bottom");
@@ -762,5 +756,17 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models[state.getValue(PieBlock.BITES)])
                 .rotationY(((int) state.getValue(PieBlock.FACING).toYRot() + 180) % 360)
                 .build());
+    }
+
+    /** 연회 블록: 손으로 쓴 단계 모델(name_stage0~3, name_leftovers)을 남은 인분과 방향에 맞춘다. */
+    private void feast(Block block, String name) {
+        getVariantBuilder(block).forAllStates(state -> {
+            int servings = state.getValue(FeastBlock.SERVINGS);
+            String suffix = servings == 0 ? "leftovers" : "stage" + (4 - servings);
+            return ConfiguredModel.builder()
+                    .modelFile(models().getExistingFile(modLoc("block/" + name + "_" + suffix)))
+                    .rotationY(((int) state.getValue(FeastBlock.FACING).toYRot() + 180) % 360)
+                    .build();
+        });
     }
 }
