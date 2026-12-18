@@ -18,6 +18,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -59,7 +60,12 @@ public final class ChefGameTests {
     }
 
     private static List<MerchantOffer> offers(GameTestHelper helper, VillagerTrades.ItemListing[] listings) {
+        return offers(helper, listings, VillagerType.PLAINS);
+    }
+
+    private static List<MerchantOffer> offers(GameTestHelper helper, VillagerTrades.ItemListing[] listings, VillagerType type) {
         Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(2, 1, 2));
+        villager.setVillagerData(villager.getVillagerData().setType(type));
         RandomSource random = RandomSource.create(1);
         List<MerchantOffer> out = new ArrayList<>();
         for (VillagerTrades.ItemListing listing : listings) {
@@ -87,6 +93,32 @@ public final class ChefGameTests {
         helper.assertTrue(sells(novice, ModItems.STEAMED_BUN.get()), "신참: 찐빵");
         helper.assertTrue(sells(offers(helper, trades.get(3)), ModItems.CHEESE_PIZZA.get()), "숙련: 치즈 피자");
         helper.assertTrue(sells(offers(helper, trades.get(5)), ModItems.CHEESE_PLATTER_BLOCK.get()), "장인: 치즈 플래터");
+        helper.succeed();
+    }
+
+    /**
+     * 사막 요리사는 신참에 말린 대추야자 10개를 사고 알로에 주스를 팔며, 견습은 용과 스무디, 숙련은 무화과 잼을 사고 무화과 타르트를,
+     * 전문가는 사막 과일 샐러드를 판다. 평원 요리사에게는 사막 요리 거래가 하나도 없다.
+     */
+    @GameTest(template = "empty_5x4x5")
+    public static void onlyDesertChefTradesDesertDishes(GameTestHelper helper) {
+        var trades = VillagerTrades.TRADES.get(ModVillagers.CHEF.get());
+        List<MerchantOffer> novice = offers(helper, trades.get(1), VillagerType.DESERT);
+        helper.assertTrue(novice.stream().anyMatch(o -> o.getCostA().is(ModItems.DRIED_DATE.get()) && o.getCostA().getCount() == 10)
+                && sells(novice, ModItems.ALOE_JUICE.get()), "사막 신참: 말린 대추야자, 알로에 주스");
+        helper.assertTrue(sells(offers(helper, trades.get(2), VillagerType.DESERT), ModItems.DRAGON_FRUIT_SMOOTHIE.get()), "사막 견습: 스무디");
+        List<MerchantOffer> journeyman = offers(helper, trades.get(3), VillagerType.DESERT);
+        helper.assertTrue(journeyman.stream().anyMatch(o -> o.getCostA().is(ModItems.FIG_JAM.get()) && o.getCostA().getCount() == 4)
+                && journeyman.stream().anyMatch(o -> o.getResult().is(ModItems.FIG_TART.get()) && o.getResult().getCount() == 2),
+                "사막 숙련: 무화과 잼, 무화과 타르트 2");
+        helper.assertTrue(sells(offers(helper, trades.get(4), VillagerType.DESERT), ModItems.DESERT_FRUIT_SALAD.get()), "사막 전문가: 샐러드");
+        helper.assertTrue(sells(offers(helper, trades.get(1), VillagerType.DESERT), ModItems.STEAMED_BUN.get()), "사막 요리사도 찐빵을 판다");
+        List<Item> desert = List.of(ModItems.DRIED_DATE.get(), ModItems.DRIED_FIG.get(), ModItems.FIG_JAM.get(), ModItems.ALOE_JUICE.get(),
+                ModItems.DRAGON_FRUIT_SMOOTHIE.get(), ModItems.FIG_TART.get(), ModItems.DESERT_FRUIT_SALAD.get());
+        List<MerchantOffer> plains = offers(helper, trades.values().stream().flatMap(java.util.Arrays::stream)
+                .toArray(VillagerTrades.ItemListing[]::new));
+        helper.assertTrue(!plains.isEmpty() && plains.stream().noneMatch(o -> desert.stream()
+                .anyMatch(item -> o.getCostA().is(item) || o.getResult().is(item))), "평원 요리사는 사막 요리를 거래하지 않는다");
         helper.succeed();
     }
 

@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
 /**
  * 주민 거래 (설계 문서 12.6, 12.7, 12.8). 와인 양조사는 포도를 사들이고 양조 재료와 등급별 와인을, 요리사는 재료를 사들이고 요리를 판다. 농부 주민은 이 모드 작물·과일을 사들이고 씨앗·포도 삽목을 팔며, 숙련부터 구조물 탐험 지도(12.5)를 판다.
- * 사막 옷을 입은 농부만 사막 작물을 사들이고 그 씨앗과 말린 과일을 판다.
+ * 사막 옷을 입은 농부만 사막 작물을 사들이고 그 씨앗과 말린 과일을 판다. 사막 옷을 입은 요리사만 말린 과일·잼을 사들이고 사막 요리를 판다.
  * 방랑 상인은 과일나무 묘목·포도 삽목·사막 작물 씨앗을 흔히, 네더·엔드 씨앗을 드물게 판다. 모두 그 단계의 거래 후보에 더해진다.
  */
 @EventBusSubscriber(modid = FarmersElation.MOD_ID)
@@ -113,6 +113,14 @@ public final class ModVillagerTrades {
             new Sell(4, ModItems.BULGOGI, null, 4, 1), new Sell(4, ModItems.CHERRY_PIE, null, 5, 1),
             new Sell(5, ModItems.CHEESE_PLATTER_BLOCK, null, 16, 1), new Sell(5, ModItems.WINE_BRAISED_BEEF_BLOCK, null, 16, 1));
 
+    /** 사막 요리사만 하는 거래 (설계 문서 12.8): 말린 과일과 무화과 잼을 사들이고, 알로에 주스에서 시작해 사막 과일 샐러드까지 판다. */
+    public static final List<Buy> DESERT_CHEF_BUYS = List.of(
+            new Buy(1, ModItems.DRIED_DATE, 10), new Buy(2, ModItems.DRIED_FIG, 10), new Buy(3, ModItems.FIG_JAM, 4));
+
+    public static final List<Sell> DESERT_CHEF_SELLS = List.of(
+            new Sell(1, ModItems.ALOE_JUICE, null, 1, 1), new Sell(2, ModItems.DRAGON_FRUIT_SMOOTHIE, null, 1, 1),
+            new Sell(3, ModItems.FIG_TART, null, 1, 2), new Sell(4, ModItems.DESERT_FRUIT_SALAD, null, 2, 1));
+
     /** 바닐라 농부 값: 사들이기 16회, 파는 것 12회. 주민 경험치는 단계마다 바닐라 값(2, 10, 20, 30, 30)을 따른다. */
     private static final int BUY_USES = 16;
     private static final int SELL_USES = 12;
@@ -130,6 +138,7 @@ public final class ModVillagerTrades {
         }
         if (event.getType() == ModVillagers.CHEF.get()) {
             add(trades, CHEF_BUYS, CHEF_SELLS);
+            add(trades, DESERT_CHEF_BUYS, DESERT_CHEF_SELLS, true);
             return;
         }
         if (event.getType() != VillagerProfession.FARMER) {
