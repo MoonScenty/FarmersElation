@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import java.util.function.BiConsumer;
+import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.world.ModStructures;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 /** 구조물 상자 루트 테이블. */
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
+    static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
@@ -46,6 +48,41 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                 .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
+        winery(output);
+    }
+
+    /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크. */
+    private void winery(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+        output.accept(WINERY, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
+                        .add(wine(ModItems.RED_GRAPE.get(), WineGrade.COMMON, 6))
+                        .add(wine(ModItems.WHITE_GRAPE.get(), WineGrade.COMMON, 6))
+                        .add(wine(ModItems.PINK_GRAPE.get(), WineGrade.COMMON, 3))
+                        .add(wine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 3))
+                        .add(wine(ModItems.MUSCAT_GRAPE.get(), WineGrade.AGED, 2))
+                        .add(wine(ModItems.BLACK_GRAPE.get(), WineGrade.FINE, 1)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.EMPTY_WINE_BOTTLE.get(), 2, 4, 10))
+                        .add(count(ModItems.CORK.get(), 2, 6, 10))
+                        .add(count(ModItems.YEAST.get(), 1, 3, 8))
+                        .add(grapeDrink(ModItems.GRAPE_JUICE.get(), ModItems.RED_GRAPE.get(), 5))
+                        .add(grapeDrink(ModItems.GRAPE_JUICE.get(), ModItems.WHITE_GRAPE.get(), 5))
+                        .add(grapeDrink(ModItems.YOUNG_WINE.get(), ModItems.RED_GRAPE.get(), 3))
+                        .add(count(ModItems.RED_GRAPE.get(), 2, 6, 6))
+                        .add(count(ModItems.WHITE_GRAPE.get(), 2, 6, 6))));
+    }
+
+    /** 그 품종·등급의 병입 와인 한 병 (숙성 틱은 그 등급이 되는 최솟값, 오크 숙성으로 친다). */
+    private static LootPoolSingletonContainer.Builder<?> wine(Item grape, WineGrade grade, int weight) {
+        return LootItem.lootTableItem(ModItems.BOTTLED_WINE.get()).setWeight(weight)
+                .apply(SetComponentsFunction.setComponent(ModDataComponents.GRAPE.get(), grape))
+                .apply(SetComponentsFunction.setComponent(ModDataComponents.WINE_AGE.get(), grade.ticks()));
+    }
+
+    /** 그 품종의 포도즙·햇와인 한 병. */
+    private static LootPoolSingletonContainer.Builder<?> grapeDrink(Item drink, Item grape, int weight) {
+        return LootItem.lootTableItem(drink).setWeight(weight)
+                .apply(SetComponentsFunction.setComponent(ModDataComponents.GRAPE.get(), grape));
     }
 
     private static LootPoolSingletonContainer.Builder<?> count(Item item, int min, int max, int weight) {
