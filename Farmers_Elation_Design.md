@@ -1063,10 +1063,6 @@ src/generated/resources/            datagen 출력
 | JEI | 높음 | 레시피 타입 15종 분류와 촉매, 포도 품종별 하위 종류, 버터·생치즈 정보 | 구현됨 |
 | REI / EMI | 중간 | 레시피 조회 | 미구현 |
 | Jade | 중간 | 장비 24종의 내용물·진행률·숙성 등급·부족 조건, 차원 작물의 땅의 기운·온실·결정 조건 표시 | 구현됨 |
-| WTHIT | 낮음 | 장비 상태 표시 | 미구현 |
-| Create | 중간 | 기계적 자동화 및 공통 가공 레시피 연계 | 미구현 |
-| 다른 농업·요리 모드 | 중간 | 공통 태그(`c:`) 사용 | 구현됨 |
-| Nether's Delight / Ender's Delight 계열 | 중간 | 특산 식재료, 바이옴 생성 중복 검토 | 미구현 |
 | 토지 보호 및 권한 모드 | 중간 | 낫·과일 수확기가 블록마다 상호작용 권한과 블록 부수기 이벤트로 확인 | 구현됨 |
 
 연동은 해당 모드 설치 시에만 활성화하며, 필수 모드 외 선택 의존성이 없어도 정상 실행되어야 한다. 외부 애드온의 리소스, 코드 또는 상표는 라이선스 및 사용 조건을 검토한 후 활용한다.
@@ -1096,7 +1092,7 @@ enableOptionalMobDrops = true
 dimensionalCropsNeedGreenhouse = true
 ```
 
-`enableOptionalMobDrops`는 스트라이더·호글린 추가 드롭(6.4)을 켠다. `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 온실 유리 없이 모든 차원에서 자란다. 추후 후보는 `cropGrowthMultiplier`, `allowCrossDimensionGrowing`, `netherHeatRange`·`endEnergyRange`(지금은 가로 4칸·위 1칸 고정), `fermentationTimeMultiplier`, `agingTimeMultiplier`, `enableWineFoodEffects`, `enableFruitTrees`, `enableStructures`, `enableCreateIntegration`이다. 언로드된 청크에서의 숙성(진행)과 서버가 꺼진 동안의 숙성(진행 안 함)은 설정 없이 고정이다. 이미 저장된 아이템과 블록을 제거하는 방식의 비활성화는 피하고, 레시피 및 생성 여부를 조절하는 설정을 우선한다.
+`enableOptionalMobDrops`는 스트라이더·호글린 추가 드롭(6.4)을 켠다. `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 온실 유리 없이 모든 차원에서 자란다. 추후 후보는 `cropGrowthMultiplier`, `allowCrossDimensionGrowing`, `netherHeatRange`·`endEnergyRange`(지금은 가로 4칸·위 1칸 고정), `fermentationTimeMultiplier`, `agingTimeMultiplier`, `enableWineFoodEffects`, `enableFruitTrees`, `enableStructures`이다. 언로드된 청크에서의 숙성(진행)과 서버가 꺼진 동안의 숙성(진행 안 함)은 설정 없이 고정이다. 이미 저장된 아이템과 블록을 제거하는 방식의 비활성화는 피하고, 레시피 및 생성 여부를 조절하는 설정을 우선한다.
 
 ## 18. 개발 로드맵
 
