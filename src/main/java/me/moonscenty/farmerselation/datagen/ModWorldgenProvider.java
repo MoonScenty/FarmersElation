@@ -334,7 +334,9 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new SurfaceStructure(ModStructures.ORCHARD, ModStructures.ORCHARD_SET, ModStructures.ORCHARD_POOL,
                     ModStructures.ORCHARD_TEMPLATE, ModStructures.HAS_ORCHARD, 36, 14, 1_472_985_533),
             new SurfaceStructure(ModStructures.WINDMILL, ModStructures.WINDMILL_SET, ModStructures.WINDMILL_POOL,
-                    ModStructures.WINDMILL_TEMPLATE, ModStructures.HAS_WINDMILL, 40, 16, 1_627_404_119));
+                    ModStructures.WINDMILL_TEMPLATE, ModStructures.HAS_WINDMILL, 40, 16, 1_627_404_119),
+            new SurfaceStructure(ModStructures.BAKERY, ModStructures.BAKERY_SET, ModStructures.BAKERY_POOL,
+                    ModStructures.BAKERY_TEMPLATE, ModStructures.HAS_BAKERY, 44, 18, 1_093_518_847));
 
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         for (FruitTreeSet tree : FruitTreeSet.ALL) {

@@ -25,6 +25,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
     static final ResourceKey<LootTable> ORCHARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST);
     static final ResourceKey<LootTable> WINDMILL = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINDMILL_CHEST);
+    static final ResourceKey<LootTable> BAKERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.BAKERY_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
     static final ResourceKey<LootTable> SOUL_BREWERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.SOUL_BREWERY_CHEST);
     static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
@@ -56,6 +57,25 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 제과점: 재료 3~5묶음 (밀가루, FD 밀가루 반죽, 효모, 버터, 설탕, 달걀, 우유), 구운 것 2~3개 (빵, 쿠키, 파이).
+        output.accept(BAKERY, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(ModItems.WHEAT_FLOUR.get(), 2, 6, 10))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get(), 1, 4, 8))
+                        .add(count(ModItems.YEAST.get(), 1, 3, 6))
+                        .add(count(ModItems.BUTTER.get(), 1, 3, 6))
+                        .add(count(Items.SUGAR, 2, 6, 8))
+                        .add(count(Items.EGG, 2, 5, 6))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), 1, 3, 4)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(2, 3))
+                        .add(count(Items.BREAD, 1, 4, 10))
+                        .add(count(Items.COOKIE, 3, 8, 6))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.HONEY_COOKIE.get(), 2, 6, 4))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.SWEET_BERRY_COOKIE.get(), 2, 6, 4))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.APPLE_PIE.get(), 1, 1, 2))
+                        .add(count(ModItems.CHERRY_PIE.get(), 1, 1, 2))
+                        .add(count(ModItems.CHERRY_PIE_SLICE.get(), 1, 3, 3))
+                        .add(count(Items.PUMPKIN_PIE, 1, 2, 3))));
         // 풍차 방앗간: 밀가루·밀·보리·씨앗·빵 3~5묶음, 옥수수 알갱이와 재밀가루는 가끔 (멀리서 온 곡물), 뼛가루.
         output.accept(WINDMILL, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
