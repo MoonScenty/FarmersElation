@@ -27,6 +27,15 @@ public final class ModStructures {
     /** 포도 농장 상자 루트 테이블. */
     public static final ResourceLocation VINEYARD_CHEST = FarmersElation.id("chests/vineyard");
 
+    /** 과수원: 평원·초원의 울타리 친 과수원. 사과·배·복숭아·오렌지·레몬·체리나무, 가운데 과일 상자 더미와 상자. */
+    public static final ResourceKey<Structure> ORCHARD = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("orchard"));
+    public static final ResourceKey<StructureSet> ORCHARD_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("orchard"));
+    public static final ResourceKey<StructureTemplatePool> ORCHARD_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, FarmersElation.id("orchard/start"));
+    public static final ResourceLocation ORCHARD_TEMPLATE = FarmersElation.id("orchard/orchard");
+    public static final TagKey<Biome> HAS_ORCHARD = TagKey.create(Registries.BIOME, FarmersElation.id("has_structure/orchard"));
+    public static final ResourceLocation ORCHARD_CHEST = FarmersElation.id("chests/orchard");
+
     /** 와인 양조장: 평원·사바나의 작은 나무 양조장. 압착기, 발효통, 숙성통, 병입기, 병입 와인이 꽂힌 와인 진열대, 와인 상자. */
     public static final ResourceKey<Structure> WINERY = ResourceKey.create(Registries.STRUCTURE, FarmersElation.id("winery"));
     public static final ResourceKey<StructureSet> WINERY_SET = ResourceKey.create(Registries.STRUCTURE_SET, FarmersElation.id("winery"));

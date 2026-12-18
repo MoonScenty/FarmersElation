@@ -33,6 +33,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ANCIENT_GREENHOUSE).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
         // 영혼 양조장: 영혼포도가 나는 영혼 모래 골짜기.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_SOUL_BREWERY).add(Biomes.SOUL_SAND_VALLEY);
+        // 과수원: 평원, 해바라기 평원, 초원. 숲에는 두지 않는다 (나중에 자라는 숲 나무가 과수원에 끼어든다).
+        tag(me.moonscenty.farmerselation.world.ModStructures.HAS_ORCHARD).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW);
         // 와인 양조장: 평원, 해바라기 평원, 사바나.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_WINERY).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS,
                 Biomes.SAVANNA);

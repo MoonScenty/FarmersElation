@@ -23,6 +23,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 /** 구조물 상자 루트 테이블. */
 record ModChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
     static final ResourceKey<LootTable> VINEYARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.VINEYARD_CHEST);
+    static final ResourceKey<LootTable> ORCHARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
     static final ResourceKey<LootTable> SOUL_BREWERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.SOUL_BREWERY_CHEST);
     static final ResourceKey<LootTable> ANCIENT_GREENHOUSE =
@@ -54,6 +55,27 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
                         .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         winery(output);
+        // 과수원: 과일 3~5묶음, 과일나무 묘목 1~2개 (올리브는 사바나 나무라 드묾), 뼛가루, 가끔 가지치기 가위.
+        output.accept(ORCHARD, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
+                        .add(count(Items.APPLE, 2, 6, 10))
+                        .add(count(ModItems.PEAR.get(), 2, 5, 8))
+                        .add(count(ModItems.PEACH.get(), 2, 5, 8))
+                        .add(count(ModItems.ORANGE.get(), 2, 5, 6))
+                        .add(count(ModItems.LEMON.get(), 2, 5, 6))
+                        .add(count(ModItems.CHERRY.get(), 3, 8, 6))
+                        .add(count(Items.BONE_MEAL, 2, 6, 6)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
+                        .add(count(ModItems.APPLE_SAPLING.get(), 1, 1, 4))
+                        .add(count(ModItems.PEAR_SAPLING.get(), 1, 1, 3))
+                        .add(count(ModItems.PEACH_SAPLING.get(), 1, 1, 3))
+                        .add(count(ModItems.ORANGE_SAPLING.get(), 1, 1, 2))
+                        .add(count(ModItems.LEMON_SAPLING.get(), 1, 1, 2))
+                        .add(count(ModItems.CHERRY_SAPLING.get(), 1, 1, 2))
+                        .add(count(ModItems.OLIVE_SAPLING.get(), 1, 1, 1)))
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.PRUNING_SHEARS.get()).setWeight(1))
+                        .add(net.minecraft.world.level.storage.loot.entries.EmptyLootItem.emptyItem().setWeight(3))));
         // 영혼 양조장: 영혼·진홍포도 병입 와인 1~3병 (보통이 흔하고 숙성은 가끔, 영혼포도 고급은 드묾), 영혼 효모, 영혼·진홍포도와 삽목,
         // 영혼 작물 수확물, 병·코르크.
         output.accept(SOUL_BREWERY, LootTable.lootTable()
