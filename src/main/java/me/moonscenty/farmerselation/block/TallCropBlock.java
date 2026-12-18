@@ -184,7 +184,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
         return age >= DOUBLE_FROM_AGE;
     }
 
-    private static boolean isMaxAge(BlockState state) {
+    public static boolean isMaxAge(BlockState state) {
         return state.getValue(AGE) >= MAX_AGE;
     }
 

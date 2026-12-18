@@ -48,6 +48,15 @@ import me.moonscenty.farmerselation.block.entity.PreservingJarBlockEntity;
 import me.moonscenty.farmerselation.block.entity.PastaMakerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.ButterChurnBlockEntity;
 import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
+import java.util.List;
+
+import me.moonscenty.farmerselation.block.DimensionStemBlock;
+import me.moonscenty.farmerselation.block.EndFruitLeavesBlock;
+import me.moonscenty.farmerselation.block.EndSaplingBlock;
+import me.moonscenty.farmerselation.block.GrapeVineBlock;
+import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
+import me.moonscenty.farmerselation.block.SoilBoundTallCropBlock;
+import net.minecraft.world.level.block.Block;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -112,5 +121,10 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(WineCoolerProvider.INSTANCE, WineCoolerBlock.class);
         registration.registerBlockComponent(GrapeBasketProvider.INSTANCE, GrapeBasketBlock.class);
         registration.registerBlockComponent(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlock.class);
+        // 차원 작물(땅 작물·2칸 작물·줄기·포도·엔드 묘목·엔드 열매 잎)의 성장 조건.
+        for (Class<? extends Block> crop : List.of(SoilBoundCropBlock.class, SoilBoundTallCropBlock.class,
+                DimensionStemBlock.class, GrapeVineBlock.class, EndSaplingBlock.class, EndFruitLeavesBlock.class)) {
+            registration.registerBlockComponent(CropGrowthProvider.INSTANCE, crop);
+        }
     }
 }

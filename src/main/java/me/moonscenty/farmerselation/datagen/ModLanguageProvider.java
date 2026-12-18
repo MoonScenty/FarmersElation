@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.GrowthConditions;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -378,6 +379,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.thin", "Thin cutter");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cranks", "%s cranks");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".pasta_maker", "Pasta Maker");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".crop_growth", "Dimensional Crop Growth");
+            add(GrowthConditions.CHARGE_KEY, "Soil charge %s/%s");
+            add(GrowthConditions.NO_CHARGE_KEY, "Not growing: %s has run dry (needs a source within 4 blocks)");
+            add(GrowthConditions.NETHER_GREENHOUSE_KEY, "Not growing: needs Nether Greenhouse Glass within %s blocks above outside the Nether");
+            add(GrowthConditions.END_GREENHOUSE_KEY, "Not growing: needs End Greenhouse Glass within %s blocks above outside the End");
+            add(GrowthConditions.NO_CRYSTAL_KEY, "Not growing: needs a charged End Energy Crystal within 4 blocks");
             add("jade." + FarmersElation.MOD_ID + ".pasta_maker.cranks", "Cranked %s/%s");
             add(ModBlocks.PRESERVING_JAR.get(), "Preserving Jar");
             add(ModItems.STRAWBERRY_JAM.get(), "Strawberry Jam");
@@ -997,6 +1004,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.thin", "가는 칼날");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cranks", "손잡이 %s번");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".pasta_maker", "제면기");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".crop_growth", "차원 작물 성장");
+            add(GrowthConditions.CHARGE_KEY, "땅의 기운 %s/%s");
+            add(GrowthConditions.NO_CHARGE_KEY, "자라지 않음: %s의 기운이 다 빠짐 (가로 4칸 안에 원천 필요)");
+            add(GrowthConditions.NETHER_GREENHOUSE_KEY, "자라지 않음: 네더 밖에서는 위 %s칸 안에 네더 온실 유리 필요");
+            add(GrowthConditions.END_GREENHOUSE_KEY, "자라지 않음: 엔드 밖에서는 위 %s칸 안에 엔드 온실 유리 필요");
+            add(GrowthConditions.NO_CRYSTAL_KEY, "자라지 않음: 4칸 안에 충전된 엔드 에너지 결정 필요");
             add("jade." + FarmersElation.MOD_ID + ".pasta_maker.cranks", "돌린 횟수 %s/%s");
             add(ModBlocks.PRESERVING_JAR.get(), "보존용 항아리");
             add(ModItems.STRAWBERRY_JAM.get(), "딸기잼");

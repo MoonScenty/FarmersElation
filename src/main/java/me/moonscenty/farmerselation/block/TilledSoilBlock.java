@@ -66,6 +66,11 @@ public abstract class TilledSoilBlock extends Block {
         builder.add(charge());
     }
 
+    /** 지금 남은 기운 (0~{@link #MAX_CHARGE}). */
+    public int chargeOf(BlockState state) {
+        return state.getValue(charge());
+    }
+
     /** 기운이 가득 찬 상태인지 (빛나는 모델과 빛). */
     public boolean isFull(BlockState state) {
         return state.getValue(charge()) == MAX_CHARGE;
