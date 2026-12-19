@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_raspberry",
+  "features": "farmerselation:patch_wild_raspberry",
+  "step": "vegetal_decoration"
+}

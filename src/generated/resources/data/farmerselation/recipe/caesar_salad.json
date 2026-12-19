@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:lettuce"
+    },
+    {
+      "item": "farmerselation:lettuce"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "farmerselation:mayonnaise"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:caesar_salad"
+  }
+}

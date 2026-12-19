@@ -58,6 +58,8 @@ public final class ModVillagerTrades {
             new Buy(1, ModItems.SWEET_POTATO, 24), new Buy(2, ModItems.EGGPLANT, 18), new Buy(2, ModItems.PEANUT, 22), new Buy(2, ModItems.BLUEBERRY, 20),
             new Buy(2, ModItems.PEPPERCORN, 22), new Buy(2, ModItems.BASIL, 20), new Buy(2, ModItems.MINT, 20), new Buy(2, ModItems.CILANTRO, 20),
             new Buy(2, ModItems.SPINACH, 20), new Buy(2, ModItems.ZUCCHINI, 16), new Buy(2, ModItems.RED_BEAN, 22), new Buy(2, ModItems.PEAS, 22),
+            new Buy(1, ModItems.OATS, 22), new Buy(2, ModItems.LETTUCE, 20), new Buy(2, ModItems.BELL_PEPPER, 18), new Buy(2, ModItems.BROCCOLI, 18),
+            new Buy(3, ModItems.PINEAPPLE, 12), new Buy(2, ModItems.RASPBERRY, 20),
             new Buy(3, ModItems.ORANGE, 12), new Buy(3, ModItems.LEMON, 12), new Buy(3, ModItems.PEACH, 12), new Buy(3, ModItems.PEAR, 12),
             new Buy(4, ModItems.CHERRY, 20), new Buy(4, ModItems.OLIVE, 20));
 
@@ -68,6 +70,7 @@ public final class ModVillagerTrades {
             new Sell(2, ModItems.EGGPLANT_SEEDS, null, 1, 4), new Sell(2, ModItems.SESAME, null, 1, 4),
             new Sell(2, ModItems.MUSTARD_SEED, null, 1, 4), new Sell(2, ModItems.BASIL_SEEDS, null, 1, 4), new Sell(2, ModItems.CILANTRO_SEEDS, null, 1, 4),
             new Sell(2, ModItems.SPINACH_SEEDS, null, 1, 4), new Sell(2, ModItems.ZUCCHINI_SEEDS, null, 1, 4),
+            new Sell(2, ModItems.LETTUCE_SEEDS, null, 1, 4), new Sell(2, ModItems.BELL_PEPPER_SEEDS, null, 1, 4), new Sell(2, ModItems.BROCCOLI_SEEDS, null, 1, 4),
             new Sell(4, ModItems.GRAPE_CUTTING, ModItems.RED_GRAPE, 4, 2), new Sell(4, ModItems.GRAPE_CUTTING, ModItems.WHITE_GRAPE, 4, 2),
             new Sell(5, ModItems.GRAPE_CUTTING, ModItems.MUSCAT_GRAPE, 8, 2), new Sell(5, ModItems.GRAPE_CUTTING, ModItems.GOLDEN_GRAPE, 12, 1));
 
@@ -144,6 +147,9 @@ public final class ModVillagerTrades {
             new Sell(4, ModItems.KATSU_CURRY, null, 4, 1), new Sell(4, ModItems.CARBONARA, null, 3, 1), new Sell(4, ModItems.PHO, null, 3, 1), new Sell(4, ModItems.MARGHERITA_PIZZA, null, 3, 1),
             new Sell(1, ModItems.RED_BEAN_BUN, null, 1, 2), new Sell(1, ModItems.BUNGEOPPANG, null, 1, 3), new Sell(2, ModItems.ZUCCHINI_JEON, null, 1, 3), new Sell(2, ModItems.PATBINGSU, null, 1, 1),
             new Sell(3, ModItems.SPINACH_SOUP, null, 2, 1), new Sell(3, ModItems.PEA_SOUP, null, 2, 1), new Sell(3, ModItems.RED_BEAN_PORRIDGE, null, 2, 1), new Sell(4, ModItems.SPINACH_CURRY, null, 3, 1),
+            new Sell(1, ModItems.OATMEAL_COOKIE, null, 1, 4), new Sell(2, ModItems.OATMEAL, null, 1, 1), new Sell(2, ModItems.BLT_SANDWICH, null, 2, 1), new Sell(2, ModItems.CAESAR_SALAD, null, 2, 1),
+            new Sell(2, ModItems.PINEAPPLE_JUICE, null, 1, 1), new Sell(3, ModItems.PORK_SSAM, null, 2, 2), new Sell(3, ModItems.BROCCOLI_CHEESE_SOUP, null, 2, 1), new Sell(3, ModItems.RASPBERRY_TART, null, 2, 2),
+            new Sell(4, ModItems.STUFFED_BELL_PEPPER, null, 3, 1), new Sell(4, ModItems.PINEAPPLE_FRIED_RICE, null, 3, 1), new Sell(4, ModItems.HAWAIIAN_PIZZA, null, 4, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(2, ModItems.KIMBAP, null, 1, 2),

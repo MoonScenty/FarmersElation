@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_broccoli",
+  "features": "farmerselation:patch_wild_broccoli",
+  "step": "vegetal_decoration"
+}

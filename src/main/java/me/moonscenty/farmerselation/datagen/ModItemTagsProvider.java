@@ -147,7 +147,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.MAGMA_SYRUP.get(), ModItems.CRIMSON_JAM.get(),
                 ModItems.CHORUS_SYRUP.get(), ModItems.MOONLIGHT_JAM.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
-                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get());
+                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
@@ -187,7 +187,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
@@ -271,6 +271,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.MEALS).add(ModItems.SPINACH_SOUP.get(), ModItems.SPINACH_CURRY.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PEA_SOUP.get());
         tag(ModTags.Items.SNACKS).add(ModItems.ZUCCHINI_JEON.get());
         tag(ModTags.Items.SWEETS).add(ModItems.RED_BEAN_BUN.get(), ModItems.BUNGEOPPANG.get(), ModItems.PATBINGSU.get());
+        // 상추, 파프리카, 브로콜리, 귀리, 파인애플, 라즈베리 요리 (설계 문서 11.1).
+        tag(ModTags.Items.MEALS).add(ModItems.CAESAR_SALAD.get(), ModItems.STUFFED_BELL_PEPPER.get(), ModItems.BROCCOLI_CHEESE_SOUP.get(), ModItems.OATMEAL.get(), ModItems.PINEAPPLE_FRIED_RICE.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.BLT_SANDWICH.get(), ModItems.PORK_SSAM.get(), ModItems.HAWAIIAN_PIZZA_SLICE.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.OATMEAL_COOKIE.get(), ModItems.RASPBERRY_TART.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.PINEAPPLE_JUICE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),
@@ -289,11 +294,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(BeerMugBlockEntity.MUG_DRINKS).addTag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
                 ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
 
-        // 딸기와 블루베리는 열매 음식(c:foods/berry)으로도 받는다.
-        tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get(), ModItems.BLUEBERRY.get());
+        // 딸기, 블루베리, 라즈베리는 열매 음식(c:foods/berry)으로도 받는다.
+        tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get(), ModItems.BLUEBERRY.get(), ModItems.RASPBERRY.get());
         // 베리 주스를 짤 수 있는 베리. 드래곤베리는 드래곤 과즙이 따로 있어 뺀다.
         tag(JUICE_BERRIES).add(net.minecraft.world.item.Items.SWEET_BERRIES, net.minecraft.world.item.Items.GLOW_BERRIES, ModItems.STRAWBERRY.get(), ModItems.SOUL_BERRY.get(),
-                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get(), ModItems.BLUEBERRY.get());
+                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get(), ModItems.BLUEBERRY.get(), ModItems.RASPBERRY.get());
     }
 
     private static TagKey<Item> common(String path) {

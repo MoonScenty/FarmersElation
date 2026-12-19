@@ -305,6 +305,71 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+    // 상추, 파프리카, 브로콜리, 귀리, 파인애플, 라즈베리 (설계 문서 4.1). 파인애플과 라즈베리는 날로 먹는다.
+    public static final DeferredItem<Item> LETTUCE = ITEMS.registerSimpleItem("lettuce");
+    public static final DeferredItem<ItemNameBlockItem> LETTUCE_SEEDS = seed("lettuce_seeds", () -> ModBlocks.LETTUCE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_LETTUCE = blockItem("wild_lettuce", () -> ModBlocks.WILD_LETTUCE.get());
+    public static final DeferredItem<Item> BELL_PEPPER = ITEMS.registerSimpleItem("bell_pepper");
+    public static final DeferredItem<ItemNameBlockItem> BELL_PEPPER_SEEDS = seed("bell_pepper_seeds", () -> ModBlocks.BELL_PEPPER_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_BELL_PEPPER = blockItem("wild_bell_pepper", () -> ModBlocks.WILD_BELL_PEPPER.get());
+    public static final DeferredItem<Item> BROCCOLI = ITEMS.registerSimpleItem("broccoli");
+    public static final DeferredItem<ItemNameBlockItem> BROCCOLI_SEEDS = seed("broccoli_seeds", () -> ModBlocks.BROCCOLI_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_BROCCOLI = blockItem("wild_broccoli", () -> ModBlocks.WILD_BROCCOLI.get());
+    public static final DeferredItem<ItemNameBlockItem> OATS = seed("oats", () -> ModBlocks.OATS_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_OATS = blockItem("wild_oats", () -> ModBlocks.WILD_OATS.get());
+    public static final DeferredItem<ItemNameBlockItem> PINEAPPLE = ITEMS.register("pineapple",
+            () -> new ItemNameBlockItem(ModBlocks.PINEAPPLE_CROP.get(), new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
+    public static final DeferredItem<BlockItem> WILD_PINEAPPLE = blockItem("wild_pineapple", () -> ModBlocks.WILD_PINEAPPLE.get());
+    public static final DeferredItem<ItemNameBlockItem> RASPBERRY = ITEMS.register("raspberry",
+            () -> new ItemNameBlockItem(ModBlocks.RASPBERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_RASPBERRY = blockItem("wild_raspberry", () -> ModBlocks.WILD_RASPBERRY.get());
+
+    // 그 작물로 만드는 것 (설계 문서 11.1).
+    /** 시저 샐러드: 상추에 치즈와 빵 조각을 얹어 마요네즈에 버무렸다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CAESAR_SALAD = ITEMS.register("caesar_salad",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(9).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> BLT_SANDWICH = ITEMS.registerSimpleItem("blt_sandwich",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    /** 삼겹살 쌈: 구운 돼지고기와 마늘, 고추장을 상추에 싼다. */
+    public static final DeferredItem<Item> PORK_SSAM = ITEMS.registerSimpleItem("pork_ssam",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> RAW_STUFFED_BELL_PEPPER = ITEMS.registerSimpleItem("raw_stuffed_bell_pepper");
+    public static final DeferredItem<Item> STUFFED_BELL_PEPPER = ITEMS.registerSimpleItem("stuffed_bell_pepper",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    /** 브로콜리 치즈 수프: 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BROCCOLI_CHEESE_SOUP = ITEMS.register("broccoli_cheese_soup",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 오트밀: 귀리를 우유에 끓이고 꿀을 뿌렸다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> OATMEAL = ITEMS.register("oatmeal",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> RAW_OATMEAL_COOKIE = ITEMS.registerSimpleItem("raw_oatmeal_cookie");
+    public static final DeferredItem<Item> OATMEAL_COOKIE = ITEMS.registerSimpleItem("oatmeal_cookie",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast().build()));
+    public static final DeferredItem<DrinkableItem> PINEAPPLE_JUICE = juice("pineapple_juice");
+    /** 파인애플 볶음밥: 파인애플과 훈제 햄을 쌀과 볶았다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> PINEAPPLE_FRIED_RICE = ITEMS.register("pineapple_fried_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> RAW_HAWAIIAN_PIZZA = ITEMS.registerSimpleItem("raw_hawaiian_pizza");
+    public static final DeferredItem<BlockItem> HAWAIIAN_PIZZA = ITEMS.register("hawaiian_pizza",
+            () -> new BlockItem(ModBlocks.HAWAIIAN_PIZZA.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> HAWAIIAN_PIZZA_SLICE = ITEMS.registerSimpleItem("hawaiian_pizza_slice",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RASPBERRY_JAM = ITEMS.registerSimpleItem("raspberry_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> RASPBERRY_TART = ITEMS.registerSimpleItem("raspberry_tart",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).build()));
     /** 녹차: 편안함 3분. 빈 병이 남는다. */
     public static final DeferredItem<DrinkableItem> GREEN_TEA = ITEMS.register("green_tea",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
@@ -1607,6 +1672,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ZUCCHINI_CRATE = blockItem("zucchini_crate", () -> ModBlocks.ZUCCHINI_CRATE.get());
     public static final DeferredItem<BlockItem> RED_BEAN_BAG = blockItem("red_bean_bag", () -> ModBlocks.RED_BEAN_BAG.get());
     public static final DeferredItem<BlockItem> PEAS_CRATE = blockItem("peas_crate", () -> ModBlocks.PEAS_CRATE.get());
+    public static final DeferredItem<BlockItem> LETTUCE_CRATE = blockItem("lettuce_crate", () -> ModBlocks.LETTUCE_CRATE.get());
+    public static final DeferredItem<BlockItem> BELL_PEPPER_CRATE = blockItem("bell_pepper_crate", () -> ModBlocks.BELL_PEPPER_CRATE.get());
+    public static final DeferredItem<BlockItem> BROCCOLI_CRATE = blockItem("broccoli_crate", () -> ModBlocks.BROCCOLI_CRATE.get());
+    public static final DeferredItem<BlockItem> OATS_BAG = blockItem("oats_bag", () -> ModBlocks.OATS_BAG.get());
+    public static final DeferredItem<BlockItem> PINEAPPLE_CRATE = blockItem("pineapple_crate", () -> ModBlocks.PINEAPPLE_CRATE.get());
+    public static final DeferredItem<BlockItem> RASPBERRY_CRATE = blockItem("raspberry_crate", () -> ModBlocks.RASPBERRY_CRATE.get());
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());

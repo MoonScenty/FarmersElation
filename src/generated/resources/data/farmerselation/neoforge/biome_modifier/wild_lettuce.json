@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_lettuce",
+  "features": "farmerselation:patch_wild_lettuce",
+  "step": "vegetal_decoration"
+}

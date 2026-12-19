@@ -21,11 +21,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "bell_pepper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bell_pepper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blueberry": {
       "conditions": {
         "items": [
           {
             "items": "farmerselation:blueberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "broccoli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:broccoli"
           }
         ]
       },
@@ -131,6 +151,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "lettuce": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lettuce"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "mint": {
       "conditions": {
         "items": [
@@ -156,6 +186,16 @@
         "items": [
           {
             "items": "farmerselation:napa_cabbage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "oats": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oats"
           }
         ]
       },
@@ -191,11 +231,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pineapple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pineapple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "radish": {
       "conditions": {
         "items": [
           {
             "items": "farmerselation:radish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raspberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raspberry"
           }
         ]
       },
@@ -379,6 +439,24 @@
     ],
     [
       "peas"
+    ],
+    [
+      "lettuce"
+    ],
+    [
+      "bell_pepper"
+    ],
+    [
+      "broccoli"
+    ],
+    [
+      "oats"
+    ],
+    [
+      "pineapple"
+    ],
+    [
+      "raspberry"
     ]
   ],
   "rewards": {

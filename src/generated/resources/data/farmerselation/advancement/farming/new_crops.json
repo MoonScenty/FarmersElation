@@ -33,7 +33,13 @@
               "farmerselation:spinach",
               "farmerselation:zucchini",
               "farmerselation:red_bean",
-              "farmerselation:peas"
+              "farmerselation:peas",
+              "farmerselation:lettuce",
+              "farmerselation:bell_pepper",
+              "farmerselation:broccoli",
+              "farmerselation:oats",
+              "farmerselation:pineapple",
+              "farmerselation:raspberry"
             ]
           }
         ]

@@ -85,6 +85,14 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("zucchini")).addTag(Tags.Biomes.IS_BIRCH_FOREST);
         tag(patch("red_bean")).addTag(Tags.Biomes.IS_SAVANNA);
         tag(patch("peas")).addTag(BiomeTags.IS_FOREST).add(Biomes.MEADOW);
+        // 상추는 강가와 꽃 숲, 파프리카는 사바나와 해바라기 평원, 브로콜리는 바람 부는 언덕과 벚나무 숲, 귀리는 평원,
+        // 파인애플은 정글, 라즈베리는 숲과 타이가.
+        tag(patch("lettuce")).addTag(BiomeTags.IS_RIVER).add(Biomes.FLOWER_FOREST);
+        tag(patch("bell_pepper")).addTag(Tags.Biomes.IS_SAVANNA).add(Biomes.SUNFLOWER_PLAINS);
+        tag(patch("broccoli")).addTag(BiomeTags.IS_HILL).add(Biomes.CHERRY_GROVE);
+        tag(patch("oats")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("pineapple")).addTag(BiomeTags.IS_JUNGLE);
+        tag(patch("raspberry")).addTag(BiomeTags.IS_FOREST).addTag(BiomeTags.IS_TAIGA);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

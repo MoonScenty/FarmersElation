@@ -44,7 +44,13 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("spinach", ModBlocks.SPINACH_CROP, ModItems.SPINACH, ModItems.SPINACH_SEEDS, ModBlocks.WILD_SPINACH),
             new CropSet("zucchini", ModBlocks.ZUCCHINI_CROP, ModItems.ZUCCHINI, ModItems.ZUCCHINI_SEEDS, ModBlocks.WILD_ZUCCHINI),
             new CropSet("red_bean", ModBlocks.RED_BEAN_CROP, ModItems.RED_BEAN, ModItems.RED_BEAN, ModBlocks.WILD_RED_BEAN),
-            new CropSet("peas", ModBlocks.PEAS_CROP, ModItems.PEAS, ModItems.PEAS, ModBlocks.WILD_PEAS)
+            new CropSet("peas", ModBlocks.PEAS_CROP, ModItems.PEAS, ModItems.PEAS, ModBlocks.WILD_PEAS),
+            new CropSet("lettuce", ModBlocks.LETTUCE_CROP, ModItems.LETTUCE, ModItems.LETTUCE_SEEDS, ModBlocks.WILD_LETTUCE),
+            new CropSet("bell_pepper", ModBlocks.BELL_PEPPER_CROP, ModItems.BELL_PEPPER, ModItems.BELL_PEPPER_SEEDS, ModBlocks.WILD_BELL_PEPPER),
+            new CropSet("broccoli", ModBlocks.BROCCOLI_CROP, ModItems.BROCCOLI, ModItems.BROCCOLI_SEEDS, ModBlocks.WILD_BROCCOLI),
+            new CropSet("oats", ModBlocks.OATS_CROP, ModItems.OATS, ModItems.OATS, ModBlocks.WILD_OATS),
+            new CropSet("pineapple", ModBlocks.PINEAPPLE_CROP, ModItems.PINEAPPLE, ModItems.PINEAPPLE, ModBlocks.WILD_PINEAPPLE),
+            new CropSet("raspberry", ModBlocks.RASPBERRY_CROP, ModItems.RASPBERRY, ModItems.RASPBERRY, ModBlocks.WILD_RASPBERRY)
     );
 
     /**

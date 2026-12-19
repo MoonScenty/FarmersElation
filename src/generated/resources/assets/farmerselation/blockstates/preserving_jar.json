@@ -39,6 +39,12 @@
     "contents=peach_jam_raw": {
       "model": "farmerselation:block/preserving_jar_peach_jam_raw"
     },
+    "contents=raspberry_jam": {
+      "model": "farmerselation:block/preserving_jar_raspberry_jam"
+    },
+    "contents=raspberry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_raspberry_jam_raw"
+    },
     "contents=strawberry_jam": {
       "model": "farmerselation:block/preserving_jar_strawberry_jam"
     },

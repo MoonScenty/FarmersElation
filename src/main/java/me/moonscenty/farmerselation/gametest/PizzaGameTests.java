@@ -76,6 +76,7 @@ public final class PizzaGameTests {
         for (List<Item> pair : List.of(List.of(ModItems.RAW_CHEESE_PIZZA.get(), ModItems.CHEESE_PIZZA.get()),
                 List.of(ModItems.RAW_MUSHROOM_PIZZA.get(), ModItems.MUSHROOM_PIZZA.get()),
                 List.of(ModItems.RAW_MARGHERITA_PIZZA.get(), ModItems.MARGHERITA_PIZZA.get()),
+                List.of(ModItems.RAW_HAWAIIAN_PIZZA.get(), ModItems.HAWAIIAN_PIZZA.get()),
                 List.of(ModItems.RAW_SMOKED_MEAT_PIZZA.get(), ModItems.SMOKED_MEAT_PIZZA.get()))) {
             SingleRecipeInput input = new SingleRecipeInput(new ItemStack(pair.get(0)));
             ItemStack baked = level.getRecipeManager().getRecipeFor(ModRecipes.BAKING.get(), input, level).orElseThrow()
@@ -91,6 +92,7 @@ public final class PizzaGameTests {
         for (List<Object> pizza : List.<List<Object>>of(List.of(ModBlocks.CHEESE_PIZZA.get(), ModItems.CHEESE_PIZZA_SLICE.get()),
                 List.of(ModBlocks.MUSHROOM_PIZZA.get(), ModItems.MUSHROOM_PIZZA_SLICE.get()),
                 List.of(ModBlocks.MARGHERITA_PIZZA.get(), ModItems.MARGHERITA_PIZZA_SLICE.get()),
+                List.of(ModBlocks.HAWAIIAN_PIZZA.get(), ModItems.HAWAIIAN_PIZZA_SLICE.get()),
                 List.of(ModBlocks.SMOKED_MEAT_PIZZA.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get()))) {
             Block block = (Block) pizza.get(0);
             Item slice = (Item) pizza.get(1);

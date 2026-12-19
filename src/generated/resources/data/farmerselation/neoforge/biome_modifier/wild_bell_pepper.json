@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_bell_pepper",
+  "features": "farmerselation:patch_wild_bell_pepper",
+  "step": "vegetal_decoration"
+}

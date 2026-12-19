@@ -1,6 +1,26 @@
 {
   "parent": "farmerselation:cooking/pizza",
   "criteria": {
+    "broccoli_cheese_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:broccoli_cheese_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "caesar_salad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:caesar_salad"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "carbonara": {
       "conditions": {
         "items": [
@@ -56,6 +76,16 @@
         "items": [
           {
             "items": "farmerselation:grilled_cheese_sandwich"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "hawaiian_pizza": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:hawaiian_pizza"
           }
         ]
       },
@@ -130,6 +160,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "stuffed_bell_pepper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:stuffed_bell_pepper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -184,6 +224,18 @@
     ],
     [
       "pea_soup"
+    ],
+    [
+      "caesar_salad"
+    ],
+    [
+      "stuffed_bell_pepper"
+    ],
+    [
+      "broccoli_cheese_soup"
+    ],
+    [
+      "hawaiian_pizza"
     ]
   ],
   "sends_telemetry_event": true

@@ -81,6 +81,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "oatmeal_cookie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oatmeal_cookie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "patbingsu": {
       "conditions": {
         "items": [
@@ -96,6 +106,16 @@
         "items": [
           {
             "items": "farmerselation:peach_compote"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "raspberry_tart": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raspberry_tart"
           }
         ]
       },
@@ -171,6 +191,12 @@
     ],
     [
       "patbingsu"
+    ],
+    [
+      "oatmeal_cookie"
+    ],
+    [
+      "raspberry_tart"
     ]
   ],
   "sends_telemetry_event": true

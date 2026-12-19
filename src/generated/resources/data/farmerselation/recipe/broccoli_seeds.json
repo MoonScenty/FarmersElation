@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:broccoli"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:broccoli_seeds"
+  }
+}

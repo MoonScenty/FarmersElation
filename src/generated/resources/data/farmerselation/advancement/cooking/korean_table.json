@@ -151,6 +151,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pork_ssam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pork_ssam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "red_bean_porridge": {
       "conditions": {
         "items": [
@@ -301,6 +311,9 @@
     ],
     [
       "red_bean_porridge"
+    ],
+    [
+      "pork_ssam"
     ]
   ],
   "rewards": {

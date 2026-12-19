@@ -79,6 +79,7 @@ public final class PreservingJarGameTests {
         for (List<Item> pair : List.of(List.of(ModItems.LEMON.get(), ModItems.LEMON_CHEONG.get()),
                 List.of(ModItems.MUSCAT_GRAPE.get(), ModItems.GRAPE_JAM.get()),
                 List.of(ModItems.BLUEBERRY.get(), ModItems.BLUEBERRY_JAM.get()),
+                List.of(ModItems.RASPBERRY.get(), ModItems.RASPBERRY_JAM.get()),
                 List.of(ModItems.ORANGE.get(), ModItems.ORANGE_MARMALADE.get()))) {
             // 같은 블록끼리는 블록 엔티티가 남으므로 비우고 새로 놓는다.
             helper.setBlock(POS, Blocks.AIR);

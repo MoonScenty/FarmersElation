@@ -1,0 +1,312 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "farmerselation:block/preserving_jar_glass",
+    "glass": "farmerselation:block/preserving_jar_glass",
+    "glass_bottom": "farmerselation:block/preserving_jar_glass_bottom",
+    "neck": "farmerselation:block/preserving_jar_neck",
+    "rim": "farmerselation:block/preserving_jar_rim",
+    "cloth": "farmerselation:block/preserving_jar_cloth",
+    "cloth_side": "farmerselation:block/preserving_jar_cloth_side",
+    "content": "farmerselation:block/preserving_jar_raspberry_jam",
+    "content_top": "farmerselation:block/preserving_jar_raspberry_jam_top"
+  },
+  "elements": [
+    {
+      "name": "든 것",
+      "from": [
+        3.5,
+        0.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        7.0,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#content",
+          "uv": [
+            3.5,
+            9.0,
+            12.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#content",
+          "uv": [
+            3.5,
+            9.0,
+            12.5,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#content",
+          "uv": [
+            3.5,
+            9.0,
+            12.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#content",
+          "uv": [
+            3.5,
+            9.0,
+            12.5,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#content_top",
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "유리 몸통",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#glass_bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "어깨",
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "목",
+      "from": [
+        4.5,
+        9,
+        4.5
+      ],
+      "to": [
+        11.5,
+        10.5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#neck",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "천 뚜껑",
+      "from": [
+        4,
+        10.5,
+        4
+      ],
+      "to": [
+        12,
+        11.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#cloth"
+        }
+      }
+    },
+    {
+      "name": "늘어진 천",
+      "from": [
+        3.8,
+        9.3,
+        3.8
+      ],
+      "to": [
+        12.2,
+        10.5,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cloth_side",
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

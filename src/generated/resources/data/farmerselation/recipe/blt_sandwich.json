@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "farmerselation:lettuce"
+    },
+    {
+      "item": "farmersdelight:tomato"
+    },
+    {
+      "tag": "c:foods/cooked_bacon"
+    },
+    {
+      "item": "farmerselation:mayonnaise"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:blt_sandwich"
+  }
+}

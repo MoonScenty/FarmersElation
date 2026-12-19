@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_pineapple",
+  "features": "farmerselation:patch_wild_pineapple",
+  "step": "vegetal_decoration"
+}

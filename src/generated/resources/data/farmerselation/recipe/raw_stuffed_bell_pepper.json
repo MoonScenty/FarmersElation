@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:bell_pepper"
+    },
+    {
+      "item": "farmerselation:bell_pepper"
+    },
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:raw_stuffed_bell_pepper"
+  }
+}

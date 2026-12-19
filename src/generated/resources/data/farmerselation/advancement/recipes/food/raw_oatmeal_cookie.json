@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oats": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oats"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_oatmeal_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oats"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_oatmeal_cookie"
+    ]
+  }
+}

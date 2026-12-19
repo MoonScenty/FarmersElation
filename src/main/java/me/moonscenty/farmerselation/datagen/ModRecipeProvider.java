@@ -94,6 +94,7 @@ final class ModRecipeProvider extends RecipeProvider {
         newCropFoods(output);
         spiceFoods(output);
         vegetableAndBeanFoods(output);
+        saladsAndFruitFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -760,6 +761,7 @@ final class ModRecipeProvider extends RecipeProvider {
         for (var pizza : List.of(List.of(ModItems.RAW_CHEESE_PIZZA, ModItems.CHEESE_PIZZA),
                 List.of(ModItems.RAW_MUSHROOM_PIZZA, ModItems.MUSHROOM_PIZZA),
                 List.of(ModItems.RAW_MARGHERITA_PIZZA, ModItems.MARGHERITA_PIZZA),
+                List.of(ModItems.RAW_HAWAIIAN_PIZZA, ModItems.HAWAIIAN_PIZZA),
                 List.of(ModItems.RAW_SMOKED_MEAT_PIZZA, ModItems.SMOKED_MEAT_PIZZA))) {
             output.accept(FarmersElation.id("baking/" + pizza.get(1).getId().getPath()),
                     new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(pizza.get(0).get()),
@@ -1938,7 +1940,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .requires(Items.SUGAR)
                 .requires(Tags.Items.EGGS)
-                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get()))
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get()))
                 .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
                 .save(output);
         for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
@@ -2508,6 +2510,93 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    /** 상추, 파프리카, 브로콜리, 귀리, 파인애플, 라즈베리 (설계 문서 4.1)로 만드는 요리. */
+    private void saladsAndFruitFoods(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CAESAR_SALAD.get())
+                .requires(ModItems.LETTUCE.get(), 2)
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(ModItems.MAYONNAISE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_lettuce", has(ModItems.LETTUCE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BLT_SANDWICH.get(), 2)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(ModItems.LETTUCE.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .requires(CommonTags.Items.FOODS_COOKED_BACON)
+                .requires(ModItems.MAYONNAISE.get())
+                .unlockedBy("has_lettuce", has(ModItems.LETTUCE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PORK_SSAM.get(), 2)
+                .requires(ModItems.LETTUCE.get(), 2)
+                .requires(CommonTags.Items.FOODS_COOKED_PORK)
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.GOCHUJANG.get())
+                .unlockedBy("has_lettuce", has(ModItems.LETTUCE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_STUFFED_BELL_PEPPER.get(), 2)
+                .requires(ModItems.BELL_PEPPER.get(), 2)
+                .requires(CommonTags.Items.FOODS_RAW_BEEF)
+                .requires(ONIONS)
+                .requires(ModItems.CHEESE_SLICE.get())
+                .unlockedBy("has_bell_pepper", has(ModItems.BELL_PEPPER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_OATMEAL_COOKIE.get(), 4)
+                .requires(ModItems.OATS.get(), 2)
+                .requires(ModItems.BUTTER.get())
+                .requires(Tags.Items.EGGS)
+                .requires(Items.SUGAR)
+                .unlockedBy("has_oats", has(ModItems.OATS.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_HAWAIIAN_PIZZA.get())
+                .requires(ModItems.RAW_CHEESE_PIZZA.get())
+                .requires(ModItems.PINEAPPLE.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get())
+                .unlockedBy("has_pineapple", has(ModItems.PINEAPPLE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RASPBERRY_TART.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.RASPBERRY.get(), 3)
+                .unlockedBy("has_raspberry", has(ModItems.RASPBERRY.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_STUFFED_BELL_PEPPER, ModItems.STUFFED_BELL_PEPPER), List.of(ModItems.RAW_OATMEAL_COOKIE, ModItems.OATMEAL_COOKIE))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        pressing(output, "pineapple_juice", ModItems.PINEAPPLE.get(), ModItems.PINEAPPLE_JUICE.get());
+        preserving(output, "raspberry_jam", Ingredient.of(ModItems.RASPBERRY.get()), ModItems.RASPBERRY_JAM.get());
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BROCCOLI_CHEESE_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.BROCCOLI.get(), 2)
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.BROCCOLI.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/broccoli_cheese_soup"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.OATMEAL.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.OATS.get(), 2)
+                .addIngredient(Tags.Items.DRINKS_MILK)
+                .addIngredient(Items.HONEY_BOTTLE)
+                .unlockedByAnyIngredient(ModItems.OATS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/oatmeal"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PINEAPPLE_FRIED_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.PINEAPPLE.get())
+                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Items.CARROT)
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.PINEAPPLE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pineapple_fried_rice"));
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2717,14 +2806,14 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.WHITE, List.of("cilantro", "tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
             Map.entry(DyeColor.BLACK, List.of("peppercorn", "black_grape")),
-            Map.entry(DyeColor.BROWN, List.of("date", "coffee")),
-            Map.entry(DyeColor.RED, List.of("red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
+            Map.entry(DyeColor.BROWN, List.of("oats", "date", "coffee")),
+            Map.entry(DyeColor.RED, List.of("bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
-            Map.entry(DyeColor.YELLOW, List.of("zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+            Map.entry(DyeColor.YELLOW, List.of("pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("peas", "mint", "soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("spinach", "basil", "aloe", "ender_pepper")),
+            Map.entry(DyeColor.LIME, List.of("lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("broccoli", "spinach", "basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
@@ -2732,7 +2821,7 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.PURPLE, List.of("eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
                     "void_grape")),
             Map.entry(DyeColor.MAGENTA, List.of("sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
-            Map.entry(DyeColor.PINK, List.of("starlight_strawberry", "dragon_berry", "pink_grape")));
+            Map.entry(DyeColor.PINK, List.of("raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
 
     /** FD 도마: 모든 야생 작물과 포도 덤불을 FD 야생 작물처럼 썬다. 염료를 정하지 않은 작물이 있으면 데이터 생성이 멈춘다. */
     private static void wildCropCutting(RecipeOutput output) {
@@ -2845,6 +2934,9 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),
+                Map.entry("lettuce", 2),
+                Map.entry("bell_pepper", 2),
+                Map.entry("broccoli", 2),
                 Map.entry("spinach", 2),
                 Map.entry("zucchini", 2),
                 Map.entry("basil", 2),

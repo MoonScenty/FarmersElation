@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:oats"
+    },
+    {
+      "item": "farmerselation:oats"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:raw_oatmeal_cookie"
+  }
+}

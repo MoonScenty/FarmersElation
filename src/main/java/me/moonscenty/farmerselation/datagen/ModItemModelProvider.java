@@ -147,6 +147,14 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.PEA_SOUP)) {
             basicItem(item.get());
         }
+        // 상추, 파프리카, 브로콜리, 귀리, 파인애플, 라즈베리로 만드는 것.
+        for (var item : java.util.List.of(ModItems.CAESAR_SALAD, ModItems.BLT_SANDWICH, ModItems.PORK_SSAM, ModItems.RAW_STUFFED_BELL_PEPPER,
+                ModItems.STUFFED_BELL_PEPPER, ModItems.BROCCOLI_CHEESE_SOUP, ModItems.OATMEAL, ModItems.RAW_OATMEAL_COOKIE,
+                ModItems.OATMEAL_COOKIE, ModItems.PINEAPPLE_JUICE, ModItems.PINEAPPLE_FRIED_RICE, ModItems.RAW_HAWAIIAN_PIZZA,
+                ModItems.HAWAIIAN_PIZZA_SLICE, ModItems.RASPBERRY_JAM, ModItems.RASPBERRY_TART)) {
+            basicItem(item.get());
+        }
+        basicItem(ModItems.HAWAIIAN_PIZZA.get());
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

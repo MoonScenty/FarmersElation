@@ -33,6 +33,12 @@
     "farmerselation:basil_seeds": {
       "chance": 0.3
     },
+    "farmerselation:bell_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:bell_pepper_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:blaze_corn": {
       "chance": 0.65
     },
@@ -50,6 +56,12 @@
     },
     "farmerselation:blueberry": {
       "chance": 0.65
+    },
+    "farmerselation:broccoli": {
+      "chance": 0.65
+    },
+    "farmerselation:broccoli_seeds": {
+      "chance": 0.3
     },
     "farmerselation:cherry": {
       "chance": 0.65
@@ -216,6 +228,12 @@
     "farmerselation:lemon_sapling": {
       "chance": 0.3
     },
+    "farmerselation:lettuce": {
+      "chance": 0.65
+    },
+    "farmerselation:lettuce_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:magma_tomato": {
       "chance": 0.65
     },
@@ -239,6 +257,9 @@
     },
     "farmerselation:napa_cabbage_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:oats": {
+      "chance": 0.65
     },
     "farmerselation:olive": {
       "chance": 0.65
@@ -285,11 +306,17 @@
     "farmerselation:peppercorn": {
       "chance": 0.65
     },
+    "farmerselation:pineapple": {
+      "chance": 0.65
+    },
     "farmerselation:radish": {
       "chance": 0.65
     },
     "farmerselation:radish_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:raspberry": {
+      "chance": 0.65
     },
     "farmerselation:red_bean": {
       "chance": 0.65
@@ -411,6 +438,9 @@
     "farmerselation:wild_basil": {
       "chance": 0.65
     },
+    "farmerselation:wild_bell_pepper": {
+      "chance": 0.65
+    },
     "farmerselation:wild_blaze_corn": {
       "chance": 0.65
     },
@@ -421,6 +451,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_blueberry": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_broccoli": {
       "chance": 0.65
     },
     "farmerselation:wild_chili_pepper": {
@@ -492,6 +525,9 @@
     "farmerselation:wild_infernal_date": {
       "chance": 0.65
     },
+    "farmerselation:wild_lettuce": {
+      "chance": 0.65
+    },
     "farmerselation:wild_magma_tomato": {
       "chance": 0.65
     },
@@ -510,6 +546,9 @@
     "farmerselation:wild_napa_cabbage": {
       "chance": 0.65
     },
+    "farmerselation:wild_oats": {
+      "chance": 0.65
+    },
     "farmerselation:wild_peanut": {
       "chance": 0.65
     },
@@ -519,7 +558,13 @@
     "farmerselation:wild_peppercorn": {
       "chance": 0.65
     },
+    "farmerselation:wild_pineapple": {
+      "chance": 0.65
+    },
     "farmerselation:wild_radish": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_raspberry": {
       "chance": 0.65
     },
     "farmerselation:wild_red_bean": {
