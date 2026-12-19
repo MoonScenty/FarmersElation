@@ -45,7 +45,7 @@ public final class WindmillGameTests {
     private WindmillGameTests() {
     }
 
-    /** 밭은 물길 덕에 젖은 경작지로 남고 밀·보리가 자라 있으며, 탑 안에 맷돌과 상자, 남쪽 벽 앞에 날개가 있다. */
+    /** 밭은 물길 덕에 젖은 경작지로 남고 밀·보리가 자라 있으며, 탑 안에 맷돌과 상자, 남쪽 벽 앞에 날개가, 마당 추수 문에 옥수수 다발이 있다. */
     @GameTest(template = "windmill/windmill", timeoutTicks = 100)
     public static void windmillTemplateStands(GameTestHelper helper) {
         helper.runAfterDelay(40, () -> {
@@ -70,6 +70,10 @@ public final class WindmillGameTests {
                 helper.assertBlockPresent(Blocks.WHITE_WOOL, sail);
             }
             helper.assertBlockPresent(Blocks.SPRUCE_LOG, at(6, 8, 7));
+            helper.assertBlockPresent(Blocks.STRIPPED_SPRUCE_LOG, at(6, 4, 11));
+            for (int x : new int[]{5, 7}) {
+                helper.assertBlockPresent(ModBlocks.CORN_BUNCH.get(), at(x, 3, 11));
+            }
             ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(at(5, 1, 3));
             helper.assertTrue(chest.getLootTable() != null && chest.getLootTable().location().equals(ModStructures.WINDMILL_CHEST),
                     "상자 루트 테이블: " + chest.getLootTable());
@@ -107,7 +111,7 @@ public final class WindmillGameTests {
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINDMILL_CHEST));
         int flour = 0;
         boolean grain = false;
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 30; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                     .create(LootContextParamSets.CHEST);
@@ -116,7 +120,7 @@ public final class WindmillGameTests {
                 grain |= stack.is(Items.WHEAT) || stack.is(ModItems.BARLEY.get());
             }
         }
-        helper.assertTrue(grain && flour >= 3, "곡물: " + grain + ", 밀가루 3묶음 이상: " + flour);
+        helper.assertTrue(grain && flour >= 6, "곡물: " + grain + ", 밀가루 6묶음 이상: " + flour);
         helper.succeed();
     }
 

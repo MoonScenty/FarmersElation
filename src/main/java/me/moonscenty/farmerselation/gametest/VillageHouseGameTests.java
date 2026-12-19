@@ -82,6 +82,46 @@ public final class VillageHouseGameTests {
         helper.succeed();
     }
 
+    private static void assertChefHouseDecorated(GameTestHelper helper) {
+        helper.runAfterDelay(40, () -> {
+            helper.assertBlockPresent(ModBlocks.GARLIC_BRAID.get(), new BlockPos(6, 4, 2));
+            helper.assertBlockPresent(ModBlocks.CHILI_PEPPER_STRING.get(), new BlockPos(6, 4, 4));
+            helper.assertBlockPresent(ModBlocks.CORN_BUNCH.get(), new BlockPos(0, 4, 1));
+            helper.assertBlockPresent(ModBlocks.CORN_BUNCH.get(), new BlockPos(0, 4, 5));
+            helper.succeed();
+        });
+    }
+
+    /** 평원 요리사 집을 놓으면 반죽대 위 마늘 타래, 교반기 위 고추 줄, 길 쪽 처마 양끝 옥수수 다발이 떨어지지 않는다. */
+    @GameTest(template = "village/plains/chef_house", timeoutTicks = 100)
+    public static void plainsChefHouseKeepsDecorations(GameTestHelper helper) {
+        assertChefHouseDecorated(helper);
+    }
+
+    /** 사막 요리사 집을 놓으면 반죽대 위 마늘 타래, 교반기 위 고추 줄, 길 쪽 처마 양끝 옥수수 다발이 떨어지지 않는다. */
+    @GameTest(template = "village/desert/chef_house", timeoutTicks = 100)
+    public static void desertChefHouseKeepsDecorations(GameTestHelper helper) {
+        assertChefHouseDecorated(helper);
+    }
+
+    /** 사바나 요리사 집을 놓으면 반죽대 위 마늘 타래, 교반기 위 고추 줄, 길 쪽 처마 양끝 옥수수 다발이 떨어지지 않는다. */
+    @GameTest(template = "village/savanna/chef_house", timeoutTicks = 100)
+    public static void savannaChefHouseKeepsDecorations(GameTestHelper helper) {
+        assertChefHouseDecorated(helper);
+    }
+
+    /** 눈 마을 요리사 집을 놓으면 반죽대 위 마늘 타래, 교반기 위 고추 줄, 길 쪽 처마 양끝 옥수수 다발이 떨어지지 않는다. */
+    @GameTest(template = "village/snowy/chef_house", timeoutTicks = 100)
+    public static void snowyChefHouseKeepsDecorations(GameTestHelper helper) {
+        assertChefHouseDecorated(helper);
+    }
+
+    /** 타이가 요리사 집을 놓으면 반죽대 위 마늘 타래, 교반기 위 고추 줄, 길 쪽 처마 양끝 옥수수 다발이 떨어지지 않는다. */
+    @GameTest(template = "village/taiga/chef_house", timeoutTicks = 100)
+    public static void taigaChefHouseKeepsDecorations(GameTestHelper helper) {
+        assertChefHouseDecorated(helper);
+    }
+
     /** 사막 마을 집 풀에만 사막 작물 밭이 직업 집과 같은 무게로 들어 있고, 틀은 바닐라 집과 같은 입구 직소로 길에 붙는다. */
     @GameTest(template = "empty_5x4x5")
     public static void desertVillagePoolHoldsCropFarm(GameTestHelper helper) {

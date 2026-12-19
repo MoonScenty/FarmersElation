@@ -48,7 +48,7 @@ public final class BakeryGameTests {
     private BakeryGameTests() {
     }
 
-    /** 화덕·반죽대·교반기가 블록 엔티티와 함께 서 있고, 계산대의 케이크·파이가 떨어지지 않으며, 굴뚝 모닥불은 켜져 있고 밭은 젖어 있다. */
+    /** 화덕·반죽대·교반기가 블록 엔티티와 함께 서 있고, 계산대의 케이크·파이와 매단 장식이 떨어지지 않으며, 굴뚝 모닥불은 켜져 있고 밭은 젖어 있다. */
     @GameTest(template = "bakery/bakery", timeoutTicks = 100)
     public static void bakeryTemplateStands(GameTestHelper helper) {
         helper.runAfterDelay(40, () -> {
@@ -63,6 +63,13 @@ public final class BakeryGameTests {
             helper.assertBlockPresent(Blocks.CAKE, at(2, 2, 4));
             helper.assertBlockPresent(vectorwing.farmersdelight.common.registry.ModBlocks.APPLE_PIE.get(), at(4, 2, 4));
             helper.assertBlockPresent(ModBlocks.CHERRY_PIE.get(), at(6, 2, 4));
+            for (int x : new int[]{2, 8}) {
+                helper.assertBlockPresent(ModBlocks.GARLIC_BRAID.get(), at(x, 3, 4));
+            }
+            for (int x : new int[]{4, 6}) {
+                helper.assertBlockPresent(ModBlocks.CHILI_PEPPER_STRING.get(), at(x, 3, 4));
+                helper.assertBlockPresent(ModBlocks.CORN_BUNCH.get(), at(x, 2, 8));
+            }
             BlockState fire = helper.getBlockState(at(3, 9, 1));
             helper.assertTrue(fire.is(Blocks.CAMPFIRE) && fire.getValue(CampfireBlock.LIT), "굴뚝 모닥불: " + fire);
             int wheat = 0;

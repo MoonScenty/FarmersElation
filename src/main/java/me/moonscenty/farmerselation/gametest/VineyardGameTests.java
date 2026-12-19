@@ -51,7 +51,7 @@ public final class VineyardGameTests {
     private VineyardGameTests() {
     }
 
-    /** 틀을 그대로 놓으면 덩굴이 흙 위에 살아 있고, 익은 덩굴은 거둘 수 있으며, 상자·포도 바구니가 채워져 있다. */
+    /** 틀을 그대로 놓으면 덩굴이 흙 위에 살아 있고, 익은 덩굴은 거둘 수 있으며, 상자·포도 바구니가 채워져 있고, 헛간 처마에 장식이 매달려 있다. */
     @GameTest(template = "vineyard/vineyard", timeoutTicks = 100)
     public static void vineyardTemplateStands(GameTestHelper helper) {
         helper.runAfterDelay(20, () -> {
@@ -61,6 +61,9 @@ public final class VineyardGameTests {
             }
             helper.assertBlockPresent(ModBlocks.PINK_GRAPE_VINE.get(), at(5, 1, 7));
             helper.assertTrue(helper.getBlockState(RED_ROOT).getValue(GrapeVineBlock.AGE) == GrapeVineBlock.MAX_AGE, "익은 적포도");
+
+            helper.assertBlockPresent(ModBlocks.GARLIC_BRAID.get(), at(10, 2, 2));
+            helper.assertBlockPresent(ModBlocks.CHILI_PEPPER_STRING.get(), at(10, 2, 4));
 
             ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(CHEST);
             helper.assertTrue(chest.getLootTable() != null && chest.getLootTable().location().equals(ModStructures.VINEYARD_CHEST),
