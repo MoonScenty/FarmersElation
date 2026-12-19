@@ -101,6 +101,12 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GARLIC_BRAID.get());
         dropSelf(ModBlocks.CHILI_PEPPER_STRING.get());
         dropSelf(ModBlocks.CORN_BUNCH.get());
+        dropSelf(ModBlocks.FLAME_PEPPER_STRING.get());
+        dropSelf(ModBlocks.BLUE_FLAME_PEPPER_STRING.get());
+        dropSelf(ModBlocks.ASH_WHEAT_BUNCH.get());
+        dropSelf(ModBlocks.ENDER_PEPPER_STRING.get());
+        dropSelf(ModBlocks.GALAXY_MUSHROOM_STRING.get());
+        dropSelf(ModBlocks.STARLIGHT_WHEAT_BUNCH.get());
         dropPottedContents(ModBlocks.POTTED_ALOE.get());
         dropSelf(ModBlocks.MORTAR.get());
         dropSelf(ModBlocks.FOOD_PRESS.get());

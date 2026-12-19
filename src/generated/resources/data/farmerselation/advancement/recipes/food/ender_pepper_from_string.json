@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_pepper_string": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:ender_pepper_string"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:ender_pepper_from_string"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_pepper_string"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:ender_pepper_from_string"
+    ]
+  }
+}

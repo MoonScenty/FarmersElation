@@ -397,6 +397,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
         hangingProduce(ModBlocks.GARLIC_BRAID.get());
         hangingProduce(ModBlocks.CHILI_PEPPER_STRING.get());
         hangingProduce(ModBlocks.CORN_BUNCH.get());
+        hangingProduce(ModBlocks.FLAME_PEPPER_STRING.get());
+        hangingProduce(ModBlocks.BLUE_FLAME_PEPPER_STRING.get());
+        hangingProduce(ModBlocks.ASH_WHEAT_BUNCH.get());
+        hangingProduce(ModBlocks.ENDER_PEPPER_STRING.get());
+        hangingProduce(ModBlocks.GALAXY_MUSHROOM_STRING.get());
+        hangingProduce(ModBlocks.STARLIGHT_WHEAT_BUNCH.get());
         simpleBlock(ModBlocks.POTTED_ALOE.get(), models().withExistingParent("potted_aloe", mcLoc("block/flower_pot_cross"))
                 .texture("plant", modLoc("block/aloe_crop_stage3")).renderType("cutout"));
 

@@ -717,6 +717,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GARLIC_BRAID.get(), "Garlic Braid");
             add(ModBlocks.CHILI_PEPPER_STRING.get(), "Chili Pepper String");
             add(ModBlocks.CORN_BUNCH.get(), "Corn Bunch");
+            add(ModBlocks.FLAME_PEPPER_STRING.get(), "Flame Pepper String");
+            add(ModBlocks.BLUE_FLAME_PEPPER_STRING.get(), "Blue Flame Pepper String");
+            add(ModBlocks.ASH_WHEAT_BUNCH.get(), "Ash Wheat Bunch");
+            add(ModBlocks.ENDER_PEPPER_STRING.get(), "Ender Pepper String");
+            add(ModBlocks.GALAXY_MUSHROOM_STRING.get(), "Galaxy Mushroom String");
+            add(ModBlocks.STARLIGHT_WHEAT_BUNCH.get(), "Starlight Wheat Bunch");
             add(ModBlocks.POTTED_ALOE.get(), "Potted Aloe");
             add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
             add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
@@ -1440,6 +1446,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GARLIC_BRAID.get(), "마늘 타래");
             add(ModBlocks.CHILI_PEPPER_STRING.get(), "고추 줄");
             add(ModBlocks.CORN_BUNCH.get(), "옥수수 다발");
+            add(ModBlocks.FLAME_PEPPER_STRING.get(), "화염고추 줄");
+            add(ModBlocks.BLUE_FLAME_PEPPER_STRING.get(), "청염고추 줄");
+            add(ModBlocks.ASH_WHEAT_BUNCH.get(), "재밀 다발");
+            add(ModBlocks.ENDER_PEPPER_STRING.get(), "엔더고추 줄");
+            add(ModBlocks.GALAXY_MUSHROOM_STRING.get(), "은하버섯 줄");
+            add(ModBlocks.STARLIGHT_WHEAT_BUNCH.get(), "별빛밀 다발");
             add(ModBlocks.POTTED_ALOE.get(), "알로에 화분");
             add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
             add(ModBlocks.PEAR_CRATE.get(), "배 상자");

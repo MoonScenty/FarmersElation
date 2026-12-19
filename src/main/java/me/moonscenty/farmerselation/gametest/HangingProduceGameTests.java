@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.gametest;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import me.moonscenty.farmerselation.FarmersElation;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** 오버월드 작물 장식 (설계 문서 4.1): 마늘 타래·고추 줄은 이어 달고, 옥수수 다발은 하나씩 매단다. 셋 다 실로 묶고 다시 풀 수 있다. */
+/** 오버월드(설계 문서 4.1)와 네더·엔드(6.3, 7.3) 작물 장식: 타래와 줄은 이어 달고, 다발은 하나씩 매단다. 모두 실로 묶고 다시 풀 수 있다. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class HangingProduceGameTests {
@@ -96,6 +97,38 @@ public final class HangingProduceGameTests {
         assertStack(helper, craft(level, 1, 1, ModItems.GARLIC_BRAID.get()), garlic, 1);
         assertStack(helper, craft(level, 1, 1, ModItems.CHILI_PEPPER_STRING.get()), chili, 1);
         assertStack(helper, craft(level, 1, 1, ModItems.CORN_BUNCH.get()), corn, 3);
+        helper.succeed();
+    }
+
+    /** 네더·엔드 고추 줄과 버섯 줄은 이어 달리고 밀 다발은 잇지 못하며, 조리법은 오버월드 장식과 같은 비율이다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void dimensionProduceHangsAndReverses(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = new BlockPos(2, 2, 2);
+        helper.setBlock(pos.above(), Blocks.BLACKSTONE);
+        Map<Item, Item> strings = Map.of(
+                ModItems.FLAME_PEPPER_STRING.get(), ModItems.FLAME_PEPPER.get(),
+                ModItems.BLUE_FLAME_PEPPER_STRING.get(), ModItems.BLUE_FLAME_PEPPER.get(),
+                ModItems.ENDER_PEPPER_STRING.get(), ModItems.ENDER_PEPPER.get(),
+                ModItems.GALAXY_MUSHROOM_STRING.get(), ModItems.GALAXY_MUSHROOM.get());
+        strings.forEach((string, crop) -> {
+            Block block = Block.byItem(string);
+            helper.setBlock(pos, block);
+            helper.assertTrue(survives(helper, block, pos.below()), "이어 단다: " + string);
+            assertStack(helper, craft(level, 1, 3, Items.STRING, crop, crop), string, 2);
+            assertStack(helper, craft(level, 1, 1, string), crop, 1);
+        });
+        Map<Item, Item> bunches = Map.of(
+                ModItems.ASH_WHEAT_BUNCH.get(), ModItems.ASH_WHEAT.get(),
+                ModItems.STARLIGHT_WHEAT_BUNCH.get(), ModItems.STARLIGHT_WHEAT.get());
+        bunches.forEach((bunch, crop) -> {
+            Block block = Block.byItem(bunch);
+            helper.setBlock(pos, block);
+            helper.assertTrue(survives(helper, block, pos), "천장에 매단다: " + bunch);
+            helper.assertFalse(survives(helper, block, pos.below()), "잇지 못한다: " + bunch);
+            assertStack(helper, craft(level, 2, 2, Items.STRING, crop, crop, crop), bunch, 1);
+            assertStack(helper, craft(level, 1, 1, bunch), crop, 3);
+        });
         helper.succeed();
     }
 }

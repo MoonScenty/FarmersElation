@@ -799,6 +799,19 @@ public final class ModBlocks {
             () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_RED)));
     public static final DeferredBlock<HangingProduceBlock> CORN_BUNCH = BLOCKS.register("corn_bunch",
             () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.COLOR_YELLOW)));
+    // 네더·엔드 작물 장식 (설계 문서 6.3, 7.3): 줄 넷은 이어 달고, 밀 다발 둘은 하나씩 매단다.
+    public static final DeferredBlock<HangingProduceBlock> FLAME_PEPPER_STRING = BLOCKS.register("flame_pepper_string",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_ORANGE)));
+    public static final DeferredBlock<HangingProduceBlock> BLUE_FLAME_PEPPER_STRING = BLOCKS.register("blue_flame_pepper_string",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_LIGHT_BLUE)));
+    public static final DeferredBlock<HangingProduceBlock> ASH_WHEAT_BUNCH = BLOCKS.register("ash_wheat_bunch",
+            () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.COLOR_LIGHT_GRAY)));
+    public static final DeferredBlock<HangingProduceBlock> ENDER_PEPPER_STRING = BLOCKS.register("ender_pepper_string",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_CYAN)));
+    public static final DeferredBlock<HangingProduceBlock> GALAXY_MUSHROOM_STRING = BLOCKS.register("galaxy_mushroom_string",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_PURPLE)));
+    public static final DeferredBlock<HangingProduceBlock> STARLIGHT_WHEAT_BUNCH = BLOCKS.register("starlight_wheat_bunch",
+            () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.QUARTZ)));
     public static final DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> POTTED_ALOE = BLOCKS.register("potted_aloe",
             () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
                     ALOE_CROP, Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));

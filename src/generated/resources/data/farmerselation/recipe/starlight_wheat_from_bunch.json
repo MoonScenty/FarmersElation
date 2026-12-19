@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:starlight_wheat_bunch"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "farmerselation:starlight_wheat"
+  }
+}

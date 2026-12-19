@@ -33,7 +33,9 @@ final class ModItemModelProvider extends ItemModelProvider {
 
         // 매다는 작물 장식은 블록 텍스처를 아이템 그림으로 쓴다.
         for (Item hanging : List.of(ModItems.DATE_BUNCH.get(), ModItems.DRIED_FIG_STRING.get(), ModItems.GARLIC_BRAID.get(),
-                ModItems.CHILI_PEPPER_STRING.get(), ModItems.CORN_BUNCH.get())) {
+                ModItems.CHILI_PEPPER_STRING.get(), ModItems.CORN_BUNCH.get(), ModItems.FLAME_PEPPER_STRING.get(),
+                ModItems.BLUE_FLAME_PEPPER_STRING.get(), ModItems.ASH_WHEAT_BUNCH.get(), ModItems.ENDER_PEPPER_STRING.get(),
+                ModItems.GALAXY_MUSHROOM_STRING.get(), ModItems.STARLIGHT_WHEAT_BUNCH.get())) {
             String name = BuiltInRegistries.ITEM.getKey(hanging).getPath();
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
         }

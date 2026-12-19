@@ -72,6 +72,9 @@ public final class SoulBreweryGameTests {
             helper.assertTrue(soils == 13, "비옥한 영혼 흙 13: " + soils);
             helper.assertBlockPresent(ModBlocks.CRIMSON_AGING_BARREL.get(), at(5, 1, 3));
             helper.assertBlockPresent(ModBlocks.WARPED_AGING_BARREL.get(), at(6, 1, 3));
+            for (BlockPos string : List.of(at(7, 3, 5), at(9, 3, 5), at(5, 3, 9), at(11, 3, 9))) {
+                helper.assertBlockPresent(ModBlocks.BLUE_FLAME_PEPPER_STRING.get(), string);
+            }
             int bottles = 0;
             for (BlockPos rack : List.of(at(10, 1, 3), at(11, 1, 3), at(10, 2, 3), at(11, 2, 3))) {
                 WineRackBlockEntity entity = (WineRackBlockEntity) helper.getBlockEntity(rack);

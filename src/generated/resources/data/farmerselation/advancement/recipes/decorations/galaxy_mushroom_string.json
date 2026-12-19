@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_galaxy_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:galaxy_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:galaxy_mushroom_string"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_galaxy_mushroom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:galaxy_mushroom_string"
+    ]
+  }
+}

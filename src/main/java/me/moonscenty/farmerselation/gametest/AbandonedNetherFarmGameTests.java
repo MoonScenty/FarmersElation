@@ -66,6 +66,9 @@ public final class AbandonedNetherFarmGameTests {
             helper.assertTrue(helper.getBlockState(at(5, 0, 3)).getValue(LavaIrrigationChannelBlock.FILLED), "관개로에 용암");
             helper.assertFalse(helper.getBlockState(at(5, 0, 7)).getValue(LavaIrrigationChannelBlock.FILLED), "관개로 끝은 마름");
             helper.assertBlockPresent(ModBlocks.ASH_COMPOST.get(), at(8, 1, 9));
+            helper.assertBlockPresent(ModBlocks.FLAME_PEPPER_STRING.get(), at(7, 2, 9));
+            helper.assertBlockPresent(ModBlocks.FLAME_PEPPER_STRING.get(), at(8, 2, 8));
+            helper.assertBlockPresent(ModBlocks.ASH_WHEAT_BUNCH.get(), at(9, 2, 9));
             ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(at(9, 1, 9));
             helper.assertTrue(chest.getLootTable() != null
                     && chest.getLootTable().location().equals(ModStructures.ABANDONED_NETHER_FARM_CHEST), "상자 루트 테이블: " + chest.getLootTable());

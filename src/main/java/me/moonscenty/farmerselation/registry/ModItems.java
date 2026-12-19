@@ -1071,6 +1071,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GARLIC_BRAID = blockItem("garlic_braid", () -> ModBlocks.GARLIC_BRAID.get());
     public static final DeferredItem<BlockItem> CHILI_PEPPER_STRING = blockItem("chili_pepper_string", () -> ModBlocks.CHILI_PEPPER_STRING.get());
     public static final DeferredItem<BlockItem> CORN_BUNCH = blockItem("corn_bunch", () -> ModBlocks.CORN_BUNCH.get());
+    public static final DeferredItem<BlockItem> FLAME_PEPPER_STRING = blockItem("flame_pepper_string", () -> ModBlocks.FLAME_PEPPER_STRING.get());
+    public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_STRING = blockItem("blue_flame_pepper_string", () -> ModBlocks.BLUE_FLAME_PEPPER_STRING.get());
+    public static final DeferredItem<BlockItem> ASH_WHEAT_BUNCH = blockItem("ash_wheat_bunch", () -> ModBlocks.ASH_WHEAT_BUNCH.get());
+    public static final DeferredItem<BlockItem> ENDER_PEPPER_STRING = blockItem("ender_pepper_string", () -> ModBlocks.ENDER_PEPPER_STRING.get());
+    public static final DeferredItem<BlockItem> GALAXY_MUSHROOM_STRING = blockItem("galaxy_mushroom_string", () -> ModBlocks.GALAXY_MUSHROOM_STRING.get());
+    public static final DeferredItem<BlockItem> STARLIGHT_WHEAT_BUNCH = blockItem("starlight_wheat_bunch", () -> ModBlocks.STARLIGHT_WHEAT_BUNCH.get());
     public static final DeferredItem<BlockItem> SOUL_CARROT_CRATE = blockItem("soul_carrot_crate", () -> ModBlocks.SOUL_CARROT_CRATE.get());
     public static final DeferredItem<BlockItem> SOUL_BERRY_CRATE = blockItem("soul_berry_crate", () -> ModBlocks.SOUL_BERRY_CRATE.get());
     public static final DeferredItem<BlockItem> CHORUS_TOMATO_CRATE = blockItem("chorus_tomato_crate", () -> ModBlocks.CHORUS_TOMATO_CRATE.get());

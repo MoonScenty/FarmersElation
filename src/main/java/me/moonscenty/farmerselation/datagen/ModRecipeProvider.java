@@ -1280,6 +1280,13 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.CORN_BUNCH.get())
                 .unlockedBy("has_corn_bunch", has(ModItems.CORN_BUNCH.get()))
                 .save(output, FarmersElation.id("corn_from_bunch"));
+        // 네더·엔드 작물 장식: 오버월드 장식과 같은 비율로 묶고 푼다.
+        produceString(output, ModItems.FLAME_PEPPER.get(), ModItems.FLAME_PEPPER_STRING.get());
+        produceString(output, ModItems.BLUE_FLAME_PEPPER.get(), ModItems.BLUE_FLAME_PEPPER_STRING.get());
+        produceString(output, ModItems.ENDER_PEPPER.get(), ModItems.ENDER_PEPPER_STRING.get());
+        produceString(output, ModItems.GALAXY_MUSHROOM.get(), ModItems.GALAXY_MUSHROOM_STRING.get());
+        produceBunch(output, ModItems.ASH_WHEAT.get(), ModItems.ASH_WHEAT_BUNCH.get());
+        produceBunch(output, ModItems.STARLIGHT_WHEAT.get(), ModItems.STARLIGHT_WHEAT_BUNCH.get());
         // 과일 수확기: 막대기 둘이 긴 자루, 실 둘이 바구니, 철 주괴가 갈퀴 (오른쪽 위로 뻗는다).
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FRUIT_PICKER.get())
                 .pattern(" TI")
@@ -1569,6 +1576,37 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.BARLEY.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/beef_barley_soup"));
+    }
+
+    /** 실 위에 작물 둘을 세로로 꿰면 줄 둘, 줄 하나를 풀면 작물 하나. */
+    private void produceString(RecipeOutput output, Item crop, Item string) {
+        String name = BuiltInRegistries.ITEM.getKey(crop).getPath();
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, string, 2)
+                .pattern("S")
+                .pattern("P")
+                .pattern("P")
+                .define('S', Items.STRING)
+                .define('P', crop)
+                .unlockedBy("has_" + name, has(crop))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, crop)
+                .requires(string)
+                .unlockedBy("has_" + name + "_string", has(string))
+                .save(output, FarmersElation.id(name + "_from_string"));
+    }
+
+    /** 실에 작물 셋을 묶으면 다발 하나, 풀면 작물 셋. */
+    private void produceBunch(RecipeOutput output, Item crop, Item bunch) {
+        String name = BuiltInRegistries.ITEM.getKey(crop).getPath();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, bunch)
+                .requires(Items.STRING)
+                .requires(crop, 3)
+                .unlockedBy("has_" + name, has(crop))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, crop, 3)
+                .requires(bunch)
+                .unlockedBy("has_" + name + "_bunch", has(bunch))
+                .save(output, FarmersElation.id(name + "_from_bunch"));
     }
 
     /** 일본 요리 (설계 문서 11.1): 제작대 주먹밥, 냄비 우동·라멘·가츠동, 튀김솥 돈카츠·덴푸라. */

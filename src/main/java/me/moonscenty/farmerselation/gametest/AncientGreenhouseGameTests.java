@@ -69,6 +69,13 @@ public final class AncientGreenhouseGameTests {
             helper.assertTrue(crystal.is(ModBlocks.END_ENERGY_CRYSTAL.get()) && crystal.getValue(EndEnergyCrystalBlock.CHARGE) == 2,
                     "충전 둘 남은 결정: " + crystal);
             helper.assertBlockPresent(ModBlocks.CRYSTAL_DOOR.get(), at(5, 1, 10));
+            for (int y : new int[]{4, 3}) {
+                helper.assertBlockPresent(ModBlocks.ENDER_PEPPER_STRING.get(), at(5, y, 3));
+                helper.assertBlockPresent(ModBlocks.GALAXY_MUSHROOM_STRING.get(), at(5, y, 7));
+            }
+            for (int x : new int[]{1, 9}) {
+                helper.assertBlockPresent(ModBlocks.STARLIGHT_WHEAT_BUNCH.get(), at(x, 4, 5));
+            }
             ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(at(1, 1, 9));
             helper.assertTrue(chest.getLootTable() != null
                     && chest.getLootTable().location().equals(ModStructures.ANCIENT_GREENHOUSE_CHEST), "상자 루트 테이블: " + chest.getLootTable());

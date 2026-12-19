@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ash_wheat_bunch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:ash_wheat_bunch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:ash_wheat_from_bunch"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ash_wheat_bunch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:ash_wheat_from_bunch"
+    ]
+  }
+}
