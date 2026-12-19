@@ -409,6 +409,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_SEEDS.get(), "Barley Seeds");
             add(ModBlocks.BARLEY_CROP.get(), "Barley Crop");
             add(ModBlocks.WILD_BARLEY.get(), "Wild Barley");
+            add(ModItems.ROASTED_BARLEY.get(), "Roasted Barley");
+            add(ModItems.BARLEY_TEA.get(), "Barley Tea");
+            add(ModItems.BARLEY_BREAD.get(), "Barley Bread");
+            add(ModItems.BARLEY_RICE.get(), "Barley Rice");
+            add(ModItems.BEEF_BARLEY_SOUP.get(), "Beef Barley Soup");
 
             add(ModItems.SOYBEAN.get(), "Soybean");
             add(ModBlocks.SOYBEAN_CROP.get(), "Soybean Crop");
@@ -1120,6 +1125,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_SEEDS.get(), "보리 씨앗");
             add(ModBlocks.BARLEY_CROP.get(), "보리 작물");
             add(ModBlocks.WILD_BARLEY.get(), "야생 보리");
+            add(ModItems.ROASTED_BARLEY.get(), "볶은 보리");
+            add(ModItems.BARLEY_TEA.get(), "보리차");
+            add(ModItems.BARLEY_BREAD.get(), "보리빵");
+            add(ModItems.BARLEY_RICE.get(), "보리밥");
+            add(ModItems.BEEF_BARLEY_SOUP.get(), "소고기 보리 수프");
 
             add(ModItems.SOYBEAN.get(), "대두");
             add(ModBlocks.SOYBEAN_CROP.get(), "대두 작물");

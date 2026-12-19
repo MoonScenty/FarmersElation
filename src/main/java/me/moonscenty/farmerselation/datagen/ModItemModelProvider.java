@@ -71,6 +71,11 @@ final class ModItemModelProvider extends ItemModelProvider {
             basicItem(item.get());
         }
         basicItem(ModItems.SOUL_SUGAR.get());
+        // 보리 음식.
+        for (var item : java.util.List.of(ModItems.ROASTED_BARLEY, ModItems.BARLEY_TEA, ModItems.BARLEY_BREAD, ModItems.BARLEY_RICE,
+                ModItems.BEEF_BARLEY_SOUP)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

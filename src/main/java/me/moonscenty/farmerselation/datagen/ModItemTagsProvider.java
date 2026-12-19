@@ -151,6 +151,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.MAGMA_TOMATO.get(), ModItems.ASH_POTATO.get(), ModItems.WARPED_CUCUMBER.get(), ModItems.WARPED_CABBAGE.get(),
                 ModItems.CHORUS_TOMATO.get(), ModItems.MOONLIGHT_CARROT.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.ASH_BREAD.get());
+        // 보리 음식: 보리빵은 빵, 수프는 수프. 밥과 수프는 FD 식사, 보리차는 FD 음료.
+        tag(Tags.Items.FOODS_BREAD).add(ModItems.BARLEY_BREAD.get());
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.BEEF_BARLEY_SOUP.get());
+        tag(ModTags.Items.MEALS).add(ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             tag(set.itemTag()).add(set.block().get().asItem());

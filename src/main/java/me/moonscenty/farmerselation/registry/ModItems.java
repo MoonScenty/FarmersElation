@@ -172,6 +172,30 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
 
+    // 보리 음식 (설계 문서 4.1).
+    /** 볶은 보리: 화로·훈연기·모닥불에 볶는다. 보리차를 우린다. */
+    public static final DeferredItem<Item> ROASTED_BARLEY = ITEMS.registerSimpleItem("roasted_barley");
+    /** 보리차: FD 요리 냄비에 볶은 보리 둘과 빈 병. 배불러도 마시고 편안함 1분, 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> BARLEY_TEA = ITEMS.register("barley_tea",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F).build())));
+    /** 보리빵: 보리 셋을 가로로 놓아 굽는다 (바닐라 빵과 같은 제작, 같은 수치). */
+    public static final DeferredItem<Item> BARLEY_BREAD = ITEMS.registerSimpleItem("barley_bread",
+            new Item.Properties().food(Foods.BREAD));
+    /** 보리밥: FD 요리 냄비에 쌀과 보리. 쌀밥보다 든든하고 편안함 1분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BARLEY_RICE = ITEMS.register("barley_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 소고기 보리 수프: FD 요리 냄비. FD 소고기 스튜와 같은 값에 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BEEF_BARLEY_SOUP = ITEMS.register("beef_barley_soup",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());

@@ -79,6 +79,7 @@ final class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput output) {
         desertCropFoods(output);
         wildCropCutting(output);
+        barleyFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1532,6 +1533,43 @@ final class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(result), SmokehouseRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
+    /** 보리 음식 (설계 문서 4.1): 볶은 보리와 보리차, 보리빵, 보리밥, 소고기 보리 수프. 보리는 공용 태그로 받는다. */
+    private void barleyFoods(RecipeOutput output) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(BARLEY), RecipeCategory.MISC, ModItems.ROASTED_BARLEY.get(), 0.1F, 200)
+                .unlockedBy("has_barley", has(BARLEY))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(BARLEY), RecipeCategory.MISC, ModItems.ROASTED_BARLEY.get(), 0.1F, 100)
+                .unlockedBy("has_barley", has(BARLEY))
+                .save(output, FarmersElation.id("roasted_barley_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(BARLEY), RecipeCategory.MISC, ModItems.ROASTED_BARLEY.get(), 0.1F, 600)
+                .unlockedBy("has_barley", has(BARLEY))
+                .save(output, FarmersElation.id("roasted_barley_from_campfire_cooking"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.BARLEY_BREAD.get())
+                .pattern("BBB")
+                .define('B', BARLEY)
+                .unlockedBy("has_barley", has(BARLEY))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BARLEY_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.ROASTED_BARLEY.get(), 2)
+                .unlockedByAnyIngredient(ModItems.ROASTED_BARLEY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/barley_tea"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BARLEY_RICE.get(), 1, 100, 0.35F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(BARLEY)
+                .unlockedByAnyIngredient(ModItems.BARLEY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/barley_rice"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BEEF_BARLEY_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_BEEF)
+                .addIngredient(BARLEY)
+                .addIngredient(Tags.Items.CROPS_CARROT)
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.BARLEY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/beef_barley_soup"));
+    }
+
     /** 사막 작물 요리 (설계 문서 4.1 사막 작물): 건조대·압착기·보존용 항아리 가공품과 샐러드·타르트·강정·스무디. */
     private void desertCropFoods(RecipeOutput output) {
         drying(output, "dried_date", Ingredient.of(ModItems.DATE.get()), ModItems.DRIED_DATE.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
@@ -1678,6 +1716,11 @@ final class ModRecipeProvider extends RecipeProvider {
     /** FD가 만드는 공통 태그: 날닭고기(닭고기, FD 닭고기 조각), 양파. */
     private static final TagKey<Item> RAW_CHICKEN =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_chicken"));
+    private static final TagKey<Item> RAW_BEEF =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_beef"));
+    /** 이 모드의 보리 태그 (다른 모드의 보리도 받는다). */
+    private static final TagKey<Item> BARLEY =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/barley"));
     private static final TagKey<Item> RAW_MUTTON =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_mutton"));
     private static final TagKey<Item> ONIONS =
