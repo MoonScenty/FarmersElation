@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "bamboo_shoot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bamboo_shoot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "barley": {
       "conditions": {
         "items": [
@@ -201,6 +211,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "kiwi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kiwi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "lavender": {
       "conditions": {
         "items": [
@@ -236,6 +256,16 @@
         "items": [
           {
             "items": "farmerselation:mint"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "muskmelon_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:muskmelon_slice"
           }
         ]
       },
@@ -426,6 +456,16 @@
         "items": [
           {
             "items": "farmerselation:strawberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sunflower_seeds": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sunflower_seeds"
           }
         ]
       },
@@ -639,6 +679,18 @@
     ],
     [
       "cranberry"
+    ],
+    [
+      "kiwi"
+    ],
+    [
+      "bamboo_shoot"
+    ],
+    [
+      "sunflower_seeds"
+    ],
+    [
+      "muskmelon_slice"
     ]
   ],
   "rewards": {

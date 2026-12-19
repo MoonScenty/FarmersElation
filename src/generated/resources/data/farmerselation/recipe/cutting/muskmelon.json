@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "farmerselation:muskmelon"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 9,
+        "id": "farmerselation:muskmelon_slice"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  }
+}

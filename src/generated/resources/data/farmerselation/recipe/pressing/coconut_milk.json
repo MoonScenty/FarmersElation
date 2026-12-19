@@ -1,0 +1,16 @@
+{
+  "type": "farmerselation:pressing",
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:coconut"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:coconut_milk"
+  }
+}

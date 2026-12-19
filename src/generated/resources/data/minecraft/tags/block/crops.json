@@ -46,6 +46,9 @@
     "farmerselation:oregano_crop",
     "farmerselation:saffron_crop",
     "farmerselation:lavender_crop",
+    "farmerselation:kiwi_crop",
+    "farmerselation:bamboo_shoot_crop",
+    "farmerselation:sunflower_seeds_crop",
     "farmerselation:lotus_root_crop",
     "farmerselation:cranberry_crop",
     "farmerselation:date_crop",
@@ -85,6 +88,7 @@
     "farmerselation:gravity_pumpkin_stem",
     "farmerselation:starlight_melon_stem",
     "farmerselation:infernal_pumpkin_stem",
-    "farmerselation:lava_melon_stem"
+    "farmerselation:lava_melon_stem",
+    "farmerselation:muskmelon_stem"
   ]
 }

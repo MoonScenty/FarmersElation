@@ -54,6 +54,7 @@ import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
 import me.moonscenty.farmerselation.block.CranberryCropBlock;
 import me.moonscenty.farmerselation.block.LotusRootCropBlock;
+import me.moonscenty.farmerselation.block.PalmSaplingBlock;
 import me.moonscenty.farmerselation.block.SandCropBlock;
 import me.moonscenty.farmerselation.block.WildLotusRootBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
@@ -80,6 +81,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.AttachedStemBlock;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -168,6 +171,20 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> OREGANO_CROP = crop("oregano_crop", () -> ModItems.OREGANO_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> SAFFRON_CROP = crop("saffron_crop", () -> ModItems.SAFFRON_BULB.get());
     public static final DeferredBlock<FourStageCropBlock> LAVENDER_CROP = crop("lavender_crop", () -> ModItems.LAVENDER.get());
+    // 키위는 홉처럼 장대를 타고 두 칸으로 자란다. 죽순과 해바라기씨는 거둔 것을 그대로 심는다.
+    public static final DeferredBlock<TallCropBlock> KIWI_CROP = BLOCKS.register("kiwi_crop",
+            () -> new TallCropBlock(() -> ModItems.KIWI_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
+    public static final DeferredBlock<FourStageCropBlock> BAMBOO_SHOOT_CROP = crop("bamboo_shoot_crop", () -> ModItems.BAMBOO_SHOOT.get());
+    public static final DeferredBlock<FourStageCropBlock> SUNFLOWER_SEEDS_CROP = crop("sunflower_seeds_crop", () -> ModItems.SUNFLOWER_SEEDS.get());
+    /** 머스크멜론: 바닐라 수박처럼 경작지의 줄기가 다 자라면 옆에 열매를 맺는다. 깨면 조각이 나온다. */
+    public static final DeferredBlock<Block> MUSKMELON = BLOCKS.register("muskmelon",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.MELON).mapColor(MapColor.COLOR_LIGHT_GREEN)));
+    public static final DeferredBlock<StemBlock> MUSKMELON_STEM = BLOCKS.register("muskmelon_stem",
+            () -> new StemBlock(blockKey("muskmelon"), blockKey("attached_muskmelon_stem"), itemKey("muskmelon_seeds"),
+                    Block.Properties.ofFullCopy(Blocks.MELON_STEM)));
+    public static final DeferredBlock<AttachedStemBlock> ATTACHED_MUSKMELON_STEM = BLOCKS.register("attached_muskmelon_stem",
+            () -> new AttachedStemBlock(blockKey("muskmelon_stem"), blockKey("muskmelon"), itemKey("muskmelon_seeds"),
+                    Block.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM)));
     // 물가 작물: 연근은 한 칸 깊이의 물속, 크랜베리는 진흙이나 물이 닿은 흙에 심는다.
     public static final DeferredBlock<LotusRootCropBlock> LOTUS_ROOT_CROP = BLOCKS.register("lotus_root_crop",
             () -> new LotusRootCropBlock(() -> ModItems.LOTUS_ROOT.get(), Block.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.WET_GRASS)));
@@ -228,6 +245,9 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_LOTUS_ROOT = BLOCKS.register("wild_lotus_root",
             () -> new WildLotusRootBlock(MobEffects.WATER_BREATHING, 8, Block.Properties.ofFullCopy(Blocks.TALL_GRASS).sound(SoundType.WET_GRASS)));
     public static final DeferredBlock<WildCropBlock> WILD_CRANBERRY = wildCrop("wild_cranberry", MobEffects.HEALTH_BOOST, 8);
+    public static final DeferredBlock<WildCropBlock> WILD_KIWI = wildCrop("wild_kiwi", MobEffects.MOVEMENT_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_BAMBOO_SHOOT = wildCrop("wild_bamboo_shoot", MobEffects.JUMP, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_SUNFLOWER_SEEDS = wildCrop("wild_sunflower_seeds", MobEffects.GLOWING, 8);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -272,6 +292,12 @@ public final class ModBlocks {
     public static final DeferredBlock<SaplingBlock> WALNUT_SAPLING = sapling("walnut_sapling", ModTreeFeatures.WALNUT);
     public static final DeferredBlock<FruitLeavesBlock> CHESTNUT_LEAVES = fruitLeaves("chestnut_leaves");
     public static final DeferredBlock<SaplingBlock> CHESTNUT_SAPLING = sapling("chestnut_sapling", ModTreeFeatures.CHESTNUT);
+    // 열대 나무: 바나나는 정글, 코코넛은 해변의 모래에도 선다.
+    public static final DeferredBlock<FruitLeavesBlock> BANANA_LEAVES = fruitLeaves("banana_leaves");
+    public static final DeferredBlock<SaplingBlock> BANANA_SAPLING = sapling("banana_sapling", ModTreeFeatures.BANANA);
+    public static final DeferredBlock<FruitLeavesBlock> COCONUT_LEAVES = fruitLeaves("coconut_leaves");
+    public static final DeferredBlock<SaplingBlock> COCONUT_SAPLING = BLOCKS.register("coconut_sapling",
+            () -> new PalmSaplingBlock(ModTreeFeatures.COCONUT, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     // 체리나무는 바닐라 벚나무 원목·분홍 잎 사이에 열매 잎이 섞인다. 소리·지도 색도 벚나무를 따른다.
     public static final DeferredBlock<FruitLeavesBlock> CHERRY_LEAVES = BLOCKS.register("cherry_leaves",
             () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES), true));
@@ -904,6 +930,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> ALMOND_CRATE = crate("almond_crate");
     public static final DeferredBlock<Block> WALNUT_CRATE = crate("walnut_crate");
     public static final DeferredBlock<Block> CHESTNUT_CRATE = crate("chestnut_crate");
+    public static final DeferredBlock<Block> BANANA_CRATE = crate("banana_crate");
+    public static final DeferredBlock<Block> COCONUT_CRATE = crate("coconut_crate");
+    public static final DeferredBlock<Block> KIWI_CRATE = crate("kiwi_crate");
+    public static final DeferredBlock<Block> BAMBOO_SHOOT_CRATE = crate("bamboo_shoot_crate");
+    public static final DeferredBlock<Block> SUNFLOWER_SEEDS_BAG = BLOCKS.register("sunflower_seeds_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
     public static final DeferredBlock<Block> NAPA_CABBAGE_CRATE = crate("napa_cabbage_crate");
     public static final DeferredBlock<Block> RADISH_CRATE = crate("radish_crate");
     public static final DeferredBlock<Block> GREEN_ONION_CRATE = crate("green_onion_crate");

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_kiwi",
+  "features": "farmerselation:patch_wild_kiwi",
+  "step": "vegetal_decoration"
+}

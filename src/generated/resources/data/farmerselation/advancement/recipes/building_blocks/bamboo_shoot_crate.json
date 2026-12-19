@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bamboo_shoot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bamboo_shoot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:bamboo_shoot_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bamboo_shoot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:bamboo_shoot_crate"
+    ]
+  }
+}

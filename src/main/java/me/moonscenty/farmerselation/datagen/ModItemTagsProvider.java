@@ -187,7 +187,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.POMEGRANATE_JUICE.get(), ModItems.CRANBERRY_JUICE.get(), ModItems.MANGO_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.POMEGRANATE_JUICE.get(), ModItems.CRANBERRY_JUICE.get(), ModItems.MANGO_JUICE.get(),
+                ModItems.KIWI_JUICE.get(), ModItems.MUSKMELON_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
@@ -201,7 +202,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_COOKED_MEAT).add(ModItems.COOKED_STRIDER.get(), ModItems.HOGLIN_BARBECUE.get());
         // 줄기 작물 씨앗: 공용 씨앗 태그, 닭·앵무새 먹이 (바닐라 호박·수박 씨와 같다).
         for (var seed : List.of(ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.LAVA_MELON_SEEDS,
-                ModItems.GRAVITY_PUMPKIN_SEEDS, ModItems.STARLIGHT_MELON_SEEDS)) {
+                ModItems.GRAVITY_PUMPKIN_SEEDS, ModItems.STARLIGHT_MELON_SEEDS, ModItems.MUSKMELON_SEEDS)) {
             TagKey<Item> seedTag = common("seeds/" + seed.getId().getPath().replace("_seeds", ""));
             tag(seedTag).add(seed.get());
             tag(Tags.Items.SEEDS).addTag(seedTag);
@@ -304,6 +305,12 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.SNACKS).add(ModItems.ROASTED_CHESTNUTS.get());
         tag(ModTags.Items.SWEETS).add(ModItems.MANGO_STICKY_RICE.get(), ModItems.ALMOND_COOKIE.get(), ModItems.WALNUT_PASTRY.get());
         tag(ModTags.Items.DRINKS).add(ModItems.MANGO_JUICE.get());
+        // 열대 과일, 키위, 죽순, 해바라기씨, 머스크멜론과 그 음식 (설계 문서 11.1).
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.BANANA.get(), ModItems.COCONUT.get(), ModItems.KIWI.get(), ModItems.MUSKMELON_SLICE.get());
+        tag(ModTags.Items.MEALS).add(ModItems.GREEN_CURRY.get(), ModItems.BAMBOO_SHOOT_RICE.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ROASTED_SUNFLOWER_SEEDS.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.BANANA_BREAD.get(), ModItems.MELON_BREAD.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.BANANA_MILK.get(), ModItems.KIWI_JUICE.get(), ModItems.MUSKMELON_JUICE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),
@@ -315,7 +322,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
-                ModItems.STARLIGHT_COOKING_OIL.get());
+                ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.SUNFLOWER_OIL.get());
 
         // 맥주잔에 따를 수 있는 술과, 따르면 거품이 이는 맥주.
         tag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get());

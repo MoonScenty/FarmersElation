@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_coconut_tree",
+  "features": "farmerselation:coconut_tree",
+  "step": "vegetal_decoration"
+}

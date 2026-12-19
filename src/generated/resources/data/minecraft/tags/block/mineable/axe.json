@@ -75,6 +75,10 @@
     "farmerselation:almond_crate",
     "farmerselation:walnut_crate",
     "farmerselation:chestnut_crate",
+    "farmerselation:banana_crate",
+    "farmerselation:coconut_crate",
+    "farmerselation:kiwi_crate",
+    "farmerselation:bamboo_shoot_crate",
     "farmerselation:napa_cabbage_crate",
     "farmerselation:radish_crate",
     "farmerselation:green_onion_crate",
@@ -137,6 +141,7 @@
     "farmerselation:dragon_berry_crate",
     "farmerselation:gravity_pumpkin",
     "farmerselation:starlight_melon",
+    "farmerselation:muskmelon",
     "farmerselation:infernal_pumpkin",
     "farmerselation:lava_melon"
   ]

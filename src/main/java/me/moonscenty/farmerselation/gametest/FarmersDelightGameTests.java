@@ -47,7 +47,7 @@ public final class FarmersDelightGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void everyWildCropIsCutOnBoard(GameTestHelper helper) {
         List<Item> wilds = modItems().stream().filter(i -> new ItemStack(i).is(ModTags.Items.WILD_CROPS)).toList();
-        helper.assertTrue(wilds.size() == 94, "야생 작물 94가지: " + wilds.size());
+        helper.assertTrue(wilds.size() == 97, "야생 작물 97가지: " + wilds.size());
         for (Item wild : wilds) {
             List<ItemStack> results = cut(helper, wild);
             helper.assertTrue(results.stream().anyMatch(s -> s.getItem() instanceof DyeItem), wild + " 염료: " + results);
@@ -62,11 +62,12 @@ public final class FarmersDelightGameTests {
         helper.succeed();
     }
 
-    /** 용암멜론과 별빛멜론은 바닐라 수박처럼 조각 아홉으로 썰린다. */
+    /** 용암멜론과 별빛멜론, 머스크멜론은 바닐라 수박처럼 조각 아홉으로 썰린다. */
     @GameTest(template = "empty_5x4x5")
     public static void dimensionMelonsAreCutIntoNineSlices(GameTestHelper helper) {
         Map.of(ModItems.LAVA_MELON.get(), ModItems.LAVA_MELON_SLICE.get(),
-                ModItems.STARLIGHT_MELON.get(), ModItems.STARLIGHT_MELON_SLICE.get()).forEach((melon, slice) -> {
+                ModItems.STARLIGHT_MELON.get(), ModItems.STARLIGHT_MELON_SLICE.get(),
+                ModItems.MUSKMELON.get(), ModItems.MUSKMELON_SLICE.get()).forEach((melon, slice) -> {
             List<ItemStack> results = cut(helper, melon);
             helper.assertTrue(results.size() == 1 && results.get(0).is(slice) && results.get(0).getCount() == 9, melon + ": " + results);
         });

@@ -229,6 +229,30 @@ public final class FruitTreeGameTests {
                 Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
     }
 
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void bananaSaplingGrowsJungleTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.BANANA_SAPLING.get(), Blocks.JUNGLE_LOG, ModBlocks.BANANA_LEAVES.get(),
+                Blocks.JUNGLE_LEAVES, Blocks.OAK_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void coconutSaplingGrowsPalmTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.COCONUT_SAPLING.get(), Blocks.JUNGLE_LOG, ModBlocks.COCONUT_LEAVES.get(),
+                Blocks.JUNGLE_LEAVES, Blocks.OAK_LEAVES);
+    }
+
+    /** 코코넛 묘목은 모래에도 심기지만 다른 묘목은 모래에 못 심는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void coconutSaplingSurvivesOnSand(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.SAND);
+        helper.assertTrue(ModBlocks.COCONUT_SAPLING.get().defaultBlockState().canSurvive(helper.getLevel(), pos), "모래에 코코넛");
+        helper.assertFalse(ModBlocks.BANANA_SAPLING.get().defaultBlockState().canSurvive(helper.getLevel(), pos), "모래에 바나나");
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.GRASS_BLOCK);
+        helper.assertTrue(ModBlocks.COCONUT_SAPLING.get().defaultBlockState().canSurvive(helper.getLevel(), pos), "잔디에 코코넛");
+        helper.succeed();
+    }
+
     /** 체리 묘목은 벚나무 원목에 분홍 벚나무 잎과 체리 열매 잎이 섞인 나무로 자란다. */
     @GameTest(template = "empty_13x3x13", skyAccess = true)
     public static void cherrySaplingGrowsCherryShapedTree(GameTestHelper helper) {
@@ -236,7 +260,7 @@ public final class FruitTreeGameTests {
                 Blocks.CHERRY_LEAVES, Blocks.OAK_LEAVES);
     }
 
-    /** 익은 체리 잎은 한 번에 체리 2~3개, 아몬드·호두·밤도 2~3개, 레몬·복숭아·배·라임·자두·감·석류·망고는 1~2개 (행운 없이). */
+    /** 익은 체리 잎은 한 번에 체리 2~3개, 아몬드·호두·밤·바나나도 2~3개, 레몬·복숭아·배·라임·자두·감·석류·망고·코코넛은 1~2개 (행운 없이). */
     @GameTest(template = "empty_5x4x5")
     public static void newFruitHarvestCounts(GameTestHelper helper) {
         record Case(FruitLeavesBlock leaves, net.minecraft.world.item.Item fruit, int min, int max) {
@@ -252,7 +276,9 @@ public final class FruitTreeGameTests {
                 new Case(ModBlocks.MANGO_LEAVES.get(), ModItems.MANGO.get(), 1, 2),
                 new Case(ModBlocks.ALMOND_LEAVES.get(), ModItems.ALMOND.get(), 2, 3),
                 new Case(ModBlocks.WALNUT_LEAVES.get(), ModItems.WALNUT.get(), 2, 3),
-                new Case(ModBlocks.CHESTNUT_LEAVES.get(), ModItems.CHESTNUT.get(), 2, 3))) {
+                new Case(ModBlocks.CHESTNUT_LEAVES.get(), ModItems.CHESTNUT.get(), 2, 3),
+                new Case(ModBlocks.BANANA_LEAVES.get(), ModItems.BANANA.get(), 2, 3),
+                new Case(ModBlocks.COCONUT_LEAVES.get(), ModItems.COCONUT.get(), 1, 2))) {
             helper.setBlock(POS, leaves(c.leaves(), FruitLeavesBlock.MAX_AGE, true));
             helper.useBlock(POS, helper.makeMockPlayer(GameType.SURVIVAL));
             helper.assertBlockProperty(POS, FruitLeavesBlock.AGE, 0);
@@ -304,6 +330,18 @@ public final class FruitTreeGameTests {
             }
             helper.assertFalse(hasFeature(helper, Biomes.PLAINS, tree), "평원에 있으면 안 된다: " + tree);
         });
+        helper.succeed();
+    }
+
+    /** 바나나는 정글과 대나무 정글, 코코넛은 해변. */
+    @GameTest(template = "empty_5x4x5")
+    public static void tropicalTreesHaveTheirBiomes(GameTestHelper helper) {
+        for (ResourceKey<Biome> biome : java.util.List.of(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE)) {
+            helper.assertTrue(hasFeature(helper, biome, "banana_tree"), biome.location() + "에 바나나나무");
+        }
+        helper.assertTrue(hasFeature(helper, Biomes.BEACH, "coconut_tree"), "해변에 코코넛나무");
+        helper.assertFalse(hasFeature(helper, Biomes.SNOWY_BEACH, "coconut_tree"), "눈 덮인 해변에는 없다");
+        helper.assertFalse(hasFeature(helper, Biomes.PLAINS, "banana_tree") || hasFeature(helper, Biomes.PLAINS, "coconut_tree"), "평원에는 없다");
         helper.succeed();
     }
 

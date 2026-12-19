@@ -62,7 +62,10 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("parsley", ModBlocks.PARSLEY_CROP, ModItems.PARSLEY, ModItems.PARSLEY_SEEDS, ModBlocks.WILD_PARSLEY),
             new CropSet("oregano", ModBlocks.OREGANO_CROP, ModItems.OREGANO, ModItems.OREGANO_SEEDS, ModBlocks.WILD_OREGANO),
             new CropSet("saffron", ModBlocks.SAFFRON_CROP, ModItems.SAFFRON, ModItems.SAFFRON_BULB, ModBlocks.WILD_SAFFRON),
-            new CropSet("lavender", ModBlocks.LAVENDER_CROP, ModItems.LAVENDER, ModItems.LAVENDER, ModBlocks.WILD_LAVENDER)
+            new CropSet("lavender", ModBlocks.LAVENDER_CROP, ModItems.LAVENDER, ModItems.LAVENDER, ModBlocks.WILD_LAVENDER),
+            new CropSet("kiwi", ModBlocks.KIWI_CROP, ModItems.KIWI, ModItems.KIWI_SEEDS, ModBlocks.WILD_KIWI),
+            new CropSet("bamboo_shoot", ModBlocks.BAMBOO_SHOOT_CROP, ModItems.BAMBOO_SHOOT, ModItems.BAMBOO_SHOOT, ModBlocks.WILD_BAMBOO_SHOOT),
+            new CropSet("sunflower_seeds", ModBlocks.SUNFLOWER_SEEDS_CROP, ModItems.SUNFLOWER_SEEDS, ModItems.SUNFLOWER_SEEDS, ModBlocks.WILD_SUNFLOWER_SEEDS)
     );
 
     /**

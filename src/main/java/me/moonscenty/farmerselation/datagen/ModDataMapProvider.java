@@ -32,9 +32,11 @@ final class ModDataMapProvider extends DataMapProvider {
         }
         // 줄기 작물: 바닐라 호박·수박과 같은 값 (씨앗 0.3, 조각 0.5, 열매 블록 0.65).
         for (var seed : java.util.List.of(ModItems.INFERNAL_PUMPKIN_SEEDS, ModItems.LAVA_MELON_SEEDS,
-                ModItems.GRAVITY_PUMPKIN_SEEDS, ModItems.STARLIGHT_MELON_SEEDS)) {
+                ModItems.GRAVITY_PUMPKIN_SEEDS, ModItems.STARLIGHT_MELON_SEEDS, ModItems.MUSKMELON_SEEDS)) {
             add(compostables, seed.get(), SEED_CHANCE);
         }
+        add(compostables, ModItems.MUSKMELON_SLICE.get(), 0.5F);
+        add(compostables, ModItems.MUSKMELON.get(), CROP_CHANCE);
         add(compostables, ModItems.INFERNAL_PUMPKIN_SLICE.get(), 0.5F);
         add(compostables, ModItems.LAVA_MELON_SLICE.get(), 0.5F);
         add(compostables, ModItems.INFERNAL_PUMPKIN.get(), CROP_CHANCE);
@@ -55,7 +57,7 @@ final class ModDataMapProvider extends DataMapProvider {
         add(compostables, ModItems.OLIVE.get(), CROP_CHANCE);
         for (var fruit : java.util.List.of(ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY,
                 ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE,
-                ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT)) {
+                ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT, ModItems.BANANA, ModItems.COCONUT)) {
             add(compostables, fruit.get(), CROP_CHANCE);
         }
     }

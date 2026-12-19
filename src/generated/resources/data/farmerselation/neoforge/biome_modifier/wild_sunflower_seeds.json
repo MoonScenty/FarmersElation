@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_sunflower_seeds",
+  "features": "farmerselation:patch_wild_sunflower_seeds",
+  "step": "vegetal_decoration"
+}

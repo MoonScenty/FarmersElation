@@ -63,6 +63,10 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
                     ModTreeFeatures.WALNUT_TREE, Shape.OAK, 2, 3),
             new FruitTreeSet("chestnut", ModBlocks.CHESTNUT_LEAVES, ModBlocks.CHESTNUT_SAPLING, ModItems.CHESTNUT,
                     ModTreeFeatures.CHESTNUT_TREE, Shape.OAK, 2, 3),
+            new FruitTreeSet("banana", ModBlocks.BANANA_LEAVES, ModBlocks.BANANA_SAPLING, ModItems.BANANA,
+                    ModTreeFeatures.BANANA_TREE, Shape.JUNGLE, 2, 3),
+            new FruitTreeSet("coconut", ModBlocks.COCONUT_LEAVES, ModBlocks.COCONUT_SAPLING, ModItems.COCONUT,
+                    ModTreeFeatures.COCONUT_TREE, Shape.PALM, 1, 2),
             // 체리도 작은 열매라 한 번에 더 딴다.
             new FruitTreeSet("cherry", ModBlocks.CHERRY_LEAVES, ModBlocks.CHERRY_SAPLING, ModItems.CHERRY,
                     ModTreeFeatures.CHERRY_TREE, Shape.CHERRY, 2, 3),
@@ -76,12 +80,15 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
     /**
      * 줄기·잎을 빌려 오는 바닐라 나무. 열매 잎 0단계의 모습과 나무에 섞이는 일반 잎도 이 잎이다.
      * OAK은 바닐라 참나무 모양, ACACIA는 바닐라 아카시아를 낮고 작게 줄인 모양 (갈라진 줄기, 납작한 수관).
+     * JUNGLE은 참나무 모양의 작은 정글나무 (바나나). PALM은 곧고 긴 정글나무 줄기 꼭대기에만 납작한 잎이 얹힌 야자 (코코넛).
      * CHERRY는 바닐라 벚나무를 조금 줄인 모양 (가지가 옆으로 뻗고 끝마다 넓은 분홍 수관). 벚나무 잎은 바이옴 색을
      * 입히지 않으므로 이 모양의 열매 잎도 색을 입히지 않는다 ({@link #tinted}).
      * CRYSTAL은 엔드의 수정나무 (참나무보다 한두 칸 큰 줄기, 둥근 잎). 색을 입히지 않고, 엔드 돌 위에만 난다 ({@link #end}).
      */
     enum Shape {
         OAK(() -> Blocks.OAK_LOG, () -> Blocks.OAK_LEAVES),
+        JUNGLE(() -> Blocks.JUNGLE_LOG, () -> Blocks.JUNGLE_LEAVES),
+        PALM(() -> Blocks.JUNGLE_LOG, () -> Blocks.JUNGLE_LEAVES),
         ACACIA(() -> Blocks.ACACIA_LOG, () -> Blocks.ACACIA_LEAVES),
         CHERRY(() -> Blocks.CHERRY_LOG, () -> Blocks.CHERRY_LEAVES),
         CRYSTAL(() -> ModBlocks.CRYSTAL_LOG.get(), () -> ModBlocks.CRYSTAL_LEAVES.get());
@@ -104,7 +111,7 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
 
         /** 바탕 잎에 바이옴 잎 색을 입히는지. */
         boolean tinted() {
-            return this == OAK || this == ACACIA;
+            return this == OAK || this == JUNGLE || this == PALM || this == ACACIA;
         }
 
         /** 엔드 나무인지 (엔드 돌 위에 나고, 서면 밑땅이 엔드 돌이 된다). */

@@ -201,6 +201,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             // 야생 연근은 얕은 물속에 해초와 함께 (늪에는 뭍이 섞여 있어 네 배로 자주), 야생 크랜베리는 뭍에.
             new WildPatch("lotus_root", ModBlocks.WILD_LOTUS_ROOT, Blocks.SEAGRASS, RARITY / 4, null, false),
             new WildPatch("cranberry", ModBlocks.WILD_CRANBERRY, Blocks.FERN),
+            new WildPatch("kiwi", ModBlocks.WILD_KIWI, Blocks.FERN),
+            new WildPatch("bamboo_shoot", ModBlocks.WILD_BAMBOO_SHOOT, Blocks.FERN),
+            new WildPatch("sunflower_seeds", ModBlocks.WILD_SUNFLOWER_SEEDS, Blocks.SHORT_GRASS),
+            // 머스크멜론은 열매 그대로 풀밭에 난다.
+            new WildPatch("muskmelon", ModBlocks.MUSKMELON, Blocks.SHORT_GRASS),
             // 사막 작물: 모래 위에, 마른 덤불과 함께.
             new WildPatch("date", ModBlocks.WILD_DATE, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),
             new WildPatch("dragon_fruit", ModBlocks.WILD_DRAGON_FRUIT, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),
@@ -475,11 +480,18 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 2), 1)
                 .add(fruit.setValue(FruitLeavesBlock.AGE, 3), 2));
         TreeConfiguration.TreeConfigurationBuilder builder = switch (shape) {
-            case OAK -> new TreeConfiguration.TreeConfigurationBuilder(
+            case OAK, JUNGLE -> new TreeConfiguration.TreeConfigurationBuilder(
                     BlockStateProvider.simple(shape.log()),
                     new StraightTrunkPlacer(4, 2, 0),
                     foliage,
                     new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                    new TwoLayersFeatureSize(1, 0, 1));
+            // 야자: 곧은 줄기 5~7칸 꼭대기에 반지름 2의 납작한 잎.
+            case PALM -> new TreeConfiguration.TreeConfigurationBuilder(
+                    BlockStateProvider.simple(shape.log()),
+                    new StraightTrunkPlacer(5, 2, 0),
+                    foliage,
+                    new AcaciaFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                     new TwoLayersFeatureSize(1, 0, 1));
             case ACACIA -> new TreeConfiguration.TreeConfigurationBuilder(
                     BlockStateProvider.simple(shape.log()),

@@ -185,6 +185,13 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.RAW_WALNUT_PASTRY, ModItems.WALNUT_PASTRY, ModItems.ROASTED_CHESTNUTS, ModItems.CHESTNUT_RICE)) {
             basicItem(item.get());
         }
+        // 열대 과일과 머스크멜론, 새 작물로 만드는 것.
+        for (var item : java.util.List.of(ModItems.BANANA, ModItems.COCONUT, ModItems.MUSKMELON_SLICE, ModItems.MUSKMELON_SEEDS,
+                ModItems.BANANA_MILK, ModItems.RAW_BANANA_BREAD, ModItems.BANANA_BREAD, ModItems.COCONUT_MILK,
+                ModItems.GREEN_CURRY, ModItems.KIWI_JUICE, ModItems.BAMBOO_SHOOT_RICE, ModItems.ROASTED_SUNFLOWER_SEEDS,
+                ModItems.SUNFLOWER_OIL, ModItems.MUSKMELON_JUICE, ModItems.RAW_MELON_BREAD, ModItems.MELON_BREAD)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

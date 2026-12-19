@@ -100,6 +100,7 @@ public final class NewOrchardFoodGameTests {
         }
         Item rice = vectorwing.farmersdelight.common.registry.ModItems.RICE.get();
         cooks(helper, ModItems.MANGO_STICKY_RICE.get(), 1, rice, ModItems.MANGO.get(), vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), Items.SUGAR);
+        cooks(helper, ModItems.MANGO_STICKY_RICE.get(), 1, rice, ModItems.MANGO.get(), ModItems.COCONUT_MILK.get(), Items.SUGAR);
         cooks(helper, ModItems.CHESTNUT_RICE.get(), 1, rice, ModItems.CHESTNUT.get(), ModItems.CHESTNUT.get());
         for (Item dish : List.of(ModItems.MANGO_STICKY_RICE.get(), ModItems.CHESTNUT_RICE.get())) {
             helper.assertTrue(new ItemStack(dish).getCraftingRemainingItem().is(Items.BOWL) && new ItemStack(dish).has(DataComponents.FOOD), "그릇: " + dish);

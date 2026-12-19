@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_bamboo_shoot",
+  "features": "farmerselation:patch_wild_bamboo_shoot",
+  "step": "vegetal_decoration"
+}

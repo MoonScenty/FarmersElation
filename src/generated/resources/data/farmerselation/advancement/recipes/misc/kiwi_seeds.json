@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_kiwi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kiwi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:kiwi_seeds"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_kiwi"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:kiwi_seeds"
+    ]
+  }
+}

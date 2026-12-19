@@ -182,6 +182,10 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.STARLIGHT_MELON_STEM.get(), ModBlocks.ATTACHED_STARLIGHT_MELON_STEM.get());
         tag(me.moonscenty.farmerselation.block.DimensionStemBlock.NETHER_FRUIT_GROUND).addTag(VolcanicSoilBlock.SOILS)
                 .addTag(BlockTags.BASE_STONE_NETHER);
+        // 머스크멜론 줄기는 바닐라 수박 줄기와 같다.
+        tag(BlockTags.CROPS).add(ModBlocks.MUSKMELON_STEM.get());
+        tag(BlockTags.MAINTAINS_FARMLAND).add(ModBlocks.MUSKMELON_STEM.get(), ModBlocks.ATTACHED_MUSKMELON_STEM.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.MUSKMELON.get());
         // 바닐라 호박·수박처럼 도끼로 캔다.
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.INFERNAL_PUMPKIN.get(), ModBlocks.LAVA_MELON.get());
         for (CropSet set : CropSet.NETHER_LATE) {

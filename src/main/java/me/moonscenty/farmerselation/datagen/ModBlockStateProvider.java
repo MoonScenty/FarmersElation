@@ -422,9 +422,9 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.POTTED_ALOE.get(), models().withExistingParent("potted_aloe", mcLoc("block/flower_pot_cross"))
                 .texture("plant", modLoc("block/aloe_crop_stage3")).renderType("cutout"));
 
-        // 줄기 작물(네더·엔드): 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
+        // 줄기 작물(네더·엔드, 머스크멜론): 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
         // (바닐라 줄기는 블록 색 처리로 물들지만, 우리 줄기는 색 처리 없이 그림 색 그대로 보인다).
-        for (String name : List.of("infernal_pumpkin", "lava_melon", "gravity_pumpkin", "starlight_melon")) {
+        for (String name : List.of("infernal_pumpkin", "lava_melon", "gravity_pumpkin", "starlight_melon", "muskmelon")) {
             Block fruit = BuiltInRegistries.BLOCK.get(modLoc(name));
             ModelFile fruitModel = models().cubeColumn(name, modLoc("block/" + name + "_side"), modLoc("block/" + name + "_top"));
             simpleBlock(fruit, fruitModel);

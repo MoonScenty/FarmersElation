@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_banana_tree",
+  "features": "farmerselation:banana_tree",
+  "step": "vegetal_decoration"
+}

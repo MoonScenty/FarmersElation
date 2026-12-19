@@ -36,6 +36,18 @@
     "farmerselation:asparagus_seeds": {
       "chance": 0.3
     },
+    "farmerselation:bamboo_shoot": {
+      "chance": 0.65
+    },
+    "farmerselation:banana": {
+      "chance": 0.65
+    },
+    "farmerselation:banana_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:banana_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:barley": {
       "chance": 0.65
     },
@@ -127,6 +139,15 @@
       "chance": 0.65
     },
     "farmerselation:cilantro_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:coconut": {
+      "chance": 0.65
+    },
+    "farmerselation:coconut_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:coconut_sapling": {
       "chance": 0.3
     },
     "farmerselation:coffee_cherries": {
@@ -252,6 +273,12 @@
     "farmerselation:infernal_pumpkin_slice": {
       "chance": 0.5
     },
+    "farmerselation:kiwi": {
+      "chance": 0.65
+    },
+    "farmerselation:kiwi_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:lava_melon": {
       "chance": 0.65
     },
@@ -314,6 +341,15 @@
     },
     "farmerselation:moonlight_carrot": {
       "chance": 0.65
+    },
+    "farmerselation:muskmelon": {
+      "chance": 0.65
+    },
+    "farmerselation:muskmelon_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:muskmelon_slice": {
+      "chance": 0.5
     },
     "farmerselation:mustard_seed": {
       "chance": 0.65
@@ -495,6 +531,9 @@
     "farmerselation:strawberry_seeds": {
       "chance": 0.3
     },
+    "farmerselation:sunflower_seeds": {
+      "chance": 0.65
+    },
     "farmerselation:sweet_potato": {
       "chance": 0.65
     },
@@ -571,6 +610,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_asparagus": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_bamboo_shoot": {
       "chance": 0.65
     },
     "farmerselation:wild_barley": {
@@ -678,6 +720,9 @@
     "farmerselation:wild_infernal_date": {
       "chance": 0.65
     },
+    "farmerselation:wild_kiwi": {
+      "chance": 0.65
+    },
     "farmerselation:wild_lavender": {
       "chance": 0.65
     },
@@ -769,6 +814,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_strawberry": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_sunflower_seeds": {
       "chance": 0.65
     },
     "farmerselation:wild_sweet_potato": {

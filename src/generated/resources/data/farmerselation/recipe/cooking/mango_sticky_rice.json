@@ -13,7 +13,15 @@
       "item": "farmerselation:mango"
     },
     {
-      "tag": "c:drinks/milk"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "tag": "c:drinks/milk"
+        },
+        {
+          "item": "farmerselation:coconut_milk"
+        }
+      ]
     },
     {
       "item": "minecraft:sugar"

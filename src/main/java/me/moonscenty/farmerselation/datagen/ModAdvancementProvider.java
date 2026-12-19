@@ -177,7 +177,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.LETTUCE, ModItems.BELL_PEPPER, ModItems.BROCCOLI, ModItems.OATS, ModItems.PINEAPPLE, ModItems.RASPBERRY,
                 ModItems.TURNIP, ModItems.CAULIFLOWER, ModItems.ASPARAGUS, ModItems.CELERY, ModItems.RYE, ModItems.BLACKBERRY,
                 ModItems.ROSEMARY, ModItems.THYME, ModItems.PARSLEY, ModItems.OREGANO, ModItems.SAFFRON, ModItems.LAVENDER,
-                ModItems.LOTUS_ROOT, ModItems.CRANBERRY);
+                ModItems.LOTUS_ROOT, ModItems.CRANBERRY, ModItems.KIWI, ModItems.BAMBOO_SHOOT, ModItems.SUNFLOWER_SEEDS, ModItems.MUSKMELON_SLICE);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
@@ -281,7 +281,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder fruit = obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY,
                         ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE,
-                        ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT)));
+                        ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT, ModItems.BANANA, ModItems.COCONUT)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
         obtainAll(crops, "farming", "farm_tools", ModItems.SCARECROW.get(), goal, 0, saver, fh,

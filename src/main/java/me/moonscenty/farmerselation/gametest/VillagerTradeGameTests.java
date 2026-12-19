@@ -71,6 +71,9 @@ public final class VillagerTradeGameTests {
         helper.assertTrue(sells(apprentice, ModItems.CHILI_PEPPER_SEEDS.get()) && buys(apprentice, ModItems.CUCUMBER.get(), 18),
                 "견습: 고추 씨앗 팔기, 오이 사기");
         helper.assertTrue(buys(apprentice, ModItems.LOTUS_ROOT.get(), 20) && buys(apprentice, ModItems.CRANBERRY.get(), 20), "견습: 연근과 크랜베리");
+        helper.assertTrue(buys(apprentice, ModItems.KIWI.get(), 16) && buys(apprentice, ModItems.BAMBOO_SHOOT.get(), 18)
+                && buys(apprentice, ModItems.SUNFLOWER_SEEDS.get(), 24), "견습: 키위, 죽순, 해바라기씨");
+        helper.assertTrue(sells(apprentice, ModItems.KIWI_SEEDS.get()) && sells(apprentice, ModItems.MUSKMELON_SEEDS.get()), "견습: 키위와 머스크멜론 씨앗");
         helper.assertTrue(sells(apprentice, ModItems.HOP_SEEDS.get()), "견습: 홉 씨앗");
         helper.assertTrue(sells(apprentice, ModItems.TEA_SEEDS.get()) && sells(apprentice, ModItems.GREEN_COFFEE_BEANS.get()), "견습: 차 씨앗과 커피 생두");
         helper.assertTrue(sells(apprentice, ModItems.EGGPLANT_SEEDS.get()) && sells(apprentice, ModItems.SESAME.get()), "견습: 가지 씨앗과 참깨");
@@ -87,7 +90,8 @@ public final class VillagerTradeGameTests {
         for (Item nut : List.<Item>of(ModItems.ALMOND.get(), ModItems.WALNUT.get(), ModItems.CHESTNUT.get())) {
             helper.assertTrue(buys(offers(helper, farmer.get(3)), nut, 20), "숙련: " + nut);
         }
-        for (Item fruit : List.<Item>of(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get(), ModItems.MANGO.get())) {
+        for (Item fruit : List.<Item>of(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get(), ModItems.MANGO.get(),
+                ModItems.BANANA.get(), ModItems.COCONUT.get())) {
             helper.assertTrue(buys(offers(helper, farmer.get(3)), fruit, 12), "숙련: " + fruit);
         }
         helper.assertTrue(sells(offers(helper, farmer.get(3)), ModItems.SAFFRON_BULB.get()) && buys(offers(helper, farmer.get(4)), ModItems.SAFFRON.get(), 8), "사프란: 숙련이 알뿌리를 팔고 전문가가 꽃술을 산다");
@@ -134,6 +138,7 @@ public final class VillagerTradeGameTests {
         helper.assertTrue(sells(generic, ModItems.PEACH_SAPLING.get()) && sells(generic, ModItems.OLIVE_SAPLING.get()), "흔한: 묘목");
         helper.assertTrue(sells(generic, ModItems.LIME_SAPLING.get()) && sells(generic, ModItems.PLUM_SAPLING.get())
                 && sells(generic, ModItems.PERSIMMON_SAPLING.get()) && sells(generic, ModItems.POMEGRANATE_SAPLING.get()), "흔한: 새 과일나무 묘목");
+        helper.assertTrue(sells(generic, ModItems.BANANA_SAPLING.get()) && sells(generic, ModItems.COCONUT_SAPLING.get()), "흔한: 열대 나무 묘목");
         helper.assertTrue(sells(generic, ModItems.MANGO_SAPLING.get()) && sells(generic, ModItems.ALMOND_SAPLING.get())
                 && sells(generic, ModItems.WALNUT_SAPLING.get()) && sells(generic, ModItems.CHESTNUT_SAPLING.get()), "흔한: 망고와 견과류 묘목");
         helper.assertTrue(sellsCutting(generic, ModItems.FROST_GRAPE.get()), "흔한: 서리포도 삽목");

@@ -100,6 +100,7 @@ final class ModRecipeProvider extends RecipeProvider {
         newOrchardFoods(output);
         wetlandFoods(output);
         mangoAndNutFoods(output);
+        tropicalAndNewCropFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -2857,7 +2858,7 @@ final class ModRecipeProvider extends RecipeProvider {
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MANGO_STICKY_RICE.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(RICE)
                 .addIngredient(ModItems.MANGO.get())
-                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(net.neoforged.neoforge.common.crafting.CompoundIngredient.of(Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk"))), Ingredient.of(ModItems.COCONUT_MILK.get())))
                 .addIngredient(Items.SUGAR)
                 .unlockedByAnyIngredient(ModItems.MANGO.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
@@ -2868,6 +2869,86 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.CHESTNUT.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/chestnut_rice"));
+    }
+
+    /** 바나나, 코코넛, 키위, 죽순, 해바라기씨, 머스크멜론 (설계 문서 4.1, 4.2)으로 만드는 음식. */
+    private void tropicalAndNewCropFoods(RecipeOutput output) {
+        pressing(output, "coconut_milk", ModItems.COCONUT.get(), ModItems.COCONUT_MILK.get());
+        pressing(output, "kiwi_juice", ModItems.KIWI.get(), ModItems.KIWI_JUICE.get());
+        pressing(output, "muskmelon_juice", ModItems.MUSKMELON_SLICE.get(), ModItems.MUSKMELON_JUICE.get());
+        output.accept(FarmersElation.id("pressing/sunflower_oil"),
+                new PressingRecipe(SizedIngredient.of(ModItems.SUNFLOWER_SEEDS.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.SUNFLOWER_OIL.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
+        // 바나나 우유: 양동이 하나로 세 병을 담는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BANANA_MILK.get(), 3)
+                .requires(ModItems.BANANA.get(), 2)
+                .requires(Tags.Items.BUCKETS_MILK)
+                .requires(Items.SUGAR)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_banana", has(ModItems.BANANA.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.SUNFLOWER_SEEDS.get()), RecipeCategory.FOOD, ModItems.ROASTED_SUNFLOWER_SEEDS.get(), 0.35F, 200)
+                .unlockedBy("has_sunflower_seeds", has(ModItems.SUNFLOWER_SEEDS.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.SUNFLOWER_SEEDS.get()), RecipeCategory.FOOD, ModItems.ROASTED_SUNFLOWER_SEEDS.get(), 0.35F, 100)
+                .unlockedBy("has_sunflower_seeds", has(ModItems.SUNFLOWER_SEEDS.get()))
+                .save(output, FarmersElation.id("roasted_sunflower_seeds_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.SUNFLOWER_SEEDS.get()), RecipeCategory.FOOD, ModItems.ROASTED_SUNFLOWER_SEEDS.get(), 0.35F, 600)
+                .unlockedBy("has_sunflower_seeds", has(ModItems.SUNFLOWER_SEEDS.get()))
+                .save(output, FarmersElation.id("roasted_sunflower_seeds_from_campfire_cooking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_BANANA_BREAD.get(), 2)
+                .requires(ModItems.BANANA.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get(), 2)
+                .requires(ModItems.BUTTER.get())
+                .requires(Tags.Items.EGGS)
+                .requires(Items.SUGAR)
+                .unlockedBy("has_banana", has(ModItems.BANANA.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_MELON_BREAD.get(), 2)
+                .requires(ModItems.MUSKMELON_SLICE.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get(), 2)
+                .requires(ModItems.BUTTER.get())
+                .requires(Tags.Items.EGGS)
+                .requires(Items.SUGAR)
+                .unlockedBy("has_muskmelon_slice", has(ModItems.MUSKMELON_SLICE.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_BANANA_BREAD, ModItems.BANANA_BREAD), List.of(ModItems.RAW_MELON_BREAD, ModItems.MELON_BREAD))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.GREEN_CURRY.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.COCONUT_MILK.get())
+                .addIngredient(ModItems.BASIL.get())
+                .addIngredient(ModItems.CHILI_PEPPER.get())
+                .addIngredient(ModItems.GARLIC.get())
+                .unlockedByAnyIngredient(ModItems.COCONUT_MILK.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/green_curry"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BAMBOO_SHOOT_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.BAMBOO_SHOOT.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.BAMBOO_SHOOT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/bamboo_shoot_rice"));
+        // 머스크멜론: 바닐라 수박처럼 조각 하나에 씨앗 하나, 조각 아홉이면 머스크멜론, 도마에서 조각 아홉.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MUSKMELON_SEEDS.get())
+                .requires(ModItems.MUSKMELON_SLICE.get())
+                .unlockedBy("has_muskmelon_slice", has(ModItems.MUSKMELON_SLICE.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MUSKMELON.get())
+                .pattern("###").pattern("###").pattern("###")
+                .define('#', ModItems.MUSKMELON_SLICE.get())
+                .unlockedBy("has_muskmelon_slice", has(ModItems.MUSKMELON_SLICE.get()))
+                .save(output);
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.MUSKMELON.get()), Ingredient.of(KNIVES),
+                        ModItems.MUSKMELON_SLICE.get(), 9)
+                .build(output, FarmersElation.id("cutting/muskmelon"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
@@ -3083,10 +3164,10 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.RED, List.of("cranberry", "bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("saffron", "flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
-            Map.entry(DyeColor.YELLOW, List.of("pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+            Map.entry(DyeColor.YELLOW, List.of("sunflower_seeds", "pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("celery", "lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("parsley", "asparagus", "broccoli", "spinach", "basil", "aloe", "ender_pepper")),
+            Map.entry(DyeColor.LIME, List.of("bamboo_shoot", "celery", "lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("kiwi", "parsley", "asparagus", "broccoli", "spinach", "basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("rosemary", "soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
@@ -3204,6 +3285,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("green_onion", 2),
                 Map.entry("cucumber", 2),
                 Map.entry("hops", 2),
+                Map.entry("kiwi", 2),
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),

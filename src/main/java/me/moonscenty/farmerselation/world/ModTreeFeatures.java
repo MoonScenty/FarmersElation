@@ -28,6 +28,8 @@ public final class ModTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALMOND_TREE = key("almond_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WALNUT_TREE = key("walnut_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHESTNUT_TREE = key("chestnut_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BANANA_TREE = key("banana_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> COCONUT_TREE = key("coconut_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_APPLE_TREE = key("void_apple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> STARLIGHT_APPLE_TREE = key("starlight_apple_tree");
 
@@ -46,6 +48,8 @@ public final class ModTreeFeatures {
     public static final TreeGrower ALMOND = grower("almond", ALMOND_TREE);
     public static final TreeGrower WALNUT = grower("walnut", WALNUT_TREE);
     public static final TreeGrower CHESTNUT = grower("chestnut", CHESTNUT_TREE);
+    public static final TreeGrower BANANA = grower("banana", BANANA_TREE);
+    public static final TreeGrower COCONUT = grower("coconut", COCONUT_TREE);
     public static final TreeGrower VOID_APPLE = grower("void_apple", VOID_APPLE_TREE);
     public static final TreeGrower STARLIGHT_APPLE = grower("starlight_apple", STARLIGHT_APPLE_TREE);
 

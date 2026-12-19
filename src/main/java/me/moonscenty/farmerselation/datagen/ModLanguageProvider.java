@@ -319,7 +319,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
                     "farm_tools", "Well-Kept Field", "Obtain a sprinkler, a scarecrow and a seed pouch",
-                    "every_field", "Every Field", "Harvest all forty-eight new Overworld crops",
+                    "every_field", "Every Field", "Harvest all fifty-two new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
                     "desert_drink", "A Cool Sip", "Obtain aloe juice, dragon fruit juice or a dragon fruit smoothie",
@@ -813,6 +813,44 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CHESTNUT_LEAVES.get(), "Chestnut Leaves");
             add(ModBlocks.CHESTNUT_SAPLING.get(), "Chestnut Sapling");
             add(ModBlocks.CHESTNUT_CRATE.get(), "Chestnut Crate");
+            add(ModItems.BANANA.get(), "Banana");
+            add(ModItems.COCONUT.get(), "Coconut");
+            add(ModItems.KIWI.get(), "Kiwi");
+            add(ModItems.KIWI_SEEDS.get(), "Kiwi Seeds");
+            add(ModItems.BAMBOO_SHOOT.get(), "Bamboo Shoot");
+            add(ModItems.SUNFLOWER_SEEDS.get(), "Sunflower Seeds");
+            add(ModItems.MUSKMELON_SLICE.get(), "Muskmelon Slice");
+            add(ModItems.MUSKMELON_SEEDS.get(), "Muskmelon Seeds");
+            add(ModItems.BANANA_MILK.get(), "Banana Milk");
+            add(ModItems.RAW_BANANA_BREAD.get(), "Raw Banana Bread");
+            add(ModItems.BANANA_BREAD.get(), "Banana Bread");
+            add(ModItems.COCONUT_MILK.get(), "Coconut Milk");
+            add(ModItems.GREEN_CURRY.get(), "Green Curry");
+            add(ModItems.KIWI_JUICE.get(), "Kiwi Juice");
+            add(ModItems.BAMBOO_SHOOT_RICE.get(), "Bamboo Shoot Rice");
+            add(ModItems.ROASTED_SUNFLOWER_SEEDS.get(), "Roasted Sunflower Seeds");
+            add(ModItems.SUNFLOWER_OIL.get(), "Sunflower Oil");
+            add(ModItems.MUSKMELON_JUICE.get(), "Muskmelon Juice");
+            add(ModItems.RAW_MELON_BREAD.get(), "Raw Melon Bread");
+            add(ModItems.MELON_BREAD.get(), "Melon Bread");
+            add(ModBlocks.BANANA_LEAVES.get(), "Banana Leaves");
+            add(ModBlocks.BANANA_SAPLING.get(), "Banana Sapling");
+            add(ModBlocks.BANANA_CRATE.get(), "Banana Crate");
+            add(ModBlocks.COCONUT_LEAVES.get(), "Coconut Leaves");
+            add(ModBlocks.COCONUT_SAPLING.get(), "Coconut Sapling");
+            add(ModBlocks.COCONUT_CRATE.get(), "Coconut Crate");
+            add(ModBlocks.KIWI_CROP.get(), "Kiwi Vine");
+            add(ModBlocks.WILD_KIWI.get(), "Wild Kiwi");
+            add(ModBlocks.KIWI_CRATE.get(), "Kiwi Crate");
+            add(ModBlocks.BAMBOO_SHOOT_CROP.get(), "Bamboo Shoot Crop");
+            add(ModBlocks.WILD_BAMBOO_SHOOT.get(), "Wild Bamboo Shoots");
+            add(ModBlocks.BAMBOO_SHOOT_CRATE.get(), "Bamboo Shoot Crate");
+            add(ModBlocks.SUNFLOWER_SEEDS_CROP.get(), "Sunflower Crop");
+            add(ModBlocks.WILD_SUNFLOWER_SEEDS.get(), "Wild Sunflower");
+            add(ModBlocks.SUNFLOWER_SEEDS_BAG.get(), "Bag of Sunflower Seeds");
+            add(ModBlocks.MUSKMELON.get(), "Muskmelon");
+            add(ModBlocks.MUSKMELON_STEM.get(), "Muskmelon Stem");
+            add(ModBlocks.ATTACHED_MUSKMELON_STEM.get(), "Attached Muskmelon Stem");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1488,7 +1526,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
                     "farm_tools", "잘 돌본 밭", "스프링클러, 허수아비, 종자 주머니를 모두 얻는다",
-                    "every_field", "온 들판의 농부", "오버월드 새 작물 마흔여덟 가지를 모두 거둔다",
+                    "every_field", "온 들판의 농부", "오버월드 새 작물 쉰두 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
                     "desert_drink", "시원한 한 모금", "알로에 주스, 용과 주스, 용과 스무디 중 하나를 얻는다",
@@ -1982,6 +2020,44 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CHESTNUT_LEAVES.get(), "밤나무 잎");
             add(ModBlocks.CHESTNUT_SAPLING.get(), "밤나무 묘목");
             add(ModBlocks.CHESTNUT_CRATE.get(), "밤 상자");
+            add(ModItems.BANANA.get(), "바나나");
+            add(ModItems.COCONUT.get(), "코코넛");
+            add(ModItems.KIWI.get(), "키위");
+            add(ModItems.KIWI_SEEDS.get(), "키위 씨앗");
+            add(ModItems.BAMBOO_SHOOT.get(), "죽순");
+            add(ModItems.SUNFLOWER_SEEDS.get(), "해바라기씨");
+            add(ModItems.MUSKMELON_SLICE.get(), "머스크멜론 조각");
+            add(ModItems.MUSKMELON_SEEDS.get(), "머스크멜론 씨앗");
+            add(ModItems.BANANA_MILK.get(), "바나나 우유");
+            add(ModItems.RAW_BANANA_BREAD.get(), "날 바나나 빵");
+            add(ModItems.BANANA_BREAD.get(), "바나나 빵");
+            add(ModItems.COCONUT_MILK.get(), "코코넛 밀크");
+            add(ModItems.GREEN_CURRY.get(), "그린 커리");
+            add(ModItems.KIWI_JUICE.get(), "키위 주스");
+            add(ModItems.BAMBOO_SHOOT_RICE.get(), "죽순밥");
+            add(ModItems.ROASTED_SUNFLOWER_SEEDS.get(), "볶은 해바라기씨");
+            add(ModItems.SUNFLOWER_OIL.get(), "해바라기씨유");
+            add(ModItems.MUSKMELON_JUICE.get(), "머스크멜론 주스");
+            add(ModItems.RAW_MELON_BREAD.get(), "날 멜론빵");
+            add(ModItems.MELON_BREAD.get(), "멜론빵");
+            add(ModBlocks.BANANA_LEAVES.get(), "바나나나무 잎");
+            add(ModBlocks.BANANA_SAPLING.get(), "바나나나무 묘목");
+            add(ModBlocks.BANANA_CRATE.get(), "바나나 상자");
+            add(ModBlocks.COCONUT_LEAVES.get(), "코코넛나무 잎");
+            add(ModBlocks.COCONUT_SAPLING.get(), "코코넛나무 묘목");
+            add(ModBlocks.COCONUT_CRATE.get(), "코코넛 상자");
+            add(ModBlocks.KIWI_CROP.get(), "키위 덩굴");
+            add(ModBlocks.WILD_KIWI.get(), "야생 키위");
+            add(ModBlocks.KIWI_CRATE.get(), "키위 상자");
+            add(ModBlocks.BAMBOO_SHOOT_CROP.get(), "죽순");
+            add(ModBlocks.WILD_BAMBOO_SHOOT.get(), "야생 죽순");
+            add(ModBlocks.BAMBOO_SHOOT_CRATE.get(), "죽순 상자");
+            add(ModBlocks.SUNFLOWER_SEEDS_CROP.get(), "해바라기 작물");
+            add(ModBlocks.WILD_SUNFLOWER_SEEDS.get(), "야생 해바라기");
+            add(ModBlocks.SUNFLOWER_SEEDS_BAG.get(), "해바라기씨 자루");
+            add(ModBlocks.MUSKMELON.get(), "머스크멜론");
+            add(ModBlocks.MUSKMELON_STEM.get(), "머스크멜론 줄기");
+            add(ModBlocks.ATTACHED_MUSKMELON_STEM.get(), "붙은 머스크멜론 줄기");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

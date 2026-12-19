@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "item": "farmerselation:bamboo_shoot"
+    },
+    {
+      "item": "farmerselation:soy_sauce"
+    },
+    {
+      "item": "farmerselation:green_onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:bamboo_shoot_rice"
+  }
+}

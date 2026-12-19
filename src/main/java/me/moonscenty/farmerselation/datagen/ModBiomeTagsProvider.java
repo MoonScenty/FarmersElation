@@ -112,6 +112,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 연근은 늪과 맹그로브 늪의 얕은 물속, 크랜베리는 늪과 타이가.
         tag(patch("lotus_root")).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         tag(patch("cranberry")).add(Biomes.SWAMP).addTag(BiomeTags.IS_TAIGA);
+        // 키위는 벚나무 숲과 바람 부는 숲, 죽순은 대나무 정글, 해바라기씨는 평원, 머스크멜론은 사바나.
+        tag(patch("kiwi")).add(Biomes.CHERRY_GROVE, Biomes.WINDSWEPT_FOREST);
+        tag(patch("bamboo_shoot")).add(Biomes.BAMBOO_JUNGLE);
+        tag(patch("sunflower_seeds")).add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+        tag(patch("muskmelon")).addTag(BiomeTags.IS_SAVANNA);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);
@@ -194,6 +199,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(tree("almond")).add(Biomes.SUNFLOWER_PLAINS, Biomes.CHERRY_GROVE);
         tag(tree("walnut")).add(Biomes.DARK_FOREST);
         tag(tree("chestnut")).add(Biomes.FOREST, Biomes.WINDSWEPT_FOREST);
+        // 바나나는 정글과 대나무 정글, 코코넛은 해변.
+        tag(tree("banana")).add(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE);
+        tag(tree("coconut")).add(Biomes.BEACH);
         // 엔드 과일나무: 공허사과나무는 엔드 중부, 별빛사과나무는 엔드 고지.
         tag(tree("void_apple")).add(Biomes.END_MIDLANDS);
         tag(tree("starlight_apple")).add(Biomes.END_HIGHLANDS);

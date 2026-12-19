@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sunflower_seeds": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sunflower_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:roasted_sunflower_seeds_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sunflower_seeds"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:roasted_sunflower_seeds_from_campfire_cooking"
+    ]
+  }
+}

@@ -40,7 +40,7 @@ public final class ProgressionAdvancementGameTests {
             ModItems.LETTUCE.get(), ModItems.BELL_PEPPER.get(), ModItems.BROCCOLI.get(), ModItems.OATS.get(), ModItems.PINEAPPLE.get(), ModItems.RASPBERRY.get(),
             ModItems.TURNIP.get(), ModItems.CAULIFLOWER.get(), ModItems.ASPARAGUS.get(), ModItems.CELERY.get(), ModItems.RYE.get(), ModItems.BLACKBERRY.get(),
             ModItems.ROSEMARY.get(), ModItems.THYME.get(), ModItems.PARSLEY.get(), ModItems.OREGANO.get(), ModItems.SAFFRON.get(), ModItems.LAVENDER.get(),
-            ModItems.LOTUS_ROOT.get(), ModItems.CRANBERRY.get());
+            ModItems.LOTUS_ROOT.get(), ModItems.CRANBERRY.get(), ModItems.KIWI.get(), ModItems.BAMBOO_SHOOT.get(), ModItems.SUNFLOWER_SEEDS.get(), ModItems.MUSKMELON_SLICE.get());
 
     private ProgressionAdvancementGameTests() {
     }
@@ -101,7 +101,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 새 작물 하나로 첫 과제를 받고, 마흔여덟 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    /** 새 작물 하나로 첫 과제를 받고, 쉰두 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
     public static void everyFieldNeedsAllCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -115,7 +115,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, every), "하나가 빠지면 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
-        helper.assertTrue(done(player, every), "마흔여덟 가지를 모두");
+        helper.assertTrue(done(player, every), "쉰두 가지를 모두");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
         helper.succeed();
     }

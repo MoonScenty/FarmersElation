@@ -46,6 +46,9 @@
     "farmerselation:oregano_seeds",
     "farmerselation:saffron_bulb",
     "farmerselation:lavender",
+    "farmerselation:kiwi_seeds",
+    "farmerselation:bamboo_shoot",
+    "farmerselation:sunflower_seeds",
     "farmerselation:lotus_root",
     "farmerselation:cranberry",
     "farmerselation:date_pit",
@@ -85,6 +88,7 @@
     "farmerselation:infernal_pumpkin_seeds",
     "farmerselation:lava_melon_seeds",
     "farmerselation:gravity_pumpkin_seeds",
-    "farmerselation:starlight_melon_seeds"
+    "farmerselation:starlight_melon_seeds",
+    "farmerselation:muskmelon_seeds"
   ]
 }

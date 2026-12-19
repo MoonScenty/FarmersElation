@@ -28,6 +28,7 @@
     "#c:seeds/parsley",
     "#c:seeds/oregano",
     "#c:seeds/saffron",
+    "#c:seeds/kiwi",
     "#c:seeds/date",
     "#c:seeds/dragon_fruit",
     "#c:seeds/fig",
@@ -46,6 +47,7 @@
     "#c:seeds/infernal_pumpkin",
     "#c:seeds/lava_melon",
     "#c:seeds/gravity_pumpkin",
-    "#c:seeds/starlight_melon"
+    "#c:seeds/starlight_melon",
+    "#c:seeds/muskmelon"
   ]
 }
