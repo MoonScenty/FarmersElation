@@ -11,6 +11,7 @@ import me.moonscenty.farmerselation.block.entity.WineRackBlockEntity;
 import me.moonscenty.farmerselation.block.entity.YeastCultivatorBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationJarBlockEntity;
 import me.moonscenty.farmerselation.block.entity.GrillBlockEntity;
+import me.moonscenty.farmerselation.block.entity.SeasoningShelfBlockEntity;
 import me.moonscenty.farmerselation.block.entity.SmokehouseBlockEntity;
 import me.moonscenty.farmerselation.block.entity.AgingRackBlockEntity;
 import me.moonscenty.farmerselation.block.entity.PreservingJarBlockEntity;
@@ -135,6 +136,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineCoolerBlockEntity>> WINE_COOLER =
             BLOCK_ENTITY_TYPES.register("wine_cooler",
                     () -> BlockEntityType.Builder.of(WineCoolerBlockEntity::new, ModBlocks.WINE_COOLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SeasoningShelfBlockEntity>> SEASONING_SHELF =
+            BLOCK_ENTITY_TYPES.register("seasoning_shelf",
+                    () -> BlockEntityType.Builder.of(SeasoningShelfBlockEntity::new, ModBlocks.SEASONING_SHELF.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineRackBlockEntity>> WINE_RACK =
             BLOCK_ENTITY_TYPES.register("wine_rack",
                     () -> BlockEntityType.Builder.of(WineRackBlockEntity::new, ModBlocks.WINE_RACK.get()).build(null));

@@ -1437,6 +1437,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('N', Items.IRON_NUGGET)
                 .unlockedBy("has_mug_drink", has(me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity.MUG_DRINKS))
                 .save(output);
+        // 조미료 선반: 나무 반 블록 두 줄 사이에 막대 기둥 둘과 유리병.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SEASONING_SHELF.get())
+                .pattern("HHH")
+                .pattern("SBS")
+                .pattern("HHH")
+                .define('H', ItemTags.WOODEN_SLABS)
+                .define('S', Items.STICK)
+                .define('B', Items.GLASS_BOTTLE)
+                .unlockedBy("has_seasoning", has(me.moonscenty.farmerselation.block.entity.SeasoningShelfBlockEntity.SEASONINGS))
+                .save(output);
         // 와인 보관대: 네 귀퉁이 판자, 가운데 열십자로 막대 넷 (칸막이). 가운데는 비운다.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_RACK.get())
                 .pattern("PSP")

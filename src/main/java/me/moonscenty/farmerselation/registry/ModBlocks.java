@@ -40,6 +40,7 @@ import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
+import me.moonscenty.farmerselation.block.SeasoningShelfBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
 import me.moonscenty.farmerselation.block.PizzaBlock;
@@ -535,6 +536,15 @@ public final class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()));
+    /** 조미료 선반: 벽에 붙이는 얇은 두 줄 선반. 여섯 칸에 조미료를 한 묶음씩 둔다 ({@link SeasoningShelfBlock}). */
+    public static final DeferredBlock<SeasoningShelfBlock> SEASONING_SHELF = BLOCKS.register("seasoning_shelf",
+            () -> new SeasoningShelfBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.5F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()
                     .ignitedByLava()));

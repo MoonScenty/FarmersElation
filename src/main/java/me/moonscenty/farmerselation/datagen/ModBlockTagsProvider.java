@@ -127,7 +127,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.OAK_AGING_BARREL.get(), ModBlocks.BIRCH_AGING_BARREL.get(),
                 ModBlocks.DARK_OAK_AGING_BARREL.get(), ModBlocks.CRIMSON_AGING_BARREL.get(),
                 ModBlocks.WARPED_AGING_BARREL.get(), ModBlocks.CRYSTAL_AGING_BARREL.get(),                 ModBlocks.BOTTLING_STATION.get(),
-                ModBlocks.WINE_RACK.get(), ModBlocks.GRAPE_BASKET.get());
+                ModBlocks.WINE_RACK.get(), ModBlocks.SEASONING_SHELF.get(), ModBlocks.GRAPE_BASKET.get());
         for (var vine : ModBlocks.GRAPE_VINES) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
         }

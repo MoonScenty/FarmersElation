@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.SeasoningShelfBlockEntity;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -336,6 +337,16 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
                 ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.SUNFLOWER_OIL.get());
+
+        // 조미료 선반에 둘 수 있는 조미료: 소금과 설탕, 향신료와 허브, 장과 소스, 기름, 식초, 시럽.
+        tag(SeasoningShelfBlockEntity.SEASONINGS).add(net.minecraft.world.item.Items.SUGAR, ModItems.BLACK_PEPPER.get(), ModItems.CURRY_POWDER.get(), ModItems.MUSTARD.get(), ModItems.CINNAMON.get(), ModItems.VANILLA_BEAN.get(),
+                ModItems.CHILI_POWDER.get(), ModItems.FLAME_CHILI_POWDER.get(), ModItems.BLUE_FLAME_CHILI_POWDER.get(), ModItems.VOLCANIC_SALT.get(), ModItems.CRYSTAL_SALT.get(),
+                ModItems.ENDER_SPICE.get(), ModItems.SOUL_SUGAR.get(), ModItems.VOID_SUGAR.get(), ModItems.SESAME.get(), ModItems.OLIVE_OIL.get(),
+                ModItems.SESAME_OIL.get(), ModItems.SUNFLOWER_OIL.get(), ModItems.NETHER_COOKING_OIL.get(), ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.CRIMSON_VINEGAR.get(),
+                ModItems.VOID_VINEGAR.get(), ModItems.SOY_SAUCE.get(), ModItems.DOENJANG.get(), ModItems.GOCHUJANG.get(), ModItems.KETCHUP.get(),
+                ModItems.MAYONNAISE.get(), ModItems.GREEN_PLUM_SYRUP.get(), ModItems.MAGMA_SYRUP.get(), ModItems.CHORUS_SYRUP.get(), ModItems.BASIL.get(),
+                ModItems.PARSLEY.get(), ModItems.ROSEMARY.get(), ModItems.THYME.get(), ModItems.OREGANO.get(), ModItems.SAFFRON.get(),
+                ModItems.CILANTRO.get(), ModItems.MINT.get(), ModItems.LAVENDER.get());
 
         // 맥주잔에 따를 수 있는 술과, 따르면 거품이 이는 맥주.
         tag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get());

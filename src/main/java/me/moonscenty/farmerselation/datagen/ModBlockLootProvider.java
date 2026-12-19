@@ -134,6 +134,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CRYSTAL_AGING_BARREL.get());
         dropSelf(ModBlocks.BOTTLING_STATION.get());
         dropSelf(ModBlocks.WINE_RACK.get());
+        dropSelf(ModBlocks.SEASONING_SHELF.get());
         dropSelf(ModBlocks.WINE_COOLER.get());
         // 포도 바구니는 담긴 포도째 떨군다 (블록 엔티티의 내용물 컴포넌트를 아이템에 복사).
         add(ModBlocks.GRAPE_BASKET.get(), block -> createSingleItemTable(block)

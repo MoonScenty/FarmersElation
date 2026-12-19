@@ -1489,6 +1489,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             barrelWoods("Oak aged · Balanced", "Birch aged · Light", "Dark oak aged · Rich", "Crimson aged · Nether spice",
                     "Warped aged · Otherworldly", "Crystal aged · Crystalline");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
+            add(ModBlocks.SEASONING_SHELF.get(), "Seasoning Shelf");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
             add(ModBlocks.GRAPE_BASKET.get(), "Grape Basket");
@@ -2727,6 +2728,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             barrelWoods("오크 숙성 · 균형 잡힌 풍미", "자작나무 숙성 · 가벼운 풍미", "짙은 참나무 숙성 · 진한 풍미",
                     "진홍빛 숙성 · 네더의 매운 풍미", "뒤틀린 숙성 · 이계의 풍미", "수정나무 숙성 · 맑은 수정의 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
+            add(ModBlocks.SEASONING_SHELF.get(), "조미료 선반");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
             add(ModBlocks.GRAPE_BASKET.get(), "포도 바구니");

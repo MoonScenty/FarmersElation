@@ -53,6 +53,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.FERMENTATION_VAT.get(), FermentationVatRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BOTTLING_STATION.get(), BottlingStationRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_RACK.get(), WineRackRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SEASONING_SHELF.get(), SeasoningShelfRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_GLASS.get(), WineGlassRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BEER_MUG.get(), BeerMugRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_COOLER.get(), WineCoolerRenderer::new);

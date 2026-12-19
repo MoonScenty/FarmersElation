@@ -1974,6 +1974,7 @@ public final class ModItems {
             () -> ModBlocks.FERTILIZER_SPREADER.get());
     public static final DeferredItem<BlockItem> IRRIGATION_CHANNEL = blockItem("irrigation_channel", () -> ModBlocks.IRRIGATION_CHANNEL.get());
     public static final DeferredItem<BlockItem> COMPOST_BIN = blockItem("compost_bin", () -> ModBlocks.COMPOST_BIN.get());
+    public static final DeferredItem<BlockItem> SEASONING_SHELF = blockItem("seasoning_shelf", () -> ModBlocks.SEASONING_SHELF.get());
     public static final DeferredItem<BlockItem> SPRINKLER = blockItem("sprinkler", () -> ModBlocks.SPRINKLER.get());
     public static final DeferredItem<BlockItem> SCARECROW = blockItem("scarecrow", () -> ModBlocks.SCARECROW.get());
     /** 종자 주머니 ({@link SeedPouchItem}): 씨앗 한 가지를 256개까지 담고 3×3으로 심는다. */
