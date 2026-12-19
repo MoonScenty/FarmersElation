@@ -105,6 +105,25 @@ public final class WineGlassGameTests {
         helper.succeed();
     }
 
+    /** 찬 잔에 다른 것을 들고 누르면 마시지도, 더 따르지도 않는다. 마시기는 빈손만 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void holdingSomethingDoesNotDrink(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.WINE_GLASS.get());
+        WineGlassBlockEntity glass = helper.getBlockEntity(POS);
+        glass.pour(wine(ModItems.BOTTLED_WINE.get(), ModItems.WHITE_GRAPE.get(), WineGrade.COMMON));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (ItemStack held : List.of(new ItemStack(Items.BREAD),
+                wine(ModItems.BOTTLED_WINE.get(), ModItems.RED_GRAPE.get(), WineGrade.COMMON))) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, held);
+            helper.useBlock(POS, player);
+            helper.assertTrue(glass.isFilled() && !player.hasEffect(MobEffects.REGENERATION), "마시지 않는다: " + held);
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        helper.useBlock(POS, player);
+        helper.assertFalse(glass.isFilled(), "빈손이면 마신다");
+        helper.succeed();
+    }
+
     /** 부수면 담긴 그대로 떨어지고, 받침이 없어지면 함께 떨어진다. */
     @GameTest(template = "empty_5x4x5")
     public static void breakingDropsWhatItHolds(GameTestHelper helper) {
