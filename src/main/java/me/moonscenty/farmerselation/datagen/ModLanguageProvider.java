@@ -329,6 +329,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fermented", "Ripening Jars", "Ferment kimchi, pickles, paste or soy sauce",
                     "aged_cheese", "Worth the Wait", "Age a wheel of cheese",
                     "feast", "Set the Table", "Prepare a feast",
+                    "every_feast", "Grand Banquet", "Obtain a serving of wine-braised beef, the cheese platter, the seafood platter and the whole roast pig",
                     "barley_food", "Toasty and Nutty", "Obtain a barley food",
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
@@ -776,6 +777,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_PLATTER.get(), "Cheese Platter Serving");
             add(ModItems.SEAFOOD_PLATTER_BLOCK.get(), "Seafood Platter");
             add(ModItems.SEAFOOD_PLATTER.get(), "Bowl of Seafood Platter");
+            add(ModItems.RAW_ROAST_PIG.get(), "Prepared Whole Pig");
+            add(ModItems.ROAST_PIG_BLOCK.get(), "Whole Roast Pig");
+            add(ModItems.ROAST_PIG.get(), "Bowl of Roast Pig");
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
@@ -1148,6 +1152,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fermented", "익어 가는 항아리", "김치, 피클, 장, 간장 중 하나를 발효시킨다",
                     "aged_cheese", "기다린 보람", "치즈 한 덩이를 숙성시킨다",
                     "feast", "한 상 차림", "연회 요리를 차린다",
+                    "every_feast", "대연회", "포도주 소고기찜, 치즈 플래터, 해산물 모둠, 통돼지구이를 한 몫씩 모두 얻는다",
                     "barley_food", "구수한 냄새", "보리 음식을 하나 얻는다",
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
@@ -1594,6 +1599,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_PLATTER.get(), "치즈 플래터 한 몫");
             add(ModItems.SEAFOOD_PLATTER_BLOCK.get(), "해산물 모둠");
             add(ModItems.SEAFOOD_PLATTER.get(), "해산물 모둠 한 그릇");
+            add(ModItems.RAW_ROAST_PIG.get(), "손질한 통돼지");
+            add(ModItems.ROAST_PIG_BLOCK.get(), "통돼지구이");
+            add(ModItems.ROAST_PIG.get(), "통돼지구이 한 그릇");
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");

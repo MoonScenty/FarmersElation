@@ -204,6 +204,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // 연회 음식: FD 연회 블록처럼 다 찬 채로 부수면 그대로, 떠 간 뒤에는 담았던 그릇만 나온다.
         bowlFeast(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get());
         bowlFeast(ModBlocks.SEAFOOD_PLATTER_BLOCK.get());
+        bowlFeast(ModBlocks.ROAST_PIG_BLOCK.get());
         // 치즈 플래터: 다 찬 채로 부수면 그대로, 집어 가기 시작했으면 남은 것도 판도 나오지 않는다 (판은 제작 재료인 반 블록이라 종류를 모른다).
         Block platter = ModBlocks.CHEESE_PLATTER_BLOCK.get();
         add(platter, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))

@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table", "cooking/every_feast",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 쉰두 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 쉰세 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -181,6 +181,15 @@ public final class ProgressionAdvancementGameTests {
             }
             helper.assertTrue(done(player, advancement(helper, path)), path + " 모두");
         });
+        helper.succeed();
+    }
+
+    /** 연회 하나로 "한 상 차림", 네 가지 한 몫씩을 모두 얻어야 "대연회". */
+    @GameTest(template = "empty_5x4x5")
+    public static void grandBanquetNeedsEveryFeast(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        needsEvery(helper, player, "cooking/feast", "cooking/every_feast", List.of(ModItems.ROAST_PIG.get(), ModItems.WINE_BRAISED_BEEF.get(),
+                ModItems.CHEESE_PLATTER.get(), ModItems.SEAFOOD_PLATTER.get()));
         helper.succeed();
     }
 

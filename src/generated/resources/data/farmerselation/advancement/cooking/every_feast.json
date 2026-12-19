@@ -1,0 +1,76 @@
+{
+  "parent": "farmerselation:cooking/feast",
+  "criteria": {
+    "cheese_platter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheese_platter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "roast_pig": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:roast_pig"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "seafood_platter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:seafood_platter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wine_braised_beef": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:wine_braised_beef"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_feast.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:roast_pig_block"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_feast.title"
+    }
+  },
+  "requirements": [
+    [
+      "wine_braised_beef"
+    ],
+    [
+      "cheese_platter"
+    ],
+    [
+      "seafood_platter"
+    ],
+    [
+      "roast_pig"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

@@ -233,7 +233,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.ENDER_PEPPER_FRIED_RICE.get(), ModItems.CHORUS_TOMATO_PASTA.get(),
                 ModItems.GALAXY_MUSHROOM_RISOTTO.get(), ModItems.END_SPECIAL_MEAL.get());
         tag(ModTags.Items.MEALS).add(ModItems.WINE_BRAISED_BEEF.get(), ModItems.CHEESE_PLATTER.get(),
-                ModItems.SEAFOOD_PLATTER.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get(),
+                ModItems.SEAFOOD_PLATTER.get(), ModItems.ROAST_PIG.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get(),
                 ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(), ModItems.CHEESE_TTEOKBOKKI.get(),
                 ModItems.BIBIMBAP.get(), ModItems.SOY_SAUCE_EGG_RICE.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get(),
@@ -259,7 +259,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.PIES).add(ModItems.CHERRY_PIE.get(), ModItems.SOUL_BERRY_PIE.get(), ModItems.CRIMSON_APPLE_PIE.get(),
                 ModItems.STARLIGHT_BERRY_PIE.get());
         tag(ModTags.Items.FEASTS).add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), ModItems.CHEESE_PLATTER_BLOCK.get(),
-                ModItems.SEAFOOD_PLATTER_BLOCK.get());
+                ModItems.SEAFOOD_PLATTER_BLOCK.get(), ModItems.ROAST_PIG_BLOCK.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),

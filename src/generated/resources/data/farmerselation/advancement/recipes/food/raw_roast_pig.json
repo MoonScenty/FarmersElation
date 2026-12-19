@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_pork": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/raw_pork"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_roast_pig"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_pork"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_roast_pig"
+    ]
+  }
+}

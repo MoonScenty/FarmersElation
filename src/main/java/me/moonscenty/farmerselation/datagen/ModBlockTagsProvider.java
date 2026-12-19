@@ -52,7 +52,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.PIES).add(ModBlocks.CHERRY_PIE.get(), ModBlocks.SOUL_BERRY_PIE.get(), ModBlocks.CRIMSON_APPLE_PIE.get(),
                 ModBlocks.STARLIGHT_BERRY_PIE.get());
         tag(ModTags.Blocks.FEASTS).add(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), ModBlocks.CHEESE_PLATTER_BLOCK.get(),
-                ModBlocks.SEAFOOD_PLATTER_BLOCK.get());
+                ModBlocks.SEAFOOD_PLATTER_BLOCK.get(), ModBlocks.ROAST_PIG_BLOCK.get());
 
         // 과일나무: 열매 잎은 잎(괭이로 빨리 캐고, 나무가 자랄 때 덮어쓴다), 묘목은 묘목.
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
@@ -115,7 +115,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         for (var vine : ModBlocks.GRAPE_VINES) {
             tag(BlockTags.MINEABLE_WITH_AXE).add(vine.get());
         }
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), ModBlocks.CHEESE_PLATTER_BLOCK.get(), ModBlocks.SEAFOOD_PLATTER_BLOCK.get(), ModBlocks.FERTILIZER_SPREADER.get(),
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), ModBlocks.CHEESE_PLATTER_BLOCK.get(), ModBlocks.SEAFOOD_PLATTER_BLOCK.get(), ModBlocks.ROAST_PIG_BLOCK.get(), ModBlocks.FERTILIZER_SPREADER.get(),
                 ModBlocks.SMOKEHOUSE.get(), ModBlocks.BUTTER_CHURN.get(), ModBlocks.CHEESE_STATION.get(),
                 ModBlocks.AGING_RACK.get());
         // 농산물 상자는 나무 상자라 도끼로 (자루는 양털처럼 아무 도구로나). 공용 저장 블록 태그.

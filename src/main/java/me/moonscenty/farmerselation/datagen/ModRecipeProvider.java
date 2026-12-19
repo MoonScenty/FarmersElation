@@ -88,6 +88,7 @@ final class ModRecipeProvider extends RecipeProvider {
         chineseFoods(output);
         ricebowlsAndOvenDishes(output);
         breadsAndDesserts(output);
+        roastPig(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1904,6 +1905,26 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(Items.EGG)
                 .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
                 .save(output, FarmersElation.id("cooking/custard_pudding"));
+    }
+
+    /** 통돼지구이 (설계 문서 11.3): 날돼지고기 넷에 속을 채우고 꿀을 발라 화덕에 통째로 굽는다. 꿀병은 제작대에 남는다. */
+    private void roastPig(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_ROAST_PIG.get())
+                .pattern("OAG")
+                .pattern("PPP")
+                .pattern("HPB")
+                .define('O', ONIONS)
+                .define('A', Items.APPLE)
+                .define('G', ModItems.GARLIC.get())
+                .define('P', CommonTags.Items.FOODS_RAW_PORK)
+                .define('H', Items.HONEY_BOTTLE)
+                .define('B', Items.BOWL)
+                .unlockedBy("has_raw_pork", has(CommonTags.Items.FOODS_RAW_PORK))
+                .save(output);
+        output.accept(FarmersElation.id("baking/roast_pig_block"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_ROAST_PIG.get()),
+                        new ItemStack(ModItems.ROAST_PIG_BLOCK.get()), 2.0F, BakingRecipe.DEFAULT_COOKING_TIME * 2),
+                null);
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

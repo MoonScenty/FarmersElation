@@ -299,6 +299,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         feast(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), "wine_braised_beef_block");
         feast(ModBlocks.CHEESE_PLATTER_BLOCK.get(), "cheese_platter_block");
         feast(ModBlocks.SEAFOOD_PLATTER_BLOCK.get(), "seafood_platter_block");
+        feast(ModBlocks.ROAST_PIG_BLOCK.get(), "roast_pig_block");
 
         // 파이(체리, 영혼베리): FD 파이 틀(통 파이, 한 조각·두 조각·세 조각 먹은 모양)에 그 파이 윗면·단면. 바닥·옆은 FD 파이 그대로.
         ResourceLocation pieBottom = ResourceLocation.fromNamespaceAndPath("farmersdelight", "block/pie_bottom");

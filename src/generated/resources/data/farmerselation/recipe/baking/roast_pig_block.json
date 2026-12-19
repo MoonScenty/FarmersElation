@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:baking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": {
+    "item": "farmerselation:raw_roast_pig"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:roast_pig_block"
+  }
+}

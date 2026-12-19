@@ -93,6 +93,7 @@ public final class ChefGameTests {
         helper.assertTrue(sells(novice, ModItems.STEAMED_BUN.get()), "신참: 찐빵");
         helper.assertTrue(sells(offers(helper, trades.get(3)), ModItems.CHEESE_PIZZA.get()), "숙련: 치즈 피자");
         helper.assertTrue(sells(offers(helper, trades.get(5)), ModItems.CHEESE_PLATTER_BLOCK.get()), "장인: 치즈 플래터");
+        helper.assertTrue(sells(offers(helper, trades.get(5)), ModItems.ROAST_PIG_BLOCK.get()), "장인: 통돼지구이");
         helper.succeed();
     }
 

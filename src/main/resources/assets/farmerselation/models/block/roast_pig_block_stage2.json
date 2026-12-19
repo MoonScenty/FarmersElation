@@ -1,0 +1,1260 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tray": "minecraft:block/spruce_planks",
+    "skin": "farmerselation:block/roast_pig_skin",
+    "meat": "farmerselation:block/roast_pig_meat",
+    "plain": "farmerselation:block/roast_pig_plain",
+    "snout": "farmerselation:block/roast_pig_snout",
+    "apple": "minecraft:block/red_concrete_powder",
+    "eye": "minecraft:block/black_concrete",
+    "leaf": "minecraft:block/moss_block",
+    "bone": "minecraft:block/bone_block_side",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "name": "쟁반",
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            10,
+            1
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            10,
+            1
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#tray"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#tray",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "테 북",
+      "from": [
+        0,
+        1,
+        3
+      ],
+      "to": [
+        16,
+        1.75,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "테 남",
+      "from": [
+        0,
+        1,
+        12.25
+      ],
+      "to": [
+        16,
+        1.75,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0.75
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "테 서",
+      "from": [
+        0,
+        1,
+        3.75
+      ],
+      "to": [
+        0.75,
+        1.75,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            8.5
+          ],
+          "texture": "#tray"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            8.5
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "테 동",
+      "from": [
+        15.25,
+        1,
+        3.75
+      ],
+      "to": [
+        16,
+        1.75,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            8.5
+          ],
+          "texture": "#tray"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            8.5
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "풀 1",
+      "from": [
+        1,
+        1,
+        4
+      ],
+      "to": [
+        4,
+        1.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3,
+            1.5
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3,
+            1.5
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "풀 2",
+      "from": [
+        11.5,
+        1,
+        10.5
+      ],
+      "to": [
+        15,
+        1.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.5
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.5,
+            1.5
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "풀 3",
+      "from": [
+        1.5,
+        1,
+        10.5
+      ],
+      "to": [
+        3.5,
+        1.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.0,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0.5
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.5
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.0,
+            1.5
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "name": "머리",
+      "from": [
+        1.75,
+        2,
+        5.75
+      ],
+      "to": [
+        5.5,
+        6,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.75,
+            4
+          ],
+          "texture": "#plain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.75,
+            4
+          ],
+          "texture": "#plain"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4.5,
+            4
+          ],
+          "texture": "#plain"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4.5,
+            4
+          ],
+          "texture": "#plain"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.75,
+            4.5
+          ],
+          "texture": "#plain"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.75,
+            4.5
+          ],
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "name": "코",
+      "from": [
+        0.75,
+        2.5,
+        6.5
+      ],
+      "to": [
+        1.75,
+        4.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            2.0
+          ],
+          "texture": "#snout"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            2.0
+          ],
+          "texture": "#snout"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.0
+          ],
+          "texture": "#snout"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.0
+          ],
+          "texture": "#snout"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            3.0
+          ],
+          "texture": "#snout"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.0,
+            3.0
+          ],
+          "texture": "#snout"
+        }
+      }
+    },
+    {
+      "name": "사과",
+      "from": [
+        0.25,
+        1.5,
+        7
+      ],
+      "to": [
+        1.75,
+        2.75,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.25
+          ],
+          "texture": "#apple"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.25
+          ],
+          "texture": "#apple"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            1.25
+          ],
+          "texture": "#apple"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            1.25
+          ],
+          "texture": "#apple"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            2
+          ],
+          "texture": "#apple"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            2
+          ],
+          "texture": "#apple"
+        }
+      }
+    },
+    {
+      "name": "귀 북",
+      "from": [
+        4,
+        6,
+        5.25
+      ],
+      "to": [
+        5.25,
+        7,
+        6.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1.5
+          ],
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "name": "귀 남",
+      "from": [
+        4,
+        6,
+        9.25
+      ],
+      "to": [
+        5.25,
+        7,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            1
+          ],
+          "texture": "#plain"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            1.25,
+            1.5
+          ],
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "name": "눈 북",
+      "from": [
+        2.75,
+        4.5,
+        5.65
+      ],
+      "to": [
+        3.5,
+        5.25,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.09999999999999964,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.09999999999999964,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.09999999999999964
+          ],
+          "texture": "#eye"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.09999999999999964
+          ],
+          "texture": "#eye"
+        }
+      }
+    },
+    {
+      "name": "눈 남",
+      "from": [
+        2.75,
+        4.5,
+        10.25
+      ],
+      "to": [
+        3.5,
+        5.25,
+        10.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.09999999999999964,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.09999999999999964,
+            0.75
+          ],
+          "texture": "#eye"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.09999999999999964
+          ],
+          "texture": "#eye"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            0.09999999999999964
+          ],
+          "texture": "#eye"
+        }
+      }
+    },
+    {
+      "name": "앞다리 북",
+      "from": [
+        5.5,
+        1,
+        4
+      ],
+      "to": [
+        8.5,
+        2.5,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.75
+          ],
+          "texture": "#plain"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.75
+          ],
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "name": "앞다리 남",
+      "from": [
+        5.5,
+        1,
+        11.25
+      ],
+      "to": [
+        8.5,
+        2.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.75,
+            1.5
+          ],
+          "texture": "#plain"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.75
+          ],
+          "texture": "#plain"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.75
+          ],
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "name": "몸통",
+      "from": [
+        5.5,
+        1.5,
+        4.75
+      ],
+      "to": [
+        8.5,
+        6.75,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            5.25
+          ],
+          "texture": "#skin"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            5.25
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            5.25
+          ],
+          "texture": "#meat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.5,
+            5.25
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            6.5
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            6.5
+          ],
+          "texture": "#skin"
+        }
+      }
+    }
+  ]
+}

@@ -1260,6 +1260,18 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.WATER_BREATHING, 1200), 1.0F)
                             .build()), true));
 
+    /** 손질한 통돼지: 제작대에서 속을 채워 화덕에 통째로 굽는다. 하나씩만 든다. */
+    public static final DeferredItem<Item> RAW_ROAST_PIG = ITEMS.registerSimpleItem("raw_roast_pig", new Item.Properties().stacksTo(1));
+    /** 통돼지구이 연회 블록. 하나씩만 든다. */
+    public static final DeferredItem<BlockItem> ROAST_PIG_BLOCK = ITEMS.register("roast_pig_block",
+            () -> new BlockItem(ModBlocks.ROAST_PIG_BLOCK.get(), new Item.Properties().stacksTo(1)));
+    /** 통돼지구이 한 접시: 16, 0.8에 영양 5분. 다 먹으면 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> ROAST_PIG = ITEMS.register("roast_pig",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(16).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
+
     public static final DeferredItem<BlockItem> FERTILIZER_SPREADER = blockItem("fertilizer_spreader",
             () -> ModBlocks.FERTILIZER_SPREADER.get());
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */

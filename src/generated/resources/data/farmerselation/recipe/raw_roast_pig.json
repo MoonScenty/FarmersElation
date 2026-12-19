@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "G": {
+      "item": "farmerselation:garlic"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "O": {
+      "tag": "c:crops/onion"
+    },
+    "P": {
+      "tag": "c:foods/raw_pork"
+    }
+  },
+  "pattern": [
+    "OAG",
+    "PPP",
+    "HPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_roast_pig"
+  }
+}

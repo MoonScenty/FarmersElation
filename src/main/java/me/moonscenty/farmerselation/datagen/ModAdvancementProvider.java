@@ -295,8 +295,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
                         ModItems.SOY_SAUCE)));
         AdvancementHolder cheese = obtain(fermented, "cooking", "aged_cheese", ModItems.AGED_CHEESE_WHEEL.get(), task, 0, saver, fh,
                 anyOf(ModItems.AGED_CHEESE_WHEEL.get()));
-        obtain(cheese, "cooking", "feast", ModItems.CHEESE_PLATTER.get(), goal, 0, saver, fh,
-                anyOf(items(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER)));
+        AdvancementHolder feast = obtain(cheese, "cooking", "feast", ModItems.CHEESE_PLATTER.get(), goal, 0, saver, fh,
+                anyOf(items(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER, ModItems.ROAST_PIG)));
+        obtainAll(feast, "cooking", "every_feast", ModItems.ROAST_PIG_BLOCK.get(), challenge, 50, saver, fh,
+                List.of(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER, ModItems.ROAST_PIG));
         // 보리 음식은 새 작물에서, 일본 요리는 간장이 드는 발효에서 뻗는다.
         AdvancementHolder barley = obtain(crops, "cooking", "barley_food", ModItems.BARLEY_BREAD.get(), task, 0, saver, fh,
                 anyOf(barleyFoods().stream().map(Supplier::get).toArray(ItemLike[]::new)));

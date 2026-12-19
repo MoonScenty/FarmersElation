@@ -90,7 +90,7 @@ public final class FarmersDelightGameTests {
             helper.assertTrue(new ItemStack(pie).is(ModTags.Items.PIES) && pie.getBlock().defaultBlockState().is(ModTags.Blocks.PIES), "파이: " + pie);
         }
         for (BlockItem feast : List.of(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), ModItems.CHEESE_PLATTER_BLOCK.get(),
-                ModItems.SEAFOOD_PLATTER_BLOCK.get())) {
+                ModItems.SEAFOOD_PLATTER_BLOCK.get(), ModItems.ROAST_PIG_BLOCK.get())) {
             helper.assertTrue(new ItemStack(feast).is(ModTags.Items.FEASTS) && feast.getBlock().defaultBlockState().is(ModTags.Blocks.FEASTS),
                     "연회 요리: " + feast);
         }

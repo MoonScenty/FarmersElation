@@ -134,6 +134,9 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CHEESE_PLATTER.get());
         basicItem(ModItems.SEAFOOD_PLATTER_BLOCK.get());
         basicItem(ModItems.SEAFOOD_PLATTER.get());
+        basicItem(ModItems.RAW_ROAST_PIG.get());
+        basicItem(ModItems.ROAST_PIG_BLOCK.get());
+        basicItem(ModItems.ROAST_PIG.get());
         basicItem(ModItems.VOID_POTATO_SOUP.get());
         basicItem(ModItems.VOID_FERTILIZER.get());
         basicItem(ModItems.ORANGE_JUICE.get());
