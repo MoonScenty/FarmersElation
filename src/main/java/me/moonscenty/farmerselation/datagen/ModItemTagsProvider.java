@@ -156,7 +156,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_SOUP).add(ModItems.BEEF_BARLEY_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get());
         tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get(), ModItems.WORT.get(), ModItems.DARK_WORT.get(),
-                ModItems.BEER.get(), ModItems.DARK_BEER.get());
+                ModItems.WHEAT_WORT.get(), ModItems.BEER.get(), ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(),
+                ModItems.PEAR_JUICE.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get());
         // 일본 요리: 우동과 라멘은 수프. 주먹밥과 덴푸라는 FD 간식, 나머지는 FD 식사.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());
         tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get());
@@ -169,7 +170,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),

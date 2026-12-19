@@ -145,16 +145,17 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 홉이나 맥즙은 맥주가 아니고, 맥주 하나로 첫 과제를, 흑맥주까지 얻어야 목표를 받는다. 와인은 맥주로 치지 않는다. */
+    /** 홉이나 맥즙은 맥주가 아니고, 맥주 하나로 첫 과제를, 밀맥주와 흑맥주까지 얻어야 목표를 받는다. 와인과 과일주는 맥주로 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
-    public static void beerGoalNeedsBothBeers(GameTestHelper helper) {
+    public static void beerGoalNeedsEveryBeer(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (ItemStack notBeer : List.of(new ItemStack(ModItems.HOPS.get()), new ItemStack(ModItems.WORT.get()),
-                new ItemStack(ModItems.DARK_WORT.get()), wine(WineGrade.COMMON))) {
+                new ItemStack(ModItems.DARK_WORT.get()), new ItemStack(ModItems.APPLE_CIDER.get()), wine(WineGrade.COMMON))) {
             obtain(player, notBeer);
             helper.assertFalse(done(player, advancement(helper, "brewing/first_beer")), "맥주가 아니다: " + notBeer);
         }
-        needsEvery(helper, player, "brewing/first_beer", "brewing/every_beer", List.of(ModItems.BEER.get(), ModItems.DARK_BEER.get()));
+        needsEvery(helper, player, "brewing/first_beer", "brewing/every_beer", List.of(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(),
+                ModItems.DARK_BEER.get()));
         ServerPlayer other = player(helper);
         obtain(other, new ItemStack(ModItems.DARK_BEER.get()));
         helper.assertTrue(done(other, advancement(helper, "brewing/first_beer")), "흑맥주로도 첫 과제");

@@ -81,6 +81,7 @@ final class ModRecipeProvider extends RecipeProvider {
         wildCropCutting(output);
         barleyFoods(output);
         beers(output);
+        fruitWines(output);
         japaneseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
@@ -1434,6 +1435,7 @@ final class ModRecipeProvider extends RecipeProvider {
         pressing(output, "apple_juice", Items.APPLE, ModItems.APPLE_JUICE.get());
         pressing(output, "lemon_juice", ModItems.LEMON.get(), ModItems.LEMON_JUICE.get());
         pressing(output, "peach_juice", ModItems.PEACH.get(), ModItems.PEACH_JUICE.get());
+        pressing(output, "pear_juice", ModItems.PEAR.get(), ModItems.PEAR_JUICE.get());
         pressing(output, "lava_melon_juice", ModItems.LAVA_MELON_SLICE.get(), ModItems.LAVA_MELON_JUICE.get());
         pressing(output, "dragon_juice", ModItems.DRAGON_BERRY.get(), ModItems.DRAGON_JUICE.get());
         // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
@@ -1543,7 +1545,7 @@ final class ModRecipeProvider extends RecipeProvider {
     }
 
     /**
-     * 맥주 (설계 문서 5.6): 보리(또는 볶은 보리) 둘과 홉을 요리 냄비에 끓여 맥즙을 병에 담고, 발효통에서 효모로 띄운다.
+     * 맥주 (설계 문서 5.6): 보리(또는 볶은 보리, 밀) 둘과 홉을 요리 냄비에 끓여 맥즙을 병에 담고, 발효통에서 효모로 띄운다.
      * 효모는 와인과 똑같이 세 가지를 다 받고 시간도 같다.
      */
     private void beers(RecipeOutput output) {
@@ -1560,11 +1562,29 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.HOPS.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(output, FarmersElation.id("cooking/dark_wort"));
-        Ingredient yeast = Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get(), ModItems.VOID_YEAST.get());
-        output.accept(FarmersElation.id("fermenting/beer"), new FermentingRecipe(Ingredient.of(ModItems.WORT.get()), yeast,
-                new ItemStack(ModItems.BEER.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME), null);
-        output.accept(FarmersElation.id("fermenting/dark_beer"), new FermentingRecipe(Ingredient.of(ModItems.DARK_WORT.get()), yeast,
-                new ItemStack(ModItems.DARK_BEER.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME), null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.WHEAT_WORT.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(Items.WHEAT, 2)
+                .addIngredient(ModItems.HOPS.get())
+                .unlockedByAnyIngredient(ModItems.HOPS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/wheat_wort"));
+        fermenting(output, "beer", ModItems.WORT.get(), ModItems.BEER.get());
+        fermenting(output, "dark_beer", ModItems.DARK_WORT.get(), ModItems.DARK_BEER.get());
+        fermenting(output, "wheat_beer", ModItems.WHEAT_WORT.get(), ModItems.WHEAT_BEER.get());
+    }
+
+    /** 과일주 (설계 문서 5.6): 압착기로 짠 주스를 그대로 발효통에 붓고 효모로 띄운다. */
+    private void fruitWines(RecipeOutput output) {
+        fermenting(output, "apple_cider", ModItems.APPLE_JUICE.get(), ModItems.APPLE_CIDER.get());
+        fermenting(output, "pear_wine", ModItems.PEAR_JUICE.get(), ModItems.PEAR_WINE.get());
+        fermenting(output, "peach_wine", ModItems.PEACH_JUICE.get(), ModItems.PEACH_WINE.get());
+    }
+
+    /** 발효통: 액체 한 병이 술 한 병이 된다. 효모는 와인과 똑같이 세 가지를 다 받고 시간도 같다. */
+    private static void fermenting(RecipeOutput output, String name, Item liquid, Item result) {
+        output.accept(FarmersElation.id("fermenting/" + name), new FermentingRecipe(Ingredient.of(liquid),
+                Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get(), ModItems.VOID_YEAST.get()),
+                new ItemStack(result), FermentingRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
     /** 보리 음식 (설계 문서 4.1): 볶은 보리와 보리차, 보리빵, 보리밥, 소고기 보리 수프. 보리는 공용 태그로 받는다. */

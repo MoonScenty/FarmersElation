@@ -222,6 +222,36 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 밀맥즙: 보리 대신 밀 둘로 끓인 뿌연 맥즙. 밀맥주가 된다. */
+    public static final DeferredItem<DrinkableItem> WHEAT_WORT = ITEMS.register("wheat_wort",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 밀맥주: 밀맥즙을 띄운 가벼운 맥주. 점프 강화 2분. 술이라 잠깐 어지럽다. */
+    public static final DeferredItem<DrinkableItem> WHEAT_BEER = ITEMS.register("wheat_beer",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.JUMP, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+
+    // 과일주 (설계 문서 5.6). 압착기로 짠 과일 주스를 발효통에서 효모로 띄운다. 맥주처럼 숙성은 하지 않고, 술이라 잠깐 어지럽다.
+    /** 사과주: 사과 주스를 띄운 술. 신속 2분. */
+    public static final DeferredItem<DrinkableItem> APPLE_CIDER = ITEMS.register("apple_cider",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 배주: 배 주스를 띄운 시원한 술. 화염 저항 2분. */
+    public static final DeferredItem<DrinkableItem> PEAR_WINE = ITEMS.register("pear_wine",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 복숭아주: 복숭아 주스를 띄운 술. 흡수 2분. */
+    public static final DeferredItem<DrinkableItem> PEACH_WINE = ITEMS.register("peach_wine",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
     // 일본 요리 (설계 문서 11.1). 초밥은 FD 대구·연어 초밥을 그대로 쓴다.
     /** 주먹밥: 쌀밥에 익힌 생선을 넣고 김(말린 다시마)으로 싸서 둘. 빨리 먹는 휴대 음식. */
@@ -444,6 +474,7 @@ public final class ModItems {
     public static final DeferredItem<DrinkableItem> APPLE_JUICE = juice("apple_juice");
     public static final DeferredItem<DrinkableItem> LEMON_JUICE = juice("lemon_juice");
     public static final DeferredItem<DrinkableItem> PEACH_JUICE = juice("peach_juice");
+    public static final DeferredItem<DrinkableItem> PEAR_JUICE = juice("pear_juice");
     /** 포도 주스는 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeDrinkItem}). 과즙 색은 포도 껍질 가운데 톤. */
     public static final DeferredItem<GrapeDrinkItem> GRAPE_JUICE = ITEMS.register("grape_juice",
             () -> new GrapeDrinkItem(juiceProperties(), varietyColors(

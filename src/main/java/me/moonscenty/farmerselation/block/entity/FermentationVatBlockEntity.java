@@ -1,6 +1,8 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
@@ -19,6 +21,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -52,11 +55,20 @@ public class FermentationVatBlockEntity extends BlockEntity {
     private static final int SYNC_INTERVAL = 40;
     /** 발효 레시피 재료가 아닌 액체(다 된 와인 등)의 기본 색. */
     private static final int DEFAULT_COLOR = 0x8A5A3A;
-    /** 맥주 쪽 액체 색: 뿌연 맥즙은 맑은 황금빛으로, 흑맥즙은 거의 검은 갈색으로 익는다. */
-    private static final int WORT_COLOR = 0xC9A664;
-    private static final int BEER_COLOR = 0xE8A82A;
-    private static final int DARK_WORT_COLOR = 0x6A3E1E;
-    private static final int DARK_BEER_COLOR = 0x2E1810;
+    /** 포도 음료가 아닌 액체의 색. 뿌연 맥즙과 주스는 맑은 술로, 흑맥즙은 거의 검은 갈색으로 익는다. */
+    private static final Map<Supplier<? extends Item>, Integer> COLORS = Map.ofEntries(
+            Map.entry(ModItems.WORT, 0xC9A664),
+            Map.entry(ModItems.BEER, 0xE8A82A),
+            Map.entry(ModItems.DARK_WORT, 0x6A3E1E),
+            Map.entry(ModItems.DARK_BEER, 0x2E1810),
+            Map.entry(ModItems.WHEAT_WORT, 0xDCC894),
+            Map.entry(ModItems.WHEAT_BEER, 0xF0D068),
+            Map.entry(ModItems.APPLE_JUICE, 0xD89A3C),
+            Map.entry(ModItems.APPLE_CIDER, 0xE0A030),
+            Map.entry(ModItems.PEAR_JUICE, 0xDCC48C),
+            Map.entry(ModItems.PEAR_WINE, 0xE6DC9A),
+            Map.entry(ModItems.PEACH_JUICE, 0xF09A70),
+            Map.entry(ModItems.PEACH_WINE, 0xF2B48C));
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, FermentingRecipe> recipeCheck =
             RecipeManager.createCheck(ModRecipes.FERMENTING.get());
@@ -203,14 +215,10 @@ public class FermentationVatBlockEntity extends BlockEntity {
     }
 
     private static int colorOf(ItemStack stack) {
-        if (stack.is(ModItems.WORT.get())) {
-            return WORT_COLOR;
-        } else if (stack.is(ModItems.DARK_WORT.get())) {
-            return DARK_WORT_COLOR;
-        } else if (stack.is(ModItems.BEER.get())) {
-            return BEER_COLOR;
-        } else if (stack.is(ModItems.DARK_BEER.get())) {
-            return DARK_BEER_COLOR;
+        for (var entry : COLORS.entrySet()) {
+            if (stack.is(entry.getKey().get())) {
+                return entry.getValue();
+            }
         }
         Integer color = GrapeDrinkItem.colorOf(stack);
         return color == null ? DEFAULT_COLOR : color;

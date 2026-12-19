@@ -330,7 +330,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "vintage_wine", "Vintage", "Obtain a vintage wine (aged 30 days)",
                     "legendary_wine", "A Legend in a Bottle", "Obtain a legendary wine (aged 60 days)",
                     "first_beer", "Foam on Top", "Brew a beer in the fermentation vat",
-                    "every_beer", "Light and Dark", "Obtain both beer and dark beer",
+                    "every_beer", "Light and Dark", "Obtain beer, wheat beer and dark beer",
                     "volcanic_soil", "Burning Ground", "Obtain volcanic soil",
                     "nether_crops", "Fields of Fire", "Harvest a Nether crop",
                     "nether_greenhouse", "Glass Against the Heat", "Obtain Nether greenhouse glass",
@@ -428,6 +428,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.DARK_WORT.get(), "Dark Wort");
             add(ModItems.BEER.get(), "Beer");
             add(ModItems.DARK_BEER.get(), "Dark Beer");
+            add(ModItems.WHEAT_WORT.get(), "Wheat Wort");
+            add(ModItems.WHEAT_BEER.get(), "Wheat Beer");
+            add(ModItems.APPLE_CIDER.get(), "Apple Cider");
+            add(ModItems.PEAR_WINE.get(), "Pear Wine");
+            add(ModItems.PEACH_WINE.get(), "Peach Wine");
             add(ModItems.ONIGIRI.get(), "Onigiri");
             add(ModItems.UDON.get(), "Udon");
             add(ModItems.RAMEN.get(), "Ramen");
@@ -452,6 +457,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_JUICE.get(), "Apple Juice");
             add(ModItems.LEMON_JUICE.get(), "Lemon Juice");
             add(ModItems.PEACH_JUICE.get(), "Peach Juice");
+            add(ModItems.PEAR_JUICE.get(), "Pear Juice");
             add(ModItems.CHERRY_PIE.get(), "Cherry Pie");
             add(ModItems.CHERRY_PIE_SLICE.get(), "Slice of Cherry Pie");
             add(ModItems.PEACH_COMPOTE.get(), "Peach Compote");
@@ -1075,7 +1081,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "vintage_wine", "빈티지", "빈티지 와인(30일 숙성)을 얻는다",
                     "legendary_wine", "병에 담긴 전설", "전설 와인(60일 숙성)을 얻는다",
                     "first_beer", "거품 한 모금", "발효통에서 맥주를 빚는다",
-                    "every_beer", "밝은 잔, 어두운 잔", "맥주와 흑맥주를 모두 얻는다",
+                    "every_beer", "밝은 잔, 어두운 잔", "맥주, 밀맥주, 흑맥주를 모두 얻는다",
                     "volcanic_soil", "타오르는 땅", "화산 토양을 얻는다",
                     "nether_crops", "불의 밭", "네더 작물을 거둔다",
                     "nether_greenhouse", "열기를 막는 유리", "네더 온실 유리를 얻는다",
@@ -1173,6 +1179,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.DARK_WORT.get(), "흑맥즙");
             add(ModItems.BEER.get(), "맥주");
             add(ModItems.DARK_BEER.get(), "흑맥주");
+            add(ModItems.WHEAT_WORT.get(), "밀맥즙");
+            add(ModItems.WHEAT_BEER.get(), "밀맥주");
+            add(ModItems.APPLE_CIDER.get(), "사과주");
+            add(ModItems.PEAR_WINE.get(), "배주");
+            add(ModItems.PEACH_WINE.get(), "복숭아주");
             add(ModItems.ONIGIRI.get(), "주먹밥");
             add(ModItems.UDON.get(), "우동");
             add(ModItems.RAMEN.get(), "라멘");
@@ -1197,6 +1208,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_JUICE.get(), "사과 주스");
             add(ModItems.LEMON_JUICE.get(), "레몬즙");
             add(ModItems.PEACH_JUICE.get(), "복숭아 주스");
+            add(ModItems.PEAR_JUICE.get(), "배 주스");
             add(ModItems.CHERRY_PIE.get(), "체리 파이");
             add(ModItems.CHERRY_PIE_SLICE.get(), "체리 파이 조각");
             add(ModItems.PEACH_COMPOTE.get(), "복숭아 콤포트");

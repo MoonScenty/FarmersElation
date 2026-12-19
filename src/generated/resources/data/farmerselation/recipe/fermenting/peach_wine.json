@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:fermenting",
+  "ingredient": {
+    "item": "farmerselation:peach_juice"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:peach_wine"
+  },
+  "starter": [
+    {
+      "item": "farmerselation:yeast"
+    },
+    {
+      "item": "farmerselation:soul_yeast"
+    },
+    {
+      "item": "farmerselation:void_yeast"
+    }
+  ]
+}

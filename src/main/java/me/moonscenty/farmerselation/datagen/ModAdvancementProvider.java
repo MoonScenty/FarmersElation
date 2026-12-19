@@ -190,7 +190,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
 
     /** 맥주 (설계 문서 5.6). 하나면 과제, 모두면 목표. 맥즙은 아직 술이 아니라 치지 않는다. */
     static List<Supplier<? extends ItemLike>> beers() {
-        return List.of(ModItems.BEER, ModItems.DARK_BEER);
+        return List.of(ModItems.BEER, ModItems.WHEAT_BEER, ModItems.DARK_BEER);
     }
 
     /**

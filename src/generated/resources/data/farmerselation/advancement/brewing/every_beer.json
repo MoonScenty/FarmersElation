@@ -20,6 +20,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "wheat_beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:wheat_beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -38,6 +48,9 @@
   "requirements": [
     [
       "beer"
+    ],
+    [
+      "wheat_beer"
     ],
     [
       "dark_beer"

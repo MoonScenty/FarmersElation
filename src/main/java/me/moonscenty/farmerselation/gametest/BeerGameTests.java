@@ -30,7 +30,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 
-/** 맥주: 2칸으로 자라는 홉, 요리 냄비의 맥즙·흑맥즙, 발효통의 맥주·흑맥주. */
+/** 맥주와 과일주: 2칸으로 자라는 홉, 요리 냄비의 맥즙 셋, 발효통의 맥주 셋과 과일주 셋. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class BeerGameTests {
@@ -86,7 +86,7 @@ public final class BeerGameTests {
         helper.succeed();
     }
 
-    /** 보리 둘과 홉은 맥즙, 볶은 보리 둘과 홉은 흑맥즙. 홉이 빠지면 맥즙이 아니고, 볶은 보리 둘은 그대로 보리차다. */
+    /** 보리 둘과 홉은 맥즙, 볶은 보리 둘과 홉은 흑맥즙, 밀 둘과 홉은 밀맥즙. 홉이 빠지면 맥즙이 아니고, 볶은 보리 둘은 그대로 보리차다. */
     @GameTest(template = EMPTY)
     public static void potBoilsWort(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -97,6 +97,7 @@ public final class BeerGameTests {
         helper.assertTrue(cook(level, roasted, roasted, hops).is(ModItems.DARK_WORT.get()), "흑맥즙");
         helper.assertTrue(cook(level, barley, barley).isEmpty(), "홉 없이는 아무것도 안 된다");
         helper.assertTrue(cook(level, roasted, roasted).is(ModItems.BARLEY_TEA.get()), "보리차는 그대로");
+        helper.assertTrue(cook(level, Items.WHEAT, Items.WHEAT, hops).is(ModItems.WHEAT_WORT.get()), "밀맥즙");
         helper.succeed();
     }
 
@@ -112,41 +113,74 @@ public final class BeerGameTests {
         ferment(helper, ModItems.DARK_WORT.get(), ModItems.WORT.get(), ModItems.SOUL_YEAST.get(), ModItems.DARK_BEER.get());
     }
 
+    /** 밀맥즙은 밀맥주가 된다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void wheatWortFermentsIntoWheatBeer(GameTestHelper helper) {
+        ferment(helper, ModItems.WHEAT_WORT.get(), ModItems.WORT.get(), ModItems.YEAST.get(), ModItems.WHEAT_BEER.get());
+    }
+
+    /** 사과 주스는 사과주가 된다. 다른 과일 주스는 섞어 부을 수 없다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void appleJuiceFermentsIntoCider(GameTestHelper helper) {
+        ferment(helper, ModItems.APPLE_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.YEAST.get(), ModItems.APPLE_CIDER.get());
+    }
+
+    /** 배 주스는 배주가 된다. 공허 효모로도 띄운다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void pearJuiceFermentsIntoPearWine(GameTestHelper helper) {
+        ferment(helper, ModItems.PEAR_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.VOID_YEAST.get(), ModItems.PEAR_WINE.get());
+    }
+
+    /** 복숭아 주스는 복숭아주가 된다. 술이 되지 않는 오렌지 주스는 아예 부을 수 없다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void peachJuiceFermentsIntoPeachWine(GameTestHelper helper) {
+        helper.setBlock(POS.above(2), ModBlocks.FERMENTATION_VAT.get());
+        FermentationVatBlockEntity empty = helper.getBlockEntity(POS.above(2));
+        helper.assertFalse(empty.canPour(new ItemStack(ModItems.ORANGE_JUICE.get())), "오렌지 주스로는 술을 못 빚는다");
+        ferment(helper, ModItems.PEACH_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.SOUL_YEAST.get(), ModItems.PEACH_WINE.get());
+    }
+
     private static void ferment(GameTestHelper helper, Item wort, Item other, Item yeast, Item beer) {
         FermentationVatBlockEntity vat = vat(helper);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         use(helper, player, new ItemStack(wort, 2));
         helper.useBlock(POS, player);
-        helper.assertTrue(vat.getLiquid().is(wort) && vat.getLiquid().getCount() == 2, "맥즙 두 병: " + vat.getLiquid());
+        helper.assertTrue(vat.getLiquid().is(wort) && vat.getLiquid().getCount() == 2, "두 병을 붓는다: " + vat.getLiquid());
         helper.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 2, "빈 병 둘을 돌려받는다");
-        helper.assertFalse(vat.canPour(new ItemStack(other)), "다른 맥즙은 섞이지 않는다");
+        helper.assertFalse(vat.canPour(new ItemStack(other)), "다른 액체는 섞이지 않는다");
         int raw = vat.getLiquidColor();
         use(helper, player, new ItemStack(yeast));
-        helper.assertTrue(vat.getResultPreview().is(beer), "맥주가 될 거라고 보인다: " + vat.getResultPreview());
+        helper.assertTrue(vat.getResultPreview().is(beer), "무슨 술이 될지 보인다: " + vat.getResultPreview());
         nearlyDone(helper, vat);
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(vat.getLiquid().is(beer), "맥주가 돼야 한다: " + vat.getLiquid()))
+                .thenWaitUntil(() -> helper.assertTrue(vat.getLiquid().is(beer), "술이 돼야 한다: " + vat.getLiquid()))
                 .thenExecute(() -> {
                     helper.assertTrue(vat.getLiquid().getCount() == 2, "두 병 그대로");
                     helper.assertTrue(vat.getLiquidColor() != raw, "색이 바뀐다");
                     player.getInventory().clearContent();
                     use(helper, player, new ItemStack(Items.GLASS_BOTTLE));
-                    helper.assertTrue(player.getInventory().countItem(beer) == 1, "빈 병으로 맥주 한 병을 뜬다");
+                    helper.assertTrue(player.getInventory().countItem(beer) == 1, "빈 병으로 술 한 병을 뜬다");
                     helper.assertTrue(vat.getLiquid().getCount() == 1, "통에는 한 병이 남는다");
                 })
                 .thenSucceed();
     }
 
-    /** 맥주는 성급함, 흑맥주는 저항을 2분 주고 잠깐 어지럽다. 맥즙은 효과가 없다. 네 음료 모두 배불러도 마시고 병이 남는다. */
+    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수를 2분 주고 잠깐 어지럽다. 맥즙은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
     @GameTest(template = EMPTY)
     public static void beerEffects(GameTestHelper helper) {
-        for (Item drink : List.of(ModItems.WORT.get(), ModItems.DARK_WORT.get(), ModItems.BEER.get(), ModItems.DARK_BEER.get())) {
+        for (Item drink : List.of(ModItems.WORT.get(), ModItems.DARK_WORT.get(), ModItems.WHEAT_WORT.get(), ModItems.BEER.get(),
+                ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
+                ModItems.PEACH_WINE.get())) {
             ItemStack stack = new ItemStack(drink);
             helper.assertTrue(stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE), "병이 남는다: " + stack);
             helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "배불러도 마신다: " + stack);
         }
         assertDrunk(helper, ModItems.BEER.get(), MobEffects.DIG_SPEED);
         assertDrunk(helper, ModItems.DARK_BEER.get(), MobEffects.DAMAGE_RESISTANCE);
+        assertDrunk(helper, ModItems.WHEAT_BEER.get(), MobEffects.JUMP);
+        assertDrunk(helper, ModItems.APPLE_CIDER.get(), MobEffects.MOVEMENT_SPEED);
+        assertDrunk(helper, ModItems.PEAR_WINE.get(), MobEffects.FIRE_RESISTANCE);
+        assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION);
         helper.assertTrue(drink(helper, ModItems.WORT.get()).getActiveEffects().isEmpty(), "맥즙은 술이 아니다");
         helper.succeed();
     }

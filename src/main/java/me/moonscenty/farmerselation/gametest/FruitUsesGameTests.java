@@ -39,15 +39,16 @@ public final class FruitUsesGameTests {
         helper.assertTrue(out.is(result), id + " 결과: " + out);
     }
 
-    /** 압착기로 레몬즙·복숭아 주스, 조리 냄비로 콤포트·배숙. 주스는 마시면 병이, 그릇 요리는 그릇이 남는다. */
+    /** 압착기로 레몬즙·복숭아 주스·배 주스, 조리 냄비로 콤포트·배숙. 주스는 마시면 병이, 그릇 요리는 그릇이 남는다. */
     @GameTest(template = "empty_5x4x5")
     public static void fruitDrinksAndBowlsHaveRecipes(GameTestHelper helper) {
         assertRecipe(helper, "pressing/lemon_juice", ModItems.LEMON_JUICE.get());
         assertRecipe(helper, "pressing/peach_juice", ModItems.PEACH_JUICE.get());
+        assertRecipe(helper, "pressing/pear_juice", ModItems.PEAR_JUICE.get());
         assertRecipe(helper, "cooking/peach_compote", ModItems.PEACH_COMPOTE.get());
         assertRecipe(helper, "cooking/steamed_pear", ModItems.STEAMED_PEAR.get());
         assertRecipe(helper, "cutting/cherry_pie", ModItems.CHERRY_PIE_SLICE.get());
-        for (Item juice : List.of(ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get())) {
+        for (Item juice : List.of(ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get())) {
             helper.assertTrue(new ItemStack(juice).getCraftingRemainingItem().is(Items.GLASS_BOTTLE), "병이 남는다: " + juice);
             helper.assertTrue(new ItemStack(juice).is(Tags.Items.DRINKS_JUICE), "주스 태그: " + juice);
         }
