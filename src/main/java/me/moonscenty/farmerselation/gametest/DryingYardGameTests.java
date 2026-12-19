@@ -77,6 +77,16 @@ public final class DryingYardGameTests {
             helper.assertBlockPresent(ModBlocks.FIG_CRATE.get(), at(13, 1, 3));
             helper.assertBlockPresent(Blocks.LANTERN, at(0, 4, 0));
             helper.assertBlockPresent(Blocks.COMPOSTER, at(3, 1, 9));
+            for (int z : new int[]{2, 6}) {
+                helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), at(9, 3, z));
+                helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), at(9, 2, z));
+            }
+            for (int z : new int[]{3, 5}) {
+                helper.assertBlockPresent(ModBlocks.DATE_BUNCH.get(), at(9, 3, z));
+            }
+            for (int x : new int[]{5, 9}) {
+                helper.assertBlockPresent(ModBlocks.POTTED_ALOE.get(), at(x, 1, 11));
+            }
             ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(at(13, 1, 4));
             helper.assertTrue(chest.getLootTable() != null && chest.getLootTable().location().equals(ModStructures.DRYING_YARD_CHEST),
                     "상자 루트 테이블: " + chest.getLootTable());

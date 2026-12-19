@@ -65,6 +65,17 @@ public final class OasisFarmGameTests {
             BlockState crown = helper.getBlockState(at(6, 8, 5));
             helper.assertTrue(crown.is(Blocks.JUNGLE_LEAVES) && crown.getValue(LeavesBlock.PERSISTENT), "야자수 잎: " + crown);
             helper.assertBlockPresent(Blocks.JUNGLE_LOG, at(5, 1, 5));
+            for (BlockPos trunk : List.of(at(6, 7, 5), at(10, 7, 11))) {
+                for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    helper.assertBlockPresent(ModBlocks.DATE_BUNCH.get(), trunk.relative(side));
+                }
+            }
+            helper.assertBlockPresent(ModBlocks.DATE_BUNCH.get(), at(4, 3, 7));
+            helper.assertBlockPresent(ModBlocks.DATE_BUNCH.get(), at(4, 3, 9));
+            helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), at(4, 3, 8));
+            helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), at(4, 2, 8));
+            helper.assertBlockPresent(ModBlocks.POTTED_ALOE.get(), at(1, 2, 8));
+            helper.assertBlockPresent(ModBlocks.POTTED_ALOE.get(), at(14, 2, 7));
             Map<Block, int[]> beds = Map.of(ModBlocks.DATE_CROP.get(), new int[]{1, 1}, ModBlocks.DRAGON_FRUIT_CROP.get(), new int[]{11, 1},
                     ModBlocks.FIG_CROP.get(), new int[]{1, 13}, ModBlocks.ALOE_CROP.get(), new int[]{11, 13});
             beds.forEach((crop, corner) -> {

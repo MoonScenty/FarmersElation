@@ -24,13 +24,15 @@ public final class DesertDecorGameTests {
         return state.canSurvive(helper.getLevel(), helper.absolutePos(pos));
     }
 
-    /** 대추야자 송이는 돌 아래·울타리 아래에 매달리고, 위가 비면 설 수 없으며, 받치던 블록을 치우면 떨어져 송이째 나온다. */
+    /** 대추야자 송이는 돌·울타리·나뭇잎 아래에 매달리고, 위가 비면 설 수 없으며, 받치던 블록을 치우면 떨어져 송이째 나온다. */
     @GameTest(template = "empty_5x4x5")
     public static void dateBunchHangsFromCeiling(GameTestHelper helper) {
         BlockState bunch = ModBlocks.DATE_BUNCH.get().defaultBlockState();
         helper.assertFalse(survives(helper, bunch, new BlockPos(2, 2, 2)), "위가 비면 매달 수 없다");
         helper.setBlock(new BlockPos(1, 3, 1), Blocks.OAK_FENCE);
         helper.assertTrue(survives(helper, bunch, new BlockPos(1, 2, 1)), "울타리 아래에 매달린다");
+        helper.setBlock(new BlockPos(3, 3, 3), Blocks.JUNGLE_LEAVES);
+        helper.assertTrue(survives(helper, bunch, new BlockPos(3, 2, 3)), "나뭇잎 아래에 매달린다");
         helper.setBlock(new BlockPos(2, 3, 2), Blocks.STONE);
         helper.setBlock(new BlockPos(2, 2, 2), bunch);
         helper.setBlock(new BlockPos(2, 1, 2), Blocks.AIR);

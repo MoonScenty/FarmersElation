@@ -98,7 +98,7 @@ public final class VillageHouseGameTests {
                 .filter(j -> j.pos().equals(new BlockPos(0, 0, 4))).findFirst().orElse(null);
         helper.assertTrue(entrance != null && "minecraft:building_entrance".equals(entrance.nbt().getString("name"))
                 && entrance.state().getValue(JigsawBlock.ORIENTATION).getSerializedName().equals("west_up"), "입구 직소");
-        helper.assertTrue(template.getSize().equals(new net.minecraft.core.Vec3i(9, 4, 9)), "9x4x9: " + template.getSize());
+        helper.assertTrue(template.getSize().equals(new net.minecraft.core.Vec3i(9, 5, 9)), "9x5x9: " + template.getSize());
         helper.succeed();
     }
 
@@ -119,6 +119,13 @@ public final class VillageHouseGameTests {
                 helper.assertTrue(crops.getOrDefault(crop, 0) == 6, crop + " 여섯 포기: " + crops);
             }
             helper.assertBlockPresent(Blocks.COMPOSTER, new BlockPos(8, 2, 4));
+            helper.assertBlockPresent(ModBlocks.DATE_BUNCH.get(), new BlockPos(8, 4, 4));
+            for (int z : new int[]{2, 6}) {
+                helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), new BlockPos(8, 4, z));
+                helper.assertBlockPresent(ModBlocks.DRIED_FIG_STRING.get(), new BlockPos(8, 3, z));
+            }
+            helper.assertBlockPresent(ModBlocks.POTTED_ALOE.get(), new BlockPos(1, 3, 0));
+            helper.assertBlockPresent(ModBlocks.POTTED_ALOE.get(), new BlockPos(1, 3, 8));
             helper.succeed();
         });
     }
