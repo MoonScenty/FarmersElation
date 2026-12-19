@@ -1339,6 +1339,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('C', vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get())
                 .unlockedBy("has_canvas", has(vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get()))
                 .save(output);
+        // 비료 주머니: 종자 주머니 한가운데에 뼈를 넣는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FERTILIZER_POUCH.get())
+                .pattern(" T ")
+                .pattern("CBC")
+                .pattern(" C ")
+                .define('T', Items.STRING)
+                .define('B', Items.BONE)
+                .define('C', vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get())
+                .unlockedBy("has_canvas", has(vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get()))
+                .save(output);
         // 농산물 상자·곡물 자루: FD 상자처럼 농산물 아홉 개로 짜고, 다시 아홉 개로 푼다.
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             Item produce = set.produce().get();

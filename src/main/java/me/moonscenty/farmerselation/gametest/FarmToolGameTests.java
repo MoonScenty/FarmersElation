@@ -4,7 +4,8 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.ScarecrowBlock;
 import me.moonscenty.farmerselation.block.SprinklerBlock;
 import me.moonscenty.farmerselation.block.entity.SprinklerBlockEntity;
-import me.moonscenty.farmerselation.item.SeedPouchContents;
+import me.moonscenty.farmerselation.item.FertilizerPouchItem;
+import me.moonscenty.farmerselation.item.PouchContents;
 import me.moonscenty.farmerselation.item.SeedPouchItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -161,7 +162,7 @@ public final class FarmToolGameTests {
         }
         helper.assertTrue(planted == 7, "돌과 당근 자리를 뺀 일곱 칸: " + planted);
         helper.assertBlockPresent(Blocks.CARROTS, center.west().above());
-        helper.assertTrue(new SeedPouchContents(Items.POTATO, 13).equals(SeedPouchItem.contents(pouch)), "일곱 개를 썼다");
+        helper.assertTrue(new PouchContents(Items.POTATO, 13).equals(SeedPouchItem.contents(pouch)), "일곱 개를 썼다");
         helper.assertFalse(player.isUsingItem(), "먹지 않는다");
         helper.succeed();
     }
@@ -186,12 +187,91 @@ public final class FarmToolGameTests {
         helper.assertTrue(SeedPouchItem.contents(pouch) == null, "웅크리지 않으면 담지 않는다");
         player.setShiftKeyDown(true);
         pouch.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        helper.assertTrue(new SeedPouchContents(Items.WHEAT_SEEDS, SeedPouchItem.CAPACITY).equals(SeedPouchItem.contents(pouch)), "256개까지");
+        helper.assertTrue(new PouchContents(Items.WHEAT_SEEDS, SeedPouchItem.CAPACITY).equals(SeedPouchItem.contents(pouch)), "256개까지");
         helper.assertTrue(player.getInventory().countItem(Items.WHEAT_SEEDS) == 64, "넘친 한 묶음은 남는다");
         helper.assertTrue(player.getInventory().countItem(Items.BEETROOT_SEEDS) == 5, "다른 씨앗은 그대로");
         ItemStack out = SeedPouchItem.takeStack(pouch);
         helper.assertTrue(out.is(Items.WHEAT_SEEDS) && out.getCount() == 64, "한 묶음 꺼내기");
         helper.assertTrue(SeedPouchItem.contents(pouch).count() == 192, "남은 개수");
+        helper.succeed();
+    }
+
+    /** 비료 한 가지만 담는다. 밭을 누르면 3×3의 덜 자란 작물마다 하나씩 뿌리고, 다 자란 작물과 풀에는 쓰지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void fertilizerPouchSpreadsOverCrops(GameTestHelper helper) {
+        BlockPos center = new BlockPos(2, 1, 2);
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, 0, -2), center.offset(2, 0, 2))) {
+            helper.setBlock(pos, Blocks.FARMLAND);
+            helper.setBlock(pos.above(), Blocks.WHEAT);
+        }
+        helper.setBlock(center.west().above(), ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7));
+        helper.setBlock(center.east(), Blocks.GRASS_BLOCK);
+        helper.setBlock(center.east().above(), Blocks.SHORT_GRASS);
+        ItemStack pouch = new ItemStack(ModItems.FERTILIZER_POUCH.get());
+        helper.assertTrue(FertilizerPouchItem.insert(pouch, new ItemStack(Items.WHEAT_SEEDS)) == 0, "씨앗은 담지 않는다");
+        helper.assertTrue(FertilizerPouchItem.insert(pouch, new ItemStack(Items.BONE_MEAL, 20)) == 20, "뼛가루 스무 개");
+        helper.assertTrue(FertilizerPouchItem.insert(pouch, new ItemStack(ModItems.MAGMA_FERTILIZER.get())) == 0, "다른 비료는 섞지 않는다");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, pouch);
+        BlockPos at = helper.absolutePos(center);
+        pouch.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+        int grown = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, 1, -2), center.offset(2, 1, 2))) {
+            var state = helper.getBlockState(pos);
+            boolean near = Math.abs(pos.getX() - 2) <= 1 && Math.abs(pos.getZ() - 2) <= 1;
+            if (state.is(Blocks.WHEAT) && state.getValue(net.minecraft.world.level.block.CropBlock.AGE) > 0 && !pos.equals(center.west().above())) {
+                helper.assertTrue(near, "둘레 밖은 자라지 않는다: " + pos);
+                grown++;
+            }
+        }
+        helper.assertTrue(grown == 7, "다 자란 밀과 풀을 뺀 일곱 칸: " + grown);
+        helper.assertTrue(new PouchContents(Items.BONE_MEAL, 13).equals(FertilizerPouchItem.contents(pouch)), "일곱 개를 썼다: " + FertilizerPouchItem.contents(pouch));
+        helper.succeed();
+    }
+
+    /** 웅크리고 쓰면 비료를 쓸어 담고, 살포기를 누르면 64개까지 채운다. 다른 비료가 든 살포기에는 넣지 않는다. 차원 비료는 그 차원 작물에만 듣는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void fertilizerPouchFillsSpreaderAndFeedsDimensionCrops(GameTestHelper helper) {
+        BlockPos spreaderPos = new BlockPos(0, 1, 0);
+        helper.setBlock(spreaderPos, ModBlocks.FERTILIZER_SPREADER.get());
+        me.moonscenty.farmerselation.block.entity.FertilizerSpreaderBlockEntity spreader = helper.getBlockEntity(spreaderPos);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack pouch = new ItemStack(ModItems.FERTILIZER_POUCH.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, pouch);
+        player.getInventory().setItem(10, new ItemStack(ModItems.MAGMA_FERTILIZER.get(), 64));
+        player.getInventory().setItem(11, new ItemStack(ModItems.MAGMA_FERTILIZER.get(), 30));
+        player.getInventory().setItem(12, new ItemStack(Items.BONE_MEAL, 5));
+        player.setShiftKeyDown(true);
+        pouch.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(false);
+        helper.assertTrue(new PouchContents(ModItems.MAGMA_FERTILIZER.get(), 94).equals(FertilizerPouchItem.contents(pouch)), "마그마 비료만 쓸어 담는다");
+        helper.useBlock(spreaderPos, player);
+        helper.assertTrue(spreader.getContents().getCount() == 64 && FertilizerPouchItem.contents(pouch).count() == 30, "살포기를 채운다");
+        helper.useBlock(spreaderPos, player);
+        helper.assertTrue(FertilizerPouchItem.contents(pouch).count() == 30 && spreader.getContents().getCount() == 64, "가득 차면 그대로");
+        spreader.takeAll();
+        spreader.insert(new ItemStack(Items.BONE_MEAL, 3));
+        helper.useBlock(spreaderPos, player);
+        helper.assertTrue(spreader.getContents().is(Items.BONE_MEAL) && spreader.getContents().getCount() == 3, "다른 비료와 섞지 않는다");
+
+        BlockPos soil = new BlockPos(3, 1, 3);
+        helper.setBlock(soil, ModBlocks.VOLCANIC_SOIL.get().defaultBlockState().setValue(me.moonscenty.farmerselation.block.VolcanicSoilBlock.HEAT,
+                me.moonscenty.farmerselation.block.VolcanicSoilBlock.MAX_HEAT));
+        helper.setBlock(soil.above(), ModBlocks.FLAME_PEPPER_CROP.get());
+        helper.setBlock(soil.above(2), ModBlocks.NETHER_GREENHOUSE_GLASS.get());
+        helper.setBlock(soil.west(), Blocks.FARMLAND);
+        helper.setBlock(soil.west().above(), Blocks.WHEAT);
+        helper.useBlock(soil.above(), player);
+        helper.assertTrue(helper.getBlockState(soil.above()).getValue(me.moonscenty.farmerselation.block.FourStageCropBlock.AGE) > 0, "화염고추가 자란다");
+        helper.assertTrue(helper.getBlockState(soil.west().above()).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "밀에는 듣지 않는다");
+        helper.assertTrue(FertilizerPouchItem.contents(pouch).count() == 29, "하나만 썼다: " + FertilizerPouchItem.contents(pouch));
+
+        ItemStack canvas = new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get());
+        ItemStack none = ItemStack.EMPTY;
+        var grid = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, java.util.List.of(none, new ItemStack(Items.STRING), none,
+                canvas, new ItemStack(Items.BONE), canvas, none, canvas, none));
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, helper.getLevel())
+                .orElseThrow().value().assemble(grid, helper.getLevel().registryAccess()).is(ModItems.FERTILIZER_POUCH.get()), "제작");
         helper.succeed();
     }
 }

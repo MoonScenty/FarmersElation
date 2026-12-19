@@ -108,7 +108,8 @@ public class FertilizerSpreaderBlockEntity extends BlockEntity {
         return true;
     }
 
-    private static boolean accepts(Level level, BlockPos pos, ItemStack fertilizer) {
+    /** 이 칸의 작물에 이 비료가 듣는지. 비료 주머니도 같은 규칙을 쓴다. */
+    public static boolean accepts(Level level, BlockPos pos, ItemStack fertilizer) {
         BlockState state = level.getBlockState(pos);
         if (fertilizer.getItem() instanceof DimensionFertilizerItem) {
             // 실제로 쓰지 않고 들을지만 본다 (클라이언트 쪽 판정과 같은 길).

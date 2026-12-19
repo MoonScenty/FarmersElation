@@ -1211,8 +1211,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.SPRINKLER.get(), "Sprinkler");
             add(ModBlocks.SCARECROW.get(), "Scarecrow");
             add(ModItems.SEED_POUCH.get(), "Seed Pouch");
-            add(me.moonscenty.farmerselation.item.SeedPouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
+            add(me.moonscenty.farmerselation.item.PouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
             add(me.moonscenty.farmerselation.item.SeedPouchItem.EMPTY_KEY, "Empty (sneak and use to gather seeds)");
+            add(ModItems.FERTILIZER_POUCH.get(), "Fertilizer Pouch");
+            add(me.moonscenty.farmerselation.item.FertilizerPouchItem.EMPTY_KEY, "Empty (sneak and use to gather fertilizer)");
             add(ModBlocks.FERMENTATION_JAR.get(), "Fermentation Jar");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "Fermentation Jar");
             add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "Fermenting %s%%");
@@ -2464,8 +2466,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.SPRINKLER.get(), "스프링클러");
             add(ModBlocks.SCARECROW.get(), "허수아비");
             add(ModItems.SEED_POUCH.get(), "종자 주머니");
-            add(me.moonscenty.farmerselation.item.SeedPouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
+            add(me.moonscenty.farmerselation.item.PouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
             add(me.moonscenty.farmerselation.item.SeedPouchItem.EMPTY_KEY, "비어 있음 (웅크리고 사용하면 씨앗을 담음)");
+            add(ModItems.FERTILIZER_POUCH.get(), "비료 주머니");
+            add(me.moonscenty.farmerselation.item.FertilizerPouchItem.EMPTY_KEY, "비어 있음 (웅크리고 사용하면 비료를 담음)");
             add(ModBlocks.FERMENTATION_JAR.get(), "발효 항아리");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "발효 항아리");
             add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "익는 중 %s%%");
