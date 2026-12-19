@@ -253,6 +253,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), ModItems.GALAXY_CAKE.get(), ModItems.GALAXY_CAKE_SLICE.get(),
                 ModItems.DRAGON_BERRY_TART.get(), ModItems.STARLIGHT_ICE_CREAM.get(), ModItems.VOID_ICE_CREAM.get(),
                 ModItems.CHORUS_JELLY.get(), ModItems.CHORUS_FRUIT_SALAD.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

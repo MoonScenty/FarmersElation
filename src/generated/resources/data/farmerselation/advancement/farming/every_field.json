@@ -21,6 +21,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "coffee_cherries": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:coffee_cherries"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "corn": {
       "conditions": {
         "items": [
@@ -120,6 +130,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "tea_leaves": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -171,6 +191,12 @@
     ],
     [
       "hops"
+    ],
+    [
+      "tea_leaves"
+    ],
+    [
+      "coffee_cherries"
     ]
   ],
   "rewards": {

@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:green_tea",
+              "farmerselation:black_tea",
+              "farmerselation:milk_tea",
+              "farmerselation:coffee",
+              "farmerselation:cafe_latte"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.tea_time.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:green_tea"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.tea_time.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_tea",
+  "features": "farmerselation:patch_wild_tea",
+  "step": "vegetal_decoration"
+}

@@ -170,7 +170,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 오버월드 새 작물 (설계 문서 4장). 모두 모으는 도전 과제에도 쓴다. */
     static List<Supplier<? extends ItemLike>> overworldCrops() {
         return List.of(ModItems.GARLIC, ModItems.CHILI_PEPPER, ModItems.CORN, ModItems.BARLEY, ModItems.SOYBEAN, ModItems.STRAWBERRY,
-                ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER, ModItems.HOPS);
+                ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER, ModItems.HOPS,
+                ModItems.TEA_LEAVES, ModItems.COFFEE_CHERRIES);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
@@ -299,6 +300,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(items(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER, ModItems.ROAST_PIG)));
         obtainAll(feast, "cooking", "every_feast", ModItems.ROAST_PIG_BLOCK.get(), challenge, 50, saver, fh,
                 List.of(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER, ModItems.ROAST_PIG));
+        // 차와 커피도 새 작물에서 뻗는다.
+        AdvancementHolder tea = obtain(crops, "cooking", "tea_time", ModItems.GREEN_TEA.get(), task, 0, saver, fh,
+                anyOf(items(ModItems.GREEN_TEA, ModItems.BLACK_TEA, ModItems.MILK_TEA, ModItems.COFFEE, ModItems.CAFE_LATTE)));
+        obtainAll(tea, "cooking", "barista", ModItems.COFFEE.get(), goal, 0, saver, fh, List.of(ModItems.GREEN_TEA, ModItems.BLACK_TEA, ModItems.MILK_TEA, ModItems.COFFEE, ModItems.CAFE_LATTE));
         // 보리 음식은 새 작물에서, 일본 요리는 간장이 드는 발효에서 뻗는다.
         AdvancementHolder barley = obtain(crops, "cooking", "barley_food", ModItems.BARLEY_BREAD.get(), task, 0, saver, fh,
                 anyOf(barleyFoods().stream().map(Supplier::get).toArray(ItemLike[]::new)));

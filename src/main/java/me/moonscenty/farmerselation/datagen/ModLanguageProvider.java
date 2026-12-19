@@ -318,7 +318,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "Fresh from the Field", "Harvest a new crop",
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
-                    "every_field", "Every Field", "Harvest all twelve new Overworld crops",
+                    "every_field", "Every Field", "Harvest all fourteen new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
                     "desert_drink", "A Cool Sip", "Obtain aloe juice, dragon fruit juice or a dragon fruit smoothie",
@@ -336,6 +336,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon and tempura",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
                     "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake and a macaron",
+                    "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee or a cafe latte",
+                    "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee and a cafe latte",
                     "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin and a garlic butter steak",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
@@ -502,6 +504,25 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RAW_MACARON.get(), "Raw Macaron");
             add(ModItems.MACARON.get(), "Macaron");
             add(ModItems.CUSTARD_PUDDING.get(), "Custard Pudding");
+            add(ModItems.TEA_LEAVES.get(), "Tea Leaves");
+            add(ModItems.TEA_SEEDS.get(), "Tea Seeds");
+            add(ModItems.GREEN_TEA_LEAVES.get(), "Green Tea Leaves");
+            add(ModItems.BLACK_TEA_LEAVES.get(), "Black Tea Leaves");
+            add(ModItems.COFFEE_CHERRIES.get(), "Coffee Cherries");
+            add(ModItems.GREEN_COFFEE_BEANS.get(), "Green Coffee Beans");
+            add(ModItems.COFFEE_BEANS.get(), "Roasted Coffee Beans");
+            add(ModItems.GROUND_COFFEE.get(), "Ground Coffee");
+            add(ModItems.GREEN_TEA.get(), "Green Tea");
+            add(ModItems.BLACK_TEA.get(), "Black Tea");
+            add(ModItems.MILK_TEA.get(), "Milk Tea");
+            add(ModItems.COFFEE.get(), "Coffee");
+            add(ModItems.CAFE_LATTE.get(), "Cafe Latte");
+            add(ModBlocks.TEA_CROP.get(), "Tea Plant");
+            add(ModBlocks.WILD_TEA.get(), "Wild Tea");
+            add(ModBlocks.COFFEE_CROP.get(), "Coffee Plant");
+            add(ModBlocks.WILD_COFFEE.get(), "Wild Coffee");
+            add(ModBlocks.TEA_LEAVES_CRATE.get(), "Tea Leaves Crate");
+            add(ModBlocks.COFFEE_CHERRIES_CRATE.get(), "Coffee Cherries Crate");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1147,7 +1168,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "갓 거둔 것", "새 작물을 거둔다",
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
-                    "every_field", "온 들판의 농부", "오버월드 새 작물 열두 가지를 모두 거둔다",
+                    "every_field", "온 들판의 농부", "오버월드 새 작물 열네 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
                     "desert_drink", "시원한 한 모금", "알로에 주스, 용과 주스, 용과 스무디 중 하나를 얻는다",
@@ -1165,6 +1186,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 덴푸라를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
                     "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱을 모두 얻는다",
+                    "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼 중 하나를 우린다",
+                    "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼를 모두 얻는다",
                     "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
@@ -1331,6 +1354,25 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RAW_MACARON.get(), "날 마카롱");
             add(ModItems.MACARON.get(), "마카롱");
             add(ModItems.CUSTARD_PUDDING.get(), "커스터드 푸딩");
+            add(ModItems.TEA_LEAVES.get(), "찻잎");
+            add(ModItems.TEA_SEEDS.get(), "차 씨앗");
+            add(ModItems.GREEN_TEA_LEAVES.get(), "녹차 잎");
+            add(ModItems.BLACK_TEA_LEAVES.get(), "홍차 잎");
+            add(ModItems.COFFEE_CHERRIES.get(), "커피 열매");
+            add(ModItems.GREEN_COFFEE_BEANS.get(), "커피 생두");
+            add(ModItems.COFFEE_BEANS.get(), "볶은 커피콩");
+            add(ModItems.GROUND_COFFEE.get(), "커피 가루");
+            add(ModItems.GREEN_TEA.get(), "녹차");
+            add(ModItems.BLACK_TEA.get(), "홍차");
+            add(ModItems.MILK_TEA.get(), "밀크티");
+            add(ModItems.COFFEE.get(), "커피");
+            add(ModItems.CAFE_LATTE.get(), "카페라떼");
+            add(ModBlocks.TEA_CROP.get(), "차나무");
+            add(ModBlocks.WILD_TEA.get(), "야생 차나무");
+            add(ModBlocks.COFFEE_CROP.get(), "커피나무");
+            add(ModBlocks.WILD_COFFEE.get(), "야생 커피나무");
+            add(ModBlocks.TEA_LEAVES_CRATE.get(), "찻잎 상자");
+            add(ModBlocks.COFFEE_CHERRIES_CRATE.get(), "커피 열매 상자");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

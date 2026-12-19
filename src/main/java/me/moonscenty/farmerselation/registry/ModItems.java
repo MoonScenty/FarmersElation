@@ -99,6 +99,46 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> HOP_SEEDS = seed("hop_seeds", () -> ModBlocks.HOPS_CROP.get());
     public static final DeferredItem<BlockItem> WILD_HOPS = blockItem("wild_hops", () -> ModBlocks.WILD_HOPS.get());
 
+    // 차와 커피 (설계 문서 5.7). 찻잎은 찌면 녹차, 말리면 홍차가 된다. 커피 열매에서 나온 생두는 심거나 볶는다.
+    public static final DeferredItem<Item> TEA_LEAVES = ITEMS.registerSimpleItem("tea_leaves");
+    public static final DeferredItem<ItemNameBlockItem> TEA_SEEDS = seed("tea_seeds", () -> ModBlocks.TEA_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_TEA = blockItem("wild_tea", () -> ModBlocks.WILD_TEA.get());
+    public static final DeferredItem<Item> GREEN_TEA_LEAVES = ITEMS.registerSimpleItem("green_tea_leaves");
+    public static final DeferredItem<Item> BLACK_TEA_LEAVES = ITEMS.registerSimpleItem("black_tea_leaves");
+    public static final DeferredItem<Item> COFFEE_CHERRIES = ITEMS.registerSimpleItem("coffee_cherries");
+    public static final DeferredItem<ItemNameBlockItem> GREEN_COFFEE_BEANS = seed("green_coffee_beans", () -> ModBlocks.COFFEE_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_COFFEE = blockItem("wild_coffee", () -> ModBlocks.WILD_COFFEE.get());
+    public static final DeferredItem<Item> COFFEE_BEANS = ITEMS.registerSimpleItem("coffee_beans");
+    public static final DeferredItem<Item> GROUND_COFFEE = ITEMS.registerSimpleItem("ground_coffee");
+    /** 녹차: 편안함 3분. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> GREEN_TEA = ITEMS.register("green_tea",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F).build())));
+    /** 홍차: 편안함 1분, 재생 5초. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> BLACK_TEA = ITEMS.register("black_tea",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build())));
+    /** 밀크티: 편안함 3분, 재생 5초. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> MILK_TEA = ITEMS.register("milk_tea",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build())));
+    /** 커피: 성급함 1분, 신속 1분. 술과 달리 멀미가 없는 대신 짧다. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> COFFEE = ITEMS.register("coffee",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200), 1.0F).build())));
+    /** 카페라떼: 성급함 1분. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> CAFE_LATTE = ITEMS.register("cafe_latte",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200), 1.0F).build())));
+
     // 사막 작물 (설계 문서 4.3). 알로에는 잎을 그대로 심는다.
     /** 대추야자: 작지만 달고 속이 꽉 차 포만감이 크다. */
     public static final DeferredItem<Item> DATE = ITEMS.registerSimpleItem("date",
@@ -1307,6 +1347,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GINGER_CRATE = blockItem("ginger_crate", () -> ModBlocks.GINGER_CRATE.get());
     public static final DeferredItem<BlockItem> CUCUMBER_CRATE = blockItem("cucumber_crate", () -> ModBlocks.CUCUMBER_CRATE.get());
     public static final DeferredItem<BlockItem> HOPS_CRATE = blockItem("hops_crate", () -> ModBlocks.HOPS_CRATE.get());
+    public static final DeferredItem<BlockItem> TEA_LEAVES_CRATE = blockItem("tea_leaves_crate", () -> ModBlocks.TEA_LEAVES_CRATE.get());
+    public static final DeferredItem<BlockItem> COFFEE_CHERRIES_CRATE = blockItem("coffee_cherries_crate", () -> ModBlocks.COFFEE_CHERRIES_CRATE.get());
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());

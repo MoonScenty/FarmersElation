@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_coffee",
+  "features": "farmerselation:patch_wild_coffee",
+  "step": "vegetal_decoration"
+}

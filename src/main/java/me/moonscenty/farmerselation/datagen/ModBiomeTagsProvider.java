@@ -65,6 +65,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("cucumber")).addTag(Tags.Biomes.IS_SWAMP);
         // 홉은 서늘한 산자락과 숲 가장자리의 덩굴이라 자작나무 숲과 타이가.
         tag(patch("hops")).addTag(Tags.Biomes.IS_BIRCH_FOREST).addTag(BiomeTags.IS_TAIGA);
+        // 찻잎은 비가 잦은 정글과 벚나무 숲 비탈, 커피는 덥고 볕이 드는 정글과 사바나.
+        tag(patch("tea")).addTag(BiomeTags.IS_JUNGLE).add(Biomes.CHERRY_GROVE);
+        tag(patch("coffee")).addTag(BiomeTags.IS_JUNGLE).addTag(Tags.Biomes.IS_SAVANNA);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

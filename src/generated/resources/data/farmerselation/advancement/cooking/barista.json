@@ -1,0 +1,86 @@
+{
+  "parent": "farmerselation:cooking/tea_time",
+  "criteria": {
+    "black_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:black_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cafe_latte": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cafe_latte"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "coffee": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:coffee"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "green_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:green_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "milk_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:milk_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.barista.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:coffee"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.barista.title"
+    }
+  },
+  "requirements": [
+    [
+      "green_tea"
+    ],
+    [
+      "black_tea"
+    ],
+    [
+      "milk_tea"
+    ],
+    [
+      "coffee"
+    ],
+    [
+      "cafe_latte"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

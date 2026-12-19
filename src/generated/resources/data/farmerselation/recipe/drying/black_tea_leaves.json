@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "item": "farmerselation:tea_leaves"
+  },
+  "processing_time": 6000,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:black_tea_leaves"
+  }
+}

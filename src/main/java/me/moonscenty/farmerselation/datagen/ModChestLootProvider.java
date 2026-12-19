@@ -131,6 +131,8 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get(), 1, 4, 8))
                         .add(count(ModItems.YEAST.get(), 1, 3, 6))
                         .add(count(ModItems.BUTTER.get(), 1, 3, 6))
+                        .add(count(ModItems.COFFEE_BEANS.get(), 2, 4, 3))
+                        .add(count(ModItems.BLACK_TEA_LEAVES.get(), 2, 4, 3))
                         .add(count(Items.SUGAR, 2, 6, 8))
                         .add(count(Items.EGG, 2, 5, 6))
                         .add(count(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), 1, 3, 4)))

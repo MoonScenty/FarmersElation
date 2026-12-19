@@ -104,10 +104,11 @@ public final class ChefGameTests {
         helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.ROASTED_BARLEY.get())
                 && o.getCostA().getCount() == 16 && o.getResult().is(Items.EMERALD)), "신참: 볶은 보리 16");
         List<List<Item>> dishes = List.of(
-                List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get()),
+                List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get(),
+                        ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.COFFEE.get()),
                 List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get(), ModItems.KIMBAP.get(), ModItems.BAGUETTE.get(),
                         ModItems.MILK_BREAD.get(), ModItems.CUSTARD_PUDDING.get(), ModItems.CHEESE_STICKS.get(),
-                        ModItems.STRAWBERRY_MILKSHAKE.get(), ModItems.CHOCOLATE_MILKSHAKE.get()),
+                        ModItems.STRAWBERRY_MILKSHAKE.get(), ModItems.CHOCOLATE_MILKSHAKE.get(), ModItems.MILK_TEA.get(), ModItems.CAFE_LATTE.get()),
                 List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
                         ModItems.BEER_CHEESE_SOUP.get(), ModItems.PAJEON.get(), ModItems.MAPO_TOFU.get(),
                         ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.SOBA.get(), ModItems.POTATO_GRATIN.get(), ModItems.MACARON.get()),

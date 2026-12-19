@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coffee_cherries_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:coffee_cherries_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:coffee_cherries_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coffee_cherries_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:coffee_cherries_from_crate"
+    ]
+  }
+}

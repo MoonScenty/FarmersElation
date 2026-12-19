@@ -63,6 +63,9 @@
     "farmerselation:chorus_tomato_seeds": {
       "chance": 0.3
     },
+    "farmerselation:coffee_cherries": {
+      "chance": 0.65
+    },
     "farmerselation:corn": {
       "chance": 0.65
     },
@@ -146,6 +149,9 @@
     },
     "farmerselation:gravity_pumpkin_slice": {
       "chance": 0.5
+    },
+    "farmerselation:green_coffee_beans": {
+      "chance": 0.3
     },
     "farmerselation:green_onion": {
       "chance": 0.65
@@ -297,6 +303,12 @@
     "farmerselation:strawberry_seeds": {
       "chance": 0.3
     },
+    "farmerselation:tea_leaves": {
+      "chance": 0.65
+    },
+    "farmerselation:tea_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:void_apple": {
       "chance": 0.65
     },
@@ -358,6 +370,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_chorus_tomato": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_coffee": {
       "chance": 0.65
     },
     "farmerselation:wild_corn": {
@@ -448,6 +463,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_strawberry": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_tea": {
       "chance": 0.65
     },
     "farmerselation:wild_void_berry": {

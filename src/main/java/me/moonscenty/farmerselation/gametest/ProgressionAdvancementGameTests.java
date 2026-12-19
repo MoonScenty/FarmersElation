@@ -28,12 +28,13 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table", "cooking/every_feast",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table", "cooking/every_feast", "cooking/tea_time", "cooking/barista",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
             ModItems.BARLEY.get(), ModItems.SOYBEAN.get(), ModItems.STRAWBERRY.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(),
-            ModItems.GREEN_ONION.get(), ModItems.GINGER.get(), ModItems.CUCUMBER.get(), ModItems.HOPS.get());
+            ModItems.GREEN_ONION.get(), ModItems.GINGER.get(), ModItems.CUCUMBER.get(), ModItems.HOPS.get(),
+            ModItems.TEA_LEAVES.get(), ModItems.COFFEE_CHERRIES.get());
 
     private ProgressionAdvancementGameTests() {
     }
@@ -78,7 +79,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 쉰세 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 쉰다섯 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -94,9 +95,9 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 새 작물 하나로 첫 과제를 받고, 열두 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    /** 새 작물 하나로 첫 과제를 받고, 열네 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
-    public static void everyFieldNeedsAllTwelveCrops(GameTestHelper helper) {
+    public static void everyFieldNeedsAllCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         AdvancementHolder first = advancement(helper, "farming/new_crops");
         AdvancementHolder every = advancement(helper, "farming/every_field");
@@ -108,7 +109,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, every), "열한 가지로는 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
-        helper.assertTrue(done(player, every), "열두 가지를 모두");
+        helper.assertTrue(done(player, every), "열네 가지를 모두");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
         helper.succeed();
     }
@@ -190,6 +191,17 @@ public final class ProgressionAdvancementGameTests {
         ServerPlayer player = player(helper);
         needsEvery(helper, player, "cooking/feast", "cooking/every_feast", List.of(ModItems.ROAST_PIG.get(), ModItems.WINE_BRAISED_BEEF.get(),
                 ModItems.CHEESE_PLATTER.get(), ModItems.SEAFOOD_PLATTER.get()));
+        helper.succeed();
+    }
+
+    /** 차나 커피 한 잔으로 첫 과제를, 다섯 가지를 모두 얻어야 "동네 찻집 주인". 잎과 콩은 치지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void baristaNeedsEveryCup(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemLike raw : List.of(ModItems.TEA_LEAVES.get(), ModItems.GREEN_TEA_LEAVES.get(), ModItems.BLACK_TEA_LEAVES.get(), ModItems.GROUND_COFFEE.get())) {
+            obtain(player, new ItemStack(raw));
+        }
+        needsEvery(helper, player, "cooking/tea_time", "cooking/barista", List.of(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get()));
         helper.succeed();
     }
 

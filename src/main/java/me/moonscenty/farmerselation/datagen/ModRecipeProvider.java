@@ -89,6 +89,7 @@ final class ModRecipeProvider extends RecipeProvider {
         ricebowlsAndOvenDishes(output);
         breadsAndDesserts(output);
         roastPig(output);
+        teaAndCoffee(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1942,6 +1943,54 @@ final class ModRecipeProvider extends RecipeProvider {
                 null);
     }
 
+    /** 차와 커피 (설계 문서 5.7): 찻잎은 찌면 녹차 잎, 말리면 홍차 잎. 생두는 볶아서 절구에 빻는다. 냄비에 우려 병에 담는다. */
+    private void teaAndCoffee(RecipeOutput output) {
+        steaming(output, "green_tea_leaves", SizedIngredient.of(ModItems.TEA_LEAVES.get(), 1), new ItemStack(ModItems.GREEN_TEA_LEAVES.get()));
+        drying(output, "black_tea_leaves", Ingredient.of(ModItems.TEA_LEAVES.get()), ModItems.BLACK_TEA_LEAVES.get(),
+                DryingRecipe.DEFAULT_PROCESSING_TIME / 2);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.GREEN_COFFEE_BEANS.get()), RecipeCategory.MISC, ModItems.COFFEE_BEANS.get(), 0.1F, 200)
+                .unlockedBy("has_green_coffee_beans", has(ModItems.GREEN_COFFEE_BEANS.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.GREEN_COFFEE_BEANS.get()), RecipeCategory.MISC, ModItems.COFFEE_BEANS.get(), 0.1F, 100)
+                .unlockedBy("has_green_coffee_beans", has(ModItems.GREEN_COFFEE_BEANS.get()))
+                .save(output, FarmersElation.id("coffee_beans_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.GREEN_COFFEE_BEANS.get()), RecipeCategory.MISC, ModItems.COFFEE_BEANS.get(), 0.1F, 600)
+                .unlockedBy("has_green_coffee_beans", has(ModItems.GREEN_COFFEE_BEANS.get()))
+                .save(output, FarmersElation.id("coffee_beans_from_campfire_cooking"));
+        output.accept(FarmersElation.id("grinding/ground_coffee"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.COFFEE_BEANS.get(), 1),
+                        new ItemStack(ModItems.GROUND_COFFEE.get(), 1), GrindingRecipe.DEFAULT_POUNDS),
+                null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.GREEN_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.GREEN_TEA_LEAVES.get(), 2)
+                .unlockedByAnyIngredient(ModItems.GREEN_TEA_LEAVES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/green_tea"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BLACK_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.BLACK_TEA_LEAVES.get(), 2)
+                .unlockedByAnyIngredient(ModItems.BLACK_TEA_LEAVES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/black_tea"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MILK_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.BLACK_TEA_LEAVES.get(), 2)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.BLACK_TEA_LEAVES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/milk_tea"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.COFFEE.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.GROUND_COFFEE.get(), 2)
+                .unlockedByAnyIngredient(ModItems.GROUND_COFFEE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/coffee"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CAFE_LATTE.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.GROUND_COFFEE.get(), 2)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .unlockedByAnyIngredient(ModItems.GROUND_COFFEE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/cafe_latte"));
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2148,10 +2197,10 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /** 야생 작물과 야생 포도 덤불을 썰 때 나오는 염료: 꽃이나 열매 색을 따른다. */
     private static final Map<DyeColor, List<String>> WILD_CROP_DYES = Map.ofEntries(
-            Map.entry(DyeColor.WHITE, List.of("garlic", "green_onion", "starlight_wheat")),
+            Map.entry(DyeColor.WHITE, List.of("tea", "garlic", "green_onion", "starlight_wheat")),
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
             Map.entry(DyeColor.BLACK, List.of("black_grape")),
-            Map.entry(DyeColor.BROWN, List.of("date")),
+            Map.entry(DyeColor.BROWN, List.of("date", "coffee")),
             Map.entry(DyeColor.RED, List.of("chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
@@ -2276,6 +2325,8 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("green_onion", 2),
                 Map.entry("cucumber", 2),
                 Map.entry("hops", 2),
+                Map.entry("tea", 2),
+                Map.entry("coffee", 2),
                 Map.entry("date", 1),
                 Map.entry("dragon_fruit", 2),
                 Map.entry("fig", 2));

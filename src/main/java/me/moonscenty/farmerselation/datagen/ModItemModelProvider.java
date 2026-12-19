@@ -106,6 +106,11 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.RAW_BAGEL, ModItems.BAGEL, ModItems.RAW_CHEESECAKE, ModItems.CHEESECAKE, ModItems.RAW_MACARON, ModItems.MACARON, ModItems.CUSTARD_PUDDING)) {
             basicItem(item.get());
         }
+        // 차와 커피. 작물, 씨앗, 야생 작물 그림은 작물 묶음에서 만든다.
+        for (var item : java.util.List.of(ModItems.GREEN_TEA_LEAVES, ModItems.BLACK_TEA_LEAVES, ModItems.COFFEE_BEANS, ModItems.GROUND_COFFEE, ModItems.GREEN_TEA,
+                ModItems.BLACK_TEA, ModItems.MILK_TEA, ModItems.COFFEE, ModItems.CAFE_LATTE)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

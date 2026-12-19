@@ -36,6 +36,8 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("ginger", ModBlocks.GINGER_CRATE, ModItems.GINGER, true),
             new StorageBlockSet("cucumber", ModBlocks.CUCUMBER_CRATE, ModItems.CUCUMBER, true),
             new StorageBlockSet("hops", ModBlocks.HOPS_CRATE, ModItems.HOPS, true),
+            new StorageBlockSet("tea_leaves", ModBlocks.TEA_LEAVES_CRATE, ModItems.TEA_LEAVES, true),
+            new StorageBlockSet("coffee_cherries", ModBlocks.COFFEE_CHERRIES_CRATE, ModItems.COFFEE_CHERRIES, true),
             new StorageBlockSet("date", ModBlocks.DATE_CRATE, ModItems.DATE, true),
             new StorageBlockSet("dragon_fruit", ModBlocks.DRAGON_FRUIT_CRATE, ModItems.DRAGON_FRUIT, true),
             new StorageBlockSet("fig", ModBlocks.FIG_CRATE, ModItems.FIG, true),

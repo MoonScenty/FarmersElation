@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:grinding",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:coffee_beans"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:ground_coffee"
+  }
+}

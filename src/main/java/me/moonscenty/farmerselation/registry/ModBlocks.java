@@ -122,6 +122,9 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> GREEN_ONION_CROP = crop("green_onion_crop", () -> ModItems.GREEN_ONION_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> GINGER_CROP = crop("ginger_crop", () -> ModItems.GINGER.get());
     public static final DeferredBlock<FourStageCropBlock> CUCUMBER_CROP = crop("cucumber_crop", () -> ModItems.CUCUMBER_SEEDS.get());
+    // 차와 커피. 커피는 생두를 그대로 심는다.
+    public static final DeferredBlock<FourStageCropBlock> TEA_CROP = crop("tea_crop", () -> ModItems.TEA_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> COFFEE_CROP = crop("coffee_crop", () -> ModItems.GREEN_COFFEE_BEANS.get());
     /** 홉: 장대를 타고 오르는 덩굴이라 옥수수처럼 2칸으로 자란다. 맥주 재료. */
     public static final DeferredBlock<TallCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new TallCropBlock(() -> ModItems.HOP_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -140,6 +143,8 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_GINGER = wildCrop("wild_ginger", MobEffects.FIRE_RESISTANCE, 6);
     public static final DeferredBlock<WildCropBlock> WILD_CUCUMBER = wildCrop("wild_cucumber", MobEffects.WATER_BREATHING, 6);
     public static final DeferredBlock<WildCropBlock> WILD_HOPS = wildCrop("wild_hops", MobEffects.DAMAGE_RESISTANCE, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_TEA = wildCrop("wild_tea", MobEffects.NIGHT_VISION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_COFFEE = wildCrop("wild_coffee", MobEffects.DIG_SPEED, 8);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -796,6 +801,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GINGER_CRATE = crate("ginger_crate");
     public static final DeferredBlock<Block> CUCUMBER_CRATE = crate("cucumber_crate");
     public static final DeferredBlock<Block> HOPS_CRATE = crate("hops_crate");
+    public static final DeferredBlock<Block> TEA_LEAVES_CRATE = crate("tea_leaves_crate");
+    public static final DeferredBlock<Block> COFFEE_CHERRIES_CRATE = crate("coffee_cherries_crate");
     public static final DeferredBlock<Block> DATE_CRATE = crate("date_crate");
     public static final DeferredBlock<Block> DRAGON_FRUIT_CRATE = crate("dragon_fruit_crate");
     public static final DeferredBlock<Block> FIG_CRATE = crate("fig_crate");

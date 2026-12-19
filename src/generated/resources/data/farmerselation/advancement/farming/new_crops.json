@@ -17,7 +17,9 @@
               "farmerselation:green_onion",
               "farmerselation:ginger",
               "farmerselation:cucumber",
-              "farmerselation:hops"
+              "farmerselation:hops",
+              "farmerselation:tea_leaves",
+              "farmerselation:coffee_cherries"
             ]
           }
         ]

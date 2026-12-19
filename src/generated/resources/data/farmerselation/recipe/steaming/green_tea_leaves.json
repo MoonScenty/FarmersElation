@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:steaming",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:tea_leaves"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:green_tea_leaves"
+  }
+}
