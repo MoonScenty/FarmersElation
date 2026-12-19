@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_porkchop": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:porkchop"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:battered_pork"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wheat_flour": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:wheat_flour"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wheat_flour",
+      "has_porkchop"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:battered_pork"
+    ]
+  }
+}

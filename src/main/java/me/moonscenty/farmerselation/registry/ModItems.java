@@ -196,6 +196,39 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
 
+    // 일본 요리 (설계 문서 11.1). 초밥은 FD 대구·연어 초밥을 그대로 쓴다.
+    /** 주먹밥: 쌀밥에 익힌 생선을 넣고 김(말린 다시마)으로 싸서 둘. 빨리 먹는 휴대 음식. */
+    public static final DeferredItem<Item> ONIGIRI = ITEMS.registerSimpleItem("onigiri",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).fast().build()));
+    /** 우동: 생면, 간장, 말린 다시마, 대파를 끓인다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> UDON = ITEMS.register("udon",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 라멘: 생면, 날돼지고기, 달걀, 간장, 대파를 끓인다. 우동보다 든든하고 편안함 5분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> RAMEN = ITEMS.register("ramen",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
+    /** 돼지고기에 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 돈카츠를 만든다. */
+    public static final DeferredItem<Item> BATTERED_PORK = ITEMS.registerSimpleItem("battered_pork");
+    /** 돈카츠: 익힌 돼지고기(8)보다 튀김옷만큼 더 든든하다. */
+    public static final DeferredItem<Item> TONKATSU = ITEMS.registerSimpleItem("tonkatsu",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    /** 가츠동: 쌀밥에 돈카츠와 달걀을 얹은 덮밥. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> KATSUDON = ITEMS.register("katsudon",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(15).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 생선과 채소에 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 덴푸라를 만든다. */
+    public static final DeferredItem<Item> BATTERED_TEMPURA = ITEMS.registerSimpleItem("battered_tempura");
+    /** 덴푸라: 생선과 채소 튀김. */
+    public static final DeferredItem<Item> TEMPURA = ITEMS.registerSimpleItem("tempura",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build()));
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());

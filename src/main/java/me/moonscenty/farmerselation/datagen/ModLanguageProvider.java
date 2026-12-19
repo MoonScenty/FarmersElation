@@ -414,6 +414,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_BREAD.get(), "Barley Bread");
             add(ModItems.BARLEY_RICE.get(), "Barley Rice");
             add(ModItems.BEEF_BARLEY_SOUP.get(), "Beef Barley Soup");
+            add(ModItems.ONIGIRI.get(), "Onigiri");
+            add(ModItems.UDON.get(), "Udon");
+            add(ModItems.RAMEN.get(), "Ramen");
+            add(ModItems.BATTERED_PORK.get(), "Battered Pork");
+            add(ModItems.TONKATSU.get(), "Tonkatsu");
+            add(ModItems.KATSUDON.get(), "Katsudon");
+            add(ModItems.BATTERED_TEMPURA.get(), "Battered Tempura");
+            add(ModItems.TEMPURA.get(), "Tempura");
 
             add(ModItems.SOYBEAN.get(), "Soybean");
             add(ModBlocks.SOYBEAN_CROP.get(), "Soybean Crop");
@@ -1130,6 +1138,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_BREAD.get(), "보리빵");
             add(ModItems.BARLEY_RICE.get(), "보리밥");
             add(ModItems.BEEF_BARLEY_SOUP.get(), "소고기 보리 수프");
+            add(ModItems.ONIGIRI.get(), "주먹밥");
+            add(ModItems.UDON.get(), "우동");
+            add(ModItems.RAMEN.get(), "라멘");
+            add(ModItems.BATTERED_PORK.get(), "튀김옷 입힌 돼지고기");
+            add(ModItems.TONKATSU.get(), "돈카츠");
+            add(ModItems.KATSUDON.get(), "가츠동");
+            add(ModItems.BATTERED_TEMPURA.get(), "튀김옷 입힌 생선과 채소");
+            add(ModItems.TEMPURA.get(), "덴푸라");
 
             add(ModItems.SOYBEAN.get(), "대두");
             add(ModBlocks.SOYBEAN_CROP.get(), "대두 작물");

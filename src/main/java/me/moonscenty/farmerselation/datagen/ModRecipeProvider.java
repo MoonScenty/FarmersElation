@@ -80,6 +80,7 @@ final class ModRecipeProvider extends RecipeProvider {
         desertCropFoods(output);
         wildCropCutting(output);
         barleyFoods(output);
+        japaneseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1570,6 +1571,62 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/beef_barley_soup"));
     }
 
+    /** 일본 요리 (설계 문서 11.1): 제작대 주먹밥, 냄비 우동·라멘·가츠동, 튀김솥 돈카츠·덴푸라. */
+    private void japaneseFoods(RecipeOutput output) {
+        // 쌀밥 그릇은 FD 초밥처럼 제작대에 남는다.
+        Item cookedRice = vectorwing.farmersdelight.common.registry.ModItems.COOKED_RICE.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.ONIGIRI.get(), 2)
+                .requires(cookedRice)
+                .requires(COOKED_FISH)
+                .requires(Items.DRIED_KELP)
+                .unlockedBy("has_cooked_rice", has(cookedRice))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.UDON.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(Items.DRIED_KELP)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get(), ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/udon"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.RAMEN.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get(), ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/ramen"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KATSUDON.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.TONKATSU.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.TONKATSU.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/katsudon"));
+        // 돈카츠는 베이컨이 아닌 통돼지고기로만 (공용 날돼지고기 태그에는 FD 베이컨이 든다).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_PORK.get())
+                .requires(Items.PORKCHOP)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
+                .unlockedBy("has_porkchop", has(Items.PORKCHOP))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_TEMPURA.get(), 2)
+                .requires(RAW_FISH)
+                .requires(Tags.Items.FOODS_VEGETABLE)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
+                .unlockedBy("has_raw_fish", has(RAW_FISH))
+                .save(output);
+        frying(output, "tonkatsu", SizedIngredient.of(ModItems.BATTERED_PORK.get(), 1), ModItems.TONKATSU.get(),
+                FryingRecipe.DEFAULT_PROCESSING_TIME);
+        frying(output, "tempura", SizedIngredient.of(ModItems.BATTERED_TEMPURA.get(), 1), ModItems.TEMPURA.get(),
+                FryingRecipe.DEFAULT_PROCESSING_TIME);
+    }
+
     /** 사막 작물 요리 (설계 문서 4.1 사막 작물): 건조대·압착기·보존용 항아리 가공품과 샐러드·타르트·강정·스무디. */
     private void desertCropFoods(RecipeOutput output) {
         drying(output, "dried_date", Ingredient.of(ModItems.DATE.get()), ModItems.DRIED_DATE.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
@@ -1716,6 +1773,11 @@ final class ModRecipeProvider extends RecipeProvider {
     /** FD가 만드는 공통 태그: 날닭고기(닭고기, FD 닭고기 조각), 양파. */
     private static final TagKey<Item> RAW_CHICKEN =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_chicken"));
+    /** FD가 만드는 공통 태그: 독 없는 날생선(대구·연어와 조각), 익힌 생선. */
+    private static final TagKey<Item> RAW_FISH =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/safe_raw_fish"));
+    private static final TagKey<Item> COOKED_FISH =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"));
     private static final TagKey<Item> RAW_BEEF =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_beef"));
     /** 이 모드의 보리 태그 (다른 모드의 보리도 받는다). */
