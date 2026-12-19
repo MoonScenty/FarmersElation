@@ -1567,6 +1567,44 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS_BOTTLE)
                 .unlockedBy("has_dragon_fruit", has(ModItems.DRAGON_FRUIT.get()))
                 .save(output);
+        // FD 요리 냄비: 고기·채소·쌀은 공용 태그라 다른 모드 재료도 받는다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DATE_MUTTON_STEW.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_MUTTON)
+                .addIngredient(ModItems.DRIED_DATE.get())
+                .addIngredient(ONIONS)
+                .addIngredient(Tags.Items.CROPS_CARROT)
+                .unlockedByAnyIngredient(ModItems.DRIED_DATE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/date_mutton_stew"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.ALOE_CHICKEN_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.ALOE.get(), 2)
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.ALOE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/aloe_chicken_soup"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DRIED_FRUIT_PILAF.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.DRIED_DATE.get())
+                .addIngredient(ModItems.DRIED_FIG.get())
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.DRIED_DATE.get(), ModItems.DRIED_FIG.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/dried_fruit_pilaf"));
+        // FD 도마: 야생 사막 작물을 FD 야생 작물처럼 썰면 심을 것과 염료가 나온다.
+        cutWildCrop(output, "wild_date", ModItems.WILD_DATE.get(), ModItems.DATE_PIT.get(), ModItems.DATE.get(), Items.BROWN_DYE);
+        cutWildCrop(output, "wild_dragon_fruit", ModItems.WILD_DRAGON_FRUIT.get(), ModItems.DRAGON_FRUIT_SEEDS.get(),
+                ModItems.DRAGON_FRUIT.get(), Items.MAGENTA_DYE);
+        cutWildCrop(output, "wild_fig", ModItems.WILD_FIG.get(), ModItems.FIG_SEEDS.get(), ModItems.FIG.get(), Items.PURPLE_DYE);
+        cutWildCrop(output, "wild_aloe", ModItems.WILD_ALOE.get(), ModItems.ALOE.get(), ModItems.ALOE.get(), Items.GREEN_DYE);
+    }
+
+    /** 야생 작물 하나를 칼로 썰어 심을 것 1, 20%로 수확물 1 (FD 야생 토마토와 같다), 염료 1. */
+    private static void cutWildCrop(RecipeOutput output, String name, ItemLike wild, ItemLike seed, ItemLike crop, ItemLike dye) {
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(wild), Ingredient.of(KNIVES), seed, 1)
+                .addResultWithChance(crop, 0.2F)
+                .addResult(dye)
+                .build(output, FarmersElation.id("cutting/" + name));
     }
 
     private static void preserving(RecipeOutput output, String name, Ingredient fruit, ItemLike jam) {
@@ -1598,6 +1636,8 @@ final class ModRecipeProvider extends RecipeProvider {
     /** FD가 만드는 공통 태그: 날닭고기(닭고기, FD 닭고기 조각), 양파. */
     private static final TagKey<Item> RAW_CHICKEN =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_chicken"));
+    private static final TagKey<Item> RAW_MUTTON =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_mutton"));
     private static final TagKey<Item> ONIONS =
             ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/onion"));
     /** FD가 만드는 공통 태그: 날고기(닭·돼지·소·양), 양배추(통·잎), 쌀. */

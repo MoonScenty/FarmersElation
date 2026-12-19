@@ -74,7 +74,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,
-                ModItems.DRAGON_FRUIT_SMOOTHIE)) {
+                ModItems.DRAGON_FRUIT_SMOOTHIE, ModItems.DATE_MUTTON_STEW, ModItems.ALOE_CHICKEN_SOUP, ModItems.DRIED_FRUIT_PILAF)) {
             basicItem(item.get());
         }
         basicItem(ModItems.SOUL_MUSHROOM_STEW.get());

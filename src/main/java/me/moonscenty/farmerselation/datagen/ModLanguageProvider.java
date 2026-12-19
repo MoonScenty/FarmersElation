@@ -395,6 +395,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FIG_TART.get(), "Fig Tart");
             add(ModItems.DATE_HONEY_BAR.get(), "Date Honey Bar");
             add(ModItems.DRAGON_FRUIT_SMOOTHIE.get(), "Dragon Fruit Smoothie");
+            add(ModItems.DATE_MUTTON_STEW.get(), "Date Mutton Stew");
+            add(ModItems.ALOE_CHICKEN_SOUP.get(), "Aloe Chicken Soup");
+            add(ModItems.DRIED_FRUIT_PILAF.get(), "Dried Fruit Pilaf");
             add(ModBlocks.WILD_CUCUMBER.get(), "Wild Cucumber");
 
             add(ModItems.CORN.get(), "Corn");
@@ -1103,6 +1106,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FIG_TART.get(), "무화과 타르트");
             add(ModItems.DATE_HONEY_BAR.get(), "대추야자 꿀 강정");
             add(ModItems.DRAGON_FRUIT_SMOOTHIE.get(), "용과 스무디");
+            add(ModItems.DATE_MUTTON_STEW.get(), "대추야자 양고기 스튜");
+            add(ModItems.ALOE_CHICKEN_SOUP.get(), "알로에 닭고기 수프");
+            add(ModItems.DRIED_FRUIT_PILAF.get(), "말린 과일 필라프");
             add(ModBlocks.WILD_CUCUMBER.get(), "야생 오이");
 
             add(ModItems.CORN.get(), "옥수수");

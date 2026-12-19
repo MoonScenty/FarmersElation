@@ -152,6 +152,25 @@ public final class ModItems {
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build())));
+    /** 대추야자 양고기 스튜: FD 요리 냄비. FD 소고기 스튜와 같은 값에 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> DATE_MUTTON_STEW = ITEMS.register("date_mutton_stew",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 알로에 닭고기 수프: FD 요리 냄비. 편안함 1분에 알로에 주스처럼 화염 저항 1분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> ALOE_CHICKEN_SOUP = ITEMS.register("aloe_chicken_soup",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200), 1.0F)
+                            .build()), true));
+    /** 말린 과일 필라프: FD 요리 냄비에 쌀과 말린 대추야자·무화과. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> DRIED_FRUIT_PILAF = ITEMS.register("dried_fruit_pilaf",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
 
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());

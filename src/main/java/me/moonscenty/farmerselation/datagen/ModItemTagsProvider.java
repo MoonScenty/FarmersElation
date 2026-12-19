@@ -191,6 +191,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.FIG_TART.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.FIG_JAM.get());
+        // 사막 요리의 FD 음식 분류 (FD가 자기 요리를 나눈 방식과 같다: 과일 샐러드와 파이 조각은 단것).
+        tag(ModTags.Items.MEALS).add(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get(), ModItems.DRIED_FRUIT_PILAF.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get(), ModItems.DRAGON_FRUIT_SMOOTHIE.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.DESERT_FRUIT_SALAD.get(), ModItems.FIG_TART.get(), ModItems.DATE_HONEY_BAR.get());
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),

@@ -1,13 +1,16 @@
 package me.moonscenty.farmerselation.gametest;
 
 import java.util.List;
+import java.util.Map;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -22,9 +25,14 @@ import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput;
 import vectorwing.farmersdelight.common.registry.ModEffects;
+import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
-/** 사막 작물 요리: 건조대·압착기·보존용 항아리 가공품, 반죽대·화덕 무화과 타르트, 제작대 샐러드·강정·스무디. */
+/** 사막 작물 요리: 건조대·압착기·보존용 항아리 가공품, 반죽대·화덕 무화과 타르트, 제작대 샐러드·강정·스무디, FD 냄비 요리와 도마 손질. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class DesertFoodGameTests {
@@ -124,6 +132,74 @@ public final class DesertFoodGameTests {
         helper.assertTrue(food(ModItems.DRAGON_FRUIT_SMOOTHIE.get()).effects().stream()
                         .anyMatch(e -> e.effect().is(MobEffects.MOVEMENT_SPEED) && e.effect().getDuration() == 600),
                 "스무디는 신속 30초");
+        helper.succeed();
+    }
+
+    private static ItemStack fd(String name) {
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("farmersdelight", name)));
+    }
+
+    /** 요리 냄비에 재료를 넣었을 때 나오는 요리. 여섯 칸에 재료를 넣고 레시피를 찾는다. */
+    private static ItemStack cook(ServerLevel level, ItemStack... ingredients) {
+        ItemStackHandler pot = new ItemStackHandler(6);
+        for (int i = 0; i < ingredients.length; i++) {
+            pot.setStackInSlot(i, ingredients[i]);
+        }
+        return level.getRecipeManager().getRecipeFor(ModRecipeTypes.COOKING.get(), new RecipeWrapper(pot), level)
+                .map(r -> r.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    /** 냄비 요리 셋이 실제 재료로 찾아지고, FD 닭고기 수프와 헷갈리지 않으며, 그릇이 남고 효과가 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void desertPotDishes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack date = new ItemStack(ModItems.DRIED_DATE.get()), aloe = new ItemStack(ModItems.ALOE.get());
+        ItemStack stew = cook(level, new ItemStack(Items.MUTTON), date.copy(), fd("onion"), new ItemStack(Items.CARROT));
+        helper.assertTrue(stew.is(ModItems.DATE_MUTTON_STEW.get()), "대추야자 양고기 스튜: " + stew);
+        ItemStack soup = cook(level, fd("chicken_cuts"), aloe.copy(), aloe.copy(), fd("onion"));
+        helper.assertTrue(soup.is(ModItems.ALOE_CHICKEN_SOUP.get()), "알로에 닭고기 수프: " + soup);
+        ItemStack pilaf = cook(level, fd("rice"), date.copy(), new ItemStack(ModItems.DRIED_FIG.get()), fd("onion"));
+        helper.assertTrue(pilaf.is(ModItems.DRIED_FRUIT_PILAF.get()), "말린 과일 필라프: " + pilaf);
+        ItemStack fdSoup = cook(level, new ItemStack(Items.CHICKEN), new ItemStack(Items.CARROT), fd("cabbage_leaf"), aloe.copy());
+        helper.assertTrue(fdSoup.is(fd("chicken_soup").getItem()), "알로에는 FD 닭고기 수프의 채소로도 쓴다: " + fdSoup);
+
+        for (Item dish : List.of(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get(), ModItems.DRIED_FRUIT_PILAF.get())) {
+            helper.assertTrue(new ItemStack(dish).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다: " + dish);
+            helper.assertTrue(new ItemStack(dish).is(ModTags.Items.MEALS), "FD 식사 태그: " + dish);
+        }
+        helper.assertTrue(food(ModItems.DATE_MUTTON_STEW.get()).effects().stream().anyMatch(e -> e.effect().is(ModEffects.COMFORT)),
+                "스튜는 편안함");
+        helper.assertTrue(food(ModItems.ALOE_CHICKEN_SOUP.get()).effects().stream().anyMatch(e -> e.effect().is(MobEffects.FIRE_RESISTANCE)),
+                "알로에 수프는 화염 저항");
+        helper.assertTrue(food(ModItems.DRIED_FRUIT_PILAF.get()).effects().stream().anyMatch(e -> e.effect().is(ModEffects.NOURISHMENT)),
+                "필라프는 영양 공급");
+        helper.succeed();
+    }
+
+    /** 도마에서 야생 사막 작물을 칼로 썰면 심을 것과 염료가 늘 나온다. 음료와 단것은 FD 태그에 든다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void desertWildCropCutting(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Map<Item, List<Item>> cuts = Map.of(
+                ModItems.WILD_DATE.get(), List.of(ModItems.DATE_PIT.get(), Items.BROWN_DYE),
+                ModItems.WILD_DRAGON_FRUIT.get(), List.of(ModItems.DRAGON_FRUIT_SEEDS.get(), Items.MAGENTA_DYE),
+                ModItems.WILD_FIG.get(), List.of(ModItems.FIG_SEEDS.get(), Items.PURPLE_DYE),
+                ModItems.WILD_ALOE.get(), List.of(ModItems.ALOE.get(), Items.GREEN_DYE));
+        cuts.forEach((wild, results) -> {
+            var input = new CuttingBoardRecipeInput(new ItemStack(wild), fd("iron_knife"));
+            var recipe = level.getRecipeManager().getRecipeFor(ModRecipeTypes.CUTTING.get(), input, level);
+            helper.assertTrue(recipe.isPresent(), "도마 레시피가 없다: " + wild);
+            List<ItemStack> rolled = recipe.get().value().rollResults(level.random, 0, new RecipeWrapper(new ItemStackHandler(1)));
+            for (Item result : results) {
+                helper.assertTrue(rolled.stream().anyMatch(s -> s.is(result)), wild + " 손질: " + rolled);
+            }
+        });
+        for (Item drink : List.of(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get(), ModItems.DRAGON_FRUIT_SMOOTHIE.get())) {
+            helper.assertTrue(new ItemStack(drink).is(ModTags.Items.DRINKS), "FD 음료 태그: " + drink);
+        }
+        for (Item sweet : List.of(ModItems.DESERT_FRUIT_SALAD.get(), ModItems.FIG_TART.get(), ModItems.DATE_HONEY_BAR.get())) {
+            helper.assertTrue(new ItemStack(sweet).is(ModTags.Items.SWEETS), "FD 단것 태그: " + sweet);
+        }
         helper.succeed();
     }
 }
