@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 마흔셋 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 마흔여섯 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -236,6 +236,25 @@ public final class ProgressionAdvancementGameTests {
         }
         needsEvery(helper, player, "brewing/first_rice_wine", "brewing/every_rice_wine",
                 List.of(ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get()));
+        helper.succeed();
+    }
+
+    /** 꿀과 베리 주스는 술이 아니고, 벌꿀주와 베리 와인이 저마다 과제를 준다. 열 가지 술을 모두 얻어야 "술 익는 마을"과 경험치 50을 받고, 포도 와인은 치지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void everyDrinkNeedsAllTen(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemStack other : List.of(new ItemStack(net.minecraft.world.item.Items.HONEY_BOTTLE), new ItemStack(ModItems.BERRY_JUICE.get()),
+                wine(WineGrade.COMMON))) {
+            obtain(player, other);
+            helper.assertFalse(done(player, advancement(helper, "brewing/mead")) || done(player, advancement(helper, "brewing/berry_wine")),
+                    "벌꿀주도 베리 와인도 아니다: " + other);
+        }
+        int xp = player.totalExperience;
+        needsEvery(helper, player, "brewing/mead", "brewing/every_drink", List.of(ModItems.MEAD.get(), ModItems.BERRY_WINE.get(),
+                ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
+                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get()));
+        helper.assertTrue(done(player, advancement(helper, "brewing/berry_wine")), "베리 와인 과제");
+        helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }
 

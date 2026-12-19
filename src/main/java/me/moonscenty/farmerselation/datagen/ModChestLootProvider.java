@@ -143,7 +143,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.CHERRY_PIE.get(), 1, 1, 2))
                         .add(count(ModItems.CHERRY_PIE_SLICE.get(), 1, 3, 3))
                         .add(count(Items.PUMPKIN_PIE, 1, 2, 3))));
-        // 선술집: 술 2~4묶음 (맥주가 흔하고 과일주와 쌀 술은 가끔), 안주 요리 1~2묶음, 술과 안주 재료 2~3묶음.
+        // 선술집: 술 2~4묶음 (맥주가 흔하고 과일주와 쌀 술, 벌꿀주, 베리 와인은 가끔), 안주 요리 1~2묶음, 술과 안주 재료 2~3묶음.
         output.accept(TAVERN, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(2, 4))
                         .add(count(ModItems.BEER.get(), 1, 3, 8))
@@ -153,7 +153,9 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.PEAR_WINE.get(), 1, 2, 3))
                         .add(count(ModItems.PEACH_WINE.get(), 1, 2, 3))
                         .add(count(ModItems.MAKGEOLLI.get(), 1, 2, 4))
-                        .add(count(ModItems.CHEONGJU.get(), 1, 2, 3)))
+                        .add(count(ModItems.CHEONGJU.get(), 1, 2, 3))
+                        .add(count(ModItems.MEAD.get(), 1, 2, 4))
+                        .add(count(ModItems.BERRY_WINE.get(), 1, 2, 3)))
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
                         .add(count(ModItems.FRIED_FISH.get(), 2, 4, 8))
                         .add(count(ModItems.PAJEON.get(), 2, 4, 8))
@@ -302,7 +304,9 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.PEAR_WINE.get(), 1, 1, 1))
                         .add(count(ModItems.PEACH_WINE.get(), 1, 1, 1))
                         .add(count(ModItems.MAKGEOLLI.get(), 1, 2, 2))
-                        .add(count(ModItems.CHEONGJU.get(), 1, 1, 2))));
+                        .add(count(ModItems.CHEONGJU.get(), 1, 1, 2))
+                        .add(count(ModItems.MEAD.get(), 1, 2, 2))
+                        .add(count(ModItems.BERRY_WINE.get(), 1, 2, 2))));
     }
 
     /** 그 품종·등급의 병입 와인 한 병 (숙성 틱은 그 등급이 되는 최솟값, 오크 숙성으로 친다). */

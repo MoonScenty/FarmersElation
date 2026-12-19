@@ -22,6 +22,9 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 final class ModItemTagsProvider extends ItemTagsProvider {
+    /** 압착기에서 베리 주스가 되는 베리 (farmerselation:juice_berries). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> JUICE_BERRIES = ItemTags.create(FarmersElation.id("juice_berries"));
+
     /** 수정나무 원목·목재 (껍질 벗긴 것 포함). 판자 레시피가 받는다. */
     static final TagKey<net.minecraft.world.item.Item> CRYSTAL_LOGS = ItemTags.create(me.moonscenty.farmerselation.FarmersElation.id("crystal_logs"));
     ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
@@ -158,6 +161,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get(), ModItems.WORT.get(), ModItems.DARK_WORT.get(),
                 ModItems.WHEAT_WORT.get(), ModItems.BEER.get(), ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(),
                 ModItems.PEAR_JUICE.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.BERRY_JUICE.get(), ModItems.BERRY_WINE.get(), ModItems.MEAD.get());
         tag(ModTags.Items.DRINKS).add(ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get());
         // 안주 요리: 스튜와 치즈 수프는 수프, 그릇 요리는 FD 식사, 생선튀김과 파전은 FD 간식.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.BEER_CHEESE_SOUP.get());
@@ -176,7 +180,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
@@ -253,6 +257,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
+        // 베리 주스를 짤 수 있는 베리. 드래곤베리는 드래곤 과즙이 따로 있어 뺀다.
+        tag(JUICE_BERRIES).add(net.minecraft.world.item.Items.SWEET_BERRIES, net.minecraft.world.item.Items.GLOW_BERRIES, ModItems.STRAWBERRY.get(), ModItems.SOUL_BERRY.get(),
+                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get());
     }
 
     private static TagKey<Item> common(String path) {

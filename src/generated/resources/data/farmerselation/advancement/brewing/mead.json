@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.mead.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:mead"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.mead.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

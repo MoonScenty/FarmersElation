@@ -227,6 +227,16 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.MAKGEOLLI, ModItems.CHEONGJU);
     }
 
+    /** 발효통에서 바로 떠 마시는 술 열 가지 (설계 문서 5.6). 포도 와인은 숙성 갈래가 따로 있어 뺀다. */
+    static List<Supplier<? extends ItemLike>> vatDrinks() {
+        List<Supplier<? extends ItemLike>> drinks = new java.util.ArrayList<>(beers());
+        drinks.addAll(fruitWines());
+        drinks.addAll(riceWines());
+        drinks.add(ModItems.BERRY_WINE);
+        drinks.add(ModItems.MEAD);
+        return List.copyOf(drinks);
+    }
+
     /**
      * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
      * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
@@ -310,6 +320,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder riceWine = obtain(crops, "brewing", "first_rice_wine", ModItems.MAKGEOLLI.get(), task, 0, saver, fh,
                 anyOf(riceWines().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(riceWine, "brewing", "every_rice_wine", ModItems.CHEONGJU.get(), goal, 0, saver, fh, riceWines());
+        // 베리 와인은 과일주에서, 벌꿀주는 새 작물에서 뻗고, 벌꿀주 끝에서 열 가지 술을 모두 모은다.
+        obtain(fruitWine, "brewing", "berry_wine", ModItems.BERRY_WINE.get(), task, 0, saver, fh, anyOf(ModItems.BERRY_WINE.get()));
+        AdvancementHolder mead = obtain(crops, "brewing", "mead", ModItems.MEAD.get(), task, 0, saver, fh, anyOf(ModItems.MEAD.get()));
+        obtainAll(mead, "brewing", "every_drink", ModItems.FERMENTATION_VAT.get(), challenge, 50, saver, fh, vatDrinks());
 
         // 네더
         AdvancementHolder volcanic = obtain(root, "nether", "volcanic_soil", ModItems.VOLCANIC_SOIL.get(), task, 0, saver, fh,

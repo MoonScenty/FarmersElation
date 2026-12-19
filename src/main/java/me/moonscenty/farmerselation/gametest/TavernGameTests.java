@@ -148,7 +148,8 @@ public final class TavernGameTests {
         LootTable table = helper.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.TAVERN_CHEST));
         List<Item> drinks = List.of(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get(), ModItems.APPLE_CIDER.get(),
-                ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get());
+                ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(),
+                ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
         List<Item> dishes = List.of(ModItems.FRIED_FISH.get(), ModItems.PAJEON.get(), ModItems.BEER_CHEESE_SOUP.get(),
                 ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
                 ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get());

@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:fermenting",
+  "ingredient": {
+    "item": "minecraft:honey_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:mead"
+  },
+  "starter": [
+    {
+      "item": "farmerselation:yeast"
+    },
+    {
+      "item": "farmerselation:soul_yeast"
+    },
+    {
+      "item": "farmerselation:void_yeast"
+    }
+  ]
+}

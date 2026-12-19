@@ -253,6 +253,20 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
+    // 벌꿀주와 베리 와인 (설계 문서 5.6). 꿀병이나 베리 주스를 발효통에서 효모로 띄운다.
+    /** 벌꿀주: 꿀병을 그대로 띄운 술. 재생 20초. */
+    public static final DeferredItem<DrinkableItem> MEAD = ITEMS.register("mead",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 20 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 베리 와인: 베리 주스를 띄운 술. 포도 와인과 달리 숙성·병입하지 않는다. 행운 2분. */
+    public static final DeferredItem<DrinkableItem> BERRY_WINE = ITEMS.register("berry_wine",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.LUCK, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+
     // 쌀 술 (설계 문서 5.6). 쌀을 쪄 담근 술밑을 발효통에서 효모로 띄운다. 맥주처럼 숙성은 하지 않고, 술이라 잠깐 어지럽다.
     /** 술밑: 쌀 둘에 밀(누룩)을 섞은 걸쭉한 밑술. 막걸리가 된다. */
     public static final DeferredItem<DrinkableItem> RICE_MASH = ITEMS.register("rice_mash",
@@ -545,6 +559,7 @@ public final class ModItems {
     public static final DeferredItem<DrinkableItem> LEMON_JUICE = juice("lemon_juice");
     public static final DeferredItem<DrinkableItem> PEACH_JUICE = juice("peach_juice");
     public static final DeferredItem<DrinkableItem> PEAR_JUICE = juice("pear_juice");
+    public static final DeferredItem<DrinkableItem> BERRY_JUICE = juice("berry_juice");
     /** 포도 주스는 하나뿐이고 품종은 데이터 컴포넌트로 갖는다 ({@link GrapeDrinkItem}). 과즙 색은 포도 껍질 가운데 톤. */
     public static final DeferredItem<GrapeDrinkItem> GRAPE_JUICE = ITEMS.register("grape_juice",
             () -> new GrapeDrinkItem(juiceProperties(), varietyColors(

@@ -123,7 +123,8 @@ public final class WineryGameTests {
         int brewing = 0;
         int fruitWines = 0;
         int riceWines = 0;
-        for (int i = 0; i < 40; i++) {
+        int meadOrBerry = 0;
+        for (int i = 0; i < 120; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                     .create(LootContextParamSets.CHEST);
@@ -139,13 +140,16 @@ public final class WineryGameTests {
                     fruitWines++;
                 } else if (stack.is(ModItems.MAKGEOLLI.get()) || stack.is(ModItems.CHEONGJU.get())) {
                     riceWines++;
+                } else if (stack.is(ModItems.MEAD.get()) || stack.is(ModItems.BERRY_WINE.get())) {
+                    meadOrBerry++;
                 }
             }
         }
-        helper.assertTrue(wines >= 40, "40번에 와인 40병 이상: " + wines);
-        helper.assertTrue(brewing > 0, "40번에 홉이나 맥주가 나온다");
-        helper.assertTrue(fruitWines > 0, "40번에 과일주가 나온다");
-        helper.assertTrue(riceWines > 0, "40번에 쌀 술이 나온다");
+        helper.assertTrue(wines >= 120, "120번에 와인 120병 이상: " + wines);
+        helper.assertTrue(brewing > 0, "120번에 홉이나 맥주가 나온다");
+        helper.assertTrue(fruitWines > 0, "120번에 과일주가 나온다");
+        helper.assertTrue(riceWines > 0, "120번에 쌀 술이 나온다");
+        helper.assertTrue(meadOrBerry > 0, "120번에 벌꿀주나 베리 와인이 나온다");
         helper.succeed();
     }
 

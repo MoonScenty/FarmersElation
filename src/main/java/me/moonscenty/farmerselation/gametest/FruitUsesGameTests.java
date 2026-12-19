@@ -61,6 +61,26 @@ public final class FruitUsesGameTests {
         helper.succeed();
     }
 
+    /** 달콤한 베리부터 공허베리까지 어느 베리든 둘이면 베리 주스 한 병이 된다. 드래곤베리는 그대로 드래곤 과즙이고, 하나로는 모자란다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void anyBerryPressesIntoBerryJuice(GameTestHelper helper) {
+        for (Item berry : List.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES, ModItems.STRAWBERRY.get(), ModItems.SOUL_BERRY.get(),
+                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get())) {
+            helper.assertTrue(press(helper, berry, 2).is(ModItems.BERRY_JUICE.get()), "베리 주스: " + berry);
+            helper.assertTrue(press(helper, berry, 1).isEmpty(), "하나로는 모자란다: " + berry);
+        }
+        helper.assertTrue(press(helper, ModItems.DRAGON_BERRY.get(), 2).is(ModItems.DRAGON_JUICE.get()), "드래곤 과즙은 그대로");
+        helper.assertTrue(new ItemStack(ModItems.BERRY_JUICE.get()).is(Tags.Items.DRINKS_JUICE), "주스 태그");
+        helper.succeed();
+    }
+
+    private static ItemStack press(GameTestHelper helper, Item fruit, int count) {
+        var level = helper.getLevel();
+        var input = new me.moonscenty.farmerselation.recipe.PressingInput(new ItemStack(fruit, count), new ItemStack(Items.GLASS_BOTTLE));
+        return level.getRecipeManager().getRecipeFor(me.moonscenty.farmerselation.registry.ModRecipes.PRESSING.get(), input, level)
+                .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
     /** 체리 파이: 밀·체리·설탕·FD 파이 껍질로 굽고, 조각 넷을 모아도 파이. */
     @GameTest(template = "empty_5x4x5")
     public static void cherryPieRecipes(GameTestHelper helper) {

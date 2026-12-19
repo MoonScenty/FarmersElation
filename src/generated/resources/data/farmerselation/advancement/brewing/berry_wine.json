@@ -1,0 +1,33 @@
+{
+  "parent": "farmerselation:brewing/first_fruit_wine",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:berry_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.berry_wine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:berry_wine"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.berry_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

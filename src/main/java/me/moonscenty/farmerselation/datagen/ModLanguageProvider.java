@@ -343,6 +343,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "every_fruit_wine", "The Orchard Cellar", "Obtain apple cider, pear wine and peach wine",
                     "first_rice_wine", "Rice in a Bowl, Rice in a Cup", "Ferment rice mash into makgeolli or cheongju",
                     "every_rice_wine", "Cloudy Cup, Clear Cup", "Obtain makgeolli and cheongju",
+                    "berry_wine", "Out of the Bushes", "Ferment berry juice into berry wine",
+                    "mead", "What the Bees Began", "Ferment honey into mead",
+                    "every_drink", "The Whole Cellar", "Obtain all ten drinks brewed in the fermentation vat, from beer to mead",
                     "volcanic_soil", "Burning Ground", "Obtain volcanic soil",
                     "nether_crops", "Fields of Fire", "Harvest a Nether crop",
                     "nether_greenhouse", "Glass Against the Heat", "Obtain Nether greenhouse glass",
@@ -445,6 +448,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "Apple Cider");
             add(ModItems.PEAR_WINE.get(), "Pear Wine");
             add(ModItems.PEACH_WINE.get(), "Peach Wine");
+            add(ModItems.BERRY_JUICE.get(), "Berry Juice");
+            add(ModItems.BERRY_WINE.get(), "Berry Wine");
+            add(ModItems.MEAD.get(), "Mead");
             add(ModItems.RICE_MASH.get(), "Rice Mash");
             add(ModItems.CLEAR_RICE_MASH.get(), "Clear Rice Mash");
             add(ModItems.MAKGEOLLI.get(), "Makgeolli");
@@ -1121,6 +1127,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "every_fruit_wine", "과수원 술 창고", "사과주, 배주, 복숭아주를 모두 얻는다",
                     "first_rice_wine", "쌀로 빚은 한 사발", "술밑을 발효시켜 막걸리나 청주를 빚는다",
                     "every_rice_wine", "흐린 술, 맑은 술", "막걸리와 청주를 모두 얻는다",
+                    "berry_wine", "덤불에서 잔으로", "베리 주스를 발효시켜 베리 와인을 빚는다",
+                    "mead", "벌이 시작한 술", "꿀을 발효시켜 벌꿀주를 빚는다",
+                    "every_drink", "술 익는 마을", "맥주부터 벌꿀주까지 발효통에서 빚는 술 열 가지를 모두 얻는다",
                     "volcanic_soil", "타오르는 땅", "화산 토양을 얻는다",
                     "nether_crops", "불의 밭", "네더 작물을 거둔다",
                     "nether_greenhouse", "열기를 막는 유리", "네더 온실 유리를 얻는다",
@@ -1223,6 +1232,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "사과주");
             add(ModItems.PEAR_WINE.get(), "배주");
             add(ModItems.PEACH_WINE.get(), "복숭아주");
+            add(ModItems.BERRY_JUICE.get(), "베리 주스");
+            add(ModItems.BERRY_WINE.get(), "베리 와인");
+            add(ModItems.MEAD.get(), "벌꿀주");
             add(ModItems.RICE_MASH.get(), "술밑");
             add(ModItems.CLEAR_RICE_MASH.get(), "맑은 술밑");
             add(ModItems.MAKGEOLLI.get(), "막걸리");

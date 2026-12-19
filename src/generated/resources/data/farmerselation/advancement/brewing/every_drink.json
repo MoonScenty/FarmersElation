@@ -1,0 +1,154 @@
+{
+  "parent": "farmerselation:brewing/mead",
+  "criteria": {
+    "apple_cider": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:apple_cider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "berry_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:berry_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cheongju": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheongju"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dark_beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "makgeolli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:makgeolli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mead": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mead"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "peach_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peach_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pear_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pear_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "wheat_beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:wheat_beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_drink.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:fermentation_vat"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "beer"
+    ],
+    [
+      "wheat_beer"
+    ],
+    [
+      "dark_beer"
+    ],
+    [
+      "apple_cider"
+    ],
+    [
+      "pear_wine"
+    ],
+    [
+      "peach_wine"
+    ],
+    [
+      "makgeolli"
+    ],
+    [
+      "cheongju"
+    ],
+    [
+      "berry_wine"
+    ],
+    [
+      "mead"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

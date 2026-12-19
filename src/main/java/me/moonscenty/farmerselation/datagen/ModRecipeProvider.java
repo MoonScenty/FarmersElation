@@ -1439,6 +1439,11 @@ final class ModRecipeProvider extends RecipeProvider {
         pressing(output, "lemon_juice", ModItems.LEMON.get(), ModItems.LEMON_JUICE.get());
         pressing(output, "peach_juice", ModItems.PEACH.get(), ModItems.PEACH_JUICE.get());
         pressing(output, "pear_juice", ModItems.PEAR.get(), ModItems.PEAR_JUICE.get());
+        // 베리 주스: 즙을 낼 수 있는 베리 태그로 받는다. 과즙이 따로 있는 드래곤베리는 들지 않는다.
+        output.accept(FarmersElation.id("pressing/berry_juice"),
+                new PressingRecipe(SizedIngredient.of(ModItemTagsProvider.JUICE_BERRIES, 2), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.BERRY_JUICE.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
         pressing(output, "lava_melon_juice", ModItems.LAVA_MELON_SLICE.get(), ModItems.LAVA_MELON_JUICE.get());
         pressing(output, "dragon_juice", ModItems.DRAGON_BERRY.get(), ModItems.DRAGON_JUICE.get());
         // 포도즙: 품종마다 레시피 하나, 결과에 품종을 담는다 (설계 문서 5.4). 다른 과일처럼 2개를 짠다.
@@ -1674,11 +1679,14 @@ final class ModRecipeProvider extends RecipeProvider {
         fermenting(output, "cheongju", ModItems.CLEAR_RICE_MASH.get(), ModItems.CHEONGJU.get());
     }
 
-    /** 과일주 (설계 문서 5.6): 압착기로 짠 주스를 그대로 발효통에 붓고 효모로 띄운다. */
+    /** 과일주와 베리 와인, 벌꿀주 (설계 문서 5.6): 압착기로 짠 주스나 꿀병을 그대로 발효통에 붓고 효모로 띄운다. */
     private void fruitWines(RecipeOutput output) {
         fermenting(output, "apple_cider", ModItems.APPLE_JUICE.get(), ModItems.APPLE_CIDER.get());
         fermenting(output, "pear_wine", ModItems.PEAR_JUICE.get(), ModItems.PEAR_WINE.get());
         fermenting(output, "peach_wine", ModItems.PEACH_JUICE.get(), ModItems.PEACH_WINE.get());
+        fermenting(output, "berry_wine", ModItems.BERRY_JUICE.get(), ModItems.BERRY_WINE.get());
+        // 벌꿀주: 꿀병을 그대로 붓는다. 꿀병도 한 병이라 빈 병이 돌아온다.
+        fermenting(output, "mead", Items.HONEY_BOTTLE, ModItems.MEAD.get());
     }
 
     /** 발효통: 액체 한 병이 술 한 병이 된다. 효모는 와인과 똑같이 세 가지를 다 받고 시간도 같다. */

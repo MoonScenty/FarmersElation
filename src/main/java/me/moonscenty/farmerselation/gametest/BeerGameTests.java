@@ -140,6 +140,18 @@ public final class BeerGameTests {
         ferment(helper, ModItems.PEACH_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.SOUL_YEAST.get(), ModItems.PEACH_WINE.get());
     }
 
+    /** 꿀병은 그대로 벌꿀주가 된다. 베리 주스와는 섞이지 않는다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void honeyFermentsIntoMead(GameTestHelper helper) {
+        ferment(helper, Items.HONEY_BOTTLE, ModItems.BERRY_JUICE.get(), ModItems.YEAST.get(), ModItems.MEAD.get());
+    }
+
+    /** 베리 주스는 베리 와인이 된다. 꿀병과는 섞이지 않는다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void berryJuiceFermentsIntoBerryWine(GameTestHelper helper) {
+        ferment(helper, ModItems.BERRY_JUICE.get(), Items.HONEY_BOTTLE, ModItems.SOUL_YEAST.get(), ModItems.BERRY_WINE.get());
+    }
+
     /** 쌀 둘과 밀은 술밑, 쌀 셋은 맑은 술밑. 쌀 하나는 그대로 FD 쌀밥이고, 쌀과 보리는 그대로 보리밥이다. */
     @GameTest(template = EMPTY)
     public static void riceCooksIntoMash(GameTestHelper helper) {
@@ -189,13 +201,13 @@ public final class BeerGameTests {
                 .thenSucceed();
     }
 
-    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수, 막걸리는 편안함, 청주는 야간 투시를 2분 주고 잠깐 어지럽다. 맥즙과 술밑은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
+    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수, 막걸리는 편안함, 청주는 야간 투시, 베리 와인은 행운을 2분, 벌꿀주는 재생을 20초 주고 잠깐 어지럽다. 맥즙과 술밑은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
     @GameTest(template = EMPTY)
     public static void beerEffects(GameTestHelper helper) {
         for (Item drink : List.of(ModItems.WORT.get(), ModItems.DARK_WORT.get(), ModItems.WHEAT_WORT.get(), ModItems.BEER.get(),
                 ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
                 ModItems.PEACH_WINE.get(), ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(),
-                ModItems.CHEONGJU.get())) {
+                ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get())) {
             ItemStack stack = new ItemStack(drink);
             helper.assertTrue(stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE), "병이 남는다: " + stack);
             helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "배불러도 마신다: " + stack);
@@ -206,6 +218,10 @@ public final class BeerGameTests {
         assertDrunk(helper, ModItems.APPLE_CIDER.get(), MobEffects.MOVEMENT_SPEED);
         assertDrunk(helper, ModItems.PEAR_WINE.get(), MobEffects.FIRE_RESISTANCE);
         assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION);
+        assertDrunk(helper, ModItems.BERRY_WINE.get(), MobEffects.LUCK);
+        Player mead = drink(helper, ModItems.MEAD.get());
+        helper.assertTrue(mead.hasEffect(MobEffects.REGENERATION) && mead.getEffect(MobEffects.REGENERATION).getDuration() == 400
+                && mead.hasEffect(MobEffects.CONFUSION), "벌꿀주: 재생 20초, 잠깐 어지럽다");
         assertDrunk(helper, ModItems.MAKGEOLLI.get(), vectorwing.farmersdelight.common.registry.ModEffects.COMFORT);
         assertDrunk(helper, ModItems.CHEONGJU.get(), MobEffects.NIGHT_VISION);
         helper.assertTrue(drink(helper, ModItems.WORT.get()).getActiveEffects().isEmpty(), "맥즙은 술이 아니다");
