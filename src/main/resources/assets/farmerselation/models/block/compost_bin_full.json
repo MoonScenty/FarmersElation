@@ -1,0 +1,548 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "slat": "minecraft:block/spruce_planks",
+    "post": "minecraft:block/stripped_spruce_log",
+    "post_top": "minecraft:block/stripped_spruce_log_top",
+    "fill": "minecraft:block/composter_compost"
+  },
+  "elements": [
+    {
+      "name": "바닥",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "기둥",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2,
+        16,
+        2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#post_top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#post",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "기둥",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        2,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#post_top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#post",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "기둥",
+      "from": [
+        14,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#post_top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#post",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "기둥",
+      "from": [
+        14,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#post_top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        2,
+        0.5
+      ],
+      "to": [
+        14,
+        5,
+        1.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        2,
+        14.5
+      ],
+      "to": [
+        14,
+        5,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        0.5,
+        2,
+        2
+      ],
+      "to": [
+        1.5,
+        5,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        14.5,
+        2,
+        2
+      ],
+      "to": [
+        15.5,
+        5,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        7,
+        0.5
+      ],
+      "to": [
+        14,
+        10,
+        1.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        7,
+        14.5
+      ],
+      "to": [
+        14,
+        10,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        0.5,
+        7,
+        2
+      ],
+      "to": [
+        1.5,
+        10,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        14.5,
+        7,
+        2
+      ],
+      "to": [
+        15.5,
+        10,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        12,
+        0.5
+      ],
+      "to": [
+        14,
+        15,
+        1.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        2,
+        12,
+        14.5
+      ],
+      "to": [
+        14,
+        15,
+        15.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "north": {
+          "texture": "#slat"
+        },
+        "south": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        0.5,
+        12,
+        2
+      ],
+      "to": [
+        1.5,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "널",
+      "from": [
+        14.5,
+        12,
+        2
+      ],
+      "to": [
+        15.5,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#slat"
+        },
+        "up": {
+          "texture": "#slat"
+        },
+        "west": {
+          "texture": "#slat"
+        },
+        "east": {
+          "texture": "#slat"
+        }
+      }
+    },
+    {
+      "name": "퇴비",
+      "from": [
+        1.5,
+        1,
+        1.5
+      ],
+      "to": [
+        14.5,
+        14,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fill"
+        },
+        "north": {
+          "texture": "#fill"
+        },
+        "south": {
+          "texture": "#fill"
+        },
+        "west": {
+          "texture": "#fill"
+        },
+        "east": {
+          "texture": "#fill"
+        }
+      }
+    }
+  ]
+}

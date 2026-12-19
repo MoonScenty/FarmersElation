@@ -1008,6 +1008,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_OMELETTE.get(), "Cheese Omelette");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "Cheese Tteokbokki");
             add("jei." + FarmersElation.MOD_ID + ".aging", "Aging");
+            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "Right-click with anything a composter accepts until the bin is full (about 25 crops). After 5 minutes it rots down into organic compost; right-click with an empty hand to take it out.");
             add("jei." + FarmersElation.MOD_ID + ".info.butter", "Pour a milk bucket into a Butter Churn, then right-click it with an empty hand 8 times to churn 2 butter.");
             add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "Pour a milk bucket into a Cheese Making Station and add lemon juice. After 2 minutes the milk curdles; right-click with an empty hand to take the fresh cheese wheel. Age it on an Aging Rack for a day to get an aged cheese wheel, which can be sliced with a knife.");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".butter_churn", "Butter Churn");
@@ -1192,6 +1193,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
             add(ModBlocks.IRRIGATION_CHANNEL.get(), "Irrigation Channel");
+            add(ModBlocks.COMPOST_BIN.get(), "Compost Bin");
             add(ModBlocks.SPRINKLER.get(), "Sprinkler");
             add(ModBlocks.SCARECROW.get(), "Scarecrow");
             add(ModItems.SEED_POUCH.get(), "Seed Pouch");
@@ -2245,6 +2247,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_OMELETTE.get(), "치즈 오믈렛");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "치즈 떡볶이");
             add("jei." + FarmersElation.MOD_ID + ".aging", "숙성");
+            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "퇴비통에 넣을 수 있는 것을 들고 우클릭해 가득 채운다 (작물 25개쯤). 5분 동안 삭으면 유기 퇴비가 되고, 빈손으로 우클릭해 꺼낸다.");
             add("jei." + FarmersElation.MOD_ID + ".info.butter", "버터 제조기에 우유 양동이를 붓고 빈손으로 8번 우클릭해 저으면 버터 2개가 나온다.");
             add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "치즈 제조대에 우유 양동이를 붓고 레몬즙을 넣는다. 2분 뒤 우유가 엉기면 빈손으로 우클릭해 생치즈 덩이를 꺼낸다. 숙성 선반에서 하루 숙성하면 칼로 잘라 먹는 숙성 치즈 덩이가 된다.");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".butter_churn", "버터 제조기");
@@ -2428,6 +2431,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");
             add(ModBlocks.IRRIGATION_CHANNEL.get(), "관개 수로");
+            add(ModBlocks.COMPOST_BIN.get(), "퇴비 상자");
             add(ModBlocks.SPRINKLER.get(), "스프링클러");
             add(ModBlocks.SCARECROW.get(), "허수아비");
             add(ModItems.SEED_POUCH.get(), "종자 주머니");

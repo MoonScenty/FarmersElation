@@ -29,6 +29,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
+import me.moonscenty.farmerselation.block.CompostBinBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
 import me.moonscenty.farmerselation.block.CheeseStationBlock;
@@ -339,6 +340,14 @@ final class ModBlockStateProvider extends BlockStateProvider {
         pie("crimson_apple_pie", ModBlocks.CRIMSON_APPLE_PIE.get(), pieBottom, pieSide);
         pie("starlight_berry_pie", ModBlocks.STARLIGHT_BERRY_PIE.get(), pieBottom, pieSide);
         galaxyCake();
+
+        // 퇴비 상자: 찬 만큼 더미가 올라오고, 다 삭으면 유기 퇴비 색. 아이템은 빈 상자.
+        getVariantBuilder(ModBlocks.COMPOST_BIN.get()).forAllStates(state -> {
+            CompostBinBlock.Contents contents = state.getValue(CompostBinBlock.CONTENTS);
+            String suffix = contents == CompostBinBlock.Contents.EMPTY ? "" : "_" + contents.getSerializedName();
+            return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/compost_bin" + suffix))).build();
+        });
+        simpleBlockItem(ModBlocks.COMPOST_BIN.get(), models().getExistingFile(modLoc("block/compost_bin")));
 
         // 발효 항아리: 비었으면 열린 입, 익는 중에는 뚜껑, 다 익으면 열린 입에 김치·깍두기. 아이템은 빈 항아리.
         ModelFile emptyJar = models().getExistingFile(modLoc("block/fermentation_jar"));

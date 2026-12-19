@@ -211,6 +211,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
             dropSelf(set.block().get());
         }
         dropSelf(ModBlocks.FERTILIZER_SPREADER.get());
+        dropSelf(ModBlocks.COMPOST_BIN.get());
         dropSelf(ModBlocks.SPRINKLER.get());
         add(ModBlocks.SCARECROW.get(), this::createDoorTable);
         dropSelf(ModBlocks.FERMENTATION_JAR.get());

@@ -18,6 +18,7 @@ import me.moonscenty.farmerselation.block.entity.PastaMakerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.ButterChurnBlockEntity;
 import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FertilizerSpreaderBlockEntity;
+import me.moonscenty.farmerselation.block.entity.CompostBinBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
 import me.moonscenty.farmerselation.block.entity.FoodPressBlockEntity;
@@ -92,6 +93,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FertilizerSpreaderBlockEntity>> FERTILIZER_SPREADER =
             BLOCK_ENTITY_TYPES.register("fertilizer_spreader",
                     () -> BlockEntityType.Builder.of(FertilizerSpreaderBlockEntity::new, ModBlocks.FERTILIZER_SPREADER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompostBinBlockEntity>> COMPOST_BIN =
+            BLOCK_ENTITY_TYPES.register("compost_bin",
+                    () -> BlockEntityType.Builder.of(CompostBinBlockEntity::new, ModBlocks.COMPOST_BIN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER =
             BLOCK_ENTITY_TYPES.register("sprinkler",
                     () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));

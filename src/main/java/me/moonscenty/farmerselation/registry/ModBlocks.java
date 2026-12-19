@@ -53,6 +53,7 @@ import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
+import me.moonscenty.farmerselation.block.CompostBinBlock;
 import me.moonscenty.farmerselation.block.CranberryCropBlock;
 import me.moonscenty.farmerselation.block.LotusRootCropBlock;
 import me.moonscenty.farmerselation.block.CinnamonLogBlock;
@@ -1111,6 +1112,16 @@ public final class ModBlocks {
     /** 관개 수로: 물을 끌어다 둘레 밭을 적신다 ({@link IrrigationChannelBlock}). 벽돌로 만든다. */
     public static final DeferredBlock<IrrigationChannelBlock> IRRIGATION_CHANNEL = BLOCKS.register("irrigation_channel",
             () -> new IrrigationChannelBlock(Block.Properties.ofFullCopy(Blocks.BRICKS)));
+
+    /** 퇴비 상자: 남는 작물을 모아 유기 퇴비로 삭힌다 ({@link CompostBinBlock}). */
+    public static final DeferredBlock<CompostBinBlock> COMPOST_BIN = BLOCKS.register("compost_bin",
+            () -> new CompostBinBlock(Block.Properties.of()
+                    .mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.5F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .noOcclusion()));
 
     /** 스프링클러: 물을 한 번 채우면 둘레 13×13의 경작지를 적신다 ({@link SprinklerBlock}). 밭 위에 놓아도 경작지가 흙이 되지 않는다. */
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.register("sprinkler",

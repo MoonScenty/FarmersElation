@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "contents=empty": {
+      "model": "farmerselation:block/compost_bin"
+    },
+    "contents=fill1": {
+      "model": "farmerselation:block/compost_bin_fill1"
+    },
+    "contents=fill2": {
+      "model": "farmerselation:block/compost_bin_fill2"
+    },
+    "contents=fill3": {
+      "model": "farmerselation:block/compost_bin_fill3"
+    },
+    "contents=full": {
+      "model": "farmerselation:block/compost_bin_full"
+    },
+    "contents=ready": {
+      "model": "farmerselation:block/compost_bin_ready"
+    }
+  }
+}

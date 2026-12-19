@@ -27,6 +27,7 @@ import net.minecraft.network.chat.Component;
 @JeiPlugin
 public class JeiCompat implements IModPlugin {
     private static final ResourceLocation UID = FarmersElation.id("jei_plugin");
+    static final String INFO_COMPOST_BIN = "jei." + FarmersElation.MOD_ID + ".info.compost_bin";
     static final String INFO_BUTTER = "jei." + FarmersElation.MOD_ID + ".info.butter";
     static final String INFO_FRESH_CHEESE = "jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel";
 
@@ -85,6 +86,8 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(PastaMakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PASTA_MAKING.get()));
         registration.addRecipes(PreservingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESERVING.get()));
         // 버터 제조기·치즈 제조대는 레시피 대신 손으로 하는 순서라 설명 쪽지로 보인다.
+        registration.addItemStackInfo(new ItemStack(ModItems.COMPOST_BIN.get()), Component.translatable(INFO_COMPOST_BIN));
+        registration.addItemStackInfo(new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.ORGANIC_COMPOST.get()), Component.translatable(INFO_COMPOST_BIN));
         registration.addItemStackInfo(new ItemStack(ModItems.BUTTER.get()), Component.translatable(INFO_BUTTER));
         registration.addItemStackInfo(new ItemStack(ModItems.FRESH_CHEESE_WHEEL.get()), Component.translatable(INFO_FRESH_CHEESE));
         registration.addRecipes(GrindingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRINDING.get()));

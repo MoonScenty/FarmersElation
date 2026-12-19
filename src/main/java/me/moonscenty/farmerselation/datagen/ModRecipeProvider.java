@@ -1257,6 +1257,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.BRICK)
                 .unlockedBy("has_brick", has(Items.BRICK))
                 .save(output);
+        // 퇴비 상자: 판자 상자 바닥에 짚을 깐다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COMPOST_BIN.get())
+                .pattern("P P")
+                .pattern("PSP")
+                .pattern("PPP")
+                .define('P', ItemTags.PLANKS)
+                .define('S', vectorwing.farmersdelight.common.registry.ModItems.STRAW.get())
+                .unlockedBy("has_straw", has(vectorwing.farmersdelight.common.registry.ModItems.STRAW.get()))
+                .save(output);
         // 스프링클러: 구리 노즐 둘과 쇠 대롱 머리, 구리 기둥.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER.get())
                 .pattern("CIC")
