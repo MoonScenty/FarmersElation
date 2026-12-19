@@ -51,6 +51,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "lavender_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lavender_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "milk_tea": {
       "conditions": {
         "items": [
@@ -106,6 +116,9 @@
     ],
     [
       "mint_tea"
+    ],
+    [
+      "lavender_tea"
     ]
   ],
   "sends_telemetry_event": true

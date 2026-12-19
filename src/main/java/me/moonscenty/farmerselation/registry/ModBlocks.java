@@ -158,6 +158,13 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> CELERY_CROP = crop("celery_crop", () -> ModItems.CELERY_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> RYE_CROP = crop("rye_crop", () -> ModItems.RYE.get());
     public static final DeferredBlock<FourStageCropBlock> BLACKBERRY_CROP = crop("blackberry_crop", () -> ModItems.BLACKBERRY.get());
+    // 로즈마리와 라벤더는 거둔 가지를 그대로 꽂고, 타임, 파슬리, 오레가노는 씨앗을, 사프란은 알뿌리를 심는다.
+    public static final DeferredBlock<FourStageCropBlock> ROSEMARY_CROP = crop("rosemary_crop", () -> ModItems.ROSEMARY.get());
+    public static final DeferredBlock<FourStageCropBlock> THYME_CROP = crop("thyme_crop", () -> ModItems.THYME_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> PARSLEY_CROP = crop("parsley_crop", () -> ModItems.PARSLEY_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> OREGANO_CROP = crop("oregano_crop", () -> ModItems.OREGANO_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> SAFFRON_CROP = crop("saffron_crop", () -> ModItems.SAFFRON_BULB.get());
+    public static final DeferredBlock<FourStageCropBlock> LAVENDER_CROP = crop("lavender_crop", () -> ModItems.LAVENDER.get());
     /** 홉: 장대를 타고 오르는 덩굴이라 옥수수처럼 2칸으로 자란다. 맥주 재료. */
     public static final DeferredBlock<TallCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new TallCropBlock(() -> ModItems.HOP_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -204,6 +211,12 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_CELERY = wildCrop("wild_celery", MobEffects.WATER_BREATHING, 6);
     public static final DeferredBlock<WildCropBlock> WILD_RYE = wildCrop("wild_rye", MobEffects.DIG_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_BLACKBERRY = wildCrop("wild_blackberry", MobEffects.NIGHT_VISION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_ROSEMARY = wildCrop("wild_rosemary", MobEffects.DAMAGE_BOOST, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_THYME = wildCrop("wild_thyme", MobEffects.DAMAGE_RESISTANCE, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_PARSLEY = wildCrop("wild_parsley", MobEffects.ABSORPTION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_OREGANO = wildCrop("wild_oregano", MobEffects.FIRE_RESISTANCE, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_SAFFRON = wildCrop("wild_saffron", MobEffects.DIG_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_LAVENDER = wildCrop("wild_lavender", MobEffects.REGENERATION, 5);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -882,6 +895,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> ASPARAGUS_CRATE = crate("asparagus_crate");
     public static final DeferredBlock<Block> CELERY_CRATE = crate("celery_crate");
     public static final DeferredBlock<Block> BLACKBERRY_CRATE = crate("blackberry_crate");
+    public static final DeferredBlock<Block> ROSEMARY_CRATE = crate("rosemary_crate");
+    public static final DeferredBlock<Block> THYME_CRATE = crate("thyme_crate");
+    public static final DeferredBlock<Block> PARSLEY_CRATE = crate("parsley_crate");
+    public static final DeferredBlock<Block> OREGANO_CRATE = crate("oregano_crate");
+    public static final DeferredBlock<Block> SAFFRON_CRATE = crate("saffron_crate");
+    public static final DeferredBlock<Block> LAVENDER_CRATE = crate("lavender_crate");
     /** 호밀 자루와 귀리 자루: 보리 자루와 같다. */
     public static final DeferredBlock<Block> RYE_BAG = BLOCKS.register("rye_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));

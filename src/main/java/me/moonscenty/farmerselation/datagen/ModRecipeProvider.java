@@ -96,6 +96,7 @@ final class ModRecipeProvider extends RecipeProvider {
         vegetableAndBeanFoods(output);
         saladsAndFruitFoods(output);
         rootAndRyeFoods(output);
+        herbFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -2673,6 +2674,80 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/minestrone"));
     }
 
+    /** 허브 (설계 문서 4.1): 로즈마리, 타임, 파슬리, 오레가노, 사프란, 라벤더로 만드는 요리. */
+    private void herbFoods(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_ROSEMARY_LAMB_CHOPS.get())
+                .requires(RAW_MUTTON)
+                .requires(ModItems.ROSEMARY.get())
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.BLACK_PEPPER.get())
+                .unlockedBy("has_rosemary", has(ModItems.ROSEMARY.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()), RecipeCategory.FOOD, ModItems.ROSEMARY_LAMB_CHOPS.get(), 0.35F, 200)
+                .unlockedBy("has_raw_rosemary_lamb_chops", has(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()), RecipeCategory.FOOD, ModItems.ROSEMARY_LAMB_CHOPS.get(), 0.35F, 100)
+                .unlockedBy("has_raw_rosemary_lamb_chops", has(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()))
+                .save(output, FarmersElation.id("rosemary_lamb_chops_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()), RecipeCategory.FOOD, ModItems.ROSEMARY_LAMB_CHOPS.get(), 0.35F, 600)
+                .unlockedBy("has_raw_rosemary_lamb_chops", has(ModItems.RAW_ROSEMARY_LAMB_CHOPS.get()))
+                .save(output, FarmersElation.id("rosemary_lamb_chops_from_campfire_cooking"));
+        grilling(output, "rosemary_lamb_chops", ModItems.RAW_ROSEMARY_LAMB_CHOPS.get(), ModItems.ROSEMARY_LAMB_CHOPS.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.GREEK_SALAD.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .requires(ModItems.CUCUMBER.get())
+                .requires(ModItems.OLIVE.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(ModItems.OREGANO.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_oregano", has(ModItems.OREGANO.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_LAVENDER_SHORTBREAD.get(), 4)
+                .requires(ModItems.LAVENDER.get())
+                .requires(ModItems.WHEAT_FLOUR.get(), 2)
+                .requires(ModItems.BUTTER.get())
+                .requires(Items.SUGAR)
+                .unlockedBy("has_lavender", has(ModItems.LAVENDER.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/lavender_shortbread"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_LAVENDER_SHORTBREAD.get()),
+                        new ItemStack(ModItems.LAVENDER_SHORTBREAD.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CREAM_OF_MUSHROOM_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(Items.BROWN_MUSHROOM, 2)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.THYME.get())
+                .unlockedByAnyIngredient(ModItems.THYME.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cream_of_mushroom_soup"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.AGLIO_E_OLIO.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.GARLIC.get(), 2)
+                .addIngredient(ModItems.OLIVE_OIL.get())
+                .addIngredient(ModItems.CHILI_POWDER.get())
+                .addIngredient(ModItems.PARSLEY.get())
+                .unlockedByAnyIngredient(ModItems.PARSLEY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/aglio_e_olio"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PAELLA.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.SAFFRON.get())
+                .addIngredient(RAW_FISH)
+                .addIngredient(ModItems.BELL_PEPPER.get())
+                .addIngredient(ONIONS)
+                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .unlockedByAnyIngredient(ModItems.SAFFRON.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/paella"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.LAVENDER_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.LAVENDER.get(), 2)
+                .unlockedByAnyIngredient(ModItems.LAVENDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/lavender_tea"));
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2885,19 +2960,19 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.BROWN, List.of("rye", "oats", "date", "coffee")),
             Map.entry(DyeColor.RED, List.of("bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
-            Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
+            Map.entry(DyeColor.ORANGE, List.of("saffron", "flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
             Map.entry(DyeColor.YELLOW, List.of("pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
             Map.entry(DyeColor.LIME, List.of("celery", "lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("asparagus", "broccoli", "spinach", "basil", "aloe", "ender_pepper")),
+            Map.entry(DyeColor.GREEN, List.of("parsley", "asparagus", "broccoli", "spinach", "basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
-            Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
+            Map.entry(DyeColor.LIGHT_BLUE, List.of("rosemary", "soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
             Map.entry(DyeColor.BLUE, List.of("blueberry", "blue_flame_pepper", "void_mushroom", "starlight_grape")),
-            Map.entry(DyeColor.PURPLE, List.of("turnip", "eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
+            Map.entry(DyeColor.PURPLE, List.of("lavender", "turnip", "eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
                     "void_grape")),
-            Map.entry(DyeColor.MAGENTA, List.of("sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
-            Map.entry(DyeColor.PINK, List.of("raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
+            Map.entry(DyeColor.MAGENTA, List.of("oregano", "sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
+            Map.entry(DyeColor.PINK, List.of("thyme", "raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
 
     /** FD 도마: 모든 야생 작물과 포도 덤불을 FD 야생 작물처럼 썬다. 염료를 정하지 않은 작물이 있으면 데이터 생성이 멈춘다. */
     private static void wildCropCutting(RecipeOutput output) {
@@ -3010,6 +3085,10 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),
+                Map.entry("thyme", 2),
+                Map.entry("parsley", 2),
+                Map.entry("oregano", 2),
+                Map.entry("saffron", 1),
                 Map.entry("turnip", 2),
                 Map.entry("cauliflower", 2),
                 Map.entry("asparagus", 2),

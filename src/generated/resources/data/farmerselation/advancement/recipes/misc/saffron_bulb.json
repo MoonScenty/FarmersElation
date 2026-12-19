@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_saffron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:saffron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:saffron_bulb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_saffron"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:saffron_bulb"
+    ]
+  }
+}

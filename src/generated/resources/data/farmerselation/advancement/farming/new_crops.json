@@ -45,7 +45,13 @@
               "farmerselation:asparagus",
               "farmerselation:celery",
               "farmerselation:rye",
-              "farmerselation:blackberry"
+              "farmerselation:blackberry",
+              "farmerselation:rosemary",
+              "farmerselation:thyme",
+              "farmerselation:parsley",
+              "farmerselation:oregano",
+              "farmerselation:saffron",
+              "farmerselation:lavender"
             ]
           }
         ]

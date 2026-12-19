@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:tomato"
+    },
+    {
+      "item": "farmerselation:cucumber"
+    },
+    {
+      "item": "farmerselation:olive"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "farmerselation:oregano"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:greek_salad"
+  }
+}

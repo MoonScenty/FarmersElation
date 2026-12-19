@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rosemary_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rosemary_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:rosemary_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rosemary_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:rosemary_from_crate"
+    ]
+  }
+}

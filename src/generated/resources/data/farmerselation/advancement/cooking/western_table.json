@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/pizza",
   "criteria": {
+    "aglio_e_olio": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:aglio_e_olio"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "broccoli_cheese_soup": {
       "conditions": {
         "items": [
@@ -61,6 +71,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cream_of_mushroom_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cream_of_mushroom_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cream_pasta": {
       "conditions": {
         "items": [
@@ -76,6 +96,16 @@
         "items": [
           {
             "items": "farmerselation:garlic_butter_steak"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "greek_salad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:greek_salad"
           }
         ]
       },
@@ -141,6 +171,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "paella": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:paella"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pastrami_sandwich": {
       "conditions": {
         "items": [
@@ -196,6 +236,16 @@
         "items": [
           {
             "items": "farmerselation:potato_salad"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rosemary_lamb_chops": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rosemary_lamb_chops"
           }
         ]
       },
@@ -288,6 +338,21 @@
     ],
     [
       "pastrami_sandwich"
+    ],
+    [
+      "rosemary_lamb_chops"
+    ],
+    [
+      "cream_of_mushroom_soup"
+    ],
+    [
+      "aglio_e_olio"
+    ],
+    [
+      "greek_salad"
+    ],
+    [
+      "paella"
     ]
   ],
   "sends_telemetry_event": true

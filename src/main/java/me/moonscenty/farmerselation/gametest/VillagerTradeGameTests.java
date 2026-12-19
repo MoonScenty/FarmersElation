@@ -78,10 +78,12 @@ public final class VillagerTradeGameTests {
         helper.assertTrue(sells(apprentice, ModItems.SPINACH_SEEDS.get()) && sells(apprentice, ModItems.ZUCCHINI_SEEDS.get()), "견습: 시금치와 애호박 씨앗");
         helper.assertTrue(sells(apprentice, ModItems.LETTUCE_SEEDS.get()) && sells(apprentice, ModItems.BELL_PEPPER_SEEDS.get())
                 && sells(apprentice, ModItems.BROCCOLI_SEEDS.get()), "견습: 상추, 파프리카, 브로콜리 씨앗");
-        for (Item seeds : List.<Item>of(ModItems.TURNIP_SEEDS.get(), ModItems.CAULIFLOWER_SEEDS.get(), ModItems.ASPARAGUS_SEEDS.get(), ModItems.CELERY_SEEDS.get())) {
+        for (Item seeds : List.<Item>of(ModItems.TURNIP_SEEDS.get(), ModItems.CAULIFLOWER_SEEDS.get(), ModItems.ASPARAGUS_SEEDS.get(), ModItems.CELERY_SEEDS.get(),
+                ModItems.THYME_SEEDS.get(), ModItems.PARSLEY_SEEDS.get(), ModItems.OREGANO_SEEDS.get())) {
             helper.assertTrue(sells(apprentice, seeds), "견습: " + seeds);
         }
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.PEACH.get(), 12), "숙련: 복숭아");
+        helper.assertTrue(sells(offers(helper, farmer.get(3)), ModItems.SAFFRON_BULB.get()) && buys(offers(helper, farmer.get(4)), ModItems.SAFFRON.get(), 8), "사프란: 숙련이 알뿌리를 팔고 전문가가 꽃술을 산다");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(4)), ModItems.RED_GRAPE.get()), "전문가: 적포도 삽목");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(5)), ModItems.GOLDEN_GRAPE.get()), "장인: 황금포도 삽목");
         List<MerchantOffer> butcher = offers(helper, VillagerTrades.TRADES.get(VillagerProfession.BUTCHER).values().stream()

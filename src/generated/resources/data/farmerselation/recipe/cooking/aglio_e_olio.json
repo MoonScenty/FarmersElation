@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_noodles"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:olive_oil"
+    },
+    {
+      "item": "farmerselation:chili_powder"
+    },
+    {
+      "item": "farmerselation:parsley"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:aglio_e_olio"
+  }
+}

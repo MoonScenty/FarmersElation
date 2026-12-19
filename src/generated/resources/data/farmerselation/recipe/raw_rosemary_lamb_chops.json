@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_mutton"
+    },
+    {
+      "item": "farmerselation:rosemary"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:black_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_rosemary_lamb_chops"
+  }
+}

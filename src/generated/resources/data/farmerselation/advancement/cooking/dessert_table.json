@@ -81,6 +81,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "lavender_shortbread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lavender_shortbread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "macaron": {
       "conditions": {
         "items": [
@@ -210,6 +220,9 @@
     ],
     [
       "blackberry_cobbler"
+    ],
+    [
+      "lavender_shortbread"
     ]
   ],
   "sends_telemetry_event": true

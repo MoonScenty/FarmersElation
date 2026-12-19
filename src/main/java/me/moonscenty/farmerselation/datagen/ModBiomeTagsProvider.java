@@ -101,6 +101,14 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("celery")).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
         tag(patch("rye")).addTag(BiomeTags.IS_TAIGA).add(Biomes.SNOWY_PLAINS);
         tag(patch("blackberry")).add(Biomes.DARK_FOREST).addTag(Tags.Biomes.IS_BIRCH_FOREST);
+        // 허브: 로즈마리는 사바나와 바람 부는 언덕, 타임은 초원과 바람 부는 언덕, 파슬리는 평원과 강가,
+        // 오레가노는 숲과 해바라기 평원, 사프란은 벚나무 숲과 초원, 라벤더는 평원과 꽃 숲.
+        tag(patch("rosemary")).addTag(Tags.Biomes.IS_SAVANNA).addTag(BiomeTags.IS_HILL);
+        tag(patch("thyme")).add(Biomes.MEADOW).addTag(BiomeTags.IS_HILL);
+        tag(patch("parsley")).add(Biomes.PLAINS).addTag(BiomeTags.IS_RIVER);
+        tag(patch("oregano")).add(Biomes.FOREST, Biomes.SUNFLOWER_PLAINS);
+        tag(patch("saffron")).add(Biomes.CHERRY_GROVE, Biomes.MEADOW);
+        tag(patch("lavender")).add(Biomes.PLAINS, Biomes.FLOWER_FOREST);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

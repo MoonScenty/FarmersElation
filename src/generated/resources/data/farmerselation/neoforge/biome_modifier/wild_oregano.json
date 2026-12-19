@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_oregano",
+  "features": "farmerselation:patch_wild_oregano",
+  "step": "vegetal_decoration"
+}

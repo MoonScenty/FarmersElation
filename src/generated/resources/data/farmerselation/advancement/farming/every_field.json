@@ -191,6 +191,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "lavender": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lavender"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "lettuce": {
       "conditions": {
         "items": [
@@ -236,6 +246,26 @@
         "items": [
           {
             "items": "farmerselation:oats"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "oregano": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oregano"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "parsley": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:parsley"
           }
         ]
       },
@@ -311,11 +341,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "rosemary": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rosemary"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rye": {
       "conditions": {
         "items": [
           {
             "items": "farmerselation:rye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "saffron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:saffron"
           }
         ]
       },
@@ -376,6 +426,16 @@
         "items": [
           {
             "items": "farmerselation:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "thyme": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:thyme"
           }
         ]
       },
@@ -535,6 +595,24 @@
     ],
     [
       "blackberry"
+    ],
+    [
+      "rosemary"
+    ],
+    [
+      "thyme"
+    ],
+    [
+      "parsley"
+    ],
+    [
+      "oregano"
+    ],
+    [
+      "saffron"
+    ],
+    [
+      "lavender"
     ]
   ],
   "rewards": {

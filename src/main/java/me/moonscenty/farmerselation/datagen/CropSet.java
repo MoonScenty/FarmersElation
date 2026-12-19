@@ -56,7 +56,13 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("asparagus", ModBlocks.ASPARAGUS_CROP, ModItems.ASPARAGUS, ModItems.ASPARAGUS_SEEDS, ModBlocks.WILD_ASPARAGUS),
             new CropSet("celery", ModBlocks.CELERY_CROP, ModItems.CELERY, ModItems.CELERY_SEEDS, ModBlocks.WILD_CELERY),
             new CropSet("rye", ModBlocks.RYE_CROP, ModItems.RYE, ModItems.RYE, ModBlocks.WILD_RYE),
-            new CropSet("blackberry", ModBlocks.BLACKBERRY_CROP, ModItems.BLACKBERRY, ModItems.BLACKBERRY, ModBlocks.WILD_BLACKBERRY)
+            new CropSet("blackberry", ModBlocks.BLACKBERRY_CROP, ModItems.BLACKBERRY, ModItems.BLACKBERRY, ModBlocks.WILD_BLACKBERRY),
+            new CropSet("rosemary", ModBlocks.ROSEMARY_CROP, ModItems.ROSEMARY, ModItems.ROSEMARY, ModBlocks.WILD_ROSEMARY),
+            new CropSet("thyme", ModBlocks.THYME_CROP, ModItems.THYME, ModItems.THYME_SEEDS, ModBlocks.WILD_THYME),
+            new CropSet("parsley", ModBlocks.PARSLEY_CROP, ModItems.PARSLEY, ModItems.PARSLEY_SEEDS, ModBlocks.WILD_PARSLEY),
+            new CropSet("oregano", ModBlocks.OREGANO_CROP, ModItems.OREGANO, ModItems.OREGANO_SEEDS, ModBlocks.WILD_OREGANO),
+            new CropSet("saffron", ModBlocks.SAFFRON_CROP, ModItems.SAFFRON, ModItems.SAFFRON_BULB, ModBlocks.WILD_SAFFRON),
+            new CropSet("lavender", ModBlocks.LAVENDER_CROP, ModItems.LAVENDER, ModItems.LAVENDER, ModBlocks.WILD_LAVENDER)
     );
 
     /**

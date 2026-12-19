@@ -1,0 +1,19 @@
+{
+  "feature": "farmerselation:patch_wild_lavender",
+  "placement": [
+    {
+      "type": "farmerselation:wild_crop_rarity",
+      "chance": 120
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

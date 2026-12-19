@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oregano": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oregano"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:oregano_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oregano"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:oregano_crate"
+    ]
+  }
+}

@@ -39,6 +39,12 @@
     "farmerselation:asparagus_seeds",
     "farmerselation:celery_seeds",
     "farmerselation:rye",
-    "farmerselation:blackberry"
+    "farmerselation:blackberry",
+    "farmerselation:rosemary",
+    "farmerselation:thyme_seeds",
+    "farmerselation:parsley_seeds",
+    "farmerselation:oregano_seeds",
+    "farmerselation:saffron_bulb",
+    "farmerselation:lavender"
   ]
 }

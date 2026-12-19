@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:raw_rosemary_lamb_chops"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:rosemary_lamb_chops"
+  }
+}

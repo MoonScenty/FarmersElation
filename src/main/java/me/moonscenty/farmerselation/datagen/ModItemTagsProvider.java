@@ -282,6 +282,12 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.MEALS).add(ModItems.POT_AU_FEU.get(), ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get());
         tag(ModTags.Items.SNACKS).add(ModItems.PASTRAMI_SANDWICH.get(), ModItems.BACON_WRAPPED_ASPARAGUS.get());
         tag(ModTags.Items.SWEETS).add(ModItems.BLACKBERRY_COBBLER.get());
+        // 허브 요리 (설계 문서 11.1).
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.CREAM_OF_MUSHROOM_SOUP.get());
+        tag(ModTags.Items.MEALS).add(ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.GREEK_SALAD.get(), ModItems.PAELLA.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ROSEMARY_LAMB_CHOPS.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.LAVENDER_SHORTBREAD.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.LAVENDER_TEA.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

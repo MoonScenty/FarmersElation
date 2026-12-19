@@ -240,6 +240,9 @@
     "farmerselation:lava_melon_slice": {
       "chance": 0.5
     },
+    "farmerselation:lavender": {
+      "chance": 0.65
+    },
     "farmerselation:lemon": {
       "chance": 0.65
     },
@@ -300,6 +303,18 @@
     "farmerselation:orange_sapling": {
       "chance": 0.3
     },
+    "farmerselation:oregano": {
+      "chance": 0.65
+    },
+    "farmerselation:oregano_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:parsley": {
+      "chance": 0.65
+    },
+    "farmerselation:parsley_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:peach": {
       "chance": 0.65
     },
@@ -342,8 +357,17 @@
     "farmerselation:red_bean": {
       "chance": 0.65
     },
+    "farmerselation:rosemary": {
+      "chance": 0.65
+    },
     "farmerselation:rye": {
       "chance": 0.65
+    },
+    "farmerselation:saffron": {
+      "chance": 0.65
+    },
+    "farmerselation:saffron_bulb": {
+      "chance": 0.3
     },
     "farmerselation:sesame": {
       "chance": 0.65
@@ -409,6 +433,12 @@
       "chance": 0.65
     },
     "farmerselation:tea_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:thyme": {
+      "chance": 0.65
+    },
+    "farmerselation:thyme_seeds": {
       "chance": 0.3
     },
     "farmerselation:turnip": {
@@ -567,6 +597,9 @@
     "farmerselation:wild_infernal_date": {
       "chance": 0.65
     },
+    "farmerselation:wild_lavender": {
+      "chance": 0.65
+    },
     "farmerselation:wild_lettuce": {
       "chance": 0.65
     },
@@ -591,6 +624,12 @@
     "farmerselation:wild_oats": {
       "chance": 0.65
     },
+    "farmerselation:wild_oregano": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_parsley": {
+      "chance": 0.65
+    },
     "farmerselation:wild_peanut": {
       "chance": 0.65
     },
@@ -612,7 +651,13 @@
     "farmerselation:wild_red_bean": {
       "chance": 0.65
     },
+    "farmerselation:wild_rosemary": {
+      "chance": 0.65
+    },
     "farmerselation:wild_rye": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_saffron": {
       "chance": 0.65
     },
     "farmerselation:wild_sesame": {
@@ -646,6 +691,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_tea": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_thyme": {
       "chance": 0.65
     },
     "farmerselation:wild_turnip": {

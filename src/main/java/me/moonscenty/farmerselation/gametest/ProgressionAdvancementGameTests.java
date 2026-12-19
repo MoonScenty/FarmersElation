@@ -38,7 +38,8 @@ public final class ProgressionAdvancementGameTests {
             ModItems.PEPPERCORN.get(), ModItems.MUSTARD_SEED.get(), ModItems.BASIL.get(), ModItems.MINT.get(), ModItems.CILANTRO.get(),
             ModItems.SPINACH.get(), ModItems.ZUCCHINI.get(), ModItems.RED_BEAN.get(), ModItems.PEAS.get(),
             ModItems.LETTUCE.get(), ModItems.BELL_PEPPER.get(), ModItems.BROCCOLI.get(), ModItems.OATS.get(), ModItems.PINEAPPLE.get(), ModItems.RASPBERRY.get(),
-            ModItems.TURNIP.get(), ModItems.CAULIFLOWER.get(), ModItems.ASPARAGUS.get(), ModItems.CELERY.get(), ModItems.RYE.get(), ModItems.BLACKBERRY.get());
+            ModItems.TURNIP.get(), ModItems.CAULIFLOWER.get(), ModItems.ASPARAGUS.get(), ModItems.CELERY.get(), ModItems.RYE.get(), ModItems.BLACKBERRY.get(),
+            ModItems.ROSEMARY.get(), ModItems.THYME.get(), ModItems.PARSLEY.get(), ModItems.OREGANO.get(), ModItems.SAFFRON.get(), ModItems.LAVENDER.get());
 
     private ProgressionAdvancementGameTests() {
     }
@@ -99,7 +100,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 새 작물 하나로 첫 과제를 받고, 마흔 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    /** 새 작물 하나로 첫 과제를 받고, 마흔여섯 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
     public static void everyFieldNeedsAllCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -113,7 +114,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, every), "하나가 빠지면 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
-        helper.assertTrue(done(player, every), "마흔 가지를 모두");
+        helper.assertTrue(done(player, every), "마흔여섯 가지를 모두");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
         helper.succeed();
     }
@@ -168,7 +169,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 빵 일곱, 디저트 열다섯을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
+    /** 빵 일곱, 디저트 열여섯을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void breadAndDessertGoalsNeedWholeSets(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -177,7 +178,7 @@ public final class ProgressionAdvancementGameTests {
                 "cooking/dessert_table", List.<ItemLike>of(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(), ModItems.CUSTARD_PUDDING.get(),
                         ModItems.CHEESECAKE.get(), ModItems.MACARON.get(), ModItems.CREAM_PUFF.get(), ModItems.TIRAMISU.get(),
                         ModItems.STRAWBERRY_SHORTCAKE.get(), ModItems.BLUEBERRY_MUFFIN.get(), ModItems.BUNGEOPPANG.get(), ModItems.PATBINGSU.get(),
-                        ModItems.OATMEAL_COOKIE.get(), ModItems.RASPBERRY_TART.get(), ModItems.BLACKBERRY_COBBLER.get()));
+                        ModItems.OATMEAL_COOKIE.get(), ModItems.RASPBERRY_TART.get(), ModItems.BLACKBERRY_COBBLER.get(), ModItems.LAVENDER_SHORTBREAD.get()));
         for (ItemLike raw : List.of(ModItems.RAW_BAGUETTE.get(), ModItems.RAW_MACARON.get(), ModItems.RAW_CHEESECAKE.get())) {
             obtain(player, new ItemStack(raw));
         }
@@ -200,18 +201,18 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 차나 커피 한 잔으로 첫 과제를, 일곱 가지를 모두 얻어야 "동네 찻집 주인". 잎과 콩은 치지 않는다. */
+    /** 차나 커피 한 잔으로 첫 과제를, 여덟 가지를 모두 얻어야 "동네 찻집 주인". 잎과 콩은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void baristaNeedsEveryCup(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (ItemLike raw : List.of(ModItems.TEA_LEAVES.get(), ModItems.GREEN_TEA_LEAVES.get(), ModItems.BLACK_TEA_LEAVES.get(), ModItems.GROUND_COFFEE.get())) {
             obtain(player, new ItemStack(raw));
         }
-        needsEvery(helper, player, "cooking/tea_time", "cooking/barista", List.of(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get(), ModItems.CAFE_MOCHA.get(), ModItems.MINT_TEA.get()));
+        needsEvery(helper, player, "cooking/tea_time", "cooking/barista", List.of(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get(), ModItems.CAFE_MOCHA.get(), ModItems.MINT_TEA.get(), ModItems.LAVENDER_TEA.get()));
         helper.succeed();
     }
 
-    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 스물한 가지를 모두 얻어야 "양식 한 상"을 받는다. */
+    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 스물여섯 가지를 모두 얻어야 "양식 한 상"을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void westernTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -222,7 +223,8 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.HOT_DOG.get(), ModItems.POTATO_SALAD.get(),
                 ModItems.MARGHERITA_PIZZA.get(), ModItems.CARBONARA.get(), ModItems.PESTO_PASTA.get(), ModItems.PEA_SOUP.get(),
                 ModItems.CAESAR_SALAD.get(), ModItems.STUFFED_BELL_PEPPER.get(), ModItems.BROCCOLI_CHEESE_SOUP.get(), ModItems.HAWAIIAN_PIZZA.get(),
-                ModItems.POT_AU_FEU.get(), ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get(), ModItems.PASTRAMI_SANDWICH.get()));
+                ModItems.POT_AU_FEU.get(), ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get(), ModItems.PASTRAMI_SANDWICH.get(),
+                ModItems.ROSEMARY_LAMB_CHOPS.get(), ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.GREEK_SALAD.get(), ModItems.PAELLA.get()));
         helper.succeed();
     }
 

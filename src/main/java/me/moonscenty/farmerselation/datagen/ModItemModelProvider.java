@@ -162,6 +162,12 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.BLACKBERRY_COBBLER)) {
             basicItem(item.get());
         }
+        // 허브로 만드는 것.
+        for (var item : java.util.List.of(ModItems.RAW_ROSEMARY_LAMB_CHOPS, ModItems.ROSEMARY_LAMB_CHOPS, ModItems.CREAM_OF_MUSHROOM_SOUP,
+                ModItems.AGLIO_E_OLIO, ModItems.GREEK_SALAD, ModItems.PAELLA,
+                ModItems.RAW_LAVENDER_SHORTBREAD, ModItems.LAVENDER_SHORTBREAD, ModItems.LAVENDER_TEA)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,
