@@ -156,7 +156,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.CHORUS_TOMATO.get(), ModItems.MOONLIGHT_CARROT.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.ASH_BREAD.get());
         // 보리 음식: 보리빵은 빵, 수프는 수프. 밥과 수프는 FD 식사, 보리차는 FD 음료.
-        tag(Tags.Items.FOODS_BREAD).add(ModItems.BARLEY_BREAD.get());
+        tag(Tags.Items.FOODS_BREAD).add(ModItems.BARLEY_BREAD.get(), ModItems.BAGUETTE.get(), ModItems.MILK_BREAD.get(), ModItems.BAGEL.get());
         tag(Tags.Items.FOODS_SOUP).add(ModItems.BEEF_BARLEY_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get());
         tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get(), ModItems.WORT.get(), ModItems.DARK_WORT.get(),
@@ -245,6 +245,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.CHEESE_PIZZA_SLICE.get(), ModItems.MUSHROOM_PIZZA_SLICE.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get(),
                 ModItems.FLAME_PEPPER_FRITTERS.get(), ModItems.BLAZE_POPCORN.get(), ModItems.VOID_POTATO_FRIES.get(),
                 ModItems.STARLIGHT_CROISSANT.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.CUSTARD_PUDDING.get(), ModItems.CHEESECAKE.get(), ModItems.MACARON.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.PRETZEL.get(), ModItems.BAGEL.get());
         tag(ModTags.Items.SWEETS).add(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(),
                 ModItems.STEAMED_PEAR.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
                 ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), ModItems.GALAXY_CAKE.get(), ModItems.GALAXY_CAKE_SLICE.get(),

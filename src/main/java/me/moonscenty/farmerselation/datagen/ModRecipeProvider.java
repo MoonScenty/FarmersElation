@@ -87,6 +87,7 @@ final class ModRecipeProvider extends RecipeProvider {
         japaneseFoods(output);
         chineseFoods(output);
         ricebowlsAndOvenDishes(output);
+        breadsAndDesserts(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1841,6 +1842,68 @@ final class ModRecipeProvider extends RecipeProvider {
                             new ItemStack(dish.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
                     null);
         }
+    }
+
+    /** 빵과 디저트 (설계 문서 11.1): 반죽을 빚어 화덕에 굽고, 푸딩은 냄비에 굳힌다. */
+    private void breadsAndDesserts(RecipeOutput output) {
+        // 바게트는 반죽 둘을 길게, 베이글은 넷을 고리로, 프레첼은 셋을 꼬아 버터를 바른다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_BAGUETTE.get())
+                .pattern(" D")
+                .pattern("D ")
+                .define('D', WHEAT_DOUGH)
+                .unlockedBy("has_dough", has(WHEAT_DOUGH))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_BAGEL.get(), 4)
+                .pattern(" D ")
+                .pattern("D D")
+                .pattern(" D ")
+                .define('D', WHEAT_DOUGH)
+                .unlockedBy("has_dough", has(WHEAT_DOUGH))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.RAW_PRETZEL.get(), 4)
+                .pattern("DBD")
+                .pattern(" D ")
+                .define('D', WHEAT_DOUGH)
+                .define('B', ModItems.BUTTER.get())
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        output.accept(FarmersElation.id("kneading/raw_milk_bread"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(WHEAT_DOUGH, 2), SizedIngredient.of(ModItems.BUTTER.get(), 1), SizedIngredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")), 1)),
+                        new ItemStack(ModItems.RAW_MILK_BREAD.get()), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_CHEESECAKE.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get())
+                .requires(ModItems.CHEESE_SLICE.get(), 2)
+                .requires(Tags.Items.EGGS)
+                .requires(Items.SUGAR)
+                .requires(ModItems.LEMON.get())
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        // 마카롱: 잼은 어느 것이든 되고 빈 병이 제작대에 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_MACARON.get(), 4)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Items.SUGAR)
+                .requires(Tags.Items.EGGS)
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get()))
+                .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
+                List.of(ModItems.RAW_PRETZEL, ModItems.PRETZEL), List.of(ModItems.RAW_BAGEL, ModItems.BAGEL),
+                List.of(ModItems.RAW_CHEESECAKE, ModItems.CHEESECAKE), List.of(ModItems.RAW_MACARON, ModItems.MACARON))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CUSTARD_PUDDING.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(Items.EGG)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/custard_pudding"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

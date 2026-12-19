@@ -333,6 +333,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon and tempura",
+                    "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
+                    "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake and a macaron",
                     "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna and potato gratin",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
@@ -486,6 +488,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.LASAGNA.get(), "Lasagna");
             add(ModItems.RAW_POTATO_GRATIN.get(), "Raw Potato Gratin");
             add(ModItems.POTATO_GRATIN.get(), "Potato Gratin");
+            add(ModItems.RAW_BAGUETTE.get(), "Raw Baguette");
+            add(ModItems.BAGUETTE.get(), "Baguette");
+            add(ModItems.RAW_MILK_BREAD.get(), "Raw Milk Bread");
+            add(ModItems.MILK_BREAD.get(), "Milk Bread");
+            add(ModItems.RAW_PRETZEL.get(), "Raw Pretzel");
+            add(ModItems.PRETZEL.get(), "Pretzel");
+            add(ModItems.RAW_BAGEL.get(), "Raw Bagel");
+            add(ModItems.BAGEL.get(), "Bagel");
+            add(ModItems.RAW_CHEESECAKE.get(), "Raw Cheesecake");
+            add(ModItems.CHEESECAKE.get(), "Cheesecake");
+            add(ModItems.RAW_MACARON.get(), "Raw Macaron");
+            add(ModItems.MACARON.get(), "Macaron");
+            add(ModItems.CUSTARD_PUDDING.get(), "Custard Pudding");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1137,6 +1152,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 덴푸라를 모두 얻는다",
+                    "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
+                    "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱을 모두 얻는다",
                     "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱을 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
@@ -1290,6 +1307,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.LASAGNA.get(), "라자냐");
             add(ModItems.RAW_POTATO_GRATIN.get(), "날 감자 그라탱");
             add(ModItems.POTATO_GRATIN.get(), "감자 그라탱");
+            add(ModItems.RAW_BAGUETTE.get(), "날 바게트");
+            add(ModItems.BAGUETTE.get(), "바게트");
+            add(ModItems.RAW_MILK_BREAD.get(), "날 우유 식빵");
+            add(ModItems.MILK_BREAD.get(), "우유 식빵");
+            add(ModItems.RAW_PRETZEL.get(), "날 프레첼");
+            add(ModItems.PRETZEL.get(), "프레첼");
+            add(ModItems.RAW_BAGEL.get(), "날 베이글");
+            add(ModItems.BAGEL.get(), "베이글");
+            add(ModItems.RAW_CHEESECAKE.get(), "날 치즈케이크");
+            add(ModItems.CHEESECAKE.get(), "치즈케이크");
+            add(ModItems.RAW_MACARON.get(), "날 마카롱");
+            add(ModItems.MACARON.get(), "마카롱");
+            add(ModItems.CUSTARD_PUDDING.get(), "커스터드 푸딩");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

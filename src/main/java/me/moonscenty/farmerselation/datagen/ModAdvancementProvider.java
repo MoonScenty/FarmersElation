@@ -197,6 +197,16 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.OYAKODON, ModItems.SOBA);
     }
 
+    /** 오버월드 재료로 굽는 빵 (설계 문서 11.1). 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> breads() {
+        return List.of(ModItems.BARLEY_BREAD, ModItems.BAGUETTE, ModItems.MILK_BREAD, ModItems.PRETZEL, ModItems.BAGEL);
+    }
+
+    /** 디저트 (설계 문서 11.1). 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> desserts() {
+        return List.of(ModItems.DONUT, ModItems.CHERRY_PIE_SLICE, ModItems.PEACH_COMPOTE, ModItems.CUSTARD_PUDDING, ModItems.CHEESECAKE, ModItems.MACARON);
+    }
+
     /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
     static List<Supplier<? extends ItemLike>> chineseDishes() {
         return List.of(ModItems.STEAMED_DUMPLING, ModItems.STEAMED_BUN, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG,
@@ -294,6 +304,9 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
+        // 빵과 디저트: 빵 다섯은 밀가루에서, 디저트 여섯은 빵에서 뻗는다.
+        AdvancementHolder breads = obtainAll(flour, "cooking", "every_bread", ModItems.BAGUETTE.get(), goal, 0, saver, fh, breads());
+        obtainAll(breads, "cooking", "dessert_table", ModItems.CUSTARD_PUDDING.get(), goal, 0, saver, fh, desserts());
         // 서양 요리는 화덕에 굽는 피자에서 뻗는다.
         obtainAll(pizza, "cooking", "western_table", ModItems.LASAGNA.get(), goal, 0, saver, fh, List.of(ModItems.CHEESE_PIZZA, ModItems.CREAM_PASTA,
                 ModItems.CHEESE_OMELETTE, ModItems.GRILLED_CHEESE_SANDWICH, ModItems.LASAGNA, ModItems.POTATO_GRATIN));

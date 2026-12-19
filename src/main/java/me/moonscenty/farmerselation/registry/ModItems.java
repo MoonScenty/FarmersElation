@@ -530,6 +530,30 @@ public final class ModItems {
     /** FD 밀가루 반죽을 그대로 튀겼다. 화덕에 구우면 빵, 튀기면 도넛. */
     public static final DeferredItem<Item> DONUT = ITEMS.registerSimpleItem("donut",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).build()));
+    // 화덕에 굽는 빵과 디저트 (설계 문서 11.1). 날것은 반죽대나 제작대에서 빚는다.
+    public static final DeferredItem<Item> RAW_BAGUETTE = ITEMS.registerSimpleItem("raw_baguette");
+    public static final DeferredItem<Item> BAGUETTE = ITEMS.registerSimpleItem("baguette",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.7F).build()));
+    public static final DeferredItem<Item> RAW_MILK_BREAD = ITEMS.registerSimpleItem("raw_milk_bread");
+    public static final DeferredItem<Item> MILK_BREAD = ITEMS.registerSimpleItem("milk_bread",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F).build()));
+    public static final DeferredItem<Item> RAW_PRETZEL = ITEMS.registerSimpleItem("raw_pretzel");
+    public static final DeferredItem<Item> PRETZEL = ITEMS.registerSimpleItem("pretzel",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_BAGEL = ITEMS.registerSimpleItem("raw_bagel");
+    public static final DeferredItem<Item> BAGEL = ITEMS.registerSimpleItem("bagel",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_CHEESECAKE = ITEMS.registerSimpleItem("raw_cheesecake");
+    public static final DeferredItem<Item> CHEESECAKE = ITEMS.registerSimpleItem("cheesecake",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_MACARON = ITEMS.registerSimpleItem("raw_macaron");
+    public static final DeferredItem<Item> MACARON = ITEMS.registerSimpleItem("macaron",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).fast().build()));
+    /** 커스터드 푸딩: 달걀과 우유를 냄비에 굳혔다. FD 발광 열매 커스터드처럼 재생 5초. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CUSTARD_PUDDING = ITEMS.register("custard_pudding",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build()), true));
     /** 옥수수 알을 튀겨 터뜨렸다. 주전부리라 배는 덜 차지만 빨리 먹는다. */
     public static final DeferredItem<Item> POPCORN = ITEMS.registerSimpleItem("popcorn",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));

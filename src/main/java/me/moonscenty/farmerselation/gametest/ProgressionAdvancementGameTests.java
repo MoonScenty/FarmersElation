@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 쉰 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 쉰두 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -160,6 +160,27 @@ public final class ProgressionAdvancementGameTests {
         needsEvery(helper, player, "cooking/chinese_dish", "cooking/chinese_table", List.of(ModItems.STEAMED_DUMPLING.get(),
                 ModItems.STEAMED_BUN.get(), ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(),
                 ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.JAJANGMYEON.get()));
+        helper.succeed();
+    }
+
+    /** 빵 다섯, 디저트 여섯을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void breadAndDessertGoalsNeedWholeSets(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        var sets = java.util.Map.of(
+                "cooking/every_bread", List.<ItemLike>of(ModItems.BARLEY_BREAD.get(), ModItems.BAGUETTE.get(), ModItems.MILK_BREAD.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get()),
+                "cooking/dessert_table", List.<ItemLike>of(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(), ModItems.CUSTARD_PUDDING.get(),
+                        ModItems.CHEESECAKE.get(), ModItems.MACARON.get()));
+        for (ItemLike raw : List.of(ModItems.RAW_BAGUETTE.get(), ModItems.RAW_MACARON.get(), ModItems.RAW_CHEESECAKE.get())) {
+            obtain(player, new ItemStack(raw));
+        }
+        sets.forEach((path, items) -> {
+            for (ItemLike item : items) {
+                helper.assertFalse(done(player, advancement(helper, path)), path + " 아직: " + item);
+                obtain(player, new ItemStack(item));
+            }
+            helper.assertTrue(done(player, advancement(helper, path)), path + " 모두");
+        });
         helper.succeed();
     }
 

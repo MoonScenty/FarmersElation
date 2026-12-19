@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:wheat_flour"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    [
+      {
+        "item": "farmerselation:strawberry_jam"
+      },
+      {
+        "item": "farmerselation:cherry_jam"
+      },
+      {
+        "item": "farmerselation:peach_jam"
+      },
+      {
+        "item": "farmerselation:grape_jam"
+      }
+    ]
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:raw_macaron"
+  }
+}

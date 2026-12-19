@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_macaron"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wheat_flour": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:wheat_flour"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wheat_flour"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_macaron"
+    ]
+  }
+}

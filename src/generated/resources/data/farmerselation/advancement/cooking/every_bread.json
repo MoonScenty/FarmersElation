@@ -1,0 +1,86 @@
+{
+  "parent": "farmerselation:cooking/flour",
+  "criteria": {
+    "bagel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bagel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "baguette": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:baguette"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "barley_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "milk_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:milk_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pretzel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pretzel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_bread.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:baguette"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_bread.title"
+    }
+  },
+  "requirements": [
+    [
+      "barley_bread"
+    ],
+    [
+      "baguette"
+    ],
+    [
+      "milk_bread"
+    ],
+    [
+      "pretzel"
+    ],
+    [
+      "bagel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

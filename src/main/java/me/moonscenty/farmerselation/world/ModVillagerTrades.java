@@ -118,6 +118,9 @@ public final class ModVillagerTrades {
     public static final List<Sell> CHEF_SELLS = List.of(
             new Sell(1, ModItems.STEAMED_BUN, null, 1, 3), new Sell(1, ModItems.POPCORN, null, 1, 4),
             new Sell(1, ModItems.BARLEY_BREAD, null, 1, 4), new Sell(1, ModItems.BARLEY_TEA, null, 1, 1),
+            new Sell(1, ModItems.PRETZEL, null, 1, 4), new Sell(1, ModItems.BAGEL, null, 1, 3),
+            new Sell(2, ModItems.BAGUETTE, null, 1, 2), new Sell(2, ModItems.MILK_BREAD, null, 1, 2), new Sell(2, ModItems.CUSTARD_PUDDING, null, 1, 1),
+            new Sell(3, ModItems.MACARON, null, 2, 5), new Sell(4, ModItems.CHEESECAKE, null, 3, 3),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(2, ModItems.KIMBAP, null, 1, 2),

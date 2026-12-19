@@ -1,0 +1,99 @@
+{
+  "parent": "farmerselation:cooking/every_bread",
+  "criteria": {
+    "cheesecake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheesecake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cherry_pie_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cherry_pie_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "custard_pudding": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:custard_pudding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "donut": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:donut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "macaron": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:macaron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "peach_compote": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peach_compote"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.dessert_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:custard_pudding"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.dessert_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "donut"
+    ],
+    [
+      "cherry_pie_slice"
+    ],
+    [
+      "peach_compote"
+    ],
+    [
+      "custard_pudding"
+    ],
+    [
+      "cheesecake"
+    ],
+    [
+      "macaron"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

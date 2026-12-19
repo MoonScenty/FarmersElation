@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:foods/dough/wheat"
+    },
+    {
+      "count": 1,
+      "item": "farmerselation:butter"
+    },
+    {
+      "count": 1,
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_milk_bread"
+  }
+}

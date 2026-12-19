@@ -103,16 +103,18 @@ public final class ChefGameTests {
         helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.ROASTED_BARLEY.get())
                 && o.getCostA().getCount() == 16 && o.getResult().is(Items.EMERALD)), "신참: 볶은 보리 16");
         List<List<Item>> dishes = List.of(
-                List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get()),
-                List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get(), ModItems.KIMBAP.get()),
+                List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get()),
+                List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get(), ModItems.KIMBAP.get(), ModItems.BAGUETTE.get(),
+                        ModItems.MILK_BREAD.get(), ModItems.CUSTARD_PUDDING.get()),
                 List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
                         ModItems.BEER_CHEESE_SOUP.get(), ModItems.PAJEON.get(), ModItems.MAPO_TOFU.get(),
-                        ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.SOBA.get(), ModItems.POTATO_GRATIN.get()),
+                        ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.SOBA.get(), ModItems.POTATO_GRATIN.get(), ModItems.MACARON.get()),
                 List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get(),
                         ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
                         ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
                         ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(), ModItems.MEAD_RABBIT.get(),
-                        ModItems.BERRY_WINE_LAMB.get(), ModItems.JAJANGMYEON.get(), ModItems.OYAKODON.get(), ModItems.LASAGNA.get()));
+                        ModItems.BERRY_WINE_LAMB.get(), ModItems.JAJANGMYEON.get(), ModItems.OYAKODON.get(), ModItems.LASAGNA.get(),
+                        ModItems.CHEESECAKE.get()));
         for (int level = 1; level <= dishes.size(); level++) {
             List<MerchantOffer> offers = offers(helper, trades.get(level));
             for (Item dish : dishes.get(level - 1)) {

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:foods/dough/wheat"
+    }
+  },
+  "pattern": [
+    " D",
+    "D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_baguette"
+  }
+}

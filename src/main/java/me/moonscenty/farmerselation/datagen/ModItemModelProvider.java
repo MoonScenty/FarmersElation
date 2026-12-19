@@ -101,6 +101,11 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.YANGZHOU_FRIED_RICE, ModItems.JAJANGMYEON)) {
             basicItem(item.get());
         }
+        // 화덕에 굽는 빵과 디저트, 푸딩.
+        for (var item : java.util.List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE, ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD, ModItems.RAW_PRETZEL, ModItems.PRETZEL,
+                ModItems.RAW_BAGEL, ModItems.BAGEL, ModItems.RAW_CHEESECAKE, ModItems.CHEESECAKE, ModItems.RAW_MACARON, ModItems.MACARON, ModItems.CUSTARD_PUDDING)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,
