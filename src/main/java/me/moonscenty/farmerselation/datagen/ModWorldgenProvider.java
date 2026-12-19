@@ -37,6 +37,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -127,6 +128,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             return dimensionSoil != null ? dimensionSoil : BlockTags.DIRT;
         }
 
+        /** 물속에 나는 야생 작물인지 (야생 연근). 물 밑바닥을 찾아 얕은 물에만 놓는다. */
+        boolean aquatic() {
+            return wild.get() instanceof LiquidBlockContainer;
+        }
+
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeature() {
             return ResourceKey.create(Registries.CONFIGURED_FEATURE, FarmersElation.id("patch_wild_" + name));
         }
@@ -192,6 +198,9 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("oregano", ModBlocks.WILD_OREGANO, Blocks.SHORT_GRASS),
             new WildPatch("saffron", ModBlocks.WILD_SAFFRON, Blocks.SHORT_GRASS),
             new WildPatch("lavender", ModBlocks.WILD_LAVENDER, Blocks.SHORT_GRASS),
+            // 야생 연근은 얕은 물속에 해초와 함께 (늪에는 뭍이 섞여 있어 네 배로 자주), 야생 크랜베리는 뭍에.
+            new WildPatch("lotus_root", ModBlocks.WILD_LOTUS_ROOT, Blocks.SEAGRASS, RARITY / 4, null, false),
+            new WildPatch("cranberry", ModBlocks.WILD_CRANBERRY, Blocks.FERN),
             // 사막 작물: 모래 위에, 마른 덤불과 함께.
             new WildPatch("date", ModBlocks.WILD_DATE, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),
             new WildPatch("dragon_fruit", ModBlocks.WILD_DRAGON_FRUIT, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),
@@ -401,7 +410,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             // FD 야생 작물과 같은 값: 64번 시도, 가로 6칸·세로 3칸 범위.
             context.register(patch.configuredFeature(), new ConfiguredFeature<>(ModBiomeFeatures.WILD_CROP.get(),
                     new WildCropConfiguration(64, 6, 3,
-                            plantOn(patch.wild().get(), patch.soil()), plantOn(patch.companion(), patch.soil()), null)));
+                            plantOn(patch, patch.wild().get()), plantOn(patch, patch.companion()), null)));
         }
     }
 
@@ -423,7 +432,7 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             List<PlacementModifier> placement = patch.layered()
                     ? List.of(new WildCropRarityFilter(patch.rarity()), CountOnEveryLayerPlacement.of(1), BiomeFilter.biome())
                     : List.of(new WildCropRarityFilter(patch.rarity()), InSquarePlacement.spread(),
-                            PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
+                            patch.aquatic() ? PlacementUtils.HEIGHTMAP_TOP_SOLID : PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
             context.register(patch.placedFeature(), new PlacedFeature(configured.getOrThrow(patch.configuredFeature()),
                     placement));
         }
@@ -502,10 +511,12 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     /** 빈 칸이고 바로 아래가 그 땅(흙 태그는 잔디 포함, 네더는 나일리움)일 때만 블록 하나를 놓는다. */
-    private static Holder<PlacedFeature> plantOn(Block block, TagKey<Block> soil) {
+    private static Holder<PlacedFeature> plantOn(WildPatch patch, Block block) {
+        BlockPredicate open = patch.aquatic()
+                ? BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER), BlockPredicate.matchesBlocks(new Vec3i(0, 1, 0), Blocks.AIR))
+                : BlockPredicate.ONLY_IN_AIR_PREDICATE;
         return PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(block)),
-                BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesTag(new Vec3i(0, -1, 0), soil)));
+                BlockPredicate.allOf(open, BlockPredicate.matchesTag(new Vec3i(0, -1, 0), patch.soil())));
     }
 }

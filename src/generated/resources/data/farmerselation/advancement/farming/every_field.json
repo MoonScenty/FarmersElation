@@ -131,6 +131,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cranberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cranberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cucumber": {
       "conditions": {
         "items": [
@@ -206,6 +216,16 @@
         "items": [
           {
             "items": "farmerselation:lettuce"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "lotus_root": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lotus_root"
           }
         ]
       },
@@ -613,6 +633,12 @@
     ],
     [
       "lavender"
+    ],
+    [
+      "lotus_root"
+    ],
+    [
+      "cranberry"
     ]
   ],
   "rewards": {

@@ -81,6 +81,7 @@ public final class PreservingJarGameTests {
                 List.of(ModItems.BLUEBERRY.get(), ModItems.BLUEBERRY_JAM.get()),
                 List.of(ModItems.RASPBERRY.get(), ModItems.RASPBERRY_JAM.get()),
                 List.of(ModItems.BLACKBERRY.get(), ModItems.BLACKBERRY_JAM.get()),
+                List.of(ModItems.CRANBERRY.get(), ModItems.CRANBERRY_JAM.get()),
                 List.of(ModItems.PLUM.get(), ModItems.PLUM_JAM.get()),
                 List.of(ModItems.ORANGE.get(), ModItems.ORANGE_MARMALADE.get()))) {
             // 같은 블록끼리는 블록 엔티티가 남으므로 비우고 새로 놓는다.

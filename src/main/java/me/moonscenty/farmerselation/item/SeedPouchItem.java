@@ -30,6 +30,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.StemBlock;
@@ -79,6 +80,11 @@ public class SeedPouchItem extends Item {
         }
     }
 
+    /** 심을 자리가 비었는지. 물속 작물(연근)은 물도 빈 자리다. */
+    private static boolean isOpen(Level level, BlockPos pos, BlockState crop) {
+        return level.isEmptyBlock(pos) || !crop.getFluidState().isEmpty() && level.getBlockState(pos).is(Blocks.WATER);
+    }
+
     /** 넣을 수 있는 만큼 넣고 그만큼 stack에서 뺀다. 넣은 개수를 돌려준다. */
     public static int insert(ItemStack pouch, ItemStack stack) {
         SeedPouchContents inside = contents(pouch);
@@ -122,7 +128,7 @@ public class SeedPouchItem extends Item {
         int left = inside.count();
         int planted = 0;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, 0, -RADIUS), center.offset(RADIUS, 0, RADIUS))) {
-            if (left <= 0 || !level.isEmptyBlock(pos) || !crop.canSurvive(level, pos)) {
+            if (left <= 0 || !isOpen(level, pos, crop) || !crop.canSurvive(level, pos)) {
                 continue;
             }
             if (level.isClientSide) {

@@ -319,7 +319,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
                     "farm_tools", "Well-Kept Field", "Obtain a sprinkler, a scarecrow and a seed pouch",
-                    "every_field", "Every Field", "Harvest all forty-six new Overworld crops",
+                    "every_field", "Every Field", "Harvest all forty-eight new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
                     "desert_drink", "A Cool Sip", "Obtain aloe juice, dragon fruit juice or a dragon fruit smoothie",
@@ -346,7 +346,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "Have You Eaten?", "Obtain a Korean dish",
                     "kimchi_kitchen", "Never Without Kimchi", "Obtain kimchi, kkakdugi, kimchi jjigae and kimchi fried rice",
                     "rainy_day", "When It Rains", "Obtain pajeon and makgeolli",
-                    "korean_table", "A Korean Table", "Obtain all twenty-three Korean dishes, from bibimbap to honey steamed pear",
+                    "korean_table", "A Korean Table", "Obtain all twenty-four Korean dishes, from bibimbap to honey steamed pear",
                     "tavern_dish", "Something to Go with It", "Obtain a dish made with beer, fruit wine, rice wine, mead or berry wine",
                     "tavern_table", "The Tavern Table", "Obtain all ten dishes made with a brewed drink, from beer-battered fish to berry wine lamb",
                     "grapes", "Grape Harvest", "Pick grapes",
@@ -774,6 +774,21 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.POMEGRANATE_LEAVES.get(), "Pomegranate Leaves");
             add(ModBlocks.POMEGRANATE_SAPLING.get(), "Pomegranate Sapling");
             add(ModBlocks.POMEGRANATE_CRATE.get(), "Pomegranate Crate");
+            add(ModItems.LOTUS_ROOT.get(), "Lotus Root");
+            add(ModItems.CRANBERRY.get(), "Cranberry");
+            add(ModItems.BRAISED_LOTUS_ROOT.get(), "Braised Lotus Root");
+            add(ModItems.LOTUS_ROOT_CHIPS.get(), "Lotus Root Chips");
+            add(ModItems.CRANBERRY_JUICE.get(), "Cranberry Juice");
+            add(ModItems.CRANBERRY_JAM.get(), "Cranberry Jam");
+            add(ModItems.RAW_CRANBERRY_SCONE.get(), "Raw Cranberry Scone");
+            add(ModItems.CRANBERRY_SCONE.get(), "Cranberry Scone");
+            add(ModItems.CRANBERRY_CHICKEN.get(), "Cranberry Chicken");
+            add(ModBlocks.LOTUS_ROOT_CROP.get(), "Lotus Root Crop");
+            add(ModBlocks.WILD_LOTUS_ROOT.get(), "Wild Lotus Root");
+            add(ModBlocks.LOTUS_ROOT_CRATE.get(), "Lotus Root Crate");
+            add(ModBlocks.CRANBERRY_CROP.get(), "Cranberry Bush");
+            add(ModBlocks.WILD_CRANBERRY.get(), "Wild Cranberry");
+            add(ModBlocks.CRANBERRY_CRATE.get(), "Cranberry Crate");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1449,7 +1464,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
                     "farm_tools", "잘 돌본 밭", "스프링클러, 허수아비, 종자 주머니를 모두 얻는다",
-                    "every_field", "온 들판의 농부", "오버월드 새 작물 마흔여섯 가지를 모두 거둔다",
+                    "every_field", "온 들판의 농부", "오버월드 새 작물 마흔여덟 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
                     "desert_drink", "시원한 한 모금", "알로에 주스, 용과 주스, 용과 스무디 중 하나를 얻는다",
@@ -1476,7 +1491,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "밥은 먹었어?", "한국 요리를 하나 얻는다",
                     "kimchi_kitchen", "김치 없이는 못 살아", "김치, 깍두기, 김치찌개, 김치볶음밥을 모두 얻는다",
                     "rainy_day", "비 오는 날엔", "파전과 막걸리를 모두 얻는다",
-                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 스물세 가지를 모두 얻는다",
+                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 스물네 가지를 모두 얻는다",
                     "tavern_dish", "술에는 안주", "맥주, 과일주, 쌀 술, 벌꿀주, 베리 와인을 넣은 안주 요리를 하나 얻는다",
                     "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김부터 베리 와인 양고기 조림까지 안주 요리 열 가지를 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
@@ -1904,6 +1919,21 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.POMEGRANATE_LEAVES.get(), "석류나무 잎");
             add(ModBlocks.POMEGRANATE_SAPLING.get(), "석류나무 묘목");
             add(ModBlocks.POMEGRANATE_CRATE.get(), "석류 상자");
+            add(ModItems.LOTUS_ROOT.get(), "연근");
+            add(ModItems.CRANBERRY.get(), "크랜베리");
+            add(ModItems.BRAISED_LOTUS_ROOT.get(), "연근조림");
+            add(ModItems.LOTUS_ROOT_CHIPS.get(), "연근 칩");
+            add(ModItems.CRANBERRY_JUICE.get(), "크랜베리 주스");
+            add(ModItems.CRANBERRY_JAM.get(), "크랜베리잼");
+            add(ModItems.RAW_CRANBERRY_SCONE.get(), "날 크랜베리 스콘");
+            add(ModItems.CRANBERRY_SCONE.get(), "크랜베리 스콘");
+            add(ModItems.CRANBERRY_CHICKEN.get(), "크랜베리 닭고기");
+            add(ModBlocks.LOTUS_ROOT_CROP.get(), "연근");
+            add(ModBlocks.WILD_LOTUS_ROOT.get(), "야생 연근");
+            add(ModBlocks.LOTUS_ROOT_CRATE.get(), "연근 상자");
+            add(ModBlocks.CRANBERRY_CROP.get(), "크랜베리");
+            add(ModBlocks.WILD_CRANBERRY.get(), "야생 크랜베리");
+            add(ModBlocks.CRANBERRY_CRATE.get(), "크랜베리 상자");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

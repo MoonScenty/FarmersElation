@@ -98,6 +98,7 @@ final class ModRecipeProvider extends RecipeProvider {
         rootAndRyeFoods(output);
         herbFoods(output);
         newOrchardFoods(output);
+        wetlandFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -1943,7 +1944,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .requires(Items.SUGAR)
                 .requires(Tags.Items.EGGS)
-                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get()))
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get(), ModItems.CRANBERRY_JAM.get()))
                 .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
                 .save(output);
         for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
@@ -2784,6 +2785,41 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/pomegranate_chicken"));
     }
 
+    /** 물가 작물인 연근과 크랜베리 (설계 문서 4.1)로 만드는 음식. */
+    private void wetlandFoods(RecipeOutput output) {
+        frying(output, "lotus_root_chips", SizedIngredient.of(ModItems.LOTUS_ROOT.get(), 1), ModItems.LOTUS_ROOT_CHIPS.get(), 100);
+        pressing(output, "cranberry_juice", ModItems.CRANBERRY.get(), ModItems.CRANBERRY_JUICE.get());
+        preserving(output, "cranberry_jam", Ingredient.of(ModItems.CRANBERRY.get()), ModItems.CRANBERRY_JAM.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_CRANBERRY_SCONE.get(), 3)
+                .requires(ModItems.CRANBERRY.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get(), 2)
+                .requires(ModItems.BUTTER.get())
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .requires(Items.SUGAR)
+                .unlockedBy("has_cranberry", has(ModItems.CRANBERRY.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/cranberry_scone"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_CRANBERRY_SCONE.get()),
+                        new ItemStack(ModItems.CRANBERRY_SCONE.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BRAISED_LOTUS_ROOT.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.LOTUS_ROOT.get(), 2)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ModItems.SESAME.get())
+                .unlockedByAnyIngredient(ModItems.LOTUS_ROOT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/braised_lotus_root"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CRANBERRY_CHICKEN.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.CRANBERRY.get(), 2)
+                .addIngredient(ModItems.ROSEMARY.get())
+                .addIngredient(ModItems.BUTTER.get())
+                .unlockedByAnyIngredient(ModItems.CRANBERRY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cranberry_chicken"));
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2994,7 +3030,7 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
             Map.entry(DyeColor.BLACK, List.of("blackberry", "peppercorn", "black_grape")),
             Map.entry(DyeColor.BROWN, List.of("rye", "oats", "date", "coffee")),
-            Map.entry(DyeColor.RED, List.of("bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
+            Map.entry(DyeColor.RED, List.of("cranberry", "bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("saffron", "flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
             Map.entry(DyeColor.YELLOW, List.of("pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
@@ -3008,7 +3044,7 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.PURPLE, List.of("lavender", "turnip", "eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
                     "void_grape")),
             Map.entry(DyeColor.MAGENTA, List.of("oregano", "sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
-            Map.entry(DyeColor.PINK, List.of("thyme", "raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
+            Map.entry(DyeColor.PINK, List.of("lotus_root", "thyme", "raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
 
     /** FD 도마: 모든 야생 작물과 포도 덤불을 FD 야생 작물처럼 썬다. 염료를 정하지 않은 작물이 있으면 데이터 생성이 멈춘다. */
     private static void wildCropCutting(RecipeOutput output) {

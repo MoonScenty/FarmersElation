@@ -39,7 +39,8 @@ public final class ProgressionAdvancementGameTests {
             ModItems.SPINACH.get(), ModItems.ZUCCHINI.get(), ModItems.RED_BEAN.get(), ModItems.PEAS.get(),
             ModItems.LETTUCE.get(), ModItems.BELL_PEPPER.get(), ModItems.BROCCOLI.get(), ModItems.OATS.get(), ModItems.PINEAPPLE.get(), ModItems.RASPBERRY.get(),
             ModItems.TURNIP.get(), ModItems.CAULIFLOWER.get(), ModItems.ASPARAGUS.get(), ModItems.CELERY.get(), ModItems.RYE.get(), ModItems.BLACKBERRY.get(),
-            ModItems.ROSEMARY.get(), ModItems.THYME.get(), ModItems.PARSLEY.get(), ModItems.OREGANO.get(), ModItems.SAFFRON.get(), ModItems.LAVENDER.get());
+            ModItems.ROSEMARY.get(), ModItems.THYME.get(), ModItems.PARSLEY.get(), ModItems.OREGANO.get(), ModItems.SAFFRON.get(), ModItems.LAVENDER.get(),
+            ModItems.LOTUS_ROOT.get(), ModItems.CRANBERRY.get());
 
     private ProgressionAdvancementGameTests() {
     }
@@ -100,7 +101,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 새 작물 하나로 첫 과제를 받고, 마흔여섯 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    /** 새 작물 하나로 첫 과제를 받고, 마흔여덟 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
     public static void everyFieldNeedsAllCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -114,7 +115,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, every), "하나가 빠지면 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
-        helper.assertTrue(done(player, every), "마흔여섯 가지를 모두");
+        helper.assertTrue(done(player, every), "마흔여덟 가지를 모두");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
         helper.succeed();
     }
@@ -228,7 +229,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 스물세 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
+    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 스물네 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void koreanTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -244,7 +245,7 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.BARLEY_RICE.get(), ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.PAJEON.get(),
                 ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get(), ModItems.KIMBAP.get(),
                 ModItems.CHICKEN_MAYO_RICE.get(), ModItems.BUDAE_JJIGAE.get(), ModItems.JAPCHAE.get(),
-                ModItems.SPINACH_SOUP.get(), ModItems.ZUCCHINI_JEON.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PORK_SSAM.get()));
+                ModItems.SPINACH_SOUP.get(), ModItems.ZUCCHINI_JEON.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PORK_SSAM.get(), ModItems.BRAISED_LOTUS_ROOT.get()));
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }

@@ -92,6 +92,8 @@ public final class StorageBlockGameTests {
                 Map.entry(ModBlocks.OREGANO_CRATE.get(), ModItems.OREGANO.get()),
                 Map.entry(ModBlocks.SAFFRON_CRATE.get(), ModItems.SAFFRON.get()),
                 Map.entry(ModBlocks.LAVENDER_CRATE.get(), ModItems.LAVENDER.get()),
+                Map.entry(ModBlocks.LOTUS_ROOT_CRATE.get(), ModItems.LOTUS_ROOT.get()),
+                Map.entry(ModBlocks.CRANBERRY_CRATE.get(), ModItems.CRANBERRY.get()),
                 Map.entry(ModBlocks.DATE_CRATE.get(), ModItems.DATE.get()),
                 Map.entry(ModBlocks.DRAGON_FRUIT_CRATE.get(), ModItems.DRAGON_FRUIT.get()),
                 Map.entry(ModBlocks.FIG_CRATE.get(), ModItems.FIG.get()),

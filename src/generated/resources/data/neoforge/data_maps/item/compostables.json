@@ -120,6 +120,9 @@
     "farmerselation:corn_kernels": {
       "chance": 0.3
     },
+    "farmerselation:cranberry": {
+      "chance": 0.65
+    },
     "farmerselation:crimson_apple": {
       "chance": 0.65
     },
@@ -266,6 +269,9 @@
     },
     "farmerselation:lime_sapling": {
       "chance": 0.3
+    },
+    "farmerselation:lotus_root": {
+      "chance": 0.65
     },
     "farmerselation:magma_tomato": {
       "chance": 0.65
@@ -579,6 +585,9 @@
     "farmerselation:wild_corn": {
       "chance": 0.65
     },
+    "farmerselation:wild_cranberry": {
+      "chance": 0.65
+    },
     "farmerselation:wild_crimson_apple": {
       "chance": 0.65
     },
@@ -637,6 +646,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_lettuce": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_lotus_root": {
       "chance": 0.65
     },
     "farmerselation:wild_magma_tomato": {

@@ -56,6 +56,8 @@
     "#c:storage_blocks/oregano",
     "#c:storage_blocks/saffron",
     "#c:storage_blocks/lavender",
+    "#c:storage_blocks/lotus_root",
+    "#c:storage_blocks/cranberry",
     "#c:storage_blocks/date",
     "#c:storage_blocks/dragon_fruit",
     "#c:storage_blocks/fig",

@@ -109,6 +109,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("oregano")).add(Biomes.FOREST, Biomes.SUNFLOWER_PLAINS);
         tag(patch("saffron")).add(Biomes.CHERRY_GROVE, Biomes.MEADOW);
         tag(patch("lavender")).add(Biomes.PLAINS, Biomes.FLOWER_FOREST);
+        // 연근은 늪과 맹그로브 늪의 얕은 물속, 크랜베리는 늪과 타이가.
+        tag(patch("lotus_root")).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        tag(patch("cranberry")).add(Biomes.SWAMP).addTag(BiomeTags.IS_TAIGA);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

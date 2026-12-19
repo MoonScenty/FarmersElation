@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_cranberry",
+  "features": "farmerselation:patch_wild_cranberry",
+  "step": "vegetal_decoration"
+}

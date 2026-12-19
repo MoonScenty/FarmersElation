@@ -18,6 +18,12 @@
     "contents=cherry_jam_raw": {
       "model": "farmerselation:block/preserving_jar_cherry_jam_raw"
     },
+    "contents=cranberry_jam": {
+      "model": "farmerselation:block/preserving_jar_cranberry_jam"
+    },
+    "contents=cranberry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_cranberry_jam_raw"
+    },
     "contents=empty": {
       "model": "farmerselation:block/preserving_jar"
     },

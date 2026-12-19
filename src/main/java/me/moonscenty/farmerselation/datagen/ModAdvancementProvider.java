@@ -176,7 +176,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.SPINACH, ModItems.ZUCCHINI, ModItems.RED_BEAN, ModItems.PEAS,
                 ModItems.LETTUCE, ModItems.BELL_PEPPER, ModItems.BROCCOLI, ModItems.OATS, ModItems.PINEAPPLE, ModItems.RASPBERRY,
                 ModItems.TURNIP, ModItems.CAULIFLOWER, ModItems.ASPARAGUS, ModItems.CELERY, ModItems.RYE, ModItems.BLACKBERRY,
-                ModItems.ROSEMARY, ModItems.THYME, ModItems.PARSLEY, ModItems.OREGANO, ModItems.SAFFRON, ModItems.LAVENDER);
+                ModItems.ROSEMARY, ModItems.THYME, ModItems.PARSLEY, ModItems.OREGANO, ModItems.SAFFRON, ModItems.LAVENDER,
+                ModItems.LOTUS_ROOT, ModItems.CRANBERRY);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
@@ -226,7 +227,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
-                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE, ModItems.SPINACH_SOUP, ModItems.ZUCCHINI_JEON, ModItems.RED_BEAN_PORRIDGE, ModItems.PORK_SSAM);
+                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE, ModItems.SPINACH_SOUP, ModItems.ZUCCHINI_JEON, ModItems.RED_BEAN_PORRIDGE, ModItems.PORK_SSAM, ModItems.BRAISED_LOTUS_ROOT);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */

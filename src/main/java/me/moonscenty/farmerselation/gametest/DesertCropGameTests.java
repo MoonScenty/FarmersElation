@@ -111,20 +111,20 @@ public final class DesertCropGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos crop = helper.absolutePos(CROP);
         helper.setBlock(SOIL, Blocks.SAND);
-        helper.assertTrue(SandCropBlock.growthSpeed(level, crop) == 4.0F, "모래 한 칸: " + SandCropBlock.growthSpeed(level, crop));
+        helper.assertTrue(ModBlocks.DATE_CROP.get().growthSpeed(level, crop) == 4.0F, "모래 한 칸: " + ModBlocks.DATE_CROP.get().growthSpeed(level, crop));
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 helper.setBlock(SOIL.offset(dx, 0, dz), Blocks.RED_SAND);
             }
         }
-        helper.assertTrue(SandCropBlock.growthSpeed(level, crop) == 10.0F, "모래밭 가운데: " + SandCropBlock.growthSpeed(level, crop));
+        helper.assertTrue(ModBlocks.DATE_CROP.get().growthSpeed(level, crop) == 10.0F, "모래밭 가운데: " + ModBlocks.DATE_CROP.get().growthSpeed(level, crop));
         helper.setBlock(SOIL, Blocks.STONE);
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 helper.setBlock(SOIL.offset(dx, 0, dz), Blocks.STONE);
             }
         }
-        helper.assertTrue(SandCropBlock.growthSpeed(level, crop) == 1.0F, "모래 없음: " + SandCropBlock.growthSpeed(level, crop));
+        helper.assertTrue(ModBlocks.DATE_CROP.get().growthSpeed(level, crop) == 1.0F, "모래 없음: " + ModBlocks.DATE_CROP.get().growthSpeed(level, crop));
         helper.succeed();
     }
 

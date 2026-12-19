@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:lotus_root"
+    },
+    {
+      "item": "farmerselation:lotus_root"
+    },
+    {
+      "item": "farmerselation:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "farmerselation:sesame"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:braised_lotus_root"
+  }
+}

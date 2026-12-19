@@ -52,7 +52,10 @@ import me.moonscenty.farmerselation.block.FertilizerSpreaderBlock;
 import me.moonscenty.farmerselation.block.GrapeTrellisBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
+import me.moonscenty.farmerselation.block.CranberryCropBlock;
+import me.moonscenty.farmerselation.block.LotusRootCropBlock;
 import me.moonscenty.farmerselation.block.SandCropBlock;
+import me.moonscenty.farmerselation.block.WildLotusRootBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
 import me.moonscenty.farmerselation.block.RichSoulSoilBlock;
@@ -165,6 +168,11 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> OREGANO_CROP = crop("oregano_crop", () -> ModItems.OREGANO_SEEDS.get());
     public static final DeferredBlock<FourStageCropBlock> SAFFRON_CROP = crop("saffron_crop", () -> ModItems.SAFFRON_BULB.get());
     public static final DeferredBlock<FourStageCropBlock> LAVENDER_CROP = crop("lavender_crop", () -> ModItems.LAVENDER.get());
+    // 물가 작물: 연근은 한 칸 깊이의 물속, 크랜베리는 진흙이나 물이 닿은 흙에 심는다.
+    public static final DeferredBlock<LotusRootCropBlock> LOTUS_ROOT_CROP = BLOCKS.register("lotus_root_crop",
+            () -> new LotusRootCropBlock(() -> ModItems.LOTUS_ROOT.get(), Block.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.WET_GRASS)));
+    public static final DeferredBlock<CranberryCropBlock> CRANBERRY_CROP = BLOCKS.register("cranberry_crop",
+            () -> new CranberryCropBlock(() -> ModItems.CRANBERRY.get(), Block.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.SWEET_BERRY_BUSH)));
     /** 홉: 장대를 타고 오르는 덩굴이라 옥수수처럼 2칸으로 자란다. 맥주 재료. */
     public static final DeferredBlock<TallCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new TallCropBlock(() -> ModItems.HOP_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -217,6 +225,9 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_OREGANO = wildCrop("wild_oregano", MobEffects.FIRE_RESISTANCE, 6);
     public static final DeferredBlock<WildCropBlock> WILD_SAFFRON = wildCrop("wild_saffron", MobEffects.DIG_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_LAVENDER = wildCrop("wild_lavender", MobEffects.REGENERATION, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_LOTUS_ROOT = BLOCKS.register("wild_lotus_root",
+            () -> new WildLotusRootBlock(MobEffects.WATER_BREATHING, 8, Block.Properties.ofFullCopy(Blocks.TALL_GRASS).sound(SoundType.WET_GRASS)));
+    public static final DeferredBlock<WildCropBlock> WILD_CRANBERRY = wildCrop("wild_cranberry", MobEffects.HEALTH_BOOST, 8);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -914,6 +925,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> OREGANO_CRATE = crate("oregano_crate");
     public static final DeferredBlock<Block> SAFFRON_CRATE = crate("saffron_crate");
     public static final DeferredBlock<Block> LAVENDER_CRATE = crate("lavender_crate");
+    public static final DeferredBlock<Block> LOTUS_ROOT_CRATE = crate("lotus_root_crate");
+    public static final DeferredBlock<Block> CRANBERRY_CRATE = crate("cranberry_crate");
     /** 호밀 자루와 귀리 자루: 보리 자루와 같다. */
     public static final DeferredBlock<Block> RYE_BAG = BLOCKS.register("rye_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));

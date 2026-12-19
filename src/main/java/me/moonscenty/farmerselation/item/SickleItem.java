@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import me.moonscenty.farmerselation.block.CranberryCropBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -147,7 +148,8 @@ public class SickleItem extends TieredItem {
             // 윗칸을 먼저 조용히 지운다 (이웃 갱신이 아랫칸을 같이 지우지 않게).
             level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
-        level.setBlock(pos, replant ? replanted(state) : Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        // 물속 작물(연근)을 다시 심지 못하면 빈칸이 아니라 물이 남는다.
+        level.setBlock(pos, replant ? replanted(state) : state.getFluidState().createLegacyBlock(), Block.UPDATE_ALL);
         level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
         level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
         for (ItemStack drop : drops) {
@@ -208,6 +210,9 @@ public class SickleItem extends TieredItem {
 
     /** 처음 단계로 다시 심은 모습. 나이 말고 다른 속성(밧줄 등)은 그대로 둔다. */
     private static BlockState replanted(BlockState state) {
+        if (state.getBlock() instanceof CranberryCropBlock cranberry) {
+            return cranberry.getStateForAge(CranberryCropBlock.PICKED_AGE); // 덤불은 남는다
+        }
         if (state.getBlock() instanceof CropBlock crop) {
             // 나이 속성은 감춰져 있어(protected) 이름으로 찾는다. 못 찾으면 기본 모습의 처음 단계.
             for (var property : state.getProperties()) {

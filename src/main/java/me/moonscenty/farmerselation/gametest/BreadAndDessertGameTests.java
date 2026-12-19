@@ -53,7 +53,7 @@ public final class BreadAndDessertGameTests {
         crafts(helper, grid(3, 2, d, ModItems.BUTTER.get(), d, O, d, O), ModItems.RAW_PRETZEL.get(), 4);
         crafts(helper, grid(3, 2, vectorwing.farmersdelight.common.registry.ModItems.PIE_CRUST.get(), cheese, cheese, Items.EGG, Items.SUGAR, ModItems.LEMON.get()),
                 ModItems.RAW_CHEESECAKE.get(), 2);
-        for (Item jam : List.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get())) {
+        for (Item jam : List.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get(), ModItems.CRANBERRY_JAM.get())) {
             CraftingInput macaron = grid(2, 2, ModItems.WHEAT_FLOUR.get(), Items.SUGAR, Items.EGG, jam);
             crafts(helper, macaron, ModItems.RAW_MACARON.get(), 4);
             helper.assertTrue(level.getRecipeManager().getRemainingItemsFor(RecipeType.CRAFTING, macaron, level).stream()

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cranberry_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cranberry_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:cranberry_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cranberry_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:cranberry_from_crate"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:cranberry"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:cranberry_jam"
+  }
+}

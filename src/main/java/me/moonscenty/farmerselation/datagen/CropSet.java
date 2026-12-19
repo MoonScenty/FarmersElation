@@ -142,7 +142,13 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("aloe", ModBlocks.ALOE_CROP, ModItems.ALOE, ModItems.ALOE, ModBlocks.WILD_ALOE)
     );
 
-    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, DESERT, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END,
+    /** 물가 작물: 연근은 얕은 물속에, 크랜베리는 젖은 흙에 심는다. 둘 다 거둔 것을 그대로 심는다. 경작지가 아니라 주민은 심지 못한다. */
+    static final List<CropSet> WETLAND = List.of(
+            new CropSet("lotus_root", ModBlocks.LOTUS_ROOT_CROP, ModItems.LOTUS_ROOT, ModItems.LOTUS_ROOT, ModBlocks.WILD_LOTUS_ROOT),
+            new CropSet("cranberry", ModBlocks.CRANBERRY_CROP, ModItems.CRANBERRY, ModItems.CRANBERRY, ModBlocks.WILD_CRANBERRY)
+    );
+
+    static final List<CropSet> ALL = java.util.stream.Stream.of(OVERWORLD, WETLAND, DESERT, NETHER, NETHER_LATE, CRIMSON_FOREST, WARPED_FOREST, SOUL, END,
             END_FARMLAND).flatMap(List::stream).toList();
 
     /** 수확물을 그대로 심는 작물인지 (대두, 생강, 잿빛 감자, 황금뿌리, 공허감자). */

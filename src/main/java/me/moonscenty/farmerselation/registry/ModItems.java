@@ -503,6 +503,34 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
+    // 연근과 크랜베리 (설계 문서 4.1). 둘 다 거둔 것을 그대로 심고, 크랜베리는 날로 먹는다.
+    public static final DeferredItem<ItemNameBlockItem> LOTUS_ROOT = seed("lotus_root", () -> ModBlocks.LOTUS_ROOT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_LOTUS_ROOT = blockItem("wild_lotus_root", () -> ModBlocks.WILD_LOTUS_ROOT.get());
+    public static final DeferredItem<ItemNameBlockItem> CRANBERRY = ITEMS.register("cranberry",
+            () -> new ItemNameBlockItem(ModBlocks.CRANBERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_CRANBERRY = blockItem("wild_cranberry", () -> ModBlocks.WILD_CRANBERRY.get());
+
+    // 연근과 크랜베리로 만드는 것 (설계 문서 11.1).
+    /** 연근조림: 간장과 설탕에 졸이고 참깨를 뿌렸다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BRAISED_LOTUS_ROOT = ITEMS.register("braised_lotus_root",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(9).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> LOTUS_ROOT_CHIPS = ITEMS.registerSimpleItem("lotus_root_chips",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    public static final DeferredItem<DrinkableItem> CRANBERRY_JUICE = juice("cranberry_juice");
+    public static final DeferredItem<Item> CRANBERRY_JAM = ITEMS.registerSimpleItem("cranberry_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> RAW_CRANBERRY_SCONE = ITEMS.registerSimpleItem("raw_cranberry_scone");
+    public static final DeferredItem<Item> CRANBERRY_SCONE = ITEMS.registerSimpleItem("cranberry_scone",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()));
+    /** 크랜베리 닭고기: 크랜베리와 로즈마리를 넣어 새콤하게 익혔다. 영양 공급 5분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CRANBERRY_CHICKEN = ITEMS.register("cranberry_chicken",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
     /** 녹차: 편안함 3분. 빈 병이 남는다. */
     public static final DeferredItem<DrinkableItem> GREEN_TEA = ITEMS.register("green_tea",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
@@ -1844,6 +1872,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> OREGANO_CRATE = blockItem("oregano_crate", () -> ModBlocks.OREGANO_CRATE.get());
     public static final DeferredItem<BlockItem> SAFFRON_CRATE = blockItem("saffron_crate", () -> ModBlocks.SAFFRON_CRATE.get());
     public static final DeferredItem<BlockItem> LAVENDER_CRATE = blockItem("lavender_crate", () -> ModBlocks.LAVENDER_CRATE.get());
+    public static final DeferredItem<BlockItem> LOTUS_ROOT_CRATE = blockItem("lotus_root_crate", () -> ModBlocks.LOTUS_ROOT_CRATE.get());
+    public static final DeferredItem<BlockItem> CRANBERRY_CRATE = blockItem("cranberry_crate", () -> ModBlocks.CRANBERRY_CRATE.get());
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());

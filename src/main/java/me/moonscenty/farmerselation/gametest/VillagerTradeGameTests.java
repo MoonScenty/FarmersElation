@@ -70,6 +70,7 @@ public final class VillagerTradeGameTests {
         List<MerchantOffer> apprentice = offers(helper, farmer.get(2));
         helper.assertTrue(sells(apprentice, ModItems.CHILI_PEPPER_SEEDS.get()) && buys(apprentice, ModItems.CUCUMBER.get(), 18),
                 "견습: 고추 씨앗 팔기, 오이 사기");
+        helper.assertTrue(buys(apprentice, ModItems.LOTUS_ROOT.get(), 20) && buys(apprentice, ModItems.CRANBERRY.get(), 20), "견습: 연근과 크랜베리");
         helper.assertTrue(sells(apprentice, ModItems.HOP_SEEDS.get()), "견습: 홉 씨앗");
         helper.assertTrue(sells(apprentice, ModItems.TEA_SEEDS.get()) && sells(apprentice, ModItems.GREEN_COFFEE_BEANS.get()), "견습: 차 씨앗과 커피 생두");
         helper.assertTrue(sells(apprentice, ModItems.EGGPLANT_SEEDS.get()) && sells(apprentice, ModItems.SESAME.get()), "견습: 가지 씨앗과 참깨");

@@ -1,0 +1,14 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:lotus_root"
+    }
+  ],
+  "processing_time": 100,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:lotus_root_chips"
+  }
+}
