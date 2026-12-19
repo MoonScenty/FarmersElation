@@ -37,7 +37,7 @@ import vectorwing.farmersdelight.common.block.entity.HeatableBlockEntity;
 public class RotisserieBlockEntity extends BlockEntity implements HeatableBlockEntity {
     public static final int SLOTS = 2;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS) {
         @Override
         public int getSlotLimit(int slot) {
             return 1;

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public class ServingPlateBlockEntity extends BlockEntity {
     public static final int CAPACITY = 4;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(1) {
+    private final ItemStackHandler inventory = new FixedItemHandler(1) {
         @Override
         public int getSlotLimit(int slot) {
             return CAPACITY;

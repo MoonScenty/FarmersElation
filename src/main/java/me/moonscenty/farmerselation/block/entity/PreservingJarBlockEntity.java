@@ -41,7 +41,7 @@ public class PreservingJarBlockEntity extends BlockEntity {
     public static final int JAM = 3;
     public static final int MAX_BOTTLES = 16;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(4) {
+    private final ItemStackHandler inventory = new FixedItemHandler(4) {
         @Override
         public int getSlotLimit(int slot) {
             return switch (slot) {

@@ -37,7 +37,7 @@ public class PastaMakerBlockEntity extends BlockEntity {
     /** 손잡이가 한 바퀴 도는 틱 수. */
     public static final int TURN_TICKS = 10;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public int getSlotLimit(int slot) {
             return slot == INPUT ? MAX_INPUT : 64;

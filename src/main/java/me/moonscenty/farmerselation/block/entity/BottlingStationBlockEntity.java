@@ -15,7 +15,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -242,8 +241,7 @@ public class BottlingStationBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         bottle = ItemStack.parseOptional(registries, tag.getCompound("bottle"));
         servings = tag.getInt("servings");
-        grape = servings > 0 && tag.contains("grape")
-                ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("grape"))) : null;
+        grape = servings > 0 ? SavedItem.read(tag, "grape") : null;
         if (grape == null) {
             servings = 0;
         }

@@ -44,7 +44,7 @@ public class MortarBlockEntity extends BlockEntity {
     /** 공이질 한 번의 움직임 길이 (틱). 우클릭을 누르고 있으면 4틱마다 빻으므로 그때쯤 공이가 바닥에 닿아 있게 한다. */
     public static final int STRIKE_TICKS = 5;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == INPUT && isGrindable(stack);

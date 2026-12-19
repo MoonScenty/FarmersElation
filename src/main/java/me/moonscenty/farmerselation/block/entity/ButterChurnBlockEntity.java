@@ -38,7 +38,7 @@ public class ButterChurnBlockEntity extends BlockEntity {
     /** 교반봉이 한 번 내려갔다 올라오는 틱 수. */
     public static final int PLUNGE_TICKS = 8;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(3) {
+    private final ItemStackHandler inventory = new FixedItemHandler(3) {
         @Override
         public int getSlotLimit(int slot) {
             return MAX_STACK;

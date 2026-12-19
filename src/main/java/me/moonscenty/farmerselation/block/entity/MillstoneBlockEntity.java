@@ -49,7 +49,7 @@ public class MillstoneBlockEntity extends BlockEntity {
     /** 블록 이벤트 번호: 도는 시간(틱)을 알린다. 0이면 멈춤. */
     private static final int EVENT_SPIN = 1;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == INPUT && isMillable(stack);

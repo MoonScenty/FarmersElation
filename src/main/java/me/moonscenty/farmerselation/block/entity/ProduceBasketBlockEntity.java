@@ -39,7 +39,7 @@ public class ProduceBasketBlockEntity extends BlockEntity {
     public static final TagKey<Item> PRODUCE = ItemTags.create(FarmersElation.id("produce"));
     public static final int SLOTS = 9;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return accepts(stack);

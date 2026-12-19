@@ -49,7 +49,7 @@ public class FoodPressBlockEntity extends BlockEntity {
     /** 화면의 손잡이가 목표 각도를 따라가는 빠르기 (틱당 각도). 1/4바퀴에 3틱쯤. */
     private static final float ANIMATION_SPEED = 30.0F;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(3) {
+    private final ItemStackHandler inventory = new FixedItemHandler(3) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return switch (slot) {

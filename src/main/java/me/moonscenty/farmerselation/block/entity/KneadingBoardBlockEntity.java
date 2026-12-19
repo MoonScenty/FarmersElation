@@ -49,7 +49,7 @@ public class KneadingBoardBlockEntity extends BlockEntity {
     /** 결과 칸 번호 (재료 칸 다음). */
     public static final int OUTPUT = SLOTS;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS + 1) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS + 1) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot < OUTPUT && isIngredient(stack);

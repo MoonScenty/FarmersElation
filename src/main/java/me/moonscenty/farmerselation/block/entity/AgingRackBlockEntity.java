@@ -33,7 +33,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public class AgingRackBlockEntity extends BlockEntity {
     public static final int SLOTS = 4;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS) {
         @Override
         public int getSlotLimit(int slot) {
             return 1;

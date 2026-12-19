@@ -36,7 +36,7 @@ public class FermentationJarBlockEntity extends BlockEntity {
     public static final int INPUT = 0;
     public static final int OUTPUT = 1;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public int getSlotLimit(int slot) {
             return slot == INPUT ? CAPACITY : 64;
