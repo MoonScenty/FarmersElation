@@ -68,7 +68,11 @@ public class FermentationVatBlockEntity extends BlockEntity {
             Map.entry(ModItems.PEAR_JUICE, 0xDCC48C),
             Map.entry(ModItems.PEAR_WINE, 0xE6DC9A),
             Map.entry(ModItems.PEACH_JUICE, 0xF09A70),
-            Map.entry(ModItems.PEACH_WINE, 0xF2B48C));
+            Map.entry(ModItems.PEACH_WINE, 0xF2B48C),
+            Map.entry(ModItems.RICE_MASH, 0xD8CCB0),
+            Map.entry(ModItems.MAKGEOLLI, 0xF2ECDC),
+            Map.entry(ModItems.CLEAR_RICE_MASH, 0xE6E0CC),
+            Map.entry(ModItems.CHEONGJU, 0xEEE4A8));
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, FermentingRecipe> recipeCheck =
             RecipeManager.createCheck(ModRecipes.FERMENTING.get());

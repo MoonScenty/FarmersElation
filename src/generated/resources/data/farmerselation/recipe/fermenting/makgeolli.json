@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:fermenting",
+  "ingredient": {
+    "item": "farmerselation:rice_mash"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:makgeolli"
+  },
+  "starter": [
+    {
+      "item": "farmerselation:yeast"
+    },
+    {
+      "item": "farmerselation:soul_yeast"
+    },
+    {
+      "item": "farmerselation:void_yeast"
+    }
+  ]
+}

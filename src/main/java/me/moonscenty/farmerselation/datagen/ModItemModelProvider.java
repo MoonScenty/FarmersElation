@@ -78,9 +78,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.BEEF_BARLEY_SOUP)) {
             basicItem(item.get());
         }
-        // 맥주와 과일주.
+        // 맥주와 과일주, 쌀 술.
         for (var item : java.util.List.of(ModItems.WORT, ModItems.DARK_WORT, ModItems.WHEAT_WORT, ModItems.BEER, ModItems.DARK_BEER,
-                ModItems.WHEAT_BEER, ModItems.PEAR_JUICE, ModItems.APPLE_CIDER, ModItems.PEAR_WINE, ModItems.PEACH_WINE)) {
+                ModItems.WHEAT_BEER, ModItems.PEAR_JUICE, ModItems.APPLE_CIDER, ModItems.PEAR_WINE, ModItems.PEACH_WINE,
+                ModItems.RICE_MASH, ModItems.CLEAR_RICE_MASH, ModItems.MAKGEOLLI, ModItems.CHEONGJU)) {
             basicItem(item.get());
         }
         // 안주 요리.

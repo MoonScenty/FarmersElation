@@ -82,6 +82,7 @@ final class ModRecipeProvider extends RecipeProvider {
         barleyFoods(output);
         beers(output);
         fruitWines(output);
+        riceWines(output);
         tavernFoods(output);
         japaneseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -1626,6 +1627,26 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.WHEAT_BEER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/beer_cheese_soup"));
+    }
+
+    /** 쌀 술 (설계 문서 5.6): 쌀 둘과 밀은 술밑, 쌀 셋은 맑은 술밑. 발효통에서 막걸리와 청주가 된다. */
+    private void riceWines(RecipeOutput output) {
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.RICE_MASH.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(RICE)
+                .addIngredient(RICE)
+                .addIngredient(Items.WHEAT)
+                .unlockedByAnyIngredient(vectorwing.farmersdelight.common.registry.ModItems.RICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/rice_mash"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CLEAR_RICE_MASH.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(RICE)
+                .addIngredient(RICE)
+                .addIngredient(RICE)
+                .unlockedByAnyIngredient(vectorwing.farmersdelight.common.registry.ModItems.RICE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/clear_rice_mash"));
+        fermenting(output, "makgeolli", ModItems.RICE_MASH.get(), ModItems.MAKGEOLLI.get());
+        fermenting(output, "cheongju", ModItems.CLEAR_RICE_MASH.get(), ModItems.CHEONGJU.get());
     }
 
     /** 과일주 (설계 문서 5.6): 압착기로 짠 주스를 그대로 발효통에 붓고 효모로 띄운다. */

@@ -437,6 +437,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "Apple Cider");
             add(ModItems.PEAR_WINE.get(), "Pear Wine");
             add(ModItems.PEACH_WINE.get(), "Peach Wine");
+            add(ModItems.RICE_MASH.get(), "Rice Mash");
+            add(ModItems.CLEAR_RICE_MASH.get(), "Clear Rice Mash");
+            add(ModItems.MAKGEOLLI.get(), "Makgeolli");
+            add(ModItems.CHEONGJU.get(), "Cheongju");
             add(ModItems.BATTERED_FISH.get(), "Battered Fish");
             add(ModItems.FRIED_FISH.get(), "Beer-Battered Fish");
             add(ModItems.DARK_BEER_BEEF_STEW.get(), "Dark Beer Beef Stew");
@@ -1199,6 +1203,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "사과주");
             add(ModItems.PEAR_WINE.get(), "배주");
             add(ModItems.PEACH_WINE.get(), "복숭아주");
+            add(ModItems.RICE_MASH.get(), "술밑");
+            add(ModItems.CLEAR_RICE_MASH.get(), "맑은 술밑");
+            add(ModItems.MAKGEOLLI.get(), "막걸리");
+            add(ModItems.CHEONGJU.get(), "청주");
             add(ModItems.BATTERED_FISH.get(), "맥주 반죽 입힌 생선");
             add(ModItems.FRIED_FISH.get(), "맥주 반죽 생선튀김");
             add(ModItems.DARK_BEER_BEEF_STEW.get(), "흑맥주 소고기 스튜");

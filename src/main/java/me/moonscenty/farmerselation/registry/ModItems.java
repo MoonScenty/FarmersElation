@@ -253,6 +253,28 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
+    // 쌀 술 (설계 문서 5.6). 쌀을 쪄 담근 술밑을 발효통에서 효모로 띄운다. 맥주처럼 숙성은 하지 않고, 술이라 잠깐 어지럽다.
+    /** 술밑: 쌀 둘에 밀(누룩)을 섞은 걸쭉한 밑술. 막걸리가 된다. */
+    public static final DeferredItem<DrinkableItem> RICE_MASH = ITEMS.register("rice_mash",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 맑은 술밑: 쌀 셋으로만 담근 밑술. 청주가 된다. */
+    public static final DeferredItem<DrinkableItem> CLEAR_RICE_MASH = ITEMS.register("clear_rice_mash",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 막걸리: 뿌옇고 든든한 쌀 술. 편안함 2분. */
+    public static final DeferredItem<DrinkableItem> MAKGEOLLI = ITEMS.register("makgeolli",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 청주: 맑게 익은 쌀 술. 눈이 밝아져 야간 투시 2분. */
+    public static final DeferredItem<DrinkableItem> CHEONGJU = ITEMS.register("cheongju",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+
     // 안주 요리 (설계 문서 11.1). 술을 넣어 만들지만 끓이거나 튀기면서 술기운이 날아가 어지럽지 않다. 빈 병은 돌려받는다.
     /** 생선에 맥주로 갠 튀김옷을 입혔다. 튀김솥에 넣어 맥주 반죽 생선튀김을 만든다. */
     public static final DeferredItem<Item> BATTERED_FISH = ITEMS.registerSimpleItem("battered_fish");

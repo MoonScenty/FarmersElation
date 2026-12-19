@@ -30,7 +30,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 
-/** 맥주와 과일주: 2칸으로 자라는 홉, 요리 냄비의 맥즙 셋, 발효통의 맥주 셋과 과일주 셋. */
+/** 맥주, 과일주, 쌀 술: 2칸으로 자라는 홉, 요리 냄비의 맥즙 셋과 술밑 둘, 발효통의 맥주 셋, 과일주 셋, 쌀 술 둘. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class BeerGameTests {
@@ -140,6 +140,30 @@ public final class BeerGameTests {
         ferment(helper, ModItems.PEACH_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.SOUL_YEAST.get(), ModItems.PEACH_WINE.get());
     }
 
+    /** 쌀 둘과 밀은 술밑, 쌀 셋은 맑은 술밑. 쌀 하나는 그대로 FD 쌀밥이고, 쌀과 보리는 그대로 보리밥이다. */
+    @GameTest(template = EMPTY)
+    public static void riceCooksIntoMash(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Item rice = vectorwing.farmersdelight.common.registry.ModItems.RICE.get();
+        helper.assertTrue(cook(level, rice, rice, Items.WHEAT).is(ModItems.RICE_MASH.get()), "술밑");
+        helper.assertTrue(cook(level, rice, rice, rice).is(ModItems.CLEAR_RICE_MASH.get()), "맑은 술밑");
+        helper.assertTrue(cook(level, rice).is(vectorwing.farmersdelight.common.registry.ModItems.COOKED_RICE.get()), "쌀밥은 그대로");
+        helper.assertTrue(cook(level, rice, ModItems.BARLEY.get()).is(ModItems.BARLEY_RICE.get()), "보리밥은 그대로");
+        helper.succeed();
+    }
+
+    /** 술밑은 막걸리가 된다. 맑은 술밑은 섞어 부을 수 없다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void riceMashFermentsIntoMakgeolli(GameTestHelper helper) {
+        ferment(helper, ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.YEAST.get(), ModItems.MAKGEOLLI.get());
+    }
+
+    /** 맑은 술밑은 청주가 된다. 영혼 효모로도 띄운다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void clearRiceMashFermentsIntoCheongju(GameTestHelper helper) {
+        ferment(helper, ModItems.CLEAR_RICE_MASH.get(), ModItems.RICE_MASH.get(), ModItems.SOUL_YEAST.get(), ModItems.CHEONGJU.get());
+    }
+
     private static void ferment(GameTestHelper helper, Item wort, Item other, Item yeast, Item beer) {
         FermentationVatBlockEntity vat = vat(helper);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -165,12 +189,13 @@ public final class BeerGameTests {
                 .thenSucceed();
     }
 
-    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수를 2분 주고 잠깐 어지럽다. 맥즙은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
+    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수, 막걸리는 편안함, 청주는 야간 투시를 2분 주고 잠깐 어지럽다. 맥즙과 술밑은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
     @GameTest(template = EMPTY)
     public static void beerEffects(GameTestHelper helper) {
         for (Item drink : List.of(ModItems.WORT.get(), ModItems.DARK_WORT.get(), ModItems.WHEAT_WORT.get(), ModItems.BEER.get(),
                 ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
-                ModItems.PEACH_WINE.get())) {
+                ModItems.PEACH_WINE.get(), ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(),
+                ModItems.CHEONGJU.get())) {
             ItemStack stack = new ItemStack(drink);
             helper.assertTrue(stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE), "병이 남는다: " + stack);
             helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "배불러도 마신다: " + stack);
@@ -181,7 +206,10 @@ public final class BeerGameTests {
         assertDrunk(helper, ModItems.APPLE_CIDER.get(), MobEffects.MOVEMENT_SPEED);
         assertDrunk(helper, ModItems.PEAR_WINE.get(), MobEffects.FIRE_RESISTANCE);
         assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION);
+        assertDrunk(helper, ModItems.MAKGEOLLI.get(), vectorwing.farmersdelight.common.registry.ModEffects.COMFORT);
+        assertDrunk(helper, ModItems.CHEONGJU.get(), MobEffects.NIGHT_VISION);
         helper.assertTrue(drink(helper, ModItems.WORT.get()).getActiveEffects().isEmpty(), "맥즙은 술이 아니다");
+        helper.assertTrue(drink(helper, ModItems.RICE_MASH.get()).getActiveEffects().isEmpty(), "술밑은 술이 아니다");
         helper.succeed();
     }
 

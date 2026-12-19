@@ -158,6 +158,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get(), ModItems.WORT.get(), ModItems.DARK_WORT.get(),
                 ModItems.WHEAT_WORT.get(), ModItems.BEER.get(), ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(),
                 ModItems.PEAR_JUICE.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get());
         // 안주 요리: 스튜와 치즈 수프는 수프, 그릇 요리는 FD 식사, 생선튀김은 FD 간식.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.BEER_CHEESE_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.BEER_CHEESE_SOUP.get());
