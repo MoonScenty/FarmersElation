@@ -61,6 +61,7 @@ public final class ModVillagerTrades {
     public static final List<Sell> FARMER_SELLS = List.of(
             new Sell(2, ModItems.CHILI_PEPPER_SEEDS, null, 1, 4), new Sell(2, ModItems.NAPA_CABBAGE_SEEDS, null, 1, 4),
             new Sell(2, ModItems.GREEN_ONION_SEEDS, null, 1, 4), new Sell(2, ModItems.CUCUMBER_SEEDS, null, 1, 4),
+            new Sell(2, ModItems.HOP_SEEDS, null, 1, 4),
             new Sell(4, ModItems.GRAPE_CUTTING, ModItems.RED_GRAPE, 4, 2), new Sell(4, ModItems.GRAPE_CUTTING, ModItems.WHITE_GRAPE, 4, 2),
             new Sell(5, ModItems.GRAPE_CUTTING, ModItems.MUSCAT_GRAPE, 8, 2), new Sell(5, ModItems.GRAPE_CUTTING, ModItems.GOLDEN_GRAPE, 12, 1));
 
@@ -87,15 +88,17 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.FLAME_PEPPER_SEEDS, null, 10, 2), new Sell(1, ModItems.MAGMA_TOMATO_SEEDS, null, 10, 2),
             new Sell(1, ModItems.STARLIGHT_WHEAT_SEEDS, null, 12, 2), new Sell(1, ModItems.CHORUS_TOMATO_SEEDS, null, 12, 2));
 
-    /** 와인 양조사 (설계 문서 12.7): 포도를 사들이고, 코르크·병·효모·포도즙에서 시작해 단계가 오를수록 더 오래 묵은 와인을 판다. */
+    /** 와인 양조사 (설계 문서 12.7): 포도와 홉을 사들이고, 코르크·병·효모·포도즙에서 시작해 맥주와 흑맥주, 단계가 오를수록 더 오래 묵은 와인을 판다. */
     public static final List<Buy> VINTNER_BUYS = List.of(
             new Buy(1, ModItems.RED_GRAPE, 20), new Buy(1, ModItems.WHITE_GRAPE, 20),
+            new Buy(1, ModItems.HOPS, 20),
             new Buy(2, ModItems.BLACK_GRAPE, 16), new Buy(2, ModItems.PINK_GRAPE, 16),
             new Buy(3, ModItems.MUSCAT_GRAPE, 12), new Buy(4, ModItems.RAISINS, 16));
 
     public static final List<Sell> VINTNER_SELLS = List.of(
             new Sell(1, ModItems.CORK, null, 1, 6), new Sell(1, ModItems.EMPTY_WINE_BOTTLE, null, 1, 3),
             new Sell(2, ModItems.YEAST, null, 2, 4), new Sell(2, ModItems.GRAPE_JUICE, ModItems.WHITE_GRAPE, 1, 1),
+            new Sell(2, ModItems.BEER, null, 1, 1), new Sell(3, ModItems.DARK_BEER, null, 2, 1),
             new Sell(3, ModItems.WINE_GLASS, null, 1, 2), Sell.wine(3, ModItems.RED_GRAPE, WineGrade.COMMON, 5),
             Sell.wine(4, ModItems.WHITE_GRAPE, WineGrade.AGED, 10), Sell.wine(4, ModItems.BLACK_GRAPE, WineGrade.AGED, 10),
             Sell.wine(5, ModItems.MUSCAT_GRAPE, WineGrade.FINE, 18), Sell.wine(5, ModItems.GOLDEN_GRAPE, WineGrade.FINE, 24));

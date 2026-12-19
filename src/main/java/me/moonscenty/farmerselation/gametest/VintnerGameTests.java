@@ -95,4 +95,20 @@ public final class VintnerGameTests {
         helper.assertTrue(sellsWine(offers(helper, trades.get(5)), ModItems.GOLDEN_GRAPE.get(), WineGrade.FINE), "장인: 고급 황금포도 와인");
         helper.succeed();
     }
+
+    /** 신참은 홉 20개를 사고, 견습은 맥주를 에메랄드 하나에, 숙련은 흑맥주를 둘에 판다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void vintnerTradesHopsAndBeer(GameTestHelper helper) {
+        var trades = VillagerTrades.TRADES.get(ModVillagers.VINTNER.get());
+        helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.HOPS.get())
+                && o.getCostA().getCount() == 20 && o.getResult().is(Items.EMERALD)), "신참: 홉 20");
+        helper.assertTrue(sellsDrink(offers(helper, trades.get(2)), ModItems.BEER.get(), 1), "견습: 맥주");
+        helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.DARK_BEER.get(), 2), "숙련: 흑맥주");
+        helper.succeed();
+    }
+
+    private static boolean sellsDrink(List<MerchantOffer> offers, Item drink, int emeralds) {
+        return offers.stream().anyMatch(o -> o.getResult().is(drink) && o.getCostA().is(Items.EMERALD)
+                && o.getCostA().getCount() == emeralds);
+    }
 }

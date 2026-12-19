@@ -2,6 +2,7 @@ package me.moonscenty.farmerselation.gametest;
 
 import java.util.List;
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.FermentationVatBlockEntity;
 import me.moonscenty.farmerselation.block.entity.WineRackBlockEntity;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -57,6 +58,14 @@ public final class WineryGameTests {
             helper.assertBlockPresent(ModBlocks.BOTTLING_STATION.get(), at(8, 1, 4));
             helper.assertBlockPresent(ModBlocks.YEAST_CULTIVATOR.get(), at(8, 1, 5));
             helper.assertBlockPresent(Blocks.SPRUCE_DOOR, at(5, 1, 7));
+            // 맥주: 둘째 발효통에 다 된 맥주 세 병, 문 밖에 2칸짜리 홉 두 그루와 홉 상자.
+            FermentationVatBlockEntity beer = (FermentationVatBlockEntity) helper.getBlockEntity(at(2, 1, 6));
+            helper.assertTrue(beer.getLiquid().is(ModItems.BEER.get()) && beer.getLiquid().getCount() == 3, "맥주 세 병: " + beer.getLiquid());
+            for (int x : new int[]{1, 2}) {
+                helper.assertBlockPresent(ModBlocks.HOPS_CROP.get(), at(x, 1, 8));
+                helper.assertBlockPresent(ModBlocks.HOPS_CROP.get(), at(x, 2, 8));
+            }
+            helper.assertBlockPresent(ModBlocks.HOPS_CRATE.get(), at(8, 1, 8));
 
             int bottles = 0;
             for (BlockPos rack : List.of(at(7, 1, 2), at(8, 1, 2), at(7, 2, 2), at(8, 2, 2))) {
@@ -102,13 +111,14 @@ public final class WineryGameTests {
         helper.succeed();
     }
 
-    /** 상자를 여러 번 굴리면 보통 등급 이상의 병입 와인이 나온다. */
+    /** 상자를 여러 번 굴리면 보통 등급 이상의 병입 와인과, 홉이나 맥주가 나온다. */
     @GameTest(template = "empty_5x4x5")
     public static void wineryChestHoldsWine(GameTestHelper helper) {
         LootTable table = helper.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST));
         int wines = 0;
-        for (int i = 0; i < 10; i++) {
+        int brewing = 0;
+        for (int i = 0; i < 40; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                     .create(LootContextParamSets.CHEST);
@@ -118,10 +128,13 @@ public final class WineryGameTests {
                     helper.assertTrue(stack.get(ModDataComponents.GRAPE.get()) != null && age != null
                             && age >= WineGrade.COMMON.ticks(), "보통 등급 이상: " + stack);
                     wines++;
+                } else if (stack.is(ModItems.HOPS.get()) || stack.is(ModItems.BEER.get()) || stack.is(ModItems.DARK_BEER.get())) {
+                    brewing++;
                 }
             }
         }
-        helper.assertTrue(wines >= 10, "10번에 와인 10병 이상: " + wines);
+        helper.assertTrue(wines >= 40, "40번에 와인 40병 이상: " + wines);
+        helper.assertTrue(brewing > 0, "40번에 홉이나 맥주가 나온다");
         helper.succeed();
     }
 
