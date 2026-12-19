@@ -6,6 +6,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;
@@ -65,7 +66,7 @@ public final class GrowthConditions {
             int charge = tilled.chargeOf(soil);
             lines.add(Component.translatable(CHARGE_KEY, charge, TilledSoilBlock.MAX_CHARGE));
             if (charge == 0 && !fullyGrown(state)) {
-                lines.add(Component.translatable(NO_CHARGE_KEY, soil.getBlock().getName()));
+                lines.add(Component.translatable(NO_CHARGE_KEY, soil.getBlock().getName()).withStyle(ChatFormatting.RED));
             }
         }
         if (fullyGrown(state)) {
@@ -77,7 +78,7 @@ public final class GrowthConditions {
         }
         if (state.getBlock() instanceof CrystalLotusRootCropBlock
                 && !CrystalLotusRootCropBlock.isNearChargedCrystal(level, base.below())) {
-            lines.add(Component.translatable(NO_CRYSTAL_KEY));
+            lines.add(Component.translatable(NO_CRYSTAL_KEY).withStyle(ChatFormatting.RED));
         }
         return lines;
     }
@@ -88,6 +89,6 @@ public final class GrowthConditions {
             return null;
         }
         return Component.translatable(climate == Greenhouse.Climate.NETHER ? NETHER_GREENHOUSE_KEY : END_GREENHOUSE_KEY,
-                Greenhouse.REACH);
+                Greenhouse.REACH).withStyle(ChatFormatting.RED);
     }
 }

@@ -220,6 +220,11 @@ public class PreservingJarBlockEntity extends BlockEntity {
         return servings;
     }
 
+    /** 호퍼로 넣어 잼을 기다리는 빈 유리병. */
+    public ItemStack getEmptyBottles() {
+        return inventory.getStackInSlot(BOTTLES);
+    }
+
     public ItemStack getBottledJam() {
         return inventory.getStackInSlot(JAM);
     }

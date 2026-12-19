@@ -68,6 +68,11 @@ public class CompostBinBlockEntity extends BlockEntity {
         return amount;
     }
 
+    /** 삭은 정도 (0~1). 가득 차야 삭기 시작한다. */
+    public float getProgressRatio() {
+        return Math.min(1.0F, progress / (float) ROTTING_TIME);
+    }
+
     private boolean ready() {
         return amount >= CAPACITY && progress >= ROTTING_TIME;
     }

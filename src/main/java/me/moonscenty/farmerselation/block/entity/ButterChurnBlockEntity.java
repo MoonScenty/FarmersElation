@@ -126,6 +126,11 @@ public class ButterChurnBlockEntity extends BlockEntity {
         return butter.isEmpty() ? inventory.extractItem(BUCKETS, MAX_STACK, false) : butter;
     }
 
+    /** 호퍼로 부은 우유에서 남은 빈 양동이. */
+    public ItemStack getBuckets() {
+        return inventory.getStackInSlot(BUCKETS);
+    }
+
     public ItemStack getButter() {
         return inventory.getStackInSlot(BUTTER);
     }

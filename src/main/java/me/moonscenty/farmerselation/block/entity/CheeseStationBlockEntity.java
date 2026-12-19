@@ -157,6 +157,16 @@ public class CheeseStationBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** 호퍼로 부은 것에서 남은 빈 양동이. */
+    public ItemStack getBuckets() {
+        return inventory.getStackInSlot(BUCKETS);
+    }
+
+    /** 호퍼로 부은 응고제에서 남은 빈 병. */
+    public ItemStack getEmptyBottles() {
+        return inventory.getStackInSlot(BOTTLES);
+    }
+
     public boolean isCoagulated() {
         return coagulated;
     }

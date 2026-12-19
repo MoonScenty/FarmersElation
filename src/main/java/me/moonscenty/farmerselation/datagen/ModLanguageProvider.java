@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.datagen;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.compat.info.MachineInfo;
 import me.moonscenty.farmerselation.block.GrowthConditions;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
@@ -72,43 +73,24 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add(CONFIG + ".enableOptionalMobDrops", optionalMobDrops);
     }
 
-    /** Jade 정보 창. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. 설정 항목 이름 + 진행률 줄. */
-    protected void jade(String millstoneConfig, String progress, String boardConfig, String boardProgress,
-                        String ovenConfig, String fuel, String steamerConfig, String water, String noHeat,
-                        String noWater, String mortarConfig, String mortarProgress, String pressConfig,
-                        String pressProgress, String noContainer, String fryerConfig, String oil,
-                        String noOil) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".deep_fryer", fryerConfig);
-        add("jade." + FarmersElation.MOD_ID + ".deep_fryer.progress", progress);
-        add("jade." + FarmersElation.MOD_ID + ".deep_fryer.oil", oil);
-        add("jade." + FarmersElation.MOD_ID + ".deep_fryer.no_heat", noHeat);
-        add("jade." + FarmersElation.MOD_ID + ".deep_fryer.no_oil", noOil);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".food_press", pressConfig);
-        add("jade." + FarmersElation.MOD_ID + ".food_press.progress", pressProgress);
-        add("jade." + FarmersElation.MOD_ID + ".food_press.no_container", noContainer);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".mortar", mortarConfig);
-        add("jade." + FarmersElation.MOD_ID + ".mortar.progress", mortarProgress);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".steamer", steamerConfig);
-        add("jade." + FarmersElation.MOD_ID + ".steamer.progress", progress);
-        add("jade." + FarmersElation.MOD_ID + ".steamer.water", water);
-        add("jade." + FarmersElation.MOD_ID + ".steamer.no_heat", noHeat);
-        add("jade." + FarmersElation.MOD_ID + ".steamer.no_water", noWater);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".baking_oven", ovenConfig);
-        add("jade." + FarmersElation.MOD_ID + ".baking_oven.progress", progress);
-        add("jade." + FarmersElation.MOD_ID + ".baking_oven.fuel", fuel);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".millstone", millstoneConfig);
-        add("jade." + FarmersElation.MOD_ID + ".millstone.progress", progress);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".kneading_board", boardConfig);
-        add("jade." + FarmersElation.MOD_ID + ".kneading_board.progress", boardProgress);
+    /** Jade 설정 화면의 항목 이름: 장비 이름(MachineInfos의 id)과 글을 번갈아 적는다. */
+    protected void jadeConfig(String... names) {
+        for (int i = 0; i < names.length; i += 2) {
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + "." + names[i], names[i + 1]);
+        }
     }
 
-    /** 발효통의 Jade 정보 창과 JEI 화면. */
-    protected void brewing(String vatConfig, String progress, String bottles, String noStarter, String fermentingTitle,
-                           String maxBottles) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_vat", vatConfig);
-        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.progress", progress);
-        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.bottles", bottles);
-        add("jade." + FarmersElation.MOD_ID + ".fermentation_vat.no_starter", noStarter);
+    /** Jade 정보 창의 글. 장비마다 따로 두지 않고 모두 같이 쓴다. Jade가 없어도 키만 남을 뿐이라 늘 넣는다. */
+    protected void machineInfo(String empty, String done, String progress, String progressSteps, String gauge) {
+        add(MachineInfo.EMPTY_KEY, empty);
+        add(MachineInfo.DONE_KEY, done);
+        add(MachineInfo.PROGRESS_KEY, progress);
+        add(MachineInfo.PROGRESS_STEPS_KEY, progressSteps);
+        add(MachineInfo.GAUGE_KEY, gauge);
+    }
+
+    /** 발효통의 JEI 화면. */
+    protected void brewing(String fermentingTitle, String maxBottles) {
         add("jei." + FarmersElation.MOD_ID + ".fermenting", fermentingTitle);
         add("jei." + FarmersElation.MOD_ID + ".fermenting.bottles", maxBottles);
     }
@@ -121,12 +103,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
-    /** 숙성통: Jade, 빈손 우클릭 안내, 숙성 등급 6개, 와인 툴팁. */
-    protected void aging(String barrelConfig, String grade, String next, String empty, String status, String nextShort,
+    /** 숙성통: 빈손 우클릭 안내, 숙성 등급 6개, 와인 툴팁. */
+    protected void aging(String empty, String status, String nextShort,
                          String gradeTooltip, String ageTooltip, String... grades) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".aging_barrel", barrelConfig);
-        add("jade." + FarmersElation.MOD_ID + ".aging_barrel.grade", grade);
-        add("jade." + FarmersElation.MOD_ID + ".aging_barrel.next", next);
         add("message." + FarmersElation.MOD_ID + ".aging_barrel.empty", empty);
         add("message." + FarmersElation.MOD_ID + ".aging_barrel.status", status);
         add("message." + FarmersElation.MOD_ID + ".aging_barrel.next", nextShort);
@@ -138,23 +117,15 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
-    /** 병입기: Jade, 빈손 우클릭 안내. */
-    protected void bottling(String config, String wine, String corks, String needBottle, String needWine,
-                            String needCork) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".bottling_station", config);
-        add("jade." + FarmersElation.MOD_ID + ".bottling_station.wine", wine);
-        add("jade." + FarmersElation.MOD_ID + ".bottling_station.corks", corks);
+    /** 병입기: 빈손 우클릭 안내. */
+    protected void bottling(String needBottle, String needWine, String needCork) {
         add("message." + FarmersElation.MOD_ID + ".bottling_station.need_bottle", needBottle);
         add("message." + FarmersElation.MOD_ID + ".bottling_station.need_wine", needWine);
         add("message." + FarmersElation.MOD_ID + ".bottling_station.need_cork", needCork);
     }
 
-    /** 효모 배양통: Jade, 빈손 우클릭 안내. */
-    protected void yeastCultivator(String config, String yeast, String sugar, String needStarter, String needSugar,
-                                   String growing) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".yeast_cultivator", config);
-        add("jade." + FarmersElation.MOD_ID + ".yeast_cultivator.yeast", yeast);
-        add("jade." + FarmersElation.MOD_ID + ".yeast_cultivator.sugar", sugar);
+    /** 효모 배양통: 빈손 우클릭 안내. */
+    protected void yeastCultivator(String needStarter, String needSugar, String growing) {
         add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.need_starter", needStarter);
         add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.need_sugar", needSugar);
         add("message." + FarmersElation.MOD_ID + ".yeast_cultivator.growing", growing);
@@ -166,18 +137,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE,
                     ModItems.CRIMSON_GRAPE, ModItems.SOUL_GRAPE, ModItems.VOID_GRAPE, ModItems.STARLIGHT_GRAPE);
 
-    /** 맥주잔: 블록·아이템 이름, Jade 설정과 빈 잔 표시. */
-    protected void beerMug(String name, String config, String empty) {
-        add(ModItems.BEER_MUG.get(), name);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".beer_mug", config);
-        add("jade." + FarmersElation.MOD_ID + ".beer_mug.empty", empty);
-    }
-
-    /** 와인잔: 블록·아이템 이름, 품종별 와인 한 잔, 병에 남은 양, Jade. 품종 순서는 {@link #youngWines}와 같다. */
-    protected void wineGlass(String glass, String config, String empty, String servings, String base, String... names) {
+    /** 와인잔: 블록·아이템 이름, 품종별 와인 한 잔, 병에 남은 양. 품종 순서는 {@link #youngWines}와 같다. */
+    protected void wineGlass(String glass, String servings, String base, String... names) {
         add(ModItems.WINE_GLASS.get(), glass);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_glass", config);
-        add("jade." + FarmersElation.MOD_ID + ".wine_glass.empty", empty);
         add("tooltip." + FarmersElation.MOD_ID + ".wine_servings", servings);
         add(ModItems.GLASS_OF_WINE.get(), base);
         var grapes = GRAPES;
@@ -196,29 +158,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
-    /** 포도 바구니: Jade, 우클릭 안내, 아이템 설명. */
-    protected void grapeBasket(String config, String count, String empty, String other, String full, String contents) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".grape_basket", config);
-        add("jade." + FarmersElation.MOD_ID + ".grape_basket.count", count);
+    /** 포도 바구니: 우클릭 안내, 아이템 설명. */
+    protected void grapeBasket(String empty, String other, String full, String contents) {
         add("message." + FarmersElation.MOD_ID + ".grape_basket.empty", empty);
         add("message." + FarmersElation.MOD_ID + ".grape_basket.other_variety", other);
         add("message." + FarmersElation.MOD_ID + ".grape_basket.full", full);
         add("tooltip." + FarmersElation.MOD_ID + ".grape_basket.contents", contents);
     }
 
-    /** 와인 냉각통: Jade, 빈손 우클릭 안내, 차가운 와인 설명. */
-    protected void wineCooler(String config, String ice, String needBottle, String needIce, String chilled) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_cooler", config);
-        add("jade." + FarmersElation.MOD_ID + ".wine_cooler.ice", ice);
+    /** 와인 냉각통: 빈손 우클릭 안내, 차가운 와인 설명. */
+    protected void wineCooler(String needBottle, String needIce, String chilled) {
         add("message." + FarmersElation.MOD_ID + ".wine_cooler.need_bottle", needBottle);
         add("message." + FarmersElation.MOD_ID + ".wine_cooler.need_ice", needIce);
         add("tooltip." + FarmersElation.MOD_ID + ".wine_chilled", chilled);
-    }
-
-    /** 와인 보관대 Jade 항목. */
-    protected void wineRack(String config, String count) {
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".wine_rack", config);
-        add("jade." + FarmersElation.MOD_ID + ".wine_rack.count", count);
     }
 
     /** 품종별 병입 와인 이름. 순서는 {@link #youngWines}와 같다. */
@@ -257,16 +209,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
-    /** 건조대와 말린 것, 건조대의 Jade 정보 창과 JEI 화면. */
-    protected void dryingRack(String rack, String raisins, String jerky, String progress, String dried,
-                              String rained, String dryingTitle, String rainNote) {
+    /** 건조대와 말린 것, 건조대의 JEI 화면. */
+    protected void dryingRack(String rack, String raisins, String jerky, String dryingTitle, String rainNote) {
         add(ModBlocks.DRYING_RACK.get(), rack);
         add(ModItems.RAISINS.get(), raisins);
         add(ModItems.JERKY.get(), jerky);
-        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".drying_rack", rack);
-        add("jade." + FarmersElation.MOD_ID + ".drying_rack.progress", progress);
-        add("jade." + FarmersElation.MOD_ID + ".drying_rack.dried", dried);
-        add("jade." + FarmersElation.MOD_ID + ".drying_rack.rained", rained);
         add("jei." + FarmersElation.MOD_ID + ".drying", dryingTitle);
         add("jei." + FarmersElation.MOD_ID + ".drying.rain", rainNote);
     }
@@ -996,14 +943,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.wide", "Wide cutter");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.thin", "Thin cutter");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cranks", "%s cranks");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".pasta_maker", "Pasta Maker");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".crop_growth", "Dimensional Crop Growth");
             add(GrowthConditions.CHARGE_KEY, "Soil charge %s/%s");
             add(GrowthConditions.NO_CHARGE_KEY, "Not growing: %s has run dry (needs a source within 4 blocks)");
             add(GrowthConditions.NETHER_GREENHOUSE_KEY, "Not growing: needs Nether Greenhouse Glass within %s blocks above outside the Nether");
             add(GrowthConditions.END_GREENHOUSE_KEY, "Not growing: needs End Greenhouse Glass within %s blocks above outside the End");
             add(GrowthConditions.NO_CRYSTAL_KEY, "Not growing: needs a charged End Energy Crystal within 4 blocks");
-            add("jade." + FarmersElation.MOD_ID + ".pasta_maker.cranks", "Cranked %s/%s");
             add(ModBlocks.PRESERVING_JAR.get(), "Preserving Jar");
             add(ModItems.STRAWBERRY_JAM.get(), "Strawberry Jam");
             add(ModItems.CHERRY_JAM.get(), "Cherry Jam");
@@ -1014,27 +958,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.JAM_TOAST.get(), "Jam Toast");
             add(ModItems.LEMON_TEA.get(), "Lemon Tea");
             add("jei." + FarmersElation.MOD_ID + ".preserving", "Preserving");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".preserving_jar", "Preserving Jar");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.progress", "Preserving: %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.servings", "Ready: %s servings (use a glass bottle)");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.needs", "Fruit %s/%s, sugar %s/1");
             add(ModItems.CHEESE_OMELETTE.get(), "Cheese Omelette");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "Cheese Tteokbokki");
             add("jei." + FarmersElation.MOD_ID + ".aging", "Aging");
             add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "Right-click with anything a composter accepts until the bin is full (about 25 crops). After 5 minutes it rots down into organic compost; right-click with an empty hand to take it out.");
             add("jei." + FarmersElation.MOD_ID + ".info.butter", "Pour a milk bucket into a Butter Churn, then right-click it with an empty hand 8 times to churn 2 butter.");
             add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "Pour a milk bucket into a Cheese Making Station and add lemon juice. After 2 minutes the milk curdles; right-click with an empty hand to take the fresh cheese wheel. Age it on an Aging Rack for a day to get an aged cheese wheel, which can be sliced with a knife.");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".butter_churn", "Butter Churn");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".cheese_station", "Cheese Making Station");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".aging_rack", "Aging Rack");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.churns", "Churned %s/%s");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.empty", "Empty");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.butter", "Butter: %s");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.needs_coagulant", "Needs a coagulant (lemon juice)");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.progress", "Curdling: %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.done", "Curdled");
-            add("jade." + FarmersElation.MOD_ID + ".aging_rack.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".aging_rack.done", "Aged");
             add(ModBlocks.ROTISSERIE.get(), "Rotisserie");
             add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "Seasoned Whole Chicken");
             add(ModItems.ROTISSERIE_CHICKEN.get(), "Rotisserie Chicken");
@@ -1043,24 +972,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RAW_KEBAB_MEAT.get(), "Raw Kebab Meat");
             add(ModItems.KEBAB_MEAT.get(), "Kebab Meat");
             add(ModItems.DONER_KEBAB.get(), "Doner Kebab");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".rotisserie", "Rotisserie");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.done", "Roasted");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.no_fire", "Needs a heat source below");
             add("jei." + FarmersElation.MOD_ID + ".spit_roasting", "Spit Roasting");
             add(ModItems.SMOKED_SALMON.get(), "Smoked Salmon");
             add(ModItems.SMOKED_CHICKEN.get(), "Smoked Chicken");
             add(ModItems.SMOKED_BEEF.get(), "Smoked Brisket");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".smokehouse", "Smokehouse");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.done", "Smoked");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.no_fire", "Needs a lit campfire below");
             add("jei." + FarmersElation.MOD_ID + ".smoking", "Smoking");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".grill", "Grill");
-            add("jade." + FarmersElation.MOD_ID + ".grill.fuel", "Charcoal: %s");
-            add("jade." + FarmersElation.MOD_ID + ".grill.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".grill.done", "Grilled");
-            add("jade." + FarmersElation.MOD_ID + ".grill.unlit", "The fire is out");
             add("jei." + FarmersElation.MOD_ID + ".grilling", "Grilling");
             add(ModItems.FRESH_MEJU.get(), "Fresh Meju");
             add(ModItems.MEJU.get(), "Meju");
@@ -1229,9 +1145,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FERTILIZER_POUCH.get(), "Fertilizer Pouch");
             add(me.moonscenty.farmerselation.item.FertilizerPouchItem.EMPTY_KEY, "Empty (sneak and use to gather fertilizer)");
             add(ModBlocks.FERMENTATION_JAR.get(), "Fermentation Jar");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "Fermentation Jar");
-            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "Fermenting %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.ready", "Ready");
             add("jei." + FarmersElation.MOD_ID + ".jar_fermenting", "Jar Fermenting");
             add(ModBlocks.GARLIC_CRATE.get(), "Garlic Crate");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "Chili Pepper Crate");
@@ -1503,7 +1416,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FLAME_CHILI_POWDER.get(), "Flame Chili Powder");
             add(ModBlocks.BAKING_OVEN.get(), "Baking Oven");
             add(ModBlocks.STEAMER.get(), "Steamer");
-            dryingRack("Drying Rack", "Raisins", "Jerky", "%s%%", "Dried", "Rained on, not drying", "Drying",
+            dryingRack("Drying Rack", "Raisins", "Jerky", "Drying",
                     "Stops in the rain");
             add(ModBlocks.MORTAR.get(), "Mortar and Pestle");
             add(ModBlocks.FOOD_PRESS.get(), "Food Press");
@@ -1522,7 +1435,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.SERVING_PLATE.get(), "Serving Plate");
             add(ModBlocks.LARGE_POT.get(), "Large Pot");
             add(ModBlocks.SAPLING_POT.get(), "Sapling Pot");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "Sapling Pot");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "Not growing: too dark");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.NO_ROOM_KEY, "Not growing: needs an open space above");
             add(ModBlocks.PRODUCE_BASKET.get(), "Produce Basket");
@@ -1535,31 +1447,70 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Pink Grape Cutting", "Muscat Grape Cutting", "Golden Grape Cutting", "Frost Grape Cutting",
                     "Wild Grape Cutting", "Crimson Grape Cutting", "Soul Grape Cutting",
                     "Void Grape Cutting", "Starlight Grape Cutting");
-            grapeBasket("Grape Basket", "%s/%s", "The basket is empty", "Holds another variety", "The basket is full",
+            grapeBasket("The basket is empty", "Holds another variety", "The basket is full",
                     "%s %s/%s");
-            wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
-            beerMug("Beer Mug", "Beer Mug", "Empty");
-            wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
+            wineCooler("Put in a bottle of wine", "Fill it with ice", "Chilled");
+            add(ModItems.BEER_MUG.get(), "Beer Mug");
+            wineGlass("Wine Glass", "Servings left: %s/%s", "Glass of Wine",
                     "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
                     "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine",
                     "Glass of Crimson Wine", "Glass of Soul Wine",
                     "Glass of Void Wine", "Glass of Starlight Wine");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "Yeast Cultivator");
-            yeastCultivator("Yeast Cultivator", "Yeast: %s/%s", "Sugar: %s/%s",
-                    "Add a starter (brown mushroom or yeast)", "Feed it sugar", "Growing... (%s sugar left)");
-            wineRack("Wine Rack", "Wine: %s/%s");
-            bottling("Bottling Station", "Wine: %s/%s · %s", "Corks: %s/%s", "Place an empty wine bottle",
+            yeastCultivator("Add a starter (brown mushroom or yeast)", "Feed it sugar", "Growing... (%s sugar left)");
+            bottling("Place an empty wine bottle",
                     "Pour aged wine (%s/%s)", "Needs a cork");
-            aging("Aging Barrel", "%s · aged %s days", "%s in %s days", "The barrel is empty",
+            aging("The barrel is empty",
                     "%s %s/%s · %s · %s days", "(%s in %s days)", "Grade: %s", "Aged %s days",
                     "Young", "Common", "Aged", "Fine", "Vintage", "Legendary");
-            brewing("Fermentation Vat", "Fermenting: %s%%", "Bottles: %s/%s", "Needs yeast", "Fermenting",
-                    "Up to %s bottles");
-            jade("Millstone", "Progress: %s%%", "Kneading Board", "Progress: %s%% (%s/%s kneads)",
-                    "Baking Oven", "Fire: %s s left", "Steamer", "Water: %s/%s", "Needs heat below",
-                    "Needs water", "Mortar and Pestle", "Progress: %s%% (%s/%s pounds)", "Food Press",
-                    "Progress: %s%% (%s/%s turns)", "Needs a container in front of the spout",
-                    "Deep Fryer", "Oil: %s/%s", "Needs more oil");
+            brewing("Fermenting", "Up to %s bottles");
+            jadeConfig("millstone", "Millstone", "kneading_board", "Kneading Board", "mortar", "Mortar and Pestle",
+                    "food_press", "Food Press", "pasta_maker", "Pasta Maker", "butter_churn", "Butter Churn",
+                    "cheese_station", "Cheese Making Station", "baking_oven", "Baking Oven", "steamer", "Steamer",
+                    "deep_fryer", "Deep Fryer", "fermentation_jar", "Fermentation Jar", "preserving_jar", "Preserving Jar",
+                    "fermentation_vat", "Fermentation Vat", "yeast_cultivator", "Yeast Cultivator", "compost_bin", "Compost Bin",
+                    "ender_hive", "Ender Hive", "drying_rack", "Drying Rack", "aging_rack", "Aging Rack",
+                    "smokehouse", "Smokehouse", "rotisserie", "Rotisserie", "grill", "Grill",
+                    "wine_cooler", "Wine Cooler", "aging_barrel", "Aging Barrel", "bottling_station", "Bottling Station",
+                    "wine_glass", "Wine Glass", "beer_mug", "Beer Mug", "wine_rack", "Wine Rack",
+                    "seasoning_shelf", "Seasoning Shelf", "produce_basket", "Produce Basket", "grape_basket", "Grape Basket",
+                    "serving_plate", "Serving Plate", "fertilizer_spreader", "Fertilizer Spreader", "sapling_pot", "Sapling Pot",
+                    "crop_growth", "Dimensional Crop Growth");
+            machineInfo("Empty", "Done", "Progress: %s%%", "Progress: %s%% (%s/%s)", "%s: %s/%s");
+            add(MachineInfo.Label.WATER.key(), "Water");
+            add(MachineInfo.Label.OIL.key(), "Oil");
+            add(MachineInfo.Label.ICE.key(), "Ice");
+            add(MachineInfo.Label.FUEL.key(), "Fuel");
+            add(MachineInfo.Label.BOTTLES.key(), "Bottles");
+            add(MachineInfo.Label.WINE.key(), "Wine");
+            add(MachineInfo.Label.CORKS.key(), "Corks");
+            add(MachineInfo.Label.YEAST.key(), "Yeast");
+            add(MachineInfo.Label.SUGAR.key(), "Sugar");
+            add(MachineInfo.Label.HONEY.key(), "Honey");
+            add(MachineInfo.Label.SLOTS.key(), "Slots");
+            add(MachineInfo.Detail.FIRE.key(), "Fire: %s s left");
+            add(MachineInfo.Detail.CUTTER.key(), "Cutter: %s");
+            add(MachineInfo.Detail.GRADE.key(), "Grade: %s");
+            add(MachineInfo.Detail.NEXT_GRADE.key(), "Progress: %s%% (%s in %s days)");
+            add(MachineInfo.Detail.COMPOST.key(), "Filled: %s%%");
+            add(MachineInfo.Stopped.NO_HEAT.key(), "Stopped: needs heat below");
+            add(MachineInfo.Stopped.NO_CAMPFIRE.key(), "Stopped: needs a lit campfire below");
+            add(MachineInfo.Stopped.NO_FUEL.key(), "Stopped: needs fuel");
+            add(MachineInfo.Stopped.UNLIT.key(), "Stopped: needs lighting");
+            add(MachineInfo.Stopped.NO_WATER.key(), "Stopped: needs water");
+            add(MachineInfo.Stopped.NO_OIL.key(), "Stopped: needs more oil");
+            add(MachineInfo.Stopped.NO_ICE.key(), "Stopped: needs ice");
+            add(MachineInfo.Stopped.NO_STARTER.key(), "Stopped: needs yeast");
+            add(MachineInfo.Stopped.NO_COAGULANT.key(), "Stopped: needs a coagulant (lemon juice)");
+            add(MachineInfo.Stopped.NO_SUGAR.key(), "Stopped: needs sugar");
+            add(MachineInfo.Stopped.FEW_FRUITS.key(), "Stopped: needs more fruit");
+            add(MachineInfo.Stopped.NO_CONTAINER.key(), "Stopped: needs a container in front of the spout");
+            add(MachineInfo.Stopped.NO_GLASS_BOTTLE.key(), "Stopped: needs a glass bottle");
+            add(MachineInfo.Stopped.NO_WINE_BOTTLE.key(), "Stopped: needs an empty wine bottle");
+            add(MachineInfo.Stopped.NO_AGED_WINE.key(), "Stopped: needs more aged wine");
+            add(MachineInfo.Stopped.NO_CORK.key(), "Stopped: needs a cork");
+            add(MachineInfo.Stopped.RAIN.key(), "Stopped: rained on");
+            add(MachineInfo.Stopped.REDSTONE.key(), "Stopped: redstone signal");
             jei("Milling", "%s s", "Kneading", "Knead %s times", "Baking", "%s XP", "Steaming", "Water: %s",
                     "Grinding", "Pound %s times", "Pressing", "Turn the handle %s times",
                     "Frying", "%s per oil bottle");
@@ -2262,14 +2213,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.wide", "넓은 칼날");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cutter.thin", "가는 칼날");
             add("jei." + FarmersElation.MOD_ID + ".pasta_making.cranks", "손잡이 %s번");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".pasta_maker", "제면기");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".crop_growth", "차원 작물 성장");
             add(GrowthConditions.CHARGE_KEY, "땅의 기운 %s/%s");
             add(GrowthConditions.NO_CHARGE_KEY, "자라지 않음: %s의 기운이 다 빠짐 (가로 4칸 안에 원천 필요)");
             add(GrowthConditions.NETHER_GREENHOUSE_KEY, "자라지 않음: 네더 밖에서는 위 %s칸 안에 네더 온실 유리 필요");
             add(GrowthConditions.END_GREENHOUSE_KEY, "자라지 않음: 엔드 밖에서는 위 %s칸 안에 엔드 온실 유리 필요");
             add(GrowthConditions.NO_CRYSTAL_KEY, "자라지 않음: 4칸 안에 충전된 엔드 에너지 결정 필요");
-            add("jade." + FarmersElation.MOD_ID + ".pasta_maker.cranks", "돌린 횟수 %s/%s");
             add(ModBlocks.PRESERVING_JAR.get(), "보존용 항아리");
             add(ModItems.STRAWBERRY_JAM.get(), "딸기잼");
             add(ModItems.CHERRY_JAM.get(), "체리잼");
@@ -2280,27 +2228,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.JAM_TOAST.get(), "버터 잼 토스트");
             add(ModItems.LEMON_TEA.get(), "레몬차");
             add("jei." + FarmersElation.MOD_ID + ".preserving", "잼 담그기");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".preserving_jar", "보존용 항아리");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.progress", "익는 중 %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.servings", "다 됨: %s번 뜰 수 있음 (유리병)");
-            add("jade." + FarmersElation.MOD_ID + ".preserving_jar.needs", "과일 %s/%s, 설탕 %s/1");
             add(ModItems.CHEESE_OMELETTE.get(), "치즈 오믈렛");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "치즈 떡볶이");
             add("jei." + FarmersElation.MOD_ID + ".aging", "숙성");
             add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "퇴비통에 넣을 수 있는 것을 들고 우클릭해 가득 채운다 (작물 25개쯤). 5분 동안 삭으면 유기 퇴비가 되고, 빈손으로 우클릭해 꺼낸다.");
             add("jei." + FarmersElation.MOD_ID + ".info.butter", "버터 제조기에 우유 양동이를 붓고 빈손으로 8번 우클릭해 저으면 버터 2개가 나온다.");
             add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "치즈 제조대에 우유 양동이를 붓고 레몬즙을 넣는다. 2분 뒤 우유가 엉기면 빈손으로 우클릭해 생치즈 덩이를 꺼낸다. 숙성 선반에서 하루 숙성하면 칼로 잘라 먹는 숙성 치즈 덩이가 된다.");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".butter_churn", "버터 제조기");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".cheese_station", "치즈 제조대");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".aging_rack", "숙성 선반");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.churns", "저은 횟수 %s/%s");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.empty", "비었음");
-            add("jade." + FarmersElation.MOD_ID + ".butter_churn.butter", "버터 %s개");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.needs_coagulant", "응고제(레몬즙)가 필요하다");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.progress", "엉기는 중 %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".cheese_station.done", "다 엉김");
-            add("jade." + FarmersElation.MOD_ID + ".aging_rack.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".aging_rack.done", "다 숙성됨");
             add(ModBlocks.ROTISSERIE.get(), "회전식 구이대");
             add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "양념 통닭");
             add(ModItems.ROTISSERIE_CHICKEN.get(), "통닭구이");
@@ -2309,24 +2242,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.RAW_KEBAB_MEAT.get(), "날 케밥 고기");
             add(ModItems.KEBAB_MEAT.get(), "케밥 고기");
             add(ModItems.DONER_KEBAB.get(), "도네르 케밥");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".rotisserie", "회전식 구이대");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.done", "다 구워짐");
-            add("jade." + FarmersElation.MOD_ID + ".rotisserie.no_fire", "아래에 열원이 필요하다");
             add("jei." + FarmersElation.MOD_ID + ".spit_roasting", "꼬챙이 구이");
             add(ModItems.SMOKED_SALMON.get(), "훈제 연어");
             add(ModItems.SMOKED_CHICKEN.get(), "훈제 닭");
             add(ModItems.SMOKED_BEEF.get(), "훈제 소고기");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".smokehouse", "훈연실");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.done", "다 훈연됨");
-            add("jade." + FarmersElation.MOD_ID + ".smokehouse.no_fire", "아래에 불 붙은 모닥불이 필요하다");
             add("jei." + FarmersElation.MOD_ID + ".smoking", "훈연");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".grill", "석쇠");
-            add("jade." + FarmersElation.MOD_ID + ".grill.fuel", "숯 %s개");
-            add("jade." + FarmersElation.MOD_ID + ".grill.progress", "%s%%");
-            add("jade." + FarmersElation.MOD_ID + ".grill.done", "다 구워짐");
-            add("jade." + FarmersElation.MOD_ID + ".grill.unlit", "불이 꺼져 있다");
             add("jei." + FarmersElation.MOD_ID + ".grilling", "석쇠 굽기");
             add(ModItems.FRESH_MEJU.get(), "생메주");
             add(ModItems.MEJU.get(), "메주");
@@ -2494,9 +2414,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FERTILIZER_POUCH.get(), "비료 주머니");
             add(me.moonscenty.farmerselation.item.FertilizerPouchItem.EMPTY_KEY, "비어 있음 (웅크리고 사용하면 비료를 담음)");
             add(ModBlocks.FERMENTATION_JAR.get(), "발효 항아리");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "발효 항아리");
-            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "익는 중 %s%%");
-            add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.ready", "다 익었음");
             add("jei." + FarmersElation.MOD_ID + ".jar_fermenting", "항아리 발효");
             add(ModBlocks.GARLIC_CRATE.get(), "마늘 상자");
             add(ModBlocks.CHILI_PEPPER_CRATE.get(), "고추 상자");
@@ -2768,7 +2685,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FLAME_CHILI_POWDER.get(), "화염고춧가루");
             add(ModBlocks.BAKING_OVEN.get(), "화덕");
             add(ModBlocks.STEAMER.get(), "찜기");
-            dryingRack("건조대", "건포도", "육포", "%s%%", "다 말랐음", "비를 맞아 마르지 않음", "건조대 말리기",
+            dryingRack("건조대", "건포도", "육포", "건조대 말리기",
                     "비를 맞으면 멈춤");
             add(ModBlocks.MORTAR.get(), "절구");
             add(ModBlocks.FOOD_PRESS.get(), "압착기");
@@ -2787,7 +2704,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.SERVING_PLATE.get(), "서빙 접시");
             add(ModBlocks.LARGE_POT.get(), "대형 화분");
             add(ModBlocks.SAPLING_POT.get(), "묘목 화분");
-            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "묘목 화분");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "자라지 않음: 너무 어두움");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.NO_ROOM_KEY, "자라지 않음: 위 칸이 비어야 함");
             add(ModBlocks.PRODUCE_BASKET.get(), "농산물 바구니");
@@ -2799,29 +2715,70 @@ abstract class ModLanguageProvider extends LanguageProvider {
             pruning("포도 수확 가위", "포도 삽목", "적포도 삽목", "청포도 삽목", "흑포도 삽목", "분홍포도 삽목",
                     "머스캣 삽목", "황금포도 삽목", "서리포도 삽목", "야생포도 삽목", "진홍포도 삽목",
                     "영혼포도 삽목", "공허포도 삽목", "별빛포도 삽목");
-            grapeBasket("포도 바구니", "%s/%s개", "바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
+            grapeBasket("바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
                     "바구니가 가득 찼어요", "%s %s/%s개");
-            wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
-            beerMug("맥주잔", "맥주잔", "비어 있음");
-            wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
+            wineCooler("병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
+            add(ModItems.BEER_MUG.get(), "맥주잔");
+            wineGlass("와인잔", "남은 양: %s/%s잔", "와인 한 잔",
                     "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
                     "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔",
                     "진홍빛 와인 한 잔", "영혼 와인 한 잔", "공허 와인 한 잔",
                     "별빛 와인 한 잔");
             add(ModBlocks.YEAST_CULTIVATOR.get(), "효모 배양통");
-            yeastCultivator("효모 배양통", "효모: %s/%s", "설탕: %s/%s",
-                    "씨 효모를 넣어 주세요 (갈색 버섯이나 효모)", "설탕을 먹여 주세요", "효모가 자라는 중 (설탕 %s개 남음)");
-            wineRack("와인 보관대", "와인: %s/%s병");
-            bottling("병입기", "와인: %s/%s · %s", "코르크: %s/%s", "빈 와인병을 세워 주세요",
+            yeastCultivator("씨 효모를 넣어 주세요 (갈색 버섯이나 효모)", "설탕을 먹여 주세요", "효모가 자라는 중 (설탕 %s개 남음)");
+            bottling("빈 와인병을 세워 주세요",
                     "숙성 와인을 부어 주세요 (%s/%s)", "코르크가 필요해요");
-            aging("숙성통", "%s · %s일 숙성", "%s까지 %s일", "통이 비어 있어요",
+            aging("통이 비어 있어요",
                     "%s %s/%s병 · %s · %s일", "(%s까지 %s일)", "숙성 등급: %s", "%s일 숙성",
                     "미숙성", "일반", "숙성", "고급", "빈티지", "전설");
-            brewing("발효통", "발효: %s%%", "병: %s/%s", "효모가 필요해요", "발효통 발효", "최대 %s병");
-            jade("맷돌", "진행률: %s%%", "반죽대", "진행률: %s%% (%s/%s번)",
-                    "화덕", "불: %s초 남음", "찜기", "물: %s/%s", "아래에 열원이 필요해요", "물이 필요해요",
-                    "절구", "진행률: %s%% (%s/%s번)", "압착기", "진행률: %s%% (%s/%s번)",
-                    "주둥이 앞에 병이 필요해요", "튀김솥", "기름: %s/%s", "기름이 더 필요해요");
+            brewing("발효통 발효", "최대 %s병");
+            jadeConfig("millstone", "맷돌", "kneading_board", "반죽대", "mortar", "절구",
+                    "food_press", "압착기", "pasta_maker", "제면기", "butter_churn", "버터 제조기",
+                    "cheese_station", "치즈 제조대", "baking_oven", "화덕", "steamer", "찜기",
+                    "deep_fryer", "튀김솥", "fermentation_jar", "발효 항아리", "preserving_jar", "보존용 항아리",
+                    "fermentation_vat", "발효통", "yeast_cultivator", "효모 배양통", "compost_bin", "퇴비 상자",
+                    "ender_hive", "엔더 벌통", "drying_rack", "건조대", "aging_rack", "숙성 선반",
+                    "smokehouse", "훈연실", "rotisserie", "회전식 구이대", "grill", "석쇠",
+                    "wine_cooler", "와인 냉각통", "aging_barrel", "숙성통", "bottling_station", "병입기",
+                    "wine_glass", "와인잔", "beer_mug", "맥주잔", "wine_rack", "와인 보관대",
+                    "seasoning_shelf", "조미료 선반", "produce_basket", "농산물 바구니", "grape_basket", "포도 바구니",
+                    "serving_plate", "서빙 접시", "fertilizer_spreader", "비료 살포기", "sapling_pot", "묘목 화분",
+                    "crop_growth", "차원 작물 성장");
+            machineInfo("비어 있음", "완료", "진행률: %s%%", "진행률: %s%% (%s/%s번)", "%s: %s/%s");
+            add(MachineInfo.Label.WATER.key(), "물");
+            add(MachineInfo.Label.OIL.key(), "기름");
+            add(MachineInfo.Label.ICE.key(), "얼음");
+            add(MachineInfo.Label.FUEL.key(), "연료");
+            add(MachineInfo.Label.BOTTLES.key(), "병");
+            add(MachineInfo.Label.WINE.key(), "와인");
+            add(MachineInfo.Label.CORKS.key(), "코르크");
+            add(MachineInfo.Label.YEAST.key(), "효모");
+            add(MachineInfo.Label.SUGAR.key(), "설탕");
+            add(MachineInfo.Label.HONEY.key(), "꿀");
+            add(MachineInfo.Label.SLOTS.key(), "칸");
+            add(MachineInfo.Detail.FIRE.key(), "불: %s초 남음");
+            add(MachineInfo.Detail.CUTTER.key(), "칼날: %s");
+            add(MachineInfo.Detail.GRADE.key(), "숙성 등급: %s");
+            add(MachineInfo.Detail.NEXT_GRADE.key(), "진행률: %s%% (%s까지 %s일)");
+            add(MachineInfo.Detail.COMPOST.key(), "채운 양: %s%%");
+            add(MachineInfo.Stopped.NO_HEAT.key(), "멈춤: 아래에 열원 필요");
+            add(MachineInfo.Stopped.NO_CAMPFIRE.key(), "멈춤: 아래에 불 붙은 모닥불 필요");
+            add(MachineInfo.Stopped.NO_FUEL.key(), "멈춤: 연료 필요");
+            add(MachineInfo.Stopped.UNLIT.key(), "멈춤: 불을 붙여야 함");
+            add(MachineInfo.Stopped.NO_WATER.key(), "멈춤: 물 필요");
+            add(MachineInfo.Stopped.NO_OIL.key(), "멈춤: 기름 더 필요");
+            add(MachineInfo.Stopped.NO_ICE.key(), "멈춤: 얼음 필요");
+            add(MachineInfo.Stopped.NO_STARTER.key(), "멈춤: 효모 필요");
+            add(MachineInfo.Stopped.NO_COAGULANT.key(), "멈춤: 응고제(레몬즙) 필요");
+            add(MachineInfo.Stopped.NO_SUGAR.key(), "멈춤: 설탕 필요");
+            add(MachineInfo.Stopped.FEW_FRUITS.key(), "멈춤: 과일 더 필요");
+            add(MachineInfo.Stopped.NO_CONTAINER.key(), "멈춤: 주둥이 앞에 빈 병 필요");
+            add(MachineInfo.Stopped.NO_GLASS_BOTTLE.key(), "멈춤: 빈 유리병 필요");
+            add(MachineInfo.Stopped.NO_WINE_BOTTLE.key(), "멈춤: 빈 와인병 필요");
+            add(MachineInfo.Stopped.NO_AGED_WINE.key(), "멈춤: 숙성 와인 더 필요");
+            add(MachineInfo.Stopped.NO_CORK.key(), "멈춤: 코르크 필요");
+            add(MachineInfo.Stopped.RAIN.key(), "멈춤: 비를 맞음");
+            add(MachineInfo.Stopped.REDSTONE.key(), "멈춤: 레드스톤 신호를 받음");
             jei("맷돌 제분", "%s초", "반죽대 반죽", "반죽 %s번", "화덕 굽기", "경험치 %s", "찜기 찌기", "물 %s",
                     "절구 빻기", "빻기 %s번", "압착기 압착", "손잡이 %s번 돌리기",
                     "튀김솥 튀기기", "기름 한 병에 %s번");
