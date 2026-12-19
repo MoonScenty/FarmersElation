@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:seasoned_steak"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:garlic_butter_steak"
+  }
+}

@@ -106,7 +106,8 @@ public final class ChefGameTests {
         List<List<Item>> dishes = List.of(
                 List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get()),
                 List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get(), ModItems.KIMBAP.get(), ModItems.BAGUETTE.get(),
-                        ModItems.MILK_BREAD.get(), ModItems.CUSTARD_PUDDING.get()),
+                        ModItems.MILK_BREAD.get(), ModItems.CUSTARD_PUDDING.get(), ModItems.CHEESE_STICKS.get(),
+                        ModItems.STRAWBERRY_MILKSHAKE.get(), ModItems.CHOCOLATE_MILKSHAKE.get()),
                 List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
                         ModItems.BEER_CHEESE_SOUP.get(), ModItems.PAJEON.get(), ModItems.MAPO_TOFU.get(),
                         ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.SOBA.get(), ModItems.POTATO_GRATIN.get(), ModItems.MACARON.get()),
@@ -115,7 +116,7 @@ public final class ChefGameTests {
                         ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
                         ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(), ModItems.MEAD_RABBIT.get(),
                         ModItems.BERRY_WINE_LAMB.get(), ModItems.JAJANGMYEON.get(), ModItems.OYAKODON.get(), ModItems.LASAGNA.get(),
-                        ModItems.CHEESECAKE.get()));
+                        ModItems.CHEESECAKE.get(), ModItems.GARLIC_BUTTER_STEAK.get()));
         for (int level = 1; level <= dishes.size(); level++) {
             List<MerchantOffer> offers = offers(helper, trades.get(level));
             for (Item dish : dishes.get(level - 1)) {

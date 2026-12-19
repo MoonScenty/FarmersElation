@@ -336,7 +336,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon and tempura",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
                     "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake and a macaron",
-                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna and potato gratin",
+                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin and a garlic butter steak",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
                     "jang", "Crocks in the Sun", "Obtain doenjang, gochujang and soy sauce",
@@ -545,6 +545,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "Marinated Beef");
             add(ModItems.MARINATED_PORK.get(), "Gochujang Marinated Pork");
             add(ModItems.BULGOGI.get(), "Bulgogi");
+            add(ModItems.SEASONED_STEAK.get(), "Seasoned Steak");
+            add(ModItems.GARLIC_BUTTER_STEAK.get(), "Garlic Butter Steak");
+            add(ModItems.BATTERED_CHEESE.get(), "Battered Cheese");
+            add(ModItems.CHEESE_STICKS.get(), "Cheese Sticks");
+            add(ModItems.STRAWBERRY_MILKSHAKE.get(), "Strawberry Milkshake");
+            add(ModItems.CHOCOLATE_MILKSHAKE.get(), "Chocolate Milkshake");
             add(ModItems.JEYUK.get(), "Jeyuk");
             add(ModBlocks.SMOKEHOUSE.get(), "Smokehouse");
             add(ModBlocks.BUTTER_CHURN.get(), "Butter Churn");
@@ -1159,7 +1165,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 덴푸라를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
                     "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱을 모두 얻는다",
-                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱을 모두 얻는다",
+                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
                     "jang", "장 담그는 날", "된장, 고추장, 간장을 모두 얻는다",
@@ -1368,6 +1374,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "간장 양념 소고기");
             add(ModItems.MARINATED_PORK.get(), "고추장 양념 돼지고기");
             add(ModItems.BULGOGI.get(), "불고기");
+            add(ModItems.SEASONED_STEAK.get(), "마늘 버터 바른 소고기");
+            add(ModItems.GARLIC_BUTTER_STEAK.get(), "마늘 버터 스테이크");
+            add(ModItems.BATTERED_CHEESE.get(), "튀김옷 입힌 치즈");
+            add(ModItems.CHEESE_STICKS.get(), "치즈스틱");
+            add(ModItems.STRAWBERRY_MILKSHAKE.get(), "딸기 밀크셰이크");
+            add(ModItems.CHOCOLATE_MILKSHAKE.get(), "초콜릿 밀크셰이크");
             add(ModItems.JEYUK.get(), "제육");
             add(ModBlocks.SMOKEHOUSE.get(), "훈연실");
             add(ModBlocks.BUTTER_CHURN.get(), "버터 제조기");

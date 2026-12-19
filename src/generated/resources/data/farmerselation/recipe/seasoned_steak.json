@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:butter"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:seasoned_steak"
+  }
+}

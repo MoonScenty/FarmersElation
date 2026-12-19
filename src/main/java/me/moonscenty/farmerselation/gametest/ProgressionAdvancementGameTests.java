@@ -193,14 +193,15 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 여섯 가지를 모두 얻어야 "양식 한 상"을 받는다. */
+    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 일곱 가지를 모두 얻어야 "양식 한 상"을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void westernTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         obtain(player, new ItemStack(ModItems.RAW_LASAGNA.get()));
         obtain(player, new ItemStack(ModItems.RAW_POTATO_GRATIN.get()));
         needsEvery(helper, player, "cooking/pizza", "cooking/western_table", List.of(ModItems.CHEESE_PIZZA.get(), ModItems.CREAM_PASTA.get(),
-                ModItems.CHEESE_OMELETTE.get(), ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get()));
+                ModItems.CHEESE_OMELETTE.get(), ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get(),
+                ModItems.GARLIC_BUTTER_STEAK.get()));
         helper.succeed();
     }
 

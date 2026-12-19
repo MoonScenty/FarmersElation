@@ -135,8 +135,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.END_SPECIAL_MEAL.get(), ModItems.CHORUS_TOMATO_PASTA.get(), ModItems.GALAXY_MUSHROOM_RISOTTO.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.SEASONED_STEAK.get(), ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.SMOKED_CHICKEN.get(), ModItems.SMOKED_BEEF.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"))).add(ModItems.SMOKED_SALMON.get());
         // 치즈 제조대 응고제: 레몬즙 (다른 모드가 식초 등을 더할 수 있다).
@@ -221,7 +221,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.FIG_JAM.get());
         // 사막 요리의 FD 음식 분류 (FD가 자기 요리를 나눈 방식과 같다: 과일 샐러드와 파이 조각은 단것).
         tag(ModTags.Items.MEALS).add(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get(), ModItems.DRIED_FRUIT_PILAF.get());
-        tag(ModTags.Items.DRINKS).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get(), ModItems.DRAGON_FRUIT_SMOOTHIE.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get(), ModItems.DRAGON_FRUIT_SMOOTHIE.get(),
+                ModItems.STRAWBERRY_MILKSHAKE.get(), ModItems.CHOCOLATE_MILKSHAKE.get());
         tag(ModTags.Items.SWEETS).add(ModItems.DESERT_FRUIT_SALAD.get(), ModItems.FIG_TART.get(), ModItems.DATE_HONEY_BAR.get());
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get());
         // 나머지 요리의 FD 음식 분류. 그릇 요리와 고기 요리는 식사, 손에 들고 먹는 것은 간식, 과일 디저트와 과자는 단것.
@@ -237,8 +238,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(), ModItems.CHEESE_TTEOKBOKKI.get(),
                 ModItems.BIBIMBAP.get(), ModItems.SOY_SAUCE_EGG_RICE.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get(),
-                ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get());
-        tag(ModTags.Items.SNACKS).add(ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
+                ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get(), ModItems.GARLIC_BUTTER_STEAK.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.CHEESE_STICKS.get(), ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
                 ModItems.POPCORN.get(), ModItems.STEAMED_DUMPLING.get(), ModItems.STEAMED_BUN.get(), ModItems.STEAMED_CORN.get(),
                 ModItems.RICE_CAKE.get(), ModItems.JERKY.get(), ModItems.CHEESE_SANDWICH.get(),
                 ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.JAM_TOAST.get(), ModItems.BUTTER_POTATO.get(),

@@ -31,6 +31,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "garlic_butter_steak": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:garlic_butter_steak"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "grilled_cheese_sandwich": {
       "conditions": {
         "items": [
@@ -93,6 +103,9 @@
     ],
     [
       "potato_gratin"
+    ],
+    [
+      "garlic_butter_steak"
     ]
   ],
   "sends_telemetry_event": true

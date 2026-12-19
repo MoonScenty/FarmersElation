@@ -157,6 +157,16 @@ public final class ModItems {
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build())));
+    /** 딸기 밀크셰이크: 재생 5초. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> STRAWBERRY_MILKSHAKE = ITEMS.register("strawberry_milkshake",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build())));
+    /** 초콜릿 밀크셰이크: 신속 30초. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> CHOCOLATE_MILKSHAKE = ITEMS.register("chocolate_milkshake",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build())));
     /** 대추야자 양고기 스튜: FD 요리 냄비. FD 소고기 스튜와 같은 값에 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> DATE_MUTTON_STEW = ITEMS.register("date_mutton_stew",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
@@ -527,6 +537,9 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
     public static final DeferredItem<Item> ONION_RINGS = ITEMS.registerSimpleItem("onion_rings",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).build()));
+    public static final DeferredItem<Item> BATTERED_CHEESE = ITEMS.registerSimpleItem("battered_cheese");
+    public static final DeferredItem<Item> CHEESE_STICKS = ITEMS.registerSimpleItem("cheese_sticks",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
     /** FD 밀가루 반죽을 그대로 튀겼다. 화덕에 구우면 빵, 튀기면 도넛. */
     public static final DeferredItem<Item> DONUT = ITEMS.registerSimpleItem("donut",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).build()));
@@ -1403,6 +1416,11 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
     public static final DeferredItem<Item> JEYUK = ITEMS.registerSimpleItem("jeyuk",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
+    /** 마늘 버터 스테이크: 소고기에 마늘과 버터를 발라 석쇠에 굽는다. 바닐라 스테이크보다 든든하고 영양 공급 3분. */
+    public static final DeferredItem<Item> SEASONED_STEAK = ITEMS.registerSimpleItem("seasoned_steak");
+    public static final DeferredItem<ConsumableItem> GARLIC_BUTTER_STEAK = ITEMS.register("garlic_butter_steak",
+            () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.9F)
+                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F).build()), true));
     // 훈연실: 모닥불 연기로 천천히 익혀, 그냥 구운 것보다 조금 더 든든하다.
     public static final DeferredItem<BlockItem> SMOKEHOUSE = blockItem("smokehouse", () -> ModBlocks.SMOKEHOUSE.get());
     public static final DeferredItem<Item> SMOKED_SALMON = ITEMS.registerSimpleItem("smoked_salmon",

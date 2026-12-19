@@ -596,6 +596,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gochujang", has(ModItems.GOCHUJANG.get()))
                 .save(output);
         grilling(output, "bulgogi", ModItems.MARINATED_BEEF.get(), ModItems.BULGOGI.get());
+        // 마늘 버터 스테이크: 소고기에 마늘과 버터를 발라 석쇠에.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SEASONED_STEAK.get())
+                .requires(CommonTags.Items.FOODS_RAW_BEEF)
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.BUTTER.get())
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        grilling(output, "garlic_butter_steak", ModItems.SEASONED_STEAK.get(), ModItems.GARLIC_BUTTER_STEAK.get());
         grilling(output, "jeyuk", ModItems.MARINATED_PORK.get(), ModItems.JEYUK.get());
         // 훈연실: 판자 상자에 벽돌 굴뚝, 안에 쇠창살 갈고리.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SMOKEHOUSE.get())
@@ -1519,6 +1527,13 @@ final class ModRecipeProvider extends RecipeProvider {
                 ModItems.FRIED_CHICKEN.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
         frying(output, "onion_rings", SizedIngredient.of(ModItems.BATTERED_ONION.get(), 1),
                 ModItems.ONION_RINGS.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_CHEESE.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        frying(output, "cheese_sticks", SizedIngredient.of(ModItems.BATTERED_CHEESE.get(), 1),
+                ModItems.CHEESE_STICKS.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
         // 밀가루 반죽은 화덕에 구우면 빵, 튀기면 도넛. 옥수수 하나(알 둘)로 팝콘 한 봉지, 금방 튀겨진다.
         frying(output, "donut", SizedIngredient.of(WHEAT_DOUGH, 1), ModItems.DONUT.get(),
                 FryingRecipe.DEFAULT_PROCESSING_TIME);
@@ -2087,6 +2102,23 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.GLASS_BOTTLE)
                 .requires(Items.GLASS_BOTTLE)
                 .unlockedBy("has_dragon_fruit", has(ModItems.DRAGON_FRUIT.get()))
+                .save(output);
+        // 밀크셰이크: 눈덩이로 차갑게. 용과 스무디처럼 빈 병 셋에 나눠 담고 양동이가 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STRAWBERRY_MILKSHAKE.get(), 3)
+                .requires(ModItems.STRAWBERRY.get(), 2)
+                .requires(Tags.Items.BUCKETS_MILK)
+                .requires(Items.SUGAR)
+                .requires(Items.SNOWBALL)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_milk", has(Tags.Items.BUCKETS_MILK))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_MILKSHAKE.get(), 3)
+                .requires(Items.COCOA_BEANS, 2)
+                .requires(Tags.Items.BUCKETS_MILK)
+                .requires(Items.SUGAR)
+                .requires(Items.SNOWBALL)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_milk", has(Tags.Items.BUCKETS_MILK))
                 .save(output);
         // FD 요리 냄비: 고기·채소·쌀은 공용 태그라 다른 모드 재료도 받는다.
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DATE_MUTTON_STEW.get(), 1, 200, 1.0F, Items.BOWL)
