@@ -1,0 +1,47 @@
+{
+  "parent": "farmerselation:brewing/first_beer",
+  "criteria": {
+    "beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_beer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dark_beer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_beer.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:dark_beer"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_beer.title"
+    }
+  },
+  "requirements": [
+    [
+      "beer"
+    ],
+    [
+      "dark_beer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

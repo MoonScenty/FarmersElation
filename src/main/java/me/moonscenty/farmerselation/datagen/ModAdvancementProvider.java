@@ -188,6 +188,11 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
     }
 
+    /** 맥주 (설계 문서 5.6). 하나면 과제, 모두면 목표. 맥즙은 아직 술이 아니라 치지 않는다. */
+    static List<Supplier<? extends ItemLike>> beers() {
+        return List.of(ModItems.BEER, ModItems.DARK_BEER);
+    }
+
     /**
      * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
      * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
@@ -248,6 +253,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 wineAtLeast(WineGrade.VINTAGE));
         obtain(vintage, "brewing", "legendary_wine", ModItems.CRYSTAL_AGING_BARREL.get(), challenge, 100, saver, fh,
                 wineAtLeast(WineGrade.LEGENDARY));
+        // 맥주는 포도가 아니라 홉과 보리로 빚으므로 새 작물에서 뻗는다.
+        AdvancementHolder beer = obtain(crops, "brewing", "first_beer", ModItems.BEER.get(), task, 0, saver, fh,
+                anyOf(beers().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(beer, "brewing", "every_beer", ModItems.DARK_BEER.get(), goal, 0, saver, fh, beers());
 
         // 네더
         AdvancementHolder volcanic = obtain(root, "nether", "volcanic_soil", ModItems.VOLCANIC_SOIL.get(), task, 0, saver, fh,

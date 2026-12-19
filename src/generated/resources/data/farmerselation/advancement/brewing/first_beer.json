@@ -1,0 +1,36 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:beer",
+              "farmerselation:dark_beer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.first_beer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:beer"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.first_beer.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

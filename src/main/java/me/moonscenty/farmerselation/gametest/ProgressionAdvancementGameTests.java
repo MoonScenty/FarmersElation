@@ -25,6 +25,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/flour", "cooking/pizza", "cooking/fried", "cooking/fermented", "cooking/aged_cheese", "cooking/feast",
             "cooking/barley_food", "cooking/barley_kitchen", "cooking/japanese_dish", "cooking/japanese_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
+            "brewing/first_beer", "brewing/every_beer",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -74,7 +75,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 서른 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 서른두 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -92,7 +93,7 @@ public final class ProgressionAdvancementGameTests {
 
     /** 새 작물 하나로 첫 과제를 받고, 열두 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
-    public static void everyFieldNeedsAllElevenCrops(GameTestHelper helper) {
+    public static void everyFieldNeedsAllTwelveCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         AdvancementHolder first = advancement(helper, "farming/new_crops");
         AdvancementHolder every = advancement(helper, "farming/every_field");
@@ -101,7 +102,7 @@ public final class ProgressionAdvancementGameTests {
         for (int i = 1; i < OVERWORLD_CROPS.size() - 1; i++) {
             obtain(player, new ItemStack(OVERWORLD_CROPS.get(i)));
         }
-        helper.assertFalse(done(player, every), "열 가지로는 아직");
+        helper.assertFalse(done(player, every), "열한 가지로는 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
         helper.assertTrue(done(player, every), "열두 가지를 모두");
@@ -141,6 +142,22 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
         needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
                 ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get()));
+        helper.succeed();
+    }
+
+    /** 홉이나 맥즙은 맥주가 아니고, 맥주 하나로 첫 과제를, 흑맥주까지 얻어야 목표를 받는다. 와인은 맥주로 치지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void beerGoalNeedsBothBeers(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemStack notBeer : List.of(new ItemStack(ModItems.HOPS.get()), new ItemStack(ModItems.WORT.get()),
+                new ItemStack(ModItems.DARK_WORT.get()), wine(WineGrade.COMMON))) {
+            obtain(player, notBeer);
+            helper.assertFalse(done(player, advancement(helper, "brewing/first_beer")), "맥주가 아니다: " + notBeer);
+        }
+        needsEvery(helper, player, "brewing/first_beer", "brewing/every_beer", List.of(ModItems.BEER.get(), ModItems.DARK_BEER.get()));
+        ServerPlayer other = player(helper);
+        obtain(other, new ItemStack(ModItems.DARK_BEER.get()));
+        helper.assertTrue(done(other, advancement(helper, "brewing/first_beer")), "흑맥주로도 첫 과제");
         helper.succeed();
     }
 
