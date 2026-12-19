@@ -66,6 +66,9 @@ public final class WineryGameTests {
                 helper.assertBlockPresent(ModBlocks.HOPS_CROP.get(), at(x, 2, 8));
             }
             helper.assertBlockPresent(ModBlocks.HOPS_CRATE.get(), at(8, 1, 8));
+            for (int x : new int[]{3, 5, 7}) {
+                helper.assertBlockPresent(ModBlocks.DRIED_HOPS_BUNCH.get(), at(x, 3, 4));
+            }
 
             int bottles = 0;
             for (BlockPos rack : List.of(at(7, 1, 2), at(8, 1, 2), at(7, 2, 2), at(8, 2, 2))) {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hops_bunch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dried_hops_bunch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:hops_from_bunch"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hops_bunch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:hops_from_bunch"
+    ]
+  }
+}

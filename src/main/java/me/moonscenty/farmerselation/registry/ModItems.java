@@ -1200,6 +1200,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GARLIC_BRAID = blockItem("garlic_braid", () -> ModBlocks.GARLIC_BRAID.get());
     public static final DeferredItem<BlockItem> CHILI_PEPPER_STRING = blockItem("chili_pepper_string", () -> ModBlocks.CHILI_PEPPER_STRING.get());
     public static final DeferredItem<BlockItem> CORN_BUNCH = blockItem("corn_bunch", () -> ModBlocks.CORN_BUNCH.get());
+    public static final DeferredItem<BlockItem> DRIED_HOPS_BUNCH = blockItem("dried_hops_bunch", () -> ModBlocks.DRIED_HOPS_BUNCH.get());
     public static final DeferredItem<BlockItem> FLAME_PEPPER_STRING = blockItem("flame_pepper_string", () -> ModBlocks.FLAME_PEPPER_STRING.get());
     public static final DeferredItem<BlockItem> BLUE_FLAME_PEPPER_STRING = blockItem("blue_flame_pepper_string", () -> ModBlocks.BLUE_FLAME_PEPPER_STRING.get());
     public static final DeferredItem<BlockItem> ASH_WHEAT_BUNCH = blockItem("ash_wheat_bunch", () -> ModBlocks.ASH_WHEAT_BUNCH.get());

@@ -100,6 +100,30 @@ public final class HangingProduceGameTests {
         helper.succeed();
     }
 
+    /** 말린 홉 다발은 들보와 나뭇잎 아래에 하나씩 매달리고 잇지 못하며, 실과 홉 셋으로 묶고 풀면 홉 셋이 돌아온다. 들보를 치우면 다발이 떨어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void driedHopsBunchHangsAndReverses(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Block bunch = ModBlocks.DRIED_HOPS_BUNCH.get();
+        Item hops = ModItems.HOPS.get();
+        BlockPos pos = new BlockPos(2, 2, 2);
+        helper.assertFalse(survives(helper, bunch, pos), "위가 비면 매달 수 없다");
+        helper.setBlock(pos.above(), Blocks.OAK_LEAVES);
+        helper.assertTrue(survives(helper, bunch, pos), "나뭇잎 아래");
+        helper.setBlock(pos.above(), Blocks.STRIPPED_DARK_OAK_LOG);
+        helper.assertTrue(survives(helper, bunch, pos), "들보 아래");
+        helper.setBlock(pos, bunch);
+        helper.assertFalse(survives(helper, bunch, pos.below()), "잇지 못한다");
+        assertStack(helper, craft(level, 2, 2, Items.STRING, hops, hops, hops), ModItems.DRIED_HOPS_BUNCH.get(), 1);
+        assertStack(helper, craft(level, 1, 1, ModItems.DRIED_HOPS_BUNCH.get()), hops, 3);
+        helper.setBlock(pos.above(), Blocks.AIR);
+        helper.runAfterDelay(5, () -> {
+            helper.assertBlockNotPresent(bunch, pos);
+            helper.assertItemEntityCountIs(ModItems.DRIED_HOPS_BUNCH.get(), pos, 2.0, 1);
+            helper.succeed();
+        });
+    }
+
     /** 네더·엔드 고추 줄과 버섯 줄은 이어 달리고 밀 다발은 잇지 못하며, 조리법은 오버월드 장식과 같은 비율이다. */
     @GameTest(template = "empty_5x4x5")
     public static void dimensionProduceHangsAndReverses(GameTestHelper helper) {

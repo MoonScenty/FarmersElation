@@ -397,6 +397,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         hangingProduce(ModBlocks.GARLIC_BRAID.get());
         hangingProduce(ModBlocks.CHILI_PEPPER_STRING.get());
         hangingProduce(ModBlocks.CORN_BUNCH.get());
+        hangingProduce(ModBlocks.DRIED_HOPS_BUNCH.get());
         hangingProduce(ModBlocks.FLAME_PEPPER_STRING.get());
         hangingProduce(ModBlocks.BLUE_FLAME_PEPPER_STRING.get());
         hangingProduce(ModBlocks.ASH_WHEAT_BUNCH.get());

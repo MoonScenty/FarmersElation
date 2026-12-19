@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "farmerselation:hops"
+    },
+    {
+      "item": "farmerselation:hops"
+    },
+    {
+      "item": "farmerselation:hops"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:dried_hops_bunch"
+  }
+}

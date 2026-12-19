@@ -764,6 +764,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GARLIC_BRAID.get(), "Garlic Braid");
             add(ModBlocks.CHILI_PEPPER_STRING.get(), "Chili Pepper String");
             add(ModBlocks.CORN_BUNCH.get(), "Corn Bunch");
+            add(ModBlocks.DRIED_HOPS_BUNCH.get(), "Dried Hops Bunch");
             add(ModBlocks.FLAME_PEPPER_STRING.get(), "Flame Pepper String");
             add(ModBlocks.BLUE_FLAME_PEPPER_STRING.get(), "Blue Flame Pepper String");
             add(ModBlocks.ASH_WHEAT_BUNCH.get(), "Ash Wheat Bunch");
@@ -1540,6 +1541,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GARLIC_BRAID.get(), "마늘 타래");
             add(ModBlocks.CHILI_PEPPER_STRING.get(), "고추 줄");
             add(ModBlocks.CORN_BUNCH.get(), "옥수수 다발");
+            add(ModBlocks.DRIED_HOPS_BUNCH.get(), "말린 홉 다발");
             add(ModBlocks.FLAME_PEPPER_STRING.get(), "화염고추 줄");
             add(ModBlocks.BLUE_FLAME_PEPPER_STRING.get(), "청염고추 줄");
             add(ModBlocks.ASH_WHEAT_BUNCH.get(), "재밀 다발");

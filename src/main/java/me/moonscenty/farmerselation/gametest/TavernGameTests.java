@@ -85,6 +85,9 @@ public final class TavernGameTests {
             for (int x : new int[]{2, 10}) {
                 helper.assertBlockPresent(ModBlocks.GARLIC_BRAID.get(), at(x, 3, 4));
             }
+            for (int x : new int[]{4, 8}) {
+                helper.assertBlockPresent(ModBlocks.DRIED_HOPS_BUNCH.get(), at(x, 3, 4));
+            }
             for (int x : new int[]{5, 7}) {
                 helper.assertBlockPresent(ModBlocks.CHILI_PEPPER_STRING.get(), at(x, 3, 4));
                 helper.assertBlockPresent(ModBlocks.CORN_BUNCH.get(), at(x, 2, 8));

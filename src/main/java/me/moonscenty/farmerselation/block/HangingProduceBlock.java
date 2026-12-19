@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 천장에 매다는 농산물 장식 (설계 문서 4.1): 대추야자 송이, 말린 무화과 줄, 마늘 타래, 고추 줄, 옥수수 다발. 랜턴처럼 위 블록 아랫면 가운데(울타리, 사슬 포함)에
+ * 천장에 매다는 농산물 장식 (설계 문서 4.1): 대추야자 송이, 말린 무화과 줄, 마늘 타래, 고추 줄, 옥수수 다발, 말린 홉 다발. 랜턴처럼 위 블록 아랫면 가운데(울타리, 사슬 포함)에
  * 매달리고, 나뭇잎 아래에도 달린다. 위 블록이 사라지면 떨어진다. 줄과 타래처럼 이어 달 수 있는 것은 같은 블록 아래에도 매달린다. 부딪히지 않고 바로 부서진다.
  */
 public class HangingProduceBlock extends Block {

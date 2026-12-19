@@ -1284,6 +1284,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.CORN_BUNCH.get())
                 .unlockedBy("has_corn_bunch", has(ModItems.CORN_BUNCH.get()))
                 .save(output, FarmersElation.id("corn_from_bunch"));
+        produceBunch(output, ModItems.HOPS.get(), ModItems.DRIED_HOPS_BUNCH.get());
         // 네더·엔드 작물 장식: 오버월드 장식과 같은 비율로 묶고 푼다.
         produceString(output, ModItems.FLAME_PEPPER.get(), ModItems.FLAME_PEPPER_STRING.get());
         produceString(output, ModItems.BLUE_FLAME_PEPPER.get(), ModItems.BLUE_FLAME_PEPPER_STRING.get());
