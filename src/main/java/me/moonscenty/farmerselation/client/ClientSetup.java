@@ -88,6 +88,7 @@ public final class ClientSetup {
         event.register(YeastCultivatorRenderer.CULTURE_MODEL);
         event.register(ButterChurnRenderer.DASHER_MODEL);
         event.register(PastaMakerRenderer.CRANK_MODEL);
+        event.register(MortarRenderer.PESTLE_MODEL);
     }
 
     /**

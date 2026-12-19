@@ -207,11 +207,10 @@ final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(dryingRack, dryingRackModel);
         simpleBlockItem(dryingRack, dryingRackModel);
 
-        // 절구: 손으로 만든 모델(공이가 비스듬히 꽂힌 돌 그릇)을 FACING대로 돌린다.
+        // 절구: 손으로 만든 돌 그릇을 FACING대로 돌린다. 공이는 블록 엔티티 렌더러가 움직이며 그린다. 아이템은 공이가 꽂힌 전체 모델.
         Block mortar = ModBlocks.MORTAR.get();
-        ModelFile mortarModel = models().getExistingFile(modLoc("block/mortar"));
-        horizontalBlock(mortar, mortarModel);
-        simpleBlockItem(mortar, mortarModel);
+        horizontalBlock(mortar, models().getExistingFile(modLoc("block/mortar_bowl")));
+        simpleBlockItem(mortar, models().getExistingFile(modLoc("block/mortar")));
 
         // 압착기: 손으로 만든 모델(주둥이가 앞쪽)을 FACING대로 돌린다. 블록은 틀만 그리고
         // 나사·손잡이는 블록 엔티티 렌더러가 돌리며 그린다. 아이템은 전체 모델.

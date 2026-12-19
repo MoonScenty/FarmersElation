@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=east": {
-      "model": "farmerselation:block/mortar",
+      "model": "farmerselation:block/mortar_bowl",
       "y": 90
     },
     "facing=north": {
-      "model": "farmerselation:block/mortar"
+      "model": "farmerselation:block/mortar_bowl"
     },
     "facing=south": {
-      "model": "farmerselation:block/mortar",
+      "model": "farmerselation:block/mortar_bowl",
       "y": 180
     },
     "facing=west": {
-      "model": "farmerselation:block/mortar",
+      "model": "farmerselation:block/mortar_bowl",
       "y": 270
     }
   }

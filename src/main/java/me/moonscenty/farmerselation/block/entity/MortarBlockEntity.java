@@ -41,6 +41,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 public class MortarBlockEntity extends BlockEntity {
     public static final int INPUT = 0;
     public static final int OUTPUT = 1;
+    /** 공이질 한 번의 움직임 길이 (틱). 우클릭을 누르고 있으면 4틱마다 빻으므로 그때쯤 공이가 바닥에 닿아 있게 한다. */
+    public static final int STRIKE_TICKS = 5;
 
     private final ItemStackHandler inventory = new ItemStackHandler(2) {
         @Override
@@ -60,6 +62,10 @@ public class MortarBlockEntity extends BlockEntity {
             RecipeManager.createCheck(ModRecipes.GRINDING.get());
 
     private int progress;
+    /** 지금까지 빻은 횟수 전체. 클라이언트가 바뀐 것을 보고 공이를 한 번 움직인다. 아직 받지 못했으면 -1. */
+    private int strikes = -1;
+    /** 클라이언트 전용: 마지막으로 빻은 게임 시각 (렌더러 애니메이션). */
+    private long strikeStart = Long.MIN_VALUE;
 
     public MortarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MORTAR.get(), pos, state);
@@ -87,6 +93,7 @@ public class MortarBlockEntity extends BlockEntity {
             return false;
         }
         progress++;
+        strikes = getStrikes() + 1;
         if (level instanceof ServerLevel serverLevel) {
             effects(serverLevel);
         }
@@ -164,6 +171,19 @@ public class MortarBlockEntity extends BlockEntity {
         return progress;
     }
 
+    public int getStrikes() {
+        return Math.max(0, strikes);
+    }
+
+    /** 렌더러: 공이질이 얼마나 나아갔는지 (0~1). 움직이지 않으면 0. */
+    public float getStrike(float partialTick) {
+        if (level == null || strikeStart == Long.MIN_VALUE) {
+            return 0.0F;
+        }
+        float t = (level.getGameTime() - strikeStart + partialTick) / STRIKE_TICKS;
+        return t < 0.0F || t > 1.0F ? 0.0F : t;
+    }
+
     /** 지금 재료로 맞는 레시피의 빻는 횟수. 맞는 레시피가 없으면 0. */
     public int getRequiredPounds() {
         return currentRecipe().map(recipe -> recipe.value().pounds()).orElse(0);
@@ -194,6 +214,7 @@ public class MortarBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.put("inventory", inventory.serializeNBT(registries));
         tag.putInt("progress", progress);
+        tag.putInt("strikes", getStrikes());
     }
 
     @Override
@@ -201,6 +222,12 @@ public class MortarBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
         progress = tag.getInt("progress");
+        int oldStrikes = strikes;
+        strikes = tag.getInt("strikes");
+        // 청크를 처음 받을 때(-1)는 움직이지 않는다.
+        if (level != null && level.isClientSide && oldStrikes >= 0 && strikes != oldStrikes) {
+            strikeStart = level.getGameTime();
+        }
     }
 
     @Override

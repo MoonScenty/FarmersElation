@@ -51,6 +51,26 @@ public final class MortarGameTests {
         helper.succeed();
     }
 
+    /** 빻을 때마다 횟수를 클라이언트로 보내 공이를 움직인다. 빻을 것이 없으면 세지 않는다. 저장했다 불러와도 이어진다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void eachPoundMovesThePestle(GameTestHelper helper) {
+        helper.setBlock(POS, ModBlocks.MORTAR.get());
+        MortarBlockEntity mortar = helper.getBlockEntity(POS);
+        var registries = helper.getLevel().registryAccess();
+        helper.assertFalse(mortar.pound(), "빈 절구는 빻지 못한다");
+        helper.assertTrue(mortar.getUpdateTag(registries).getInt("strikes") == 0, "빻지 못하면 공이가 움직이지 않는다");
+        mortar.insert(new ItemStack(ModItems.CHILI_PEPPER.get(), 2));
+        for (int i = 1; i <= 5; i++) {
+            helper.assertTrue(mortar.pound(), i + "번째 빻기");
+            helper.assertTrue(mortar.getUpdateTag(registries).getInt("strikes") == i, "결과가 나온 뒤에도 횟수는 계속 는다: " + i);
+        }
+        MortarBlockEntity loaded = new MortarBlockEntity(helper.absolutePos(POS), mortar.getBlockState());
+        loaded.loadWithComponents(mortar.saveWithoutMetadata(registries), registries);
+        helper.assertTrue(loaded.getStrikes() == 5 && loaded.getProgress() == 1, "저장과 불러오기");
+        helper.assertTrue(loaded.getStrike(0.0F) == 0.0F, "불러온 절구의 공이는 가만히 있다");
+        helper.succeed();
+    }
+
     /** 고추 2개를 넣고 빈손으로 4번 빻으면 고춧가루 2개, 다시 4번이면 4개가 된다. 다 빻으면 빈손으로 꺼낸다. */
     @GameTest(template = "empty_5x4x5")
     public static void playerGrindsChiliPowder(GameTestHelper helper) {
