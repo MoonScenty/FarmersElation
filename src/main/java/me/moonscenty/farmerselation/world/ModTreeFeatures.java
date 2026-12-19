@@ -20,6 +20,10 @@ public final class ModTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PEACH_TREE = key("peach_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PEAR_TREE = key("pear_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHERRY_TREE = key("cherry_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LIME_TREE = key("lime_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PLUM_TREE = key("plum_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PERSIMMON_TREE = key("persimmon_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POMEGRANATE_TREE = key("pomegranate_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOID_APPLE_TREE = key("void_apple_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> STARLIGHT_APPLE_TREE = key("starlight_apple_tree");
 
@@ -30,6 +34,10 @@ public final class ModTreeFeatures {
     public static final TreeGrower PEACH = grower("peach", PEACH_TREE);
     public static final TreeGrower PEAR = grower("pear", PEAR_TREE);
     public static final TreeGrower CHERRY = grower("cherry", CHERRY_TREE);
+    public static final TreeGrower LIME = grower("lime", LIME_TREE);
+    public static final TreeGrower PLUM = grower("plum", PLUM_TREE);
+    public static final TreeGrower PERSIMMON = grower("persimmon", PERSIMMON_TREE);
+    public static final TreeGrower POMEGRANATE = grower("pomegranate", POMEGRANATE_TREE);
     public static final TreeGrower VOID_APPLE = grower("void_apple", VOID_APPLE_TREE);
     public static final TreeGrower STARLIGHT_APPLE = grower("starlight_apple", STARLIGHT_APPLE_TREE);
 

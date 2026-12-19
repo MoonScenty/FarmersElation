@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_plum_tree",
+  "features": "farmerselation:plum_tree",
+  "step": "vegetal_decoration"
+}

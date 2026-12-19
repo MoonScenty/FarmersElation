@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pomegranate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pomegranate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:pomegranate_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pomegranate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:pomegranate_crate"
+    ]
+  }
+}

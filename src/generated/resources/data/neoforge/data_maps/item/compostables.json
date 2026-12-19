@@ -258,6 +258,15 @@
     "farmerselation:lettuce_seeds": {
       "chance": 0.3
     },
+    "farmerselation:lime": {
+      "chance": 0.65
+    },
+    "farmerselation:lime_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:lime_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:magma_tomato": {
       "chance": 0.65
     },
@@ -342,8 +351,35 @@
     "farmerselation:peppercorn": {
       "chance": 0.65
     },
+    "farmerselation:persimmon": {
+      "chance": 0.65
+    },
+    "farmerselation:persimmon_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:persimmon_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:pineapple": {
       "chance": 0.65
+    },
+    "farmerselation:plum": {
+      "chance": 0.65
+    },
+    "farmerselation:plum_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:plum_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:pomegranate": {
+      "chance": 0.65
+    },
+    "farmerselation:pomegranate_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:pomegranate_sapling": {
+      "chance": 0.3
     },
     "farmerselation:radish": {
       "chance": 0.65

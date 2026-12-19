@@ -243,6 +243,15 @@ public final class ModBlocks {
     public static final DeferredBlock<SaplingBlock> PEACH_SAPLING = sapling("peach_sapling", ModTreeFeatures.PEACH);
     public static final DeferredBlock<FruitLeavesBlock> PEAR_LEAVES = fruitLeaves("pear_leaves");
     public static final DeferredBlock<SaplingBlock> PEAR_SAPLING = sapling("pear_sapling", ModTreeFeatures.PEAR);
+    // 라임, 자두, 감, 석류나무도 참나무 원목·잎 사이에 열매 잎이 섞인다.
+    public static final DeferredBlock<FruitLeavesBlock> LIME_LEAVES = fruitLeaves("lime_leaves");
+    public static final DeferredBlock<SaplingBlock> LIME_SAPLING = sapling("lime_sapling", ModTreeFeatures.LIME);
+    public static final DeferredBlock<FruitLeavesBlock> PLUM_LEAVES = fruitLeaves("plum_leaves");
+    public static final DeferredBlock<SaplingBlock> PLUM_SAPLING = sapling("plum_sapling", ModTreeFeatures.PLUM);
+    public static final DeferredBlock<FruitLeavesBlock> PERSIMMON_LEAVES = fruitLeaves("persimmon_leaves");
+    public static final DeferredBlock<SaplingBlock> PERSIMMON_SAPLING = sapling("persimmon_sapling", ModTreeFeatures.PERSIMMON);
+    public static final DeferredBlock<FruitLeavesBlock> POMEGRANATE_LEAVES = fruitLeaves("pomegranate_leaves");
+    public static final DeferredBlock<SaplingBlock> POMEGRANATE_SAPLING = sapling("pomegranate_sapling", ModTreeFeatures.POMEGRANATE);
     // 체리나무는 바닐라 벚나무 원목·분홍 잎 사이에 열매 잎이 섞인다. 소리·지도 색도 벚나무를 따른다.
     public static final DeferredBlock<FruitLeavesBlock> CHERRY_LEAVES = BLOCKS.register("cherry_leaves",
             () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES), true));
@@ -867,6 +876,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> PEACH_CRATE = crate("peach_crate");
     public static final DeferredBlock<Block> PEAR_CRATE = crate("pear_crate");
     public static final DeferredBlock<Block> CHERRY_CRATE = crate("cherry_crate");
+    public static final DeferredBlock<Block> LIME_CRATE = crate("lime_crate");
+    public static final DeferredBlock<Block> PLUM_CRATE = crate("plum_crate");
+    public static final DeferredBlock<Block> PERSIMMON_CRATE = crate("persimmon_crate");
+    public static final DeferredBlock<Block> POMEGRANATE_CRATE = crate("pomegranate_crate");
     public static final DeferredBlock<Block> NAPA_CABBAGE_CRATE = crate("napa_cabbage_crate");
     public static final DeferredBlock<Block> RADISH_CRATE = crate("radish_crate");
     public static final DeferredBlock<Block> GREEN_ONION_CRATE = crate("green_onion_crate");

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_pomegranate_tree",
+  "features": "farmerselation:pomegranate_tree",
+  "step": "vegetal_decoration"
+}

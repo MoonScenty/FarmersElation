@@ -65,6 +65,7 @@ public final class ModVillagerTrades {
             new Buy(2, ModItems.ROSEMARY, 20), new Buy(2, ModItems.THYME, 20), new Buy(2, ModItems.PARSLEY, 20), new Buy(2, ModItems.OREGANO, 20), new Buy(2, ModItems.LAVENDER, 20),
             new Buy(4, ModItems.SAFFRON, 8),
             new Buy(3, ModItems.ORANGE, 12), new Buy(3, ModItems.LEMON, 12), new Buy(3, ModItems.PEACH, 12), new Buy(3, ModItems.PEAR, 12),
+            new Buy(3, ModItems.LIME, 12), new Buy(3, ModItems.PLUM, 12), new Buy(3, ModItems.PERSIMMON, 12), new Buy(3, ModItems.POMEGRANATE, 12),
             new Buy(4, ModItems.CHERRY, 20), new Buy(4, ModItems.OLIVE, 20));
 
     public static final List<Sell> FARMER_SELLS = List.of(
@@ -96,6 +97,8 @@ public final class ModVillagerTrades {
             new Sell(0, ModItems.LEMON_SAPLING, null, 5, 1), new Sell(0, ModItems.PEACH_SAPLING, null, 5, 1),
             new Sell(0, ModItems.PEAR_SAPLING, null, 5, 1), new Sell(0, ModItems.CHERRY_SAPLING, null, 5, 1),
             new Sell(0, ModItems.OLIVE_SAPLING, null, 5, 1),
+            new Sell(0, ModItems.LIME_SAPLING, null, 5, 1), new Sell(0, ModItems.PLUM_SAPLING, null, 5, 1),
+            new Sell(0, ModItems.PERSIMMON_SAPLING, null, 5, 1), new Sell(0, ModItems.POMEGRANATE_SAPLING, null, 5, 1),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.BLACK_GRAPE, 3, 2), new Sell(0, ModItems.GRAPE_CUTTING, ModItems.PINK_GRAPE, 3, 2),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.FROST_GRAPE, 3, 2),
             new Sell(0, ModItems.DATE_PIT, null, 2, 3), new Sell(0, ModItems.FIG_SEEDS, null, 2, 3),
@@ -160,6 +163,8 @@ public final class ModVillagerTrades {
             new Sell(3, ModItems.MINESTRONE, null, 2, 1), new Sell(3, ModItems.CAULIFLOWER_GRATIN, null, 2, 1), new Sell(3, ModItems.PASTRAMI_SANDWICH, null, 3, 1), new Sell(4, ModItems.POT_AU_FEU, null, 4, 1),
             new Sell(1, ModItems.LAVENDER_TEA, null, 1, 1), new Sell(2, ModItems.GREEK_SALAD, null, 2, 1), new Sell(2, ModItems.LAVENDER_SHORTBREAD, null, 1, 4),
             new Sell(3, ModItems.CREAM_OF_MUSHROOM_SOUP, null, 2, 1), new Sell(3, ModItems.AGLIO_E_OLIO, null, 2, 1), new Sell(4, ModItems.ROSEMARY_LAMB_CHOPS, null, 3, 2), new Sell(4, ModItems.PAELLA, null, 4, 1),
+            new Sell(2, ModItems.DRIED_PERSIMMON, null, 1, 3), new Sell(2, ModItems.POMEGRANATE_JUICE, null, 1, 1), new Sell(3, ModItems.CEVICHE, null, 2, 1),
+            new Sell(4, ModItems.PAD_THAI, null, 3, 1), new Sell(4, ModItems.POMEGRANATE_CHICKEN, null, 4, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(2, ModItems.KIMBAP, null, 1, 2),

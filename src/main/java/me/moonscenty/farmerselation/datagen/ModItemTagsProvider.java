@@ -147,7 +147,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.MAGMA_SYRUP.get(), ModItems.CRIMSON_JAM.get(),
                 ModItems.CHORUS_SYRUP.get(), ModItems.MOONLIGHT_JAM.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
-                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get());
+                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
@@ -187,7 +187,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.POMEGRANATE_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
@@ -288,6 +288,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.SNACKS).add(ModItems.ROSEMARY_LAMB_CHOPS.get());
         tag(ModTags.Items.SWEETS).add(ModItems.LAVENDER_SHORTBREAD.get());
         tag(ModTags.Items.DRINKS).add(ModItems.LAVENDER_TEA.get());
+        // 라임, 자두, 감, 석류와 그 음식 (설계 문서 11.1).
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get(), ModItems.DRIED_PERSIMMON.get());
+        tag(ModTags.Items.MEALS).add(ModItems.PAD_THAI.get(), ModItems.CEVICHE.get(), ModItems.POMEGRANATE_CHICKEN.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.POMEGRANATE_JUICE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

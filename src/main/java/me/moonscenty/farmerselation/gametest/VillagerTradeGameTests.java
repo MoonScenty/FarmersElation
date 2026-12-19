@@ -83,6 +83,9 @@ public final class VillagerTradeGameTests {
             helper.assertTrue(sells(apprentice, seeds), "견습: " + seeds);
         }
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.PEACH.get(), 12), "숙련: 복숭아");
+        for (Item fruit : List.<Item>of(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get())) {
+            helper.assertTrue(buys(offers(helper, farmer.get(3)), fruit, 12), "숙련: " + fruit);
+        }
         helper.assertTrue(sells(offers(helper, farmer.get(3)), ModItems.SAFFRON_BULB.get()) && buys(offers(helper, farmer.get(4)), ModItems.SAFFRON.get(), 8), "사프란: 숙련이 알뿌리를 팔고 전문가가 꽃술을 산다");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(4)), ModItems.RED_GRAPE.get()), "전문가: 적포도 삽목");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(5)), ModItems.GOLDEN_GRAPE.get()), "장인: 황금포도 삽목");
@@ -125,6 +128,8 @@ public final class VillagerTradeGameTests {
         List<MerchantOffer> generic = offers(helper, VillagerTrades.WANDERING_TRADER_TRADES.get(1));
         List<MerchantOffer> rare = offers(helper, VillagerTrades.WANDERING_TRADER_TRADES.get(2));
         helper.assertTrue(sells(generic, ModItems.PEACH_SAPLING.get()) && sells(generic, ModItems.OLIVE_SAPLING.get()), "흔한: 묘목");
+        helper.assertTrue(sells(generic, ModItems.LIME_SAPLING.get()) && sells(generic, ModItems.PLUM_SAPLING.get())
+                && sells(generic, ModItems.PERSIMMON_SAPLING.get()) && sells(generic, ModItems.POMEGRANATE_SAPLING.get()), "흔한: 새 과일나무 묘목");
         helper.assertTrue(sellsCutting(generic, ModItems.FROST_GRAPE.get()), "흔한: 서리포도 삽목");
         helper.assertTrue(sells(generic, ModItems.DATE_PIT.get()) && sells(generic, ModItems.FIG_SEEDS.get())
                 && sells(generic, ModItems.DRAGON_FRUIT_SEEDS.get()) && sells(generic, ModItems.ALOE.get()), "흔한: 사막 작물 씨앗");

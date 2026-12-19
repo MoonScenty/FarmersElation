@@ -97,6 +97,7 @@ final class ModRecipeProvider extends RecipeProvider {
         saladsAndFruitFoods(output);
         rootAndRyeFoods(output);
         herbFoods(output);
+        newOrchardFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -1942,7 +1943,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .requires(Items.SUGAR)
                 .requires(Tags.Items.EGGS)
-                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get()))
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get()))
                 .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
                 .save(output);
         for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
@@ -2746,6 +2747,41 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.LAVENDER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(output, FarmersElation.id("cooking/lavender_tea"));
+    }
+
+    /** 라임, 자두, 감, 석류 (설계 문서 4.2)로 만드는 음식. */
+    private void newOrchardFoods(RecipeOutput output) {
+        drying(output, "dried_persimmon", Ingredient.of(ModItems.PERSIMMON.get()), ModItems.DRIED_PERSIMMON.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        pressing(output, "pomegranate_juice", ModItems.POMEGRANATE.get(), ModItems.POMEGRANATE_JUICE.get());
+        preserving(output, "plum_jam", Ingredient.of(ModItems.PLUM.get()), ModItems.PLUM_JAM.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CEVICHE.get())
+                .requires(RAW_FISH)
+                .requires(RAW_FISH)
+                .requires(ModItems.LIME.get())
+                .requires(ONIONS)
+                .requires(ModItems.CILANTRO.get())
+                .requires(ModItems.CHILI_PEPPER.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_lime", has(ModItems.LIME.get()))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PAD_THAI.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RICE_NOODLES.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.PEANUT.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(ModItems.LIME.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.LIME.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pad_thai"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.POMEGRANATE_CHICKEN.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.POMEGRANATE.get(), 2)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.BLACK_PEPPER.get())
+                .unlockedByAnyIngredient(ModItems.POMEGRANATE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pomegranate_chicken"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

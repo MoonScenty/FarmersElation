@@ -168,6 +168,12 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.RAW_LAVENDER_SHORTBREAD, ModItems.LAVENDER_SHORTBREAD, ModItems.LAVENDER_TEA)) {
             basicItem(item.get());
         }
+        // 라임, 자두, 감, 석류와 그것으로 만드는 것.
+        for (var item : java.util.List.of(ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE,
+                ModItems.DRIED_PERSIMMON, ModItems.POMEGRANATE_JUICE, ModItems.PLUM_JAM,
+                ModItems.PAD_THAI, ModItems.CEVICHE, ModItems.POMEGRANATE_CHICKEN)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

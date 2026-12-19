@@ -1,0 +1,7 @@
+{
+  "parent": "farmerselation:block/template_fruit_leaves",
+  "textures": {
+    "fruit": "farmerselation:block/persimmon_leaves_stage3",
+    "leaves": "minecraft:block/oak_leaves"
+  }
+}

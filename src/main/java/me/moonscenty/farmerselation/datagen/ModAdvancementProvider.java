@@ -276,7 +276,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder crops = obtain(root, "farming", "new_crops", ModItems.CORN.get(), task, 0, saver, fh,
                 anyOf(overworldCrops().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         AdvancementHolder fruit = obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
-                anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY)));
+                anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY,
+                        ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
         obtainAll(crops, "farming", "farm_tools", ModItems.SCARECROW.get(), goal, 0, saver, fh,

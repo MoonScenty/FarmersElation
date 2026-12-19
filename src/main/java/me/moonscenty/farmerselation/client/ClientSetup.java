@@ -96,7 +96,8 @@ public final class ClientSetup {
             return level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos)
                     : FoliageColor.getDefaultColor();
         }, ModBlocks.APPLE_LEAVES.get(), ModBlocks.ORANGE_LEAVES.get(), ModBlocks.OLIVE_LEAVES.get(),
-                ModBlocks.LEMON_LEAVES.get(), ModBlocks.PEACH_LEAVES.get(), ModBlocks.PEAR_LEAVES.get());
+                ModBlocks.LEMON_LEAVES.get(), ModBlocks.PEACH_LEAVES.get(), ModBlocks.PEAR_LEAVES.get(),
+                ModBlocks.LIME_LEAVES.get(), ModBlocks.PLUM_LEAVES.get(), ModBlocks.PERSIMMON_LEAVES.get(), ModBlocks.POMEGRANATE_LEAVES.get());
         // 체리 열매 잎은 바닐라 벚나무 잎처럼 분홍 그대로 (색 처리기를 달지 않는다).
     }
 
@@ -105,7 +106,8 @@ public final class ClientSetup {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
                 ModItems.APPLE_LEAVES.get(), ModItems.ORANGE_LEAVES.get(), ModItems.OLIVE_LEAVES.get(),
-                ModItems.LEMON_LEAVES.get(), ModItems.PEACH_LEAVES.get(), ModItems.PEAR_LEAVES.get());
+                ModItems.LEMON_LEAVES.get(), ModItems.PEACH_LEAVES.get(), ModItems.PEAR_LEAVES.get(),
+                ModItems.LIME_LEAVES.get(), ModItems.PLUM_LEAVES.get(), ModItems.PERSIMMON_LEAVES.get(), ModItems.POMEGRANATE_LEAVES.get());
         // 포도 음료: 내용물(layer1)에 품종 색.
         event.register((stack, tintIndex) -> tintIndex == 1
                         ? FastColor.ARGB32.opaque(((GrapeDrinkItem) stack.getItem()).color(stack)) : -1,

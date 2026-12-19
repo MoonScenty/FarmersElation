@@ -11,7 +11,11 @@
               "farmerselation:lemon",
               "farmerselation:peach",
               "farmerselation:pear",
-              "farmerselation:cherry"
+              "farmerselation:cherry",
+              "farmerselation:lime",
+              "farmerselation:plum",
+              "farmerselation:persimmon",
+              "farmerselation:pomegranate"
             ]
           }
         ]

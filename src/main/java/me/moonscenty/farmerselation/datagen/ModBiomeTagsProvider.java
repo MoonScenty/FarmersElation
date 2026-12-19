@@ -181,6 +181,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(tree("cherry")).add(Biomes.CHERRY_GROVE);
         tag(tree("peach")).add(Biomes.CHERRY_GROVE);
         tag(tree("lemon")).addTag(Tags.Biomes.IS_SAVANNA);
+        // 라임은 정글, 자두는 자작나무 숲, 감은 꽃 숲과 초원, 석류는 사바나 고원과 나무 우거진 악지대.
+        tag(tree("lime")).addTag(BiomeTags.IS_JUNGLE);
+        tag(tree("plum")).addTag(Tags.Biomes.IS_BIRCH_FOREST);
+        tag(tree("persimmon")).add(Biomes.FLOWER_FOREST, Biomes.MEADOW);
+        tag(tree("pomegranate")).add(Biomes.SAVANNA_PLATEAU, Biomes.WOODED_BADLANDS);
         // 엔드 과일나무: 공허사과나무는 엔드 중부, 별빛사과나무는 엔드 고지.
         tag(tree("void_apple")).add(Biomes.END_MIDLANDS);
         tag(tree("starlight_apple")).add(Biomes.END_HIGHLANDS);

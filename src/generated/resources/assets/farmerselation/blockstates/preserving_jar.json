@@ -45,6 +45,12 @@
     "contents=peach_jam_raw": {
       "model": "farmerselation:block/preserving_jar_peach_jam_raw"
     },
+    "contents=plum_jam": {
+      "model": "farmerselation:block/preserving_jar_plum_jam"
+    },
+    "contents=plum_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_plum_jam_raw"
+    },
     "contents=raspberry_jam": {
       "model": "farmerselation:block/preserving_jar_raspberry_jam"
     },
