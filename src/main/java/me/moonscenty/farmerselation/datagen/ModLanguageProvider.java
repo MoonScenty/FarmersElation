@@ -1506,6 +1506,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Warped aged · Otherworldly", "Crystal aged · Crystalline");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.SEASONING_SHELF.get(), "Seasoning Shelf");
+            add(ModBlocks.PRODUCE_BASKET.get(), "Produce Basket");
+            add(me.moonscenty.farmerselation.block.ProduceBasketBlock.EMPTY_KEY, "The basket is empty");
+            add(me.moonscenty.farmerselation.block.ProduceBasketBlock.FULL_KEY, "The basket has no room for this");
             add(ModBlocks.WINE_RACK.get(), "Wine Rack");
             add(ModBlocks.WINE_COOLER.get(), "Wine Cooler");
             add(ModBlocks.GRAPE_BASKET.get(), "Grape Basket");
@@ -2761,6 +2764,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "진홍빛 숙성 · 네더의 매운 풍미", "뒤틀린 숙성 · 이계의 풍미", "수정나무 숙성 · 맑은 수정의 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.SEASONING_SHELF.get(), "조미료 선반");
+            add(ModBlocks.PRODUCE_BASKET.get(), "농산물 바구니");
+            add(me.moonscenty.farmerselation.block.ProduceBasketBlock.EMPTY_KEY, "바구니가 비어 있습니다");
+            add(me.moonscenty.farmerselation.block.ProduceBasketBlock.FULL_KEY, "바구니에 담을 자리가 없습니다");
             add(ModBlocks.WINE_RACK.get(), "와인 보관대");
             add(ModBlocks.WINE_COOLER.get(), "와인 냉각통");
             add(ModBlocks.GRAPE_BASKET.get(), "포도 바구니");

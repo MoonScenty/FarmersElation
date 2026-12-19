@@ -524,6 +524,14 @@ public final class ModBlocks {
                     .sound(SoundType.SCAFFOLDING)
                     .ignitedByLava()
                     .noOcclusion()));
+    /** 농산물 바구니: 손잡이 바구니. 수확물 아홉 묶음을 담긴 채로 들고 다닌다. 도끼로 캔다. */
+    public static final DeferredBlock<me.moonscenty.farmerselation.block.ProduceBasketBlock> PRODUCE_BASKET = BLOCKS.register("produce_basket",
+            () -> new me.moonscenty.farmerselation.block.ProduceBasketBlock(Block.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(0.8F)
+                    .sound(SoundType.SCAFFOLDING)
+                    .ignitedByLava()
+                    .noOcclusion()));
     /** 와인 냉각통: 은빛 얼음 양동이. 곡괭이로 캔다. */
     public static final DeferredBlock<WineCoolerBlock> WINE_COOLER = BLOCKS.register("wine_cooler",
             () -> new WineCoolerBlock(Block.Properties.of()

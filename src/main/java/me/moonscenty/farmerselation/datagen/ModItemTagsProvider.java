@@ -339,6 +339,14 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
                 ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.SUNFLOWER_OIL.get());
 
+        // 농산물 바구니에 담을 수 있는 수확물: 작물, 과일, 채소, 열매, 버섯과 상자로 묶는 농산물 모두.
+        var produce = tag(me.moonscenty.farmerselation.block.entity.ProduceBasketBlockEntity.PRODUCE);
+        produce.addOptionalTag(Tags.Items.CROPS.location()).addOptionalTag(Tags.Items.FOODS_FRUIT.location())
+                .addOptionalTag(Tags.Items.FOODS_VEGETABLE.location()).addOptionalTag(Tags.Items.FOODS_BERRY.location())
+                .addOptionalTag(Tags.Items.MUSHROOMS.location())
+                .addTag(me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity.GRAPES);
+        produce.add(net.minecraft.world.item.Items.PUMPKIN, net.minecraft.world.item.Items.MELON);
+        StorageBlockSet.ALL.forEach(set -> produce.add(set.produce().get()));
         // 조미료 선반에 둘 수 있는 조미료: 소금과 설탕, 향신료와 허브, 장과 소스, 기름, 식초, 시럽.
         tag(SeasoningShelfBlockEntity.SEASONINGS).add(net.minecraft.world.item.Items.SUGAR, ModItems.BLACK_PEPPER.get(), ModItems.CURRY_POWDER.get(), ModItems.MUSTARD.get(), ModItems.CINNAMON.get(), ModItems.VANILLA_BEAN.get(),
                 ModItems.CHILI_POWDER.get(), ModItems.FLAME_CHILI_POWDER.get(), ModItems.BLUE_FLAME_CHILI_POWDER.get(), ModItems.VOLCANIC_SALT.get(), ModItems.CRYSTAL_SALT.get(),

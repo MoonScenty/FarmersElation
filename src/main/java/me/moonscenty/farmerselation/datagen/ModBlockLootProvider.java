@@ -140,6 +140,10 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.GRAPE_BASKET.get(), block -> createSingleItemTable(block)
                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                         .include(ModDataComponents.GRAPE_BASKET_CONTENTS.get())));
+        // 농산물 바구니도 담긴 것째 떨군다.
+        add(ModBlocks.PRODUCE_BASKET.get(), block -> createSingleItemTable(block)
+                .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                        .include(net.minecraft.core.component.DataComponents.CONTAINER)));
         // 와인잔은 블록이 담긴 그대로(와인 한 잔이나 빈 잔) 떨군다 (WineGlassBlock#onRemove).
         add(ModBlocks.WINE_GLASS.get(), noDrop());
         dropSelf(ModBlocks.BEER_MUG.get());

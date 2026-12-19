@@ -80,6 +80,8 @@ public final class FarmersElation {
         NeoForge.EVENT_BUS.addListener(VolcanicSoilBlock::tillBasalt);
         NeoForge.EVENT_BUS.addListener(EndSoilBlock::tillEndStone);
         NeoForge.EVENT_BUS.addListener(NyliumFarmlandBlock::tillNylium);
+        // 보조 손에 든 농산물 바구니는 줍는 수확물을 담는다.
+        NeoForge.EVENT_BUS.addListener(me.moonscenty.farmerselation.item.ProduceBasketItem::onPickup);
         // 허수아비 둘레의 밭은 밟히지 않고, 토끼와 여우가 먹지 못한다.
         NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onTrample);
         NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onMobGriefing);

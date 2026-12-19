@@ -1464,6 +1464,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.STICK)
                 .unlockedBy("has_red_grape", has(ModItems.RED_GRAPE.get()))
                 .save(output);
+        // 농산물 바구니: 막대기 셋으로 둥근 손잡이, 짚 셋으로 엮은 바닥.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.PRODUCE_BASKET.get())
+                .pattern(" S ")
+                .pattern("S S")
+                .pattern("WWW")
+                .define('S', Items.STICK)
+                .define('W', vectorwing.farmersdelight.common.registry.ModItems.STRAW.get())
+                .unlockedBy("has_straw", has(vectorwing.farmersdelight.common.registry.ModItems.STRAW.get()))
+                .save(output);
         // 와인 냉각통: 철 주괴로 양동이(U자 두 줄 + 바닥), 맨 위 양옆에 철 조각 손잡이. 가마솥(맨 위가 철 주괴)과 다르다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WINE_COOLER.get())
                 .pattern("N N")

@@ -1,0 +1,453 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/produce_basket_side",
+    "side": "farmerselation:block/produce_basket_side",
+    "inside": "farmerselation:block/produce_basket_inside",
+    "rim": "farmerselation:block/produce_basket_rim",
+    "rim_side": "farmerselation:block/produce_basket_rim_side",
+    "bottom": "farmerselation:block/produce_basket_bottom",
+    "bottom_inside": "farmerselation:block/produce_basket_bottom_inside",
+    "handle": "farmerselation:block/produce_basket_handle"
+  },
+  "elements": [
+    {
+      "name": "바닥",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#bottom_inside"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "몸통 서",
+      "from": [
+        1,
+        0.5,
+        3
+      ],
+      "to": [
+        2,
+        6.5,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#inside"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "몸통 동",
+      "from": [
+        14,
+        0.5,
+        3
+      ],
+      "to": [
+        15,
+        6.5,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#inside"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "몸통 북",
+      "from": [
+        1,
+        0.5,
+        2
+      ],
+      "to": [
+        15,
+        6.5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inside"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "몸통 남",
+      "from": [
+        1,
+        0.5,
+        13
+      ],
+      "to": [
+        15,
+        6.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#inside"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "테 서",
+      "from": [
+        0.5,
+        6.5,
+        3.25
+      ],
+      "to": [
+        2.25,
+        8,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim_side"
+        },
+        "south": {
+          "texture": "#rim_side"
+        },
+        "east": {
+          "texture": "#rim_side"
+        },
+        "west": {
+          "texture": "#rim_side"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim_side"
+        }
+      }
+    },
+    {
+      "name": "테 동",
+      "from": [
+        13.75,
+        6.5,
+        3.25
+      ],
+      "to": [
+        15.5,
+        8,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim_side"
+        },
+        "south": {
+          "texture": "#rim_side"
+        },
+        "east": {
+          "texture": "#rim_side"
+        },
+        "west": {
+          "texture": "#rim_side"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim_side"
+        }
+      }
+    },
+    {
+      "name": "테 북",
+      "from": [
+        0.5,
+        6.5,
+        1.5
+      ],
+      "to": [
+        15.5,
+        8,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim_side"
+        },
+        "south": {
+          "texture": "#rim_side"
+        },
+        "east": {
+          "texture": "#rim_side"
+        },
+        "west": {
+          "texture": "#rim_side"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim_side"
+        }
+      }
+    },
+    {
+      "name": "테 남",
+      "from": [
+        0.5,
+        6.5,
+        12.75
+      ],
+      "to": [
+        15.5,
+        8,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim_side"
+        },
+        "south": {
+          "texture": "#rim_side"
+        },
+        "east": {
+          "texture": "#rim_side"
+        },
+        "west": {
+          "texture": "#rim_side"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim_side"
+        }
+      }
+    },
+    {
+      "name": "손잡이 북 기둥",
+      "from": [
+        7,
+        4,
+        0.5
+      ],
+      "to": [
+        9,
+        12,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "down": {
+          "texture": "#handle"
+        }
+      }
+    },
+    {
+      "name": "손잡이 남 기둥",
+      "from": [
+        7,
+        4,
+        14.5
+      ],
+      "to": [
+        9,
+        12,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "down": {
+          "texture": "#handle"
+        }
+      }
+    },
+    {
+      "name": "손잡이 북 어깨",
+      "from": [
+        7,
+        11.5,
+        1.5
+      ],
+      "to": [
+        9,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "down": {
+          "texture": "#handle"
+        }
+      }
+    },
+    {
+      "name": "손잡이 남 어깨",
+      "from": [
+        7,
+        11.5,
+        13
+      ],
+      "to": [
+        9,
+        13,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "down": {
+          "texture": "#handle"
+        }
+      }
+    },
+    {
+      "name": "손잡이 고리",
+      "from": [
+        7,
+        12.5,
+        3
+      ],
+      "to": [
+        9,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#handle"
+        },
+        "south": {
+          "texture": "#handle"
+        },
+        "east": {
+          "texture": "#handle"
+        },
+        "west": {
+          "texture": "#handle"
+        },
+        "up": {
+          "texture": "#handle"
+        },
+        "down": {
+          "texture": "#handle"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
 import me.moonscenty.farmerselation.item.FertilizerPouchItem;
+import me.moonscenty.farmerselation.item.ProduceBasketItem;
 import me.moonscenty.farmerselation.item.SeedPouchItem;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -1984,6 +1985,9 @@ public final class ModItems {
     /** 비료 주머니 ({@link FertilizerPouchItem}): 비료 한 가지를 256개까지 담고 3×3으로 뿌린다. */
     public static final DeferredItem<FertilizerPouchItem> FERTILIZER_POUCH = ITEMS.register("fertilizer_pouch",
             () -> new FertilizerPouchItem(new Item.Properties().stacksTo(1)));
+    /** 농산물 바구니 ({@link ProduceBasketItem}): 수확물 아홉 묶음. 보조 손에 들면 줍는 수확물이 담긴다. */
+    public static final DeferredItem<ProduceBasketItem> PRODUCE_BASKET = ITEMS.register("produce_basket",
+            () -> new ProduceBasketItem(ModBlocks.PRODUCE_BASKET.get(), new Item.Properties().stacksTo(1)));
     /** 농산물 상자와 곡물 자루 (설계 문서 9장): 농산물 아홉 개를 블록 하나로. */
     public static final DeferredItem<BlockItem> GARLIC_CRATE = blockItem("garlic_crate", () -> ModBlocks.GARLIC_CRATE.get());
     public static final DeferredItem<BlockItem> CHILI_PEPPER_CRATE = blockItem("chili_pepper_crate", () -> ModBlocks.CHILI_PEPPER_CRATE.get());

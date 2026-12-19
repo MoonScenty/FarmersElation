@@ -59,6 +59,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.BEER_MUG.get(), BeerMugRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_COOLER.get(), WineCoolerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRAPE_BASKET.get(), GrapeBasketRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PRODUCE_BASKET.get(), ProduceBasketRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.YEAST_CULTIVATOR.get(), YeastCultivatorRenderer::new);
     }
 

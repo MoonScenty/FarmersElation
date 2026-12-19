@@ -281,6 +281,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.SEASONING_SHELF.get(), shelfModel);
         simpleBlockItem(ModBlocks.SEASONING_SHELF.get(), shelfModel);
 
+        // 농산물 바구니: 바구니만 돌린다 (담긴 것은 렌더러가 그린다).
+        ModelFile produceBasketModel = models().getExistingFile(modLoc("block/produce_basket"));
+        horizontalBlock(ModBlocks.PRODUCE_BASKET.get(), produceBasketModel);
+        simpleBlockItem(ModBlocks.PRODUCE_BASKET.get(), produceBasketModel);
+
         // 화산 토양: 손으로 만든 모델 두 개. 다 달궈지면(HEAT 7) 고랑이 빛나는 모델, 아니면 식은 모델.
         // 바닐라 경작지가 MOISTURE 7에서만 젖은 모습인 것과 같다.
         ModelFile soilModel = models().getExistingFile(modLoc("block/volcanic_soil"));

@@ -135,7 +135,7 @@ public class GrapeBasketBlock extends HorizontalDirectionalBlock implements Enti
      * 꺼낸 포도를 손(고른 칸)이 아닌 칸에 넣는다. 손에 들어가면 다음 우클릭이 '포도를 들고 누르기'가 되어
      * 도로 담기기 때문이다. 같은 포도 묶음에 먼저 채우고, 빈 칸에 넣고, 그래도 남으면 손이나 바닥으로 준다.
      */
-    private static void giveAvoidingHand(Player player, ItemStack stack) {
+    static void giveAvoidingHand(Player player, ItemStack stack) {
         Inventory inventory = player.getInventory();
         for (int i = 0; i < inventory.items.size() && !stack.isEmpty(); i++) {
             ItemStack slot = inventory.items.get(i);
