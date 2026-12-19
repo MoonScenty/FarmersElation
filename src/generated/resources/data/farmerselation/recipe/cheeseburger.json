@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:hamburger"
+    },
+    {
+      "item": "farmerselation:cheddar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:cheeseburger"
+  }
+}

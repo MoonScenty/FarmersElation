@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "item": "farmerselation:raw_noodles"
+  },
+  "processing_time": 6000,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:somyeon"
+  }
+}

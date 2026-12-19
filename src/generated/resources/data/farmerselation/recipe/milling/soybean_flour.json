@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:soybean"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:soybean_flour"
+  }
+}

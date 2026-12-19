@@ -104,6 +104,7 @@ final class ModRecipeProvider extends RecipeProvider {
         tropicalAndNewCropFoods(output);
         cinnamonAndVanillaFoods(output);
         sausageAndSauces(output);
+        middleIngredients(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
@@ -492,7 +493,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('C', ModItems.CHEESE_SLICE.get())
                 .define('G', GrapeBasketBlockEntity.GRAPES)
                 .define('B', Items.BREAD)
-                .define('M', ModItems.SMOKED_BEEF.get())
+                .define('M', Ingredient.of(ModItems.SMOKED_BEEF.get(), ModItems.SALAMI.get()))
                 .define('S', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
                 .save(output, FarmersElation.id("cheese_platter_block"));
@@ -659,14 +660,14 @@ final class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SEASONED_WHOLE_CHICKEN.get())
                 .requires(Items.CHICKEN)
                 .requires(ModItems.BUTTER.get())
-                .requires(ModItems.THYME.get())
+                .requires(Ingredient.of(ModItems.THYME.get(), ModItems.HERB_POWDER.get()))
                 .requires(ModItems.BLACK_PEPPER.get())
                 .unlockedBy("has_rotisserie", has(ModItems.ROTISSERIE.get()))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_PORCHETTA.get())
                 .requires(Items.PORKCHOP)
                 .requires(Items.PORKCHOP)
-                .requires(ModItems.ROSEMARY.get())
+                .requires(Ingredient.of(ModItems.ROSEMARY.get(), ModItems.HERB_POWDER.get()))
                 .requires(ModItems.GARLIC.get())
                 .requires(Items.STRING)
                 .unlockedBy("has_rotisserie", has(ModItems.ROTISSERIE.get()))
@@ -753,11 +754,11 @@ final class ModRecipeProvider extends RecipeProvider {
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/kalguksu"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BIBIM_GUKSU.get(), 1, 200, 1.0F, Items.BOWL)
-                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.SOMYEON.get())
                 .addIngredient(ModItems.GOCHUJANG.get())
                 .addIngredient(ModItems.CUCUMBER.get())
                 .addIngredient(Tags.Items.EGGS)
-                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get())
+                .unlockedByAnyIngredient(ModItems.SOMYEON.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/bibim_guksu"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CREAM_PASTA.get(), 1, 200, 1.0F, Items.BOWL)
@@ -816,7 +817,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_SMOKED_MEAT_PIZZA.get())
                 .requires(ModItems.RAW_CHEESE_PIZZA.get())
-                .requires(Ingredient.of(ModItems.SMOKED_BEEF.get(), ModItems.SMOKED_CHICKEN.get(), vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get()))
+                .requires(Ingredient.of(ModItems.SMOKED_BEEF.get(), ModItems.SMOKED_CHICKEN.get(), ModItems.SALAMI.get(), vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get()))
                 .unlockedBy("has_raw_cheese_pizza", has(ModItems.RAW_CHEESE_PIZZA.get()))
                 .save(output);
         for (var pizza : List.of(List.of(ModItems.RAW_CHEESE_PIZZA, ModItems.CHEESE_PIZZA),
@@ -1697,7 +1698,7 @@ final class ModRecipeProvider extends RecipeProvider {
         frying(output, "onion_rings", SizedIngredient.of(ModItems.BATTERED_ONION.get(), 1),
                 ModItems.ONION_RINGS.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_CHEESE.get())
-                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Ingredient.of(ModItems.CHEESE_SLICE.get(), ModItems.MOZZARELLA.get()))
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
                 .save(output);
@@ -2183,6 +2184,142 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/cafe_latte"));
     }
 
+    /** 허브 (절구에 빻는다)와 퓌레로 으깰 과일. */
+    static final TagKey<Item> HERBS = ItemTags.create(FarmersElation.id("herbs"));
+    static final TagKey<Item> PUREE_FRUITS = ItemTags.create(FarmersElation.id("puree_fruits"));
+
+    /** 중간 식재료 스물셋 (설계 문서 10장)과 그것을 쓰는 요리 여덟. */
+    private void middleIngredients(RecipeOutput output) {
+        // 가루: 곡물과 콩, 감자 둘에 가루 둘.
+        milling(output, "cornmeal", SizedIngredient.of(ModItems.CORN.get(), 2), ModItems.CORNMEAL.get(), 2);
+        milling(output, "potato_starch", SizedIngredient.of(Items.POTATO, 2), ModItems.POTATO_STARCH.get(), 2);
+        milling(output, "barley_flour", SizedIngredient.of(BARLEY, 2), ModItems.BARLEY_FLOUR.get(), 2);
+        milling(output, "soybean_flour", SizedIngredient.of(ModItems.SOYBEAN.get(), 2), ModItems.SOYBEAN_FLOUR.get(), 2);
+        output.accept(FarmersElation.id("grinding/herb_powder"), new GrindingRecipe(SizedIngredient.of(HERBS, 1),
+                new ItemStack(ModItems.HERB_POWDER.get()), GrindingRecipe.DEFAULT_POUNDS), null);
+        output.accept(FarmersElation.id("grinding/fruit_puree"), new GrindingRecipe(SizedIngredient.of(PUREE_FRUITS, 1),
+                new ItemStack(ModItems.FRUIT_PUREE.get()), GrindingRecipe.DEFAULT_POUNDS), null);
+        // 면.
+        output.accept(FarmersElation.id("kneading/udon_noodles"),
+                new KneadingRecipe(List.of(SizedIngredient.of(WHEAT_DOUGH, 1), SizedIngredient.of(ModItems.POTATO_STARCH.get(), 1)),
+                        new ItemStack(ModItems.UDON_NOODLES.get(), 3), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAMEN_NOODLES.get(), 3)
+                .requires(ModItems.RAW_NOODLES.get(), 2)
+                .requires(Tags.Items.EGGS)
+                .unlockedBy("has_raw_noodles", has(ModItems.RAW_NOODLES.get()))
+                .save(output);
+        drying(output, "somyeon", Ingredient.of(ModItems.RAW_NOODLES.get()), ModItems.SOMYEON.get(), DryingRecipe.DEFAULT_PROCESSING_TIME / 2);
+        // 유제품: 모차렐라는 생치즈 덩이를 뜨거운 물에 늘이고, 체다치즈는 숙성 치즈 덩이를 썬다. 놓고 썰 때와 같은 넷.
+        jarFermenting(output, "yogurt", vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), ModItems.YOGURT.get(), 4800);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CONDENSED_MILK.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(Items.SUGAR, 2)
+                .unlockedByAnyIngredient(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/condensed_milk"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MOZZARELLA.get(), 4, 200, 0.35F)
+                .addIngredient(ModItems.FRESH_CHEESE_WHEEL.get())
+                .unlockedByAnyIngredient(ModItems.FRESH_CHEESE_WHEEL.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/mozzarella"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.AGED_CHEESE_WHEEL.get()), Ingredient.of(KNIVES), ModItems.CHEDDAR.get(), 4)
+                .build(output, FarmersElation.id("cutting/cheddar"));
+        // 제과 재료.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VANILLA_CREAM.get(), 2)
+                .requires(ModItems.WHIPPED_CREAM.get(), 2)
+                .requires(ModItems.VANILLA_BEAN.get())
+                .unlockedBy("has_vanilla_bean", has(ModItems.VANILLA_BEAN.get()))
+                .save(output);
+        output.accept(FarmersElation.id("pressing/cocoa_butter"), new PressingRecipe(SizedIngredient.of(Items.COCOA_BEANS, 2), Ingredient.EMPTY,
+                new ItemStack(ModItems.COCOA_BUTTER.get()), PressingRecipe.DEFAULT_TURNS), null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHOCOLATE.get(), 3, 200, 0.35F)
+                .addIngredient(Items.COCOA_BEANS)
+                .addIngredient(ModItems.COCOA_BUTTER.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .unlockedByAnyIngredient(ModItems.COCOA_BUTTER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/chocolate_from_cocoa_butter"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.COOKIE_DOUGH.get(), 4)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.BUTTER.get())
+                .requires(Items.SUGAR)
+                .requires(Items.COCOA_BEANS)
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/cookie"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.COOKIE_DOUGH.get()),
+                        new ItemStack(Items.COOKIE, 3), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        // 기름과 소스, 살라미.
+        pressing(output, "corn_oil", ModItems.CORN.get(), ModItems.CORN_OIL.get());
+        pressing(output, "peanut_oil", ModItems.PEANUT.get(), ModItems.PEANUT_OIL.get());
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BARBECUE_SAUCE.get(), 2, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.KETCHUP.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ModItems.BLACK_PEPPER.get())
+                .unlockedByAnyIngredient(ModItems.KETCHUP.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/barbecue_sauce"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHILI_SAUCE.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.CHILI_PEPPER.get(), 2)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/tomato")))
+                .addIngredient(ModItems.GARLIC.get())
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.CHILI_PEPPER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/chili_sauce"));
+        drying(output, "salami", Ingredient.of(ModItems.RAW_SAUSAGE.get()), ModItems.SALAMI.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        // 콩 가공품.
+        pressing(output, "soy_milk", ModItems.SOYBEAN.get(), ModItems.SOY_MILK.get());
+        frying(output, "fried_tofu", SizedIngredient.of(ModItems.TOFU.get(), 1), ModItems.FRIED_TOFU.get(), FryingRecipe.DEFAULT_PROCESSING_TIME);
+        // 요리.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FRUIT_YOGURT.get())
+                .requires(ModItems.YOGURT.get())
+                .requires(ModItems.FRUIT_PUREE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_yogurt", has(ModItems.YOGURT.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHEESEBURGER.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.HAMBURGER.get())
+                .requires(ModItems.CHEDDAR.get())
+                .unlockedBy("has_cheddar", has(ModItems.CHEDDAR.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BARBECUE_RIBS.get(), 2)
+                .requires(Items.COOKED_PORKCHOP, 2)
+                .requires(ModItems.BARBECUE_SAUCE.get())
+                .unlockedBy("has_barbecue_sauce", has(ModItems.BARBECUE_SAUCE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.YANGNYEOM_CHICKEN.get(), 2)
+                .requires(ModItems.FRIED_CHICKEN.get(), 2)
+                .requires(ModItems.CHILI_SAUCE.get())
+                .requires(ModItems.GARLIC.get())
+                .unlockedBy("has_chili_sauce", has(ModItems.CHILI_SAUCE.get()))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KONGGUKSU.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.SOMYEON.get())
+                .addIngredient(ModItems.SOY_MILK.get())
+                .addIngredient(ModItems.CUCUMBER.get())
+                .addIngredient(ModItems.SESAME.get())
+                .unlockedByAnyIngredient(ModItems.SOY_MILK.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/kongguksu"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.YUBUCHOBAP.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.COOKED_RICE.get())
+                .requires(ModItems.FRIED_TOFU.get(), 2)
+                .unlockedBy("has_fried_tofu", has(ModItems.FRIED_TOFU.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.INJEOLMI.get(), 2)
+                .requires(ModItems.RICE_CAKE.get(), 2)
+                .requires(ModItems.SOYBEAN_FLOUR.get())
+                .unlockedBy("has_soybean_flour", has(ModItems.SOYBEAN_FLOUR.get()))
+                .save(output);
+        steaming(output, "barley_cake", SizedIngredient.of(ModItems.BARLEY_FLOUR.get(), 2), new ItemStack(ModItems.BARLEY_CAKE.get()));
+    }
+
     /** 소시지와 소스 (설계 문서 10장), 그것을 쓰는 요리 여섯. 케첩은 냄비에 졸이고, 마요네즈는 식용유와 달걀, 레몬을 섞는다. */
     private void sausageAndSauces(RecipeOutput output) {
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KETCHUP.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
@@ -2224,7 +2361,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_SAUSAGE.get())
                 .requires(ModItems.SAUSAGE.get())
-                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.CORNMEAL.get())
                 .requires(Items.STICK)
                 .unlockedBy("has_sausage", has(ModItems.SAUSAGE.get()))
                 .save(output);
@@ -2259,7 +2396,7 @@ final class ModRecipeProvider extends RecipeProvider {
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BUDAE_JJIGAE.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.SAUSAGE.get(), 2)
                 .addIngredient(ModItems.KIMCHI.get())
-                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.RAMEN_NOODLES.get())
                 .addIngredient(ModItems.TOFU.get())
                 .addIngredient(ModItems.GREEN_ONION.get())
                 .unlockedByAnyIngredient(ModItems.SAUSAGE.get())
@@ -2301,7 +2438,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 null);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CREAM_PUFF.get(), 2)
                 .requires(ModItems.CHOUX.get(), 2)
-                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(Ingredient.of(ModItems.WHIPPED_CREAM.get(), ModItems.VANILLA_CREAM.get()))
                 .unlockedBy("has_choux", has(ModItems.CHOUX.get()))
                 .save(output);
         // 티라미수: 커피 병이 제작대에 남는다.
@@ -2557,6 +2694,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_MARGHERITA_PIZZA.get())
                 .requires(ModItems.RAW_CHEESE_PIZZA.get())
+                .requires(ModItems.MOZZARELLA.get())
                 .requires(ModItems.BASIL.get(), 2)
                 .unlockedBy("has_basil", has(ModItems.BASIL.get()))
                 .save(output);
@@ -2658,7 +2796,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.ICE)
                 .requires(ModItems.RED_BEAN_PASTE.get())
                 .requires(ModItems.RICE_CAKE.get())
-                .requires(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
+                .requires(ModItems.CONDENSED_MILK.get())
                 .requires(Items.BOWL)
                 .unlockedBy("has_red_bean_paste", has(ModItems.RED_BEAN_PASTE.get()))
                 .save(output);
@@ -3165,8 +3303,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(output, FarmersElation.id("cooking/sujeonggwa"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VANILLA_ICE_CREAM.get())
-                .requires(ModItems.WHIPPED_CREAM.get())
-                .requires(ModItems.VANILLA_BEAN.get())
+                .requires(ModItems.VANILLA_CREAM.get())
                 .requires(Items.ICE)
                 .requires(Items.BOWL)
                 .unlockedBy("has_vanilla_bean", has(ModItems.VANILLA_BEAN.get()))
@@ -3253,20 +3390,20 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cooked_rice", has(cookedRice))
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.UDON.get(), 1, 200, 1.0F, Items.BOWL)
-                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.UDON_NOODLES.get())
                 .addIngredient(ModItems.SOY_SAUCE.get())
                 .addIngredient(Items.DRIED_KELP)
                 .addIngredient(ModItems.GREEN_ONION.get())
-                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get(), ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.UDON_NOODLES.get(), ModItems.SOY_SAUCE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/udon"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.RAMEN.get(), 1, 200, 1.0F, Items.BOWL)
-                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.RAMEN_NOODLES.get())
                 .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
                 .addIngredient(Tags.Items.EGGS)
                 .addIngredient(ModItems.SOY_SAUCE.get())
                 .addIngredient(ModItems.GREEN_ONION.get())
-                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get(), ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.RAMEN_NOODLES.get(), ModItems.SOY_SAUCE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/ramen"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KATSUDON.get(), 1, 200, 1.0F, Items.BOWL)

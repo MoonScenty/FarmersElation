@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:fried_chicken"
+    },
+    {
+      "item": "farmerselation:fried_chicken"
+    },
+    {
+      "item": "farmerselation:chili_sauce"
+    },
+    {
+      "item": "farmerselation:garlic"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:yangnyeom_chicken"
+  }
+}

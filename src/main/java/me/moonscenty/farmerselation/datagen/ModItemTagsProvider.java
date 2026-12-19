@@ -156,7 +156,18 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.CHORUS_SYRUP.get(), ModItems.MOONLIGHT_JAM.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
                 ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get(), ModItems.PLUM_JAM.get(), ModItems.CRANBERRY_JAM.get());
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get(), ModItems.MOZZARELLA.get(), ModItems.CHEDDAR.get());
+        // 중간 식재료로 만든 요리.
+        tag(ModTags.Items.MEALS).add(ModItems.KONGGUKSU.get(), ModItems.CHEESEBURGER.get(), ModItems.BARBECUE_RIBS.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.YANGNYEOM_CHICKEN.get(), ModItems.YUBUCHOBAP.get(), ModItems.INJEOLMI.get(), ModItems.BARLEY_CAKE.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.FRUIT_YOGURT.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.SOY_MILK.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.SALAMI.get(), ModItems.BARBECUE_RIBS.get());
+        // 허브: 절구에 빻으면 허브 가루가 된다.
+        tag(ModRecipeProvider.HERBS).add(ModItems.BASIL.get(), ModItems.OREGANO.get(), ModItems.THYME.get(), ModItems.ROSEMARY.get(), ModItems.PARSLEY.get());
+        // 퓌레로 으깰 과일: 공통 과일과 오버월드 딸기류. 영혼·공허 베리는 절구에서 설탕이 되므로 뺀다.
+        tag(ModRecipeProvider.PUREE_FRUITS).addOptionalTag(Tags.Items.FOODS_FRUIT.location());
+        tag(ModRecipeProvider.PUREE_FRUITS).add(ModItems.STRAWBERRY.get(), ModItems.BLUEBERRY.get(), ModItems.RASPBERRY.get(), ModItems.BLACKBERRY.get(), ModItems.CRANBERRY.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
         tag(Tags.Items.FOODS_VEGETABLE).add(ModItems.SOUL_CARROT.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(), ModItems.CUCUMBER.get(),
@@ -337,7 +348,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
-                ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.SUNFLOWER_OIL.get());
+                ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.SUNFLOWER_OIL.get(), ModItems.CORN_OIL.get(), ModItems.PEANUT_OIL.get());
 
         // 농산물 바구니에 담을 수 있는 수확물: 작물, 과일, 채소, 열매, 버섯과 상자로 묶는 농산물 모두.
         var produce = tag(me.moonscenty.farmerselation.block.entity.ProduceBasketBlockEntity.PRODUCE);
@@ -348,7 +359,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         produce.add(net.minecraft.world.item.Items.PUMPKIN, net.minecraft.world.item.Items.MELON);
         StorageBlockSet.ALL.forEach(set -> produce.add(set.produce().get()));
         // 조미료 선반에 둘 수 있는 조미료: 소금과 설탕, 향신료와 허브, 장과 소스, 기름, 식초, 시럽.
-        tag(SeasoningShelfBlockEntity.SEASONINGS).add(net.minecraft.world.item.Items.SUGAR, ModItems.BLACK_PEPPER.get(), ModItems.CURRY_POWDER.get(), ModItems.MUSTARD.get(), ModItems.CINNAMON.get(), ModItems.VANILLA_BEAN.get(),
+        tag(SeasoningShelfBlockEntity.SEASONINGS).add(net.minecraft.world.item.Items.SUGAR, ModItems.HERB_POWDER.get(), ModItems.CORN_OIL.get(), ModItems.PEANUT_OIL.get(), ModItems.BARBECUE_SAUCE.get(), ModItems.CHILI_SAUCE.get(), ModItems.CONDENSED_MILK.get(), ModItems.BLACK_PEPPER.get(), ModItems.CURRY_POWDER.get(), ModItems.MUSTARD.get(), ModItems.CINNAMON.get(), ModItems.VANILLA_BEAN.get(),
                 ModItems.CHILI_POWDER.get(), ModItems.FLAME_CHILI_POWDER.get(), ModItems.BLUE_FLAME_CHILI_POWDER.get(), ModItems.VOLCANIC_SALT.get(), ModItems.CRYSTAL_SALT.get(),
                 ModItems.ENDER_SPICE.get(), ModItems.SOUL_SUGAR.get(), ModItems.VOID_SUGAR.get(), ModItems.SESAME.get(), ModItems.OLIVE_OIL.get(),
                 ModItems.SESAME_OIL.get(), ModItems.SUNFLOWER_OIL.get(), ModItems.NETHER_COOKING_OIL.get(), ModItems.STARLIGHT_COOKING_OIL.get(), ModItems.CRIMSON_VINEGAR.get(),

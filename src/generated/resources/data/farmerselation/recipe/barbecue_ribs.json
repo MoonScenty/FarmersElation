@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "farmerselation:barbecue_sauce"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:barbecue_ribs"
+  }
+}

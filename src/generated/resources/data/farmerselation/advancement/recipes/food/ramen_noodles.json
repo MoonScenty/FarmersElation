@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_noodles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raw_noodles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:ramen_noodles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_noodles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:ramen_noodles"
+    ]
+  }
+}

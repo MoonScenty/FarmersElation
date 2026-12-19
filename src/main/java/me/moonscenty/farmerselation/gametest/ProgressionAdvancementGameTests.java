@@ -152,7 +152,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
         needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
                 ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get(),
-                ModItems.OYAKODON.get(), ModItems.SOBA.get(), ModItems.OMURICE.get(), ModItems.CURRY_RICE.get(), ModItems.KATSU_CURRY.get()));
+                ModItems.OYAKODON.get(), ModItems.SOBA.get(), ModItems.OMURICE.get(), ModItems.CURRY_RICE.get(), ModItems.KATSU_CURRY.get(), ModItems.YUBUCHOBAP.get()));
         helper.succeed();
     }
 
@@ -215,7 +215,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 스물여섯 가지를 모두 얻어야 "양식 한 상"을 받는다. */
+    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 스물여덟 가지를 모두 얻어야 "양식 한 상"을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void westernTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -227,11 +227,12 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.MARGHERITA_PIZZA.get(), ModItems.CARBONARA.get(), ModItems.PESTO_PASTA.get(), ModItems.PEA_SOUP.get(),
                 ModItems.CAESAR_SALAD.get(), ModItems.STUFFED_BELL_PEPPER.get(), ModItems.BROCCOLI_CHEESE_SOUP.get(), ModItems.HAWAIIAN_PIZZA.get(),
                 ModItems.POT_AU_FEU.get(), ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get(), ModItems.PASTRAMI_SANDWICH.get(),
-                ModItems.ROSEMARY_LAMB_CHOPS.get(), ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.GREEK_SALAD.get(), ModItems.PAELLA.get()));
+                ModItems.ROSEMARY_LAMB_CHOPS.get(), ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.GREEK_SALAD.get(), ModItems.PAELLA.get(),
+                ModItems.CHEESEBURGER.get(), ModItems.BARBECUE_RIBS.get()));
         helper.succeed();
     }
 
-    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 스물일곱 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
+    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 서른한 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void koreanTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -248,7 +249,8 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get(), ModItems.KIMBAP.get(),
                 ModItems.CHICKEN_MAYO_RICE.get(), ModItems.BUDAE_JJIGAE.get(), ModItems.JAPCHAE.get(),
                 ModItems.SPINACH_SOUP.get(), ModItems.ZUCCHINI_JEON.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PORK_SSAM.get(), ModItems.BRAISED_LOTUS_ROOT.get(),
-                ModItems.CHESTNUT_RICE.get(), ModItems.SUJEONGGWA.get(), ModItems.HOTTEOK.get()));
+                ModItems.CHESTNUT_RICE.get(), ModItems.SUJEONGGWA.get(), ModItems.HOTTEOK.get(),
+                ModItems.YANGNYEOM_CHICKEN.get(), ModItems.KONGGUKSU.get(), ModItems.INJEOLMI.get(), ModItems.BARLEY_CAKE.get()));
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }

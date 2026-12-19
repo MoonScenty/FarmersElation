@@ -1,6 +1,12 @@
 {
   "values": [
     "minecraft:sugar",
+    "farmerselation:herb_powder",
+    "farmerselation:corn_oil",
+    "farmerselation:peanut_oil",
+    "farmerselation:barbecue_sauce",
+    "farmerselation:chili_sauce",
+    "farmerselation:condensed_milk",
     "farmerselation:black_pepper",
     "farmerselation:curry_powder",
     "farmerselation:mustard",

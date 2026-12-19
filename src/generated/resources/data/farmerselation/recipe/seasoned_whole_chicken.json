@@ -8,9 +8,14 @@
     {
       "item": "farmerselation:butter"
     },
-    {
-      "item": "farmerselation:thyme"
-    },
+    [
+      {
+        "item": "farmerselation:thyme"
+      },
+      {
+        "item": "farmerselation:herb_powder"
+      }
+    ],
     {
       "item": "farmerselation:black_pepper"
     }

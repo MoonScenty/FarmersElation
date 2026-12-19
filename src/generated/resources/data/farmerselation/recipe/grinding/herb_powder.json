@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:grinding",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "farmerselation:herbs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:herb_powder"
+  }
+}

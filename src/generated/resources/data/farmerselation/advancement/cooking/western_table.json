@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "barbecue_ribs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barbecue_ribs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "broccoli_cheese_soup": {
       "conditions": {
         "items": [
@@ -66,6 +76,16 @@
         "items": [
           {
             "items": "farmerselation:cheese_pizza"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cheeseburger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheeseburger"
           }
         ]
       },
@@ -353,6 +373,12 @@
     ],
     [
       "paella"
+    ],
+    [
+      "cheeseburger"
+    ],
+    [
+      "barbecue_ribs"
     ]
   ],
   "sends_telemetry_event": true

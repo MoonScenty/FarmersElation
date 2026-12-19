@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fried_tofu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:fried_tofu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:yubuchobap"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fried_tofu"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:yubuchobap"
+    ]
+  }
+}

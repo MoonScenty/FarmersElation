@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  },
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "farmerselation:ketchup"
+    },
+    {
+      "item": "farmerselation:soy_sauce"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "farmerselation:black_pepper"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:barbecue_sauce"
+  }
+}

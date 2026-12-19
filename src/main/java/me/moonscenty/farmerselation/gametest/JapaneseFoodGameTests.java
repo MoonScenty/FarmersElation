@@ -80,11 +80,11 @@ public final class JapaneseFoodGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void japanesePotDishes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ItemStack noodles = new ItemStack(ModItems.RAW_NOODLES.get()), soy = new ItemStack(ModItems.SOY_SAUCE.get());
+        ItemStack noodles = new ItemStack(ModItems.RAW_NOODLES.get()), udon = new ItemStack(ModItems.UDON_NOODLES.get()), ramen = new ItemStack(ModItems.RAMEN_NOODLES.get()), soy = new ItemStack(ModItems.SOY_SAUCE.get());
         ItemStack onion = new ItemStack(ModItems.GREEN_ONION.get()), egg = new ItemStack(Items.EGG);
         ItemStack kelp = new ItemStack(Items.DRIED_KELP), pork = new ItemStack(Items.PORKCHOP);
-        assertStack(helper, cook(level, noodles.copy(), soy.copy(), kelp.copy(), onion.copy()), ModItems.UDON.get(), 1);
-        assertStack(helper, cook(level, noodles.copy(), pork.copy(), egg.copy(), soy.copy(), onion.copy()), ModItems.RAMEN.get(), 1);
+        assertStack(helper, cook(level, udon.copy(), soy.copy(), kelp.copy(), onion.copy()), ModItems.UDON.get(), 1);
+        assertStack(helper, cook(level, ramen.copy(), pork.copy(), egg.copy(), soy.copy(), onion.copy()), ModItems.RAMEN.get(), 1);
         assertStack(helper, cook(level, fd("rice"), new ItemStack(ModItems.TONKATSU.get()), egg.copy(), fd("onion"), soy.copy()),
                 ModItems.KATSUDON.get(), 1);
         assertStack(helper, cook(level, fd("rice"), new ItemStack(Items.CHICKEN), egg.copy(), fd("onion"), soy.copy()), ModItems.OYAKODON.get(), 1);

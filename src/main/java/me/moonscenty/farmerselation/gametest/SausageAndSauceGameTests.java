@@ -102,7 +102,7 @@ public final class SausageAndSauceGameTests {
         ServerLevel level = helper.getLevel();
         Item sausage = ModItems.SAUSAGE.get();
         assertStack(helper, craft(level, Items.BREAD, Items.BREAD, sausage, sausage, ModItems.KETCHUP.get()), ModItems.HOT_DOG.get(), 2);
-        assertStack(helper, craft(level, sausage, ModItems.WHEAT_FLOUR.get(), Items.STICK), ModItems.BATTERED_SAUSAGE.get(), 1);
+        assertStack(helper, craft(level, sausage, ModItems.CORNMEAL.get(), Items.STICK), ModItems.BATTERED_SAUSAGE.get(), 1);
         assertStack(helper, craft(level, Items.BAKED_POTATO, Items.BAKED_POTATO, Items.CARROT, ModItems.CUCUMBER.get(),
                 ModItems.MAYONNAISE.get(), Items.BOWL), ModItems.POTATO_SALAD.get(), 1);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -118,7 +118,7 @@ public final class SausageAndSauceGameTests {
         assertStack(helper, cook(level, fd("rice"), Items.EGG, Items.EGG, fd("onion"), ModItems.KETCHUP.get()), ModItems.OMURICE.get(), 1);
         assertStack(helper, cook(level, fd("rice"), ModItems.FRIED_CHICKEN.get(), Items.EGG, ModItems.SOY_SAUCE.get(), ModItems.MAYONNAISE.get()),
                 ModItems.CHICKEN_MAYO_RICE.get(), 1);
-        Item sausage = ModItems.SAUSAGE.get(), kimchi = ModItems.KIMCHI.get(), noodles = ModItems.RAW_NOODLES.get(), tofu = ModItems.TOFU.get();
+        Item sausage = ModItems.SAUSAGE.get(), kimchi = ModItems.KIMCHI.get(), noodles = ModItems.RAMEN_NOODLES.get(), tofu = ModItems.TOFU.get();
         assertStack(helper, cook(level, sausage, sausage, kimchi, noodles, tofu, ModItems.GREEN_ONION.get()), ModItems.BUDAE_JJIGAE.get(), 1);
         helper.assertFalse(cook(level, kimchi, noodles, tofu, ModItems.GREEN_ONION.get()).is(ModItems.BUDAE_JJIGAE.get()), "소시지가 있어야 한다");
         for (Item bowl : List.of(ModItems.OMURICE.get(), ModItems.CHICKEN_MAYO_RICE.get(), ModItems.BUDAE_JJIGAE.get(), ModItems.POTATO_SALAD.get())) {

@@ -177,7 +177,7 @@ public final class SpiceGameTests {
                 ModItems.MUSTARD.get(), Items.HONEY_BOTTLE);
         crafts(helper, ModItems.BANH_MI.get(), 2, 1, ModItems.BAGUETTE.get(), Items.COOKED_PORKCHOP, ModItems.CILANTRO.get(),
                 ModItems.CUCUMBER.get(), ModItems.MAYONNAISE.get());
-        crafts(helper, ModItems.RAW_MARGHERITA_PIZZA.get(), 1, 0, ModItems.RAW_CHEESE_PIZZA.get(), ModItems.BASIL.get(), ModItems.BASIL.get());
+        crafts(helper, ModItems.RAW_MARGHERITA_PIZZA.get(), 1, 0, ModItems.RAW_CHEESE_PIZZA.get(), ModItems.MOZZARELLA.get(), ModItems.BASIL.get(), ModItems.BASIL.get());
         crafts(helper, ModItems.MINT_CHOCOLATE_ICE_CREAM.get(), 1, 0, ModItems.WHIPPED_CREAM.get(), ModItems.CHOCOLATE.get(), ModItems.MINT.get(),
                 Items.ICE, Items.BOWL);
         helper.succeed();

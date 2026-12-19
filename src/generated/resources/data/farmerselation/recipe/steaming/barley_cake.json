@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:steaming",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:barley_flour"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:barley_cake"
+  }
+}

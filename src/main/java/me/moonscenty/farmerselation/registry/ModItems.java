@@ -2219,6 +2219,74 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(15).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
+    // 중간 식재료 (설계 문서 10장)와 그것을 쓰는 요리 여덟.
+    // 가루와 전분: 맷돌에 간다. 허브 가루는 절구에 빻는다.
+    public static final DeferredItem<Item> CORNMEAL = ITEMS.registerSimpleItem("cornmeal");
+    public static final DeferredItem<Item> POTATO_STARCH = ITEMS.registerSimpleItem("potato_starch");
+    public static final DeferredItem<Item> BARLEY_FLOUR = ITEMS.registerSimpleItem("barley_flour");
+    public static final DeferredItem<Item> SOYBEAN_FLOUR = ITEMS.registerSimpleItem("soybean_flour");
+    public static final DeferredItem<Item> HERB_POWDER = ITEMS.registerSimpleItem("herb_powder");
+    // 면: 우동면은 감자전분을 넣어 반죽하고, 라멘면은 달걀을 넣고, 소면은 생면을 말린다.
+    public static final DeferredItem<Item> UDON_NOODLES = ITEMS.registerSimpleItem("udon_noodles");
+    public static final DeferredItem<Item> RAMEN_NOODLES = ITEMS.registerSimpleItem("ramen_noodles");
+    public static final DeferredItem<Item> SOMYEON = ITEMS.registerSimpleItem("somyeon");
+    /** 요구르트: 발효 항아리에서 우유병이 그대로 익는다. 먹고 나면 빈 병이 남는다. */
+    public static final DeferredItem<Item> YOGURT = ITEMS.registerSimpleItem("yogurt",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).usingConvertsTo(Items.GLASS_BOTTLE).build()));
+    public static final DeferredItem<Item> CONDENSED_MILK = ITEMS.registerSimpleItem("condensed_milk",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> MOZZARELLA = ITEMS.registerSimpleItem("mozzarella",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).fast().build()));
+    /** 체다치즈: 숙성 치즈 덩이를 도마에서 썬다. */
+    public static final DeferredItem<Item> CHEDDAR = ITEMS.registerSimpleItem("cheddar",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).fast().build()));
+    public static final DeferredItem<Item> VANILLA_CREAM = ITEMS.registerSimpleItem("vanilla_cream");
+    public static final DeferredItem<Item> COCOA_BUTTER = ITEMS.registerSimpleItem("cocoa_butter");
+    /** 쿠키 반죽: 화덕에 구우면 바닐라 쿠키가 된다. 날로도 조금 먹는다. */
+    public static final DeferredItem<Item> COOKIE_DOUGH = ITEMS.registerSimpleItem("cookie_dough",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).fast().build()));
+    public static final DeferredItem<Item> FRUIT_PUREE = ITEMS.registerSimpleItem("fruit_puree",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast().build()));
+    // 튀김솥에 부을 수 있는 기름.
+    public static final DeferredItem<Item> CORN_OIL = ITEMS.registerSimpleItem("corn_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> PEANUT_OIL = ITEMS.registerSimpleItem("peanut_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> BARBECUE_SAUCE = ITEMS.registerSimpleItem("barbecue_sauce",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> CHILI_SAUCE = ITEMS.registerSimpleItem("chili_sauce",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> SALAMI = ITEMS.registerSimpleItem("salami",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build()));
+    public static final DeferredItem<DrinkableItem> SOY_MILK = juice("soy_milk");
+    public static final DeferredItem<Item> FRIED_TOFU = ITEMS.registerSimpleItem("fried_tofu",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).build()));
+    /** 과일 요구르트: 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> FRUIT_YOGURT = ITEMS.register("fruit_yogurt",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F)
+                            .build()), true));
+    public static final DeferredItem<Item> CHEESEBURGER = ITEMS.registerSimpleItem("cheeseburger",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> BARBECUE_RIBS = ITEMS.registerSimpleItem("barbecue_ribs",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.9F).build()));
+    /** 양념치킨: 칠리소스와 마늘에 버무렸다. */
+    public static final DeferredItem<Item> YANGNYEOM_CHICKEN = ITEMS.registerSimpleItem("yangnyeom_chicken",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.8F).build()));
+    /** 콩국수: 두유에 소면을 말았다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> KONGGUKSU = ITEMS.register("kongguksu",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> YUBUCHOBAP = ITEMS.registerSimpleItem("yubuchobap",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> INJEOLMI = ITEMS.registerSimpleItem("injeolmi",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F).build()));
+    /** 보리개떡: 보리가루를 쪘다. */
+    public static final DeferredItem<Item> BARLEY_CAKE = ITEMS.registerSimpleItem("barley_cake",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).build()));
     // 훈연실: 모닥불 연기로 천천히 익혀, 그냥 구운 것보다 조금 더 든든하다.
     public static final DeferredItem<BlockItem> SMOKEHOUSE = blockItem("smokehouse", () -> ModBlocks.SMOKEHOUSE.get());
     public static final DeferredItem<Item> SMOKED_SALMON = ITEMS.registerSimpleItem("smoked_salmon",

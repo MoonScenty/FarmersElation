@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  },
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "farmerselation:chili_pepper"
+    },
+    {
+      "item": "farmerselation:chili_pepper"
+    },
+    {
+      "tag": "c:crops/tomato"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:chili_sauce"
+  }
+}

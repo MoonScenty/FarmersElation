@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:rice_cake"
+    },
+    {
+      "item": "farmerselation:rice_cake"
+    },
+    {
+      "item": "farmerselation:soybean_flour"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:injeolmi"
+  }
+}

@@ -223,7 +223,7 @@ public final class CinnamonAndVanillaGameTests {
         ServerLevel level = helper.getLevel();
         Item bean = ModItems.VANILLA_BEAN.get();
         is(helper, process(level, ModRecipes.DRYING.get(), new ItemStack(ModItems.VANILLA_POD.get())), bean, 1);
-        crafts(helper, ModItems.VANILLA_ICE_CREAM.get(), 1, 0, ModItems.WHIPPED_CREAM.get(), bean, Items.ICE, Items.BOWL);
+        crafts(helper, ModItems.VANILLA_ICE_CREAM.get(), 1, 0, ModItems.VANILLA_CREAM.get(), Items.ICE, Items.BOWL);
         crafts(helper, ModItems.VANILLA_MILKSHAKE.get(), 3, 0, bean, Items.MILK_BUCKET, Items.SUGAR, Items.SNOWBALL, Items.GLASS_BOTTLE, Items.GLASS_BOTTLE, Items.GLASS_BOTTLE);
         helper.assertTrue(new ItemStack(ModItems.VANILLA_ICE_CREAM.get()).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다");
         helper.succeed();

@@ -11,9 +11,14 @@
     "G": {
       "tag": "farmerselation:grapes"
     },
-    "M": {
-      "item": "farmerselation:smoked_beef"
-    },
+    "M": [
+      {
+        "item": "farmerselation:smoked_beef"
+      },
+      {
+        "item": "farmerselation:salami"
+      }
+    ],
     "S": {
       "tag": "minecraft:wooden_slabs"
     }

@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:pressing",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:cocoa_butter"
+  }
+}

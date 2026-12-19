@@ -8,9 +8,14 @@
     {
       "item": "minecraft:porkchop"
     },
-    {
-      "item": "farmerselation:rosemary"
-    },
+    [
+      {
+        "item": "farmerselation:rosemary"
+      },
+      {
+        "item": "farmerselation:herb_powder"
+      }
+    ],
     {
       "item": "farmerselation:garlic"
     },

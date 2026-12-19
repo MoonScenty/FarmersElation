@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/korean_dish",
   "criteria": {
+    "barley_cake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_cake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "barley_rice": {
       "conditions": {
         "items": [
@@ -111,6 +121,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "injeolmi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:injeolmi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "japchae": {
       "conditions": {
         "items": [
@@ -166,6 +186,16 @@
         "items": [
           {
             "items": "farmerselation:kimchi_jjigae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kongguksu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kongguksu"
           }
         ]
       },
@@ -256,6 +286,16 @@
         "items": [
           {
             "items": "farmerselation:tteokbokki"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "yangnyeom_chicken": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:yangnyeom_chicken"
           }
         ]
       },
@@ -366,6 +406,18 @@
     ],
     [
       "hotteok"
+    ],
+    [
+      "yangnyeom_chicken"
+    ],
+    [
+      "kongguksu"
+    ],
+    [
+      "injeolmi"
+    ],
+    [
+      "barley_cake"
     ]
   ],
   "rewards": {

@@ -1,0 +1,11 @@
+{
+  "type": "farmerselation:jar_fermenting",
+  "ingredient": {
+    "item": "farmersdelight:milk_bottle"
+  },
+  "processing_time": 4800,
+  "result": {
+    "count": 1,
+    "id": "farmerselation:yogurt"
+  }
+}

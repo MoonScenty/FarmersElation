@@ -1,0 +1,13 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "item": "farmerselation:fresh_cheese_wheel"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:mozzarella"
+  }
+}

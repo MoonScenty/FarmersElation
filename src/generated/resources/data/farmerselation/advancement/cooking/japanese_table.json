@@ -110,6 +110,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "yubuchobap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:yubuchobap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -158,6 +168,9 @@
     ],
     [
       "katsu_curry"
+    ],
+    [
+      "yubuchobap"
     ]
   ],
   "sends_telemetry_event": true

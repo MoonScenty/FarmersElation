@@ -2,9 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "farmerselation:cheese_slice"
-    },
+    [
+      {
+        "item": "farmerselation:cheese_slice"
+      },
+      {
+        "item": "farmerselation:mozzarella"
+      }
+    ],
     {
       "item": "farmerselation:wheat_flour"
     }

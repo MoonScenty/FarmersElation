@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/fruit",
+      "required": false
+    },
+    "farmerselation:strawberry",
+    "farmerselation:blueberry",
+    "farmerselation:raspberry",
+    "farmerselation:blackberry",
+    "farmerselation:cranberry"
+  ]
+}

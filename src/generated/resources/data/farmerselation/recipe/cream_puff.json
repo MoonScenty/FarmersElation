@@ -8,9 +8,14 @@
     {
       "item": "farmerselation:choux"
     },
-    {
-      "item": "farmerselation:whipped_cream"
-    }
+    [
+      {
+        "item": "farmerselation:whipped_cream"
+      },
+      {
+        "item": "farmerselation:vanilla_cream"
+      }
+    ]
   ],
   "result": {
     "count": 2,

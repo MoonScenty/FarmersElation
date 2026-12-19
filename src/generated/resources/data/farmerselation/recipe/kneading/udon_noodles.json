@@ -1,0 +1,17 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "c:foods/dough/wheat"
+    },
+    {
+      "count": 1,
+      "item": "farmerselation:potato_starch"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "farmerselation:udon_noodles"
+  }
+}

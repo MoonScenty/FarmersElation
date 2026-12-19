@@ -201,7 +201,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> japaneseDishes() {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA,
-                ModItems.OYAKODON, ModItems.SOBA, ModItems.OMURICE, ModItems.CURRY_RICE, ModItems.KATSU_CURRY);
+                ModItems.OYAKODON, ModItems.SOBA, ModItems.OMURICE, ModItems.CURRY_RICE, ModItems.KATSU_CURRY, ModItems.YUBUCHOBAP);
     }
 
     /** 오버월드 재료로 굽는 빵 (설계 문서 11.1). 모두면 목표. */
@@ -229,7 +229,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
                 ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE, ModItems.SPINACH_SOUP, ModItems.ZUCCHINI_JEON, ModItems.RED_BEAN_PORRIDGE, ModItems.PORK_SSAM, ModItems.BRAISED_LOTUS_ROOT,
-                ModItems.CHESTNUT_RICE, ModItems.SUJEONGGWA, ModItems.HOTTEOK);
+                ModItems.CHESTNUT_RICE, ModItems.SUJEONGGWA, ModItems.HOTTEOK, ModItems.YANGNYEOM_CHICKEN, ModItems.KONGGUKSU,
+                ModItems.INJEOLMI, ModItems.BARLEY_CAKE);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */
@@ -335,7 +336,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.HOT_DOG, ModItems.POTATO_SALAD, ModItems.MARGHERITA_PIZZA, ModItems.CARBONARA, ModItems.PESTO_PASTA, ModItems.PEA_SOUP,
                 ModItems.CAESAR_SALAD, ModItems.STUFFED_BELL_PEPPER, ModItems.BROCCOLI_CHEESE_SOUP, ModItems.HAWAIIAN_PIZZA,
                 ModItems.POT_AU_FEU, ModItems.MINESTRONE, ModItems.CAULIFLOWER_GRATIN, ModItems.PASTRAMI_SANDWICH,
-                ModItems.ROSEMARY_LAMB_CHOPS, ModItems.CREAM_OF_MUSHROOM_SOUP, ModItems.AGLIO_E_OLIO, ModItems.GREEK_SALAD, ModItems.PAELLA));
+                ModItems.ROSEMARY_LAMB_CHOPS, ModItems.CREAM_OF_MUSHROOM_SOUP, ModItems.AGLIO_E_OLIO, ModItems.GREEK_SALAD, ModItems.PAELLA,
+                ModItems.CHEESEBURGER, ModItems.BARBECUE_RIBS));
         // 회전식 구이대로 굽는 셋.
         obtainAll(pizza, "cooking", "rotisserie", ModItems.ROTISSERIE_CHICKEN.get(), goal, 0, saver, fh,
                 List.of(ModItems.ROTISSERIE_CHICKEN, ModItems.PORCHETTA, ModItems.DONER_KEBAB));

@@ -147,7 +147,7 @@ public final class VegetableAndBeanGameTests {
         is(helper, process(level, ModRecipes.BAKING.get(), new ItemStack(ModItems.RAW_RED_BEAN_BUN.get())), ModItems.RED_BEAN_BUN.get(), 1);
         is(helper, process(level, ModRecipes.BAKING.get(), new ItemStack(ModItems.RAW_BUNGEOPPANG.get())), ModItems.BUNGEOPPANG.get(), 1);
         crafts(helper, ModItems.PATBINGSU.get(), 1, 1, Items.ICE, ModItems.RED_BEAN_PASTE.get(), ModItems.RICE_CAKE.get(),
-                vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), Items.BOWL);
+                ModItems.CONDENSED_MILK.get(), Items.BOWL);
         helper.succeed();
     }
 }
