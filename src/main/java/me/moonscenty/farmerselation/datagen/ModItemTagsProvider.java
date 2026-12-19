@@ -267,6 +267,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.SNACKS).add(ModItems.HONEY_MUSTARD_CHICKEN.get(), ModItems.BANH_MI.get(), ModItems.MARGHERITA_PIZZA_SLICE.get());
         tag(ModTags.Items.SWEETS).add(ModItems.MINT_CHOCOLATE_ICE_CREAM.get());
         tag(ModTags.Items.DRINKS).add(ModItems.MINT_TEA.get());
+        // 채소와 콩 요리 (설계 문서 11.1). 구운 애호박은 그대로 구운 작물이라 넣지 않는다.
+        tag(ModTags.Items.MEALS).add(ModItems.SPINACH_SOUP.get(), ModItems.SPINACH_CURRY.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PEA_SOUP.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ZUCCHINI_JEON.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.RED_BEAN_BUN.get(), ModItems.BUNGEOPPANG.get(), ModItems.PATBINGSU.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

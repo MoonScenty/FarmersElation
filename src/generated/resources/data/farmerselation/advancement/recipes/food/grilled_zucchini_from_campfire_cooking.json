@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:grilled_zucchini_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_zucchini": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:zucchini"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_zucchini"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:grilled_zucchini_from_campfire_cooking"
+    ]
+  }
+}

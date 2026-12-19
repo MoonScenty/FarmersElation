@@ -47,7 +47,7 @@ public final class FarmersDelightGameTests {
     @GameTest(template = "empty_5x4x5")
     public static void everyWildCropIsCutOnBoard(GameTestHelper helper) {
         List<Item> wilds = modItems().stream().filter(i -> new ItemStack(i).is(ModTags.Items.WILD_CROPS)).toList();
-        helper.assertTrue(wilds.size() == 70, "야생 작물 70가지: " + wilds.size());
+        helper.assertTrue(wilds.size() == 74, "야생 작물 74가지: " + wilds.size());
         for (Item wild : wilds) {
             List<ItemStack> results = cut(helper, wild);
             helper.assertTrue(results.stream().anyMatch(s -> s.getItem() instanceof DyeItem), wild + " 염료: " + results);

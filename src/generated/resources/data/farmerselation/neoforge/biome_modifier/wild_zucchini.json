@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_zucchini",
+  "features": "farmerselation:patch_wild_zucchini",
+  "step": "vegetal_decoration"
+}

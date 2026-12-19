@@ -151,6 +151,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "red_bean_porridge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:red_bean_porridge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "rice_cake": {
       "conditions": {
         "items": [
@@ -171,6 +181,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "spinach_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:spinach_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "steamed_pear": {
       "conditions": {
         "items": [
@@ -186,6 +206,16 @@
         "items": [
           {
             "items": "farmerselation:tteokbokki"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "zucchini_jeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:zucchini_jeon"
           }
         ]
       },
@@ -262,6 +292,15 @@
     ],
     [
       "japchae"
+    ],
+    [
+      "spinach_soup"
+    ],
+    [
+      "zucchini_jeon"
+    ],
+    [
+      "red_bean_porridge"
     ]
   ],
   "rewards": {

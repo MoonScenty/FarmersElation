@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_zucchini_jeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raw_zucchini_jeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:zucchini_jeon_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_zucchini_jeon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:zucchini_jeon_from_campfire_cooking"
+    ]
+  }
+}

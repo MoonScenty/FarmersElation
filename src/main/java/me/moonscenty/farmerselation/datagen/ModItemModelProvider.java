@@ -140,6 +140,13 @@ final class ModItemModelProvider extends ItemModelProvider {
             basicItem(item.get());
         }
         basicItem(ModItems.MARGHERITA_PIZZA.get());
+        // 채소와 콩으로 만드는 것.
+        for (var item : java.util.List.of(ModItems.GRILLED_ZUCCHINI, ModItems.RAW_ZUCCHINI_JEON, ModItems.ZUCCHINI_JEON, ModItems.SPINACH_SOUP,
+                ModItems.SPINACH_CURRY, ModItems.RED_BEAN_PASTE, ModItems.RED_BEAN_PORRIDGE, ModItems.RAW_RED_BEAN_BUN,
+                ModItems.RED_BEAN_BUN, ModItems.RAW_BUNGEOPPANG, ModItems.BUNGEOPPANG, ModItems.PATBINGSU,
+                ModItems.PEA_SOUP)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

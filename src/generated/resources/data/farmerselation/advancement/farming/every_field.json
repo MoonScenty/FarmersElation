@@ -171,6 +171,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "peas": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peas"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "peppercorn": {
       "conditions": {
         "items": [
@@ -191,6 +201,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "red_bean": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:red_bean"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "sesame": {
       "conditions": {
         "items": [
@@ -206,6 +226,16 @@
         "items": [
           {
             "items": "farmerselation:soybean"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "spinach": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:spinach"
           }
         ]
       },
@@ -236,6 +266,16 @@
         "items": [
           {
             "items": "farmerselation:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "zucchini": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:zucchini"
           }
         ]
       },
@@ -327,6 +367,18 @@
     ],
     [
       "cilantro"
+    ],
+    [
+      "spinach"
+    ],
+    [
+      "zucchini"
+    ],
+    [
+      "red_bean"
+    ],
+    [
+      "peas"
     ]
   ],
   "rewards": {

@@ -40,7 +40,11 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("mustard_seed", ModBlocks.MUSTARD_SEED_CROP, ModItems.MUSTARD_SEED, ModItems.MUSTARD_SEED, ModBlocks.WILD_MUSTARD_SEED),
             new CropSet("basil", ModBlocks.BASIL_CROP, ModItems.BASIL, ModItems.BASIL_SEEDS, ModBlocks.WILD_BASIL),
             new CropSet("mint", ModBlocks.MINT_CROP, ModItems.MINT, ModItems.MINT, ModBlocks.WILD_MINT),
-            new CropSet("cilantro", ModBlocks.CILANTRO_CROP, ModItems.CILANTRO, ModItems.CILANTRO_SEEDS, ModBlocks.WILD_CILANTRO)
+            new CropSet("cilantro", ModBlocks.CILANTRO_CROP, ModItems.CILANTRO, ModItems.CILANTRO_SEEDS, ModBlocks.WILD_CILANTRO),
+            new CropSet("spinach", ModBlocks.SPINACH_CROP, ModItems.SPINACH, ModItems.SPINACH_SEEDS, ModBlocks.WILD_SPINACH),
+            new CropSet("zucchini", ModBlocks.ZUCCHINI_CROP, ModItems.ZUCCHINI, ModItems.ZUCCHINI_SEEDS, ModBlocks.WILD_ZUCCHINI),
+            new CropSet("red_bean", ModBlocks.RED_BEAN_CROP, ModItems.RED_BEAN, ModItems.RED_BEAN, ModBlocks.WILD_RED_BEAN),
+            new CropSet("peas", ModBlocks.PEAS_CROP, ModItems.PEAS, ModItems.PEAS, ModBlocks.WILD_PEAS)
     );
 
     /**

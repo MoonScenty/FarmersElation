@@ -29,7 +29,11 @@
               "farmerselation:mustard_seed",
               "farmerselation:basil",
               "farmerselation:mint",
-              "farmerselation:cilantro"
+              "farmerselation:cilantro",
+              "farmerselation:spinach",
+              "farmerselation:zucchini",
+              "farmerselation:red_bean",
+              "farmerselation:peas"
             ]
           }
         ]

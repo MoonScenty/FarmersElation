@@ -279,6 +279,9 @@
     "farmerselation:pear_sapling": {
       "chance": 0.3
     },
+    "farmerselation:peas": {
+      "chance": 0.65
+    },
     "farmerselation:peppercorn": {
       "chance": 0.65
     },
@@ -287,6 +290,9 @@
     },
     "farmerselation:radish_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:red_bean": {
+      "chance": 0.65
     },
     "farmerselation:sesame": {
       "chance": 0.65
@@ -299,6 +305,12 @@
     },
     "farmerselation:soybean": {
       "chance": 0.65
+    },
+    "farmerselation:spinach": {
+      "chance": 0.65
+    },
+    "farmerselation:spinach_seeds": {
+      "chance": 0.3
     },
     "farmerselation:starflower_herb": {
       "chance": 0.65
@@ -501,10 +513,16 @@
     "farmerselation:wild_peanut": {
       "chance": 0.65
     },
+    "farmerselation:wild_peas": {
+      "chance": 0.65
+    },
     "farmerselation:wild_peppercorn": {
       "chance": 0.65
     },
     "farmerselation:wild_radish": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_red_bean": {
       "chance": 0.65
     },
     "farmerselation:wild_sesame": {
@@ -517,6 +535,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_soybean": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_spinach": {
       "chance": 0.65
     },
     "farmerselation:wild_starflower_herb": {
@@ -554,6 +575,15 @@
     },
     "farmerselation:wild_warped_cucumber": {
       "chance": 0.65
+    },
+    "farmerselation:wild_zucchini": {
+      "chance": 0.65
+    },
+    "farmerselation:zucchini": {
+      "chance": 0.65
+    },
+    "farmerselation:zucchini_seeds": {
+      "chance": 0.3
     }
   }
 }

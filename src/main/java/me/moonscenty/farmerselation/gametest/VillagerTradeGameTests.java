@@ -75,6 +75,7 @@ public final class VillagerTradeGameTests {
         helper.assertTrue(sells(apprentice, ModItems.EGGPLANT_SEEDS.get()) && sells(apprentice, ModItems.SESAME.get()), "견습: 가지 씨앗과 참깨");
         helper.assertTrue(sells(apprentice, ModItems.MUSTARD_SEED.get()) && sells(apprentice, ModItems.BASIL_SEEDS.get())
                 && sells(apprentice, ModItems.CILANTRO_SEEDS.get()), "견습: 향신료 씨앗");
+        helper.assertTrue(sells(apprentice, ModItems.SPINACH_SEEDS.get()) && sells(apprentice, ModItems.ZUCCHINI_SEEDS.get()), "견습: 시금치와 애호박 씨앗");
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.PEACH.get(), 12), "숙련: 복숭아");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(4)), ModItems.RED_GRAPE.get()), "전문가: 적포도 삽목");
         helper.assertTrue(sellsCutting(offers(helper, farmer.get(5)), ModItems.GOLDEN_GRAPE.get()), "장인: 황금포도 삽목");

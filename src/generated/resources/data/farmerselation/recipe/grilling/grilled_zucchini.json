@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:zucchini"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:grilled_zucchini"
+  }
+}

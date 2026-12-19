@@ -93,6 +93,7 @@ final class ModRecipeProvider extends RecipeProvider {
         teaAndCoffee(output);
         newCropFoods(output);
         spiceFoods(output);
+        vegetableAndBeanFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -2413,6 +2414,100 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    /** 채소와 콩 (설계 문서 4.1): 시금치, 애호박, 팥, 완두콩으로 만드는 재료와 요리. */
+    private void vegetableAndBeanFoods(RecipeOutput output) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ZUCCHINI.get()), RecipeCategory.FOOD, ModItems.GRILLED_ZUCCHINI.get(), 0.35F, 200)
+                .unlockedBy("has_zucchini", has(ModItems.ZUCCHINI.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.ZUCCHINI.get()), RecipeCategory.FOOD, ModItems.GRILLED_ZUCCHINI.get(), 0.35F, 100)
+                .unlockedBy("has_zucchini", has(ModItems.ZUCCHINI.get()))
+                .save(output, FarmersElation.id("grilled_zucchini_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.ZUCCHINI.get()), RecipeCategory.FOOD, ModItems.GRILLED_ZUCCHINI.get(), 0.35F, 600)
+                .unlockedBy("has_zucchini", has(ModItems.ZUCCHINI.get()))
+                .save(output, FarmersElation.id("grilled_zucchini_from_campfire_cooking"));
+        grilling(output, "grilled_zucchini", ModItems.ZUCCHINI.get(), ModItems.GRILLED_ZUCCHINI.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_ZUCCHINI_JEON.get(), 3)
+                .requires(ModItems.ZUCCHINI.get())
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Tags.Items.EGGS)
+                .unlockedBy("has_zucchini", has(ModItems.ZUCCHINI.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_ZUCCHINI_JEON.get()), RecipeCategory.FOOD, ModItems.ZUCCHINI_JEON.get(), 0.35F, 200)
+                .unlockedBy("has_raw_zucchini_jeon", has(ModItems.RAW_ZUCCHINI_JEON.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_ZUCCHINI_JEON.get()), RecipeCategory.FOOD, ModItems.ZUCCHINI_JEON.get(), 0.35F, 100)
+                .unlockedBy("has_raw_zucchini_jeon", has(ModItems.RAW_ZUCCHINI_JEON.get()))
+                .save(output, FarmersElation.id("zucchini_jeon_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_ZUCCHINI_JEON.get()), RecipeCategory.FOOD, ModItems.ZUCCHINI_JEON.get(), 0.35F, 600)
+                .unlockedBy("has_raw_zucchini_jeon", has(ModItems.RAW_ZUCCHINI_JEON.get()))
+                .save(output, FarmersElation.id("zucchini_jeon_from_campfire_cooking"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SPINACH_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.SPINACH.get(), 2)
+                .addIngredient(ModItems.DOENJANG.get())
+                .addIngredient(ModItems.TOFU.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.SPINACH.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/spinach_soup"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SPINACH_CURRY.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.SPINACH.get(), 2)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(ModItems.CURRY_POWDER.get())
+                .unlockedByAnyIngredient(ModItems.SPINACH.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/spinach_curry"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.RED_BEAN_PASTE.get(), 2, 200, 0.35F)
+                .addIngredient(ModItems.RED_BEAN.get(), 3)
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.RED_BEAN.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/red_bean_paste"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.RED_BEAN_PORRIDGE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RED_BEAN.get(), 2)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.RICE_CAKE.get())
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.RED_BEAN.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/red_bean_porridge"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PEA_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.PEAS.get(), 2)
+                .addIngredient(Items.POTATO)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.BUTTER.get())
+                .unlockedByAnyIngredient(ModItems.PEAS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pea_soup"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_RED_BEAN_BUN.get(), 2)
+                .requires(WHEAT_DOUGH)
+                .requires(ModItems.RED_BEAN_PASTE.get())
+                .requires(ModItems.BUTTER.get())
+                .unlockedBy("has_red_bean_paste", has(ModItems.RED_BEAN_PASTE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_BUNGEOPPANG.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Tags.Items.EGGS)
+                .requires(ModItems.RED_BEAN_PASTE.get())
+                .unlockedBy("has_red_bean_paste", has(ModItems.RED_BEAN_PASTE.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_RED_BEAN_BUN, ModItems.RED_BEAN_BUN), List.of(ModItems.RAW_BUNGEOPPANG, ModItems.BUNGEOPPANG))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PATBINGSU.get())
+                .requires(Items.ICE)
+                .requires(ModItems.RED_BEAN_PASTE.get())
+                .requires(ModItems.RICE_CAKE.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_red_bean_paste", has(ModItems.RED_BEAN_PASTE.get()))
+                .save(output);
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2623,13 +2718,13 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
             Map.entry(DyeColor.BLACK, List.of("peppercorn", "black_grape")),
             Map.entry(DyeColor.BROWN, List.of("date", "coffee")),
-            Map.entry(DyeColor.RED, List.of("chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
+            Map.entry(DyeColor.RED, List.of("red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
-            Map.entry(DyeColor.YELLOW, List.of("mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+            Map.entry(DyeColor.YELLOW, List.of("zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("mint", "soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("basil", "aloe", "ender_pepper")),
+            Map.entry(DyeColor.LIME, List.of("peas", "mint", "soybean", "hops", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("spinach", "basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
@@ -2750,6 +2845,8 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),
+                Map.entry("spinach", 2),
+                Map.entry("zucchini", 2),
                 Map.entry("basil", 2),
                 Map.entry("cilantro", 2),
                 Map.entry("date", 1),

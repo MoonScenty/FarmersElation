@@ -91,6 +91,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "pea_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pea_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pesto_pasta": {
       "conditions": {
         "items": [
@@ -171,6 +181,9 @@
     ],
     [
       "pesto_pasta"
+    ],
+    [
+      "pea_soup"
     ]
   ],
   "sends_telemetry_event": true

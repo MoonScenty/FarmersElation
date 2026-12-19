@@ -50,6 +50,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "red_bean_bun": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:red_bean_bun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -80,6 +90,9 @@
     ],
     [
       "bagel"
+    ],
+    [
+      "red_bean_bun"
     ]
   ],
   "sends_telemetry_event": true

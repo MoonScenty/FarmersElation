@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_spinach",
+  "features": "farmerselation:patch_wild_spinach",
+  "step": "vegetal_decoration"
+}

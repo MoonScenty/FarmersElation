@@ -172,7 +172,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.GARLIC, ModItems.CHILI_PEPPER, ModItems.CORN, ModItems.BARLEY, ModItems.SOYBEAN, ModItems.STRAWBERRY,
                 ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER, ModItems.HOPS,
                 ModItems.TEA_LEAVES, ModItems.COFFEE_CHERRIES, ModItems.SWEET_POTATO, ModItems.EGGPLANT, ModItems.PEANUT, ModItems.SESAME, ModItems.BLUEBERRY,
-                ModItems.PEPPERCORN, ModItems.MUSTARD_SEED, ModItems.BASIL, ModItems.MINT, ModItems.CILANTRO);
+                ModItems.PEPPERCORN, ModItems.MUSTARD_SEED, ModItems.BASIL, ModItems.MINT, ModItems.CILANTRO,
+                ModItems.SPINACH, ModItems.ZUCCHINI, ModItems.RED_BEAN, ModItems.PEAS);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
@@ -201,13 +202,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
 
     /** 오버월드 재료로 굽는 빵 (설계 문서 11.1). 모두면 목표. */
     static List<Supplier<? extends ItemLike>> breads() {
-        return List.of(ModItems.BARLEY_BREAD, ModItems.BAGUETTE, ModItems.MILK_BREAD, ModItems.PRETZEL, ModItems.BAGEL);
+        return List.of(ModItems.BARLEY_BREAD, ModItems.BAGUETTE, ModItems.MILK_BREAD, ModItems.PRETZEL, ModItems.BAGEL, ModItems.RED_BEAN_BUN);
     }
 
     /** 디저트 (설계 문서 11.1). 모두면 목표. */
     static List<Supplier<? extends ItemLike>> desserts() {
         return List.of(ModItems.DONUT, ModItems.CHERRY_PIE_SLICE, ModItems.PEACH_COMPOTE, ModItems.CUSTARD_PUDDING, ModItems.CHEESECAKE, ModItems.MACARON,
-                ModItems.CREAM_PUFF, ModItems.TIRAMISU, ModItems.STRAWBERRY_SHORTCAKE, ModItems.BLUEBERRY_MUFFIN);
+                ModItems.CREAM_PUFF, ModItems.TIRAMISU, ModItems.STRAWBERRY_SHORTCAKE, ModItems.BLUEBERRY_MUFFIN, ModItems.BUNGEOPPANG, ModItems.PATBINGSU);
     }
 
     /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
@@ -221,7 +222,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
-                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE);
+                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE, ModItems.SPINACH_SOUP, ModItems.ZUCCHINI_JEON, ModItems.RED_BEAN_PORRIDGE);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */
@@ -315,13 +316,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
-        // 빵과 디저트: 빵 다섯은 밀가루에서, 디저트 아홉은 빵에서 뻗는다.
+        // 빵과 디저트: 빵 여섯은 밀가루에서, 디저트 열둘은 빵에서 뻗는다.
         AdvancementHolder breads = obtainAll(flour, "cooking", "every_bread", ModItems.BAGUETTE.get(), goal, 0, saver, fh, breads());
         obtainAll(breads, "cooking", "dessert_table", ModItems.CUSTARD_PUDDING.get(), goal, 0, saver, fh, desserts());
         // 서양 요리는 화덕에 굽는 피자에서 뻗는다.
         obtainAll(pizza, "cooking", "western_table", ModItems.LASAGNA.get(), goal, 0, saver, fh, List.of(ModItems.CHEESE_PIZZA, ModItems.CREAM_PASTA,
                 ModItems.CHEESE_OMELETTE, ModItems.GRILLED_CHEESE_SANDWICH, ModItems.LASAGNA, ModItems.POTATO_GRATIN, ModItems.GARLIC_BUTTER_STEAK,
-                ModItems.HOT_DOG, ModItems.POTATO_SALAD, ModItems.MARGHERITA_PIZZA, ModItems.CARBONARA, ModItems.PESTO_PASTA));
+                ModItems.HOT_DOG, ModItems.POTATO_SALAD, ModItems.MARGHERITA_PIZZA, ModItems.CARBONARA, ModItems.PESTO_PASTA, ModItems.PEA_SOUP));
         // 중국 요리는 만두피와 빵 반죽이 드는 밀가루에서 뻗는다.
         AdvancementHolder chinese = obtain(flour, "cooking", "chinese_dish", ModItems.STEAMED_DUMPLING.get(), task, 0, saver, fh,
                 anyOf(chineseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));

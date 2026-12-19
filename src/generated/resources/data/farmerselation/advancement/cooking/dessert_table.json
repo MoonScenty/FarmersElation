@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "bungeoppang": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bungeoppang"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cheesecake": {
       "conditions": {
         "items": [
@@ -66,6 +76,16 @@
         "items": [
           {
             "items": "farmerselation:macaron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "patbingsu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:patbingsu"
           }
         ]
       },
@@ -145,6 +165,12 @@
     ],
     [
       "blueberry_muffin"
+    ],
+    [
+      "bungeoppang"
+    ],
+    [
+      "patbingsu"
     ]
   ],
   "sends_telemetry_event": true

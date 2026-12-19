@@ -80,6 +80,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("basil")).add(Biomes.FLOWER_FOREST, Biomes.CHERRY_GROVE);
         tag(patch("mint")).addTag(BiomeTags.IS_RIVER);
         tag(patch("cilantro")).addTag(Tags.Biomes.IS_SWAMP);
+        // 채소와 콩: 추위에 강한 시금치는 타이가와 눈 덮인 평원, 애호박은 자작나무 숲, 팥은 사바나, 완두콩은 숲과 초원.
+        tag(patch("spinach")).addTag(BiomeTags.IS_TAIGA).add(Biomes.SNOWY_PLAINS);
+        tag(patch("zucchini")).addTag(Tags.Biomes.IS_BIRCH_FOREST);
+        tag(patch("red_bean")).addTag(Tags.Biomes.IS_SAVANNA);
+        tag(patch("peas")).addTag(BiomeTags.IS_FOREST).add(Biomes.MEADOW);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);
