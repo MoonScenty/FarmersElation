@@ -23,7 +23,7 @@ sourceSets.main.resources {
     // 데이터 생성(runData) 결과물
     srcDir('src/generated/resources')
     exclude('**/*.bbmodel')
-    exclude('src/generated/**/.cache')
+    exclude('.cache/**')
 }
 
 repositories {
@@ -161,8 +161,9 @@ publishing {
     }
 }
 
-// 배포 jar에 라이선스 전문을 넣는다 (MIT 조건: 저작권·허가 고지 포함).
+// 배포 jar에 라이선스 전문을 넣고 (MIT 조건: 저작권·허가 고지 포함), 게임 테스트와 그 빈 틀은 뺀다.
 tasks.named('jar', Jar).configure {
+    exclude("${mod_group_id.replace('.', '/')}/gametest/**", "data/${mod_id}/structure/empty_*.nbt")
     var licenseName = "LICENSE_${mod_id}"
     from('LICENSE') {
         rename { licenseName }
