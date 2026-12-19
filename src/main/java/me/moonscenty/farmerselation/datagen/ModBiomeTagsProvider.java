@@ -202,6 +202,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 바나나는 정글과 대나무 정글, 코코넛은 해변.
         tag(tree("banana")).add(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE);
         tag(tree("coconut")).add(Biomes.BEACH);
+        // 계피나무는 정글과 듬성한 정글, 바닐라 덩굴은 정글이면 어디나.
+        tag(ModWorldgenProvider.SPAWNS_CINNAMON).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE);
+        tag(ModWorldgenProvider.SPAWNS_VANILLA).addTag(BiomeTags.IS_JUNGLE);
         // 엔드 과일나무: 공허사과나무는 엔드 중부, 별빛사과나무는 엔드 고지.
         tag(tree("void_apple")).add(Biomes.END_MIDLANDS);
         tag(tree("starlight_apple")).add(Biomes.END_HIGHLANDS);

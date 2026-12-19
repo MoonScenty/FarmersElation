@@ -40,6 +40,8 @@ record StorageBlockSet(String produceName, Supplier<? extends Block> block, Supp
             new StorageBlockSet("chestnut", ModBlocks.CHESTNUT_CRATE, ModItems.CHESTNUT, true),
             new StorageBlockSet("banana", ModBlocks.BANANA_CRATE, ModItems.BANANA, true),
             new StorageBlockSet("coconut", ModBlocks.COCONUT_CRATE, ModItems.COCONUT, true),
+            new StorageBlockSet("cinnamon", ModBlocks.CINNAMON_CRATE, ModItems.CINNAMON, true),
+            new StorageBlockSet("vanilla_bean", ModBlocks.VANILLA_BEAN_CRATE, ModItems.VANILLA_BEAN, true),
             new StorageBlockSet("kiwi", ModBlocks.KIWI_CRATE, ModItems.KIWI, true),
             new StorageBlockSet("bamboo_shoot", ModBlocks.BAMBOO_SHOOT_CRATE, ModItems.BAMBOO_SHOOT, true),
             new StorageBlockSet("sunflower_seeds", ModBlocks.SUNFLOWER_SEEDS_BAG, ModItems.SUNFLOWER_SEEDS, false),

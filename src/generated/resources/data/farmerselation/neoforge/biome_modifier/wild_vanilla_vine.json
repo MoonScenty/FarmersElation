@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_vanilla_vine",
+  "features": "farmerselation:wild_vanilla_vine",
+  "step": "vegetal_decoration"
+}

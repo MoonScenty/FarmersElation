@@ -1,0 +1,130 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "1",
+              "facing": "north"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "2",
+              "facing": "north"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "3",
+              "facing": "north"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "1",
+              "facing": "east"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "2",
+              "facing": "east"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "3",
+              "facing": "east"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "1",
+              "facing": "south"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "2",
+              "facing": "south"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "3",
+              "facing": "south"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "1",
+              "facing": "west"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "2",
+              "facing": "west"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "farmerselation:vanilla_vine",
+            "Properties": {
+              "age": "3",
+              "facing": "west"
+            }
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

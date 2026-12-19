@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:drying",
+  "ingredient": {
+    "item": "farmerselation:vanilla_pod"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:vanilla_bean"
+  }
+}

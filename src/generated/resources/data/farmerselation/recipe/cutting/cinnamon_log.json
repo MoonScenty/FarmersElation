@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "farmerselation:cinnamon_log"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "farmerselation:stripped_cinnamon_log"
+      }
+    },
+    {
+      "item": {
+        "count": 2,
+        "id": "farmerselation:cinnamon"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:item.axe.strip"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  }
+}

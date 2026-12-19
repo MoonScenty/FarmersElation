@@ -70,6 +70,7 @@ public final class ModVillagerTrades {
             new Buy(3, ModItems.LIME, 12), new Buy(3, ModItems.PLUM, 12), new Buy(3, ModItems.PERSIMMON, 12), new Buy(3, ModItems.POMEGRANATE, 12),
             new Buy(3, ModItems.MANGO, 12), new Buy(3, ModItems.ALMOND, 20), new Buy(3, ModItems.WALNUT, 20), new Buy(3, ModItems.CHESTNUT, 20),
             new Buy(3, ModItems.BANANA, 12), new Buy(3, ModItems.COCONUT, 12),
+            new Buy(3, ModItems.CINNAMON, 16), new Buy(3, ModItems.VANILLA_BEAN, 12),
             new Buy(4, ModItems.CHERRY, 20), new Buy(4, ModItems.OLIVE, 20));
 
     public static final List<Sell> FARMER_SELLS = List.of(
@@ -107,6 +108,7 @@ public final class ModVillagerTrades {
             new Sell(0, ModItems.MANGO_SAPLING, null, 5, 1), new Sell(0, ModItems.ALMOND_SAPLING, null, 5, 1),
             new Sell(0, ModItems.WALNUT_SAPLING, null, 5, 1), new Sell(0, ModItems.CHESTNUT_SAPLING, null, 5, 1),
             new Sell(0, ModItems.BANANA_SAPLING, null, 5, 1), new Sell(0, ModItems.COCONUT_SAPLING, null, 5, 1),
+            new Sell(0, ModItems.CINNAMON_SAPLING, null, 5, 1), new Sell(0, ModItems.VANILLA_POD, null, 3, 1),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.BLACK_GRAPE, 3, 2), new Sell(0, ModItems.GRAPE_CUTTING, ModItems.PINK_GRAPE, 3, 2),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.FROST_GRAPE, 3, 2),
             new Sell(0, ModItems.DATE_PIT, null, 2, 3), new Sell(0, ModItems.FIG_SEEDS, null, 2, 3),
@@ -179,6 +181,8 @@ public final class ModVillagerTrades {
             new Sell(2, ModItems.CHESTNUT_RICE, null, 2, 1), new Sell(3, ModItems.MANGO_STICKY_RICE, null, 2, 1),
             new Sell(1, ModItems.ROASTED_SUNFLOWER_SEEDS, null, 1, 6), new Sell(1, ModItems.BANANA_BREAD, null, 1, 2), new Sell(2, ModItems.BANANA_MILK, null, 1, 1),
             new Sell(2, ModItems.MELON_BREAD, null, 1, 2), new Sell(3, ModItems.BAMBOO_SHOOT_RICE, null, 2, 1), new Sell(4, ModItems.GREEN_CURRY, null, 4, 1),
+            new Sell(1, ModItems.HOTTEOK, null, 1, 2), new Sell(2, ModItems.CINNAMON_ROLL, null, 1, 2), new Sell(2, ModItems.FRENCH_TOAST, null, 1, 2),
+            new Sell(2, ModItems.VANILLA_ICE_CREAM, null, 1, 1), new Sell(2, ModItems.VANILLA_MILKSHAKE, null, 1, 1), new Sell(3, ModItems.SUJEONGGWA, null, 1, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(2, ModItems.KIMBAP, null, 1, 2),

@@ -1,5 +1,6 @@
 {
   "values": [
+    "farmerselation:vanilla_vine",
     "farmerselation:crystal_wood",
     "farmerselation:stripped_crystal_log",
     "farmerselation:stripped_crystal_wood",
@@ -77,6 +78,8 @@
     "farmerselation:chestnut_crate",
     "farmerselation:banana_crate",
     "farmerselation:coconut_crate",
+    "farmerselation:cinnamon_crate",
+    "farmerselation:vanilla_bean_crate",
     "farmerselation:kiwi_crate",
     "farmerselation:bamboo_shoot_crate",
     "farmerselation:napa_cabbage_crate",

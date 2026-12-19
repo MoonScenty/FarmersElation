@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_hotteok": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:raw_hotteok"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:hotteok"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_hotteok"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:hotteok"
+    ]
+  }
+}

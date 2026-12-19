@@ -241,6 +241,24 @@ public final class FruitTreeGameTests {
                 Blocks.JUNGLE_LEAVES, Blocks.OAK_LEAVES);
     }
 
+    /** 계피 묘목은 계피나무 원목과 계피나무 잎으로만 된 나무로 자라고, 껍질을 모두 벗겨도 잎은 원목에 붙어 있다. */
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void cinnamonSaplingGrowsCinnamonTree(GameTestHelper helper) {
+        BlockPos center = new BlockPos(SIZE / 2, 1, SIZE / 2);
+        ServerLevel level = helper.getLevel();
+        SaplingBlock sapling = ModBlocks.CINNAMON_SAPLING.get();
+        helper.setBlock(center.below(), Blocks.DIRT);
+        helper.setBlock(center, sapling);
+        sapling.advanceTree(level, helper.absolutePos(center), sapling.defaultBlockState().setValue(SaplingBlock.STAGE, 1), RandomSource.create(1));
+        helper.assertBlockPresent(ModBlocks.CINNAMON_LOG.get(), center);
+        int logs = count(helper, ModBlocks.CINNAMON_LOG.get());
+        helper.assertTrue(logs >= 5 && logs <= 7, "원목 5~7: " + logs);
+        helper.assertTrue(count(helper, ModBlocks.CINNAMON_LEAVES.get()) > 20, "잎");
+        helper.assertTrue(count(helper, Blocks.JUNGLE_LEAVES) == 0 && count(helper, Blocks.OAK_LEAVES) == 0, "다른 나무 잎은 없다");
+        helper.assertTrue(ModBlocks.STRIPPED_CINNAMON_LOG.get().defaultBlockState().is(net.minecraft.tags.BlockTags.LOGS), "벗겨도 잎이 아는 원목");
+        helper.succeed();
+    }
+
     /** 코코넛 묘목은 모래에도 심기지만 다른 묘목은 모래에 못 심는다. */
     @GameTest(template = "empty_5x4x5")
     public static void coconutSaplingSurvivesOnSand(GameTestHelper helper) {
@@ -342,6 +360,19 @@ public final class FruitTreeGameTests {
         helper.assertTrue(hasFeature(helper, Biomes.BEACH, "coconut_tree"), "해변에 코코넛나무");
         helper.assertFalse(hasFeature(helper, Biomes.SNOWY_BEACH, "coconut_tree"), "눈 덮인 해변에는 없다");
         helper.assertFalse(hasFeature(helper, Biomes.PLAINS, "banana_tree") || hasFeature(helper, Biomes.PLAINS, "coconut_tree"), "평원에는 없다");
+        helper.succeed();
+    }
+
+    /** 계피나무는 정글과 듬성한 정글, 야생 바닐라 덩굴은 정글 세 곳. */
+    @GameTest(template = "empty_5x4x5")
+    public static void cinnamonAndVanillaHaveTheirBiomes(GameTestHelper helper) {
+        for (ResourceKey<Biome> biome : java.util.List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE)) {
+            helper.assertTrue(hasFeature(helper, biome, "cinnamon_tree"), biome.location() + "에 계피나무");
+        }
+        for (ResourceKey<Biome> biome : java.util.List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE)) {
+            helper.assertTrue(hasFeature(helper, biome, "wild_vanilla_vine"), biome.location() + "에 바닐라 덩굴");
+        }
+        helper.assertFalse(hasFeature(helper, Biomes.PLAINS, "cinnamon_tree") || hasFeature(helper, Biomes.PLAINS, "wild_vanilla_vine"), "평원에는 없다");
         helper.succeed();
     }
 

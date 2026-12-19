@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_egg_dipped_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:egg_dipped_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:french_toast_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_egg_dipped_bread"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:french_toast_from_campfire_cooking"
+    ]
+  }
+}

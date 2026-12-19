@@ -101,6 +101,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "hotteok": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:hotteok"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "japchae": {
       "conditions": {
         "items": [
@@ -231,6 +241,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "sujeonggwa": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sujeonggwa"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "tteokbokki": {
       "conditions": {
         "items": [
@@ -340,6 +360,12 @@
     ],
     [
       "chestnut_rice"
+    ],
+    [
+      "sujeonggwa"
+    ],
+    [
+      "hotteok"
     ]
   ],
   "rewards": {

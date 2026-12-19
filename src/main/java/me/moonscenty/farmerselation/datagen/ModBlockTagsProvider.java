@@ -23,6 +23,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 final class ModBlockTagsProvider extends BlockTagsProvider {
+    /** 계피나무 원목 (껍질 벗긴 것 포함). 정글나무 판자로 켠다. */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> CINNAMON_LOGS = BlockTags.create(me.moonscenty.farmerselation.FarmersElation.id("cinnamon_logs"));
     /** 수정나무 원목·목재 (껍질 벗긴 것 포함). 판자 레시피가 받는다. */
     static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> CRYSTAL_LOGS = BlockTags.create(me.moonscenty.farmerselation.FarmersElation.id("crystal_logs"));
     ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, ExistingFileHelper fileHelper) {
@@ -60,6 +62,17 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_HOE).add(tree.leaves().get());
             tag(BlockTags.SAPLINGS).add(tree.sapling().get());
         }
+        // 계피나무: 바닐라 나무처럼 타는 원목.
+        tag(CINNAMON_LOGS).add(ModBlocks.CINNAMON_LOG.get(), ModBlocks.STRIPPED_CINNAMON_LOG.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(CINNAMON_LOGS);
+        tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(ModBlocks.CINNAMON_LOG.get());
+        tag(Tags.Blocks.STRIPPED_LOGS).add(ModBlocks.STRIPPED_CINNAMON_LOG.get());
+        tag(BlockTags.LEAVES).add(ModBlocks.CINNAMON_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.CINNAMON_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(ModBlocks.CINNAMON_SAPLING.get());
+        // 바닐라 덩굴은 코코아와 같다.
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.VANILLA_VINE.get());
+        tag(BlockTags.SWORD_EFFICIENT).add(ModBlocks.VANILLA_VINE.get());
         // 수정나무 원목: 잎이 이것을 원목으로 알아 썩지 않는다. 불에 안 타는 나무라 logs_that_burn에는 없다.
         tag(BlockTags.LOGS).add(ModBlocks.CRYSTAL_LOG.get());
         // 수정나무 목재 세트: 진홍빛 나무처럼 타지 않는 원목 (logs_that_burn에는 넣지 않는다).

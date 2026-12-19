@@ -101,6 +101,7 @@ final class ModRecipeProvider extends RecipeProvider {
         wetlandFoods(output);
         mangoAndNutFoods(output);
         tropicalAndNewCropFoods(output);
+        cinnamonAndVanillaFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -2949,6 +2950,89 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.MUSKMELON.get()), Ingredient.of(KNIVES),
                         ModItems.MUSKMELON_SLICE.get(), 9)
                 .build(output, FarmersElation.id("cutting/muskmelon"));
+    }
+
+    /** 계피와 바닐라 (설계 문서 4.4): 원목 켜기와 껍질 벗기기, 꼬투리 말리기, 그것으로 만드는 음식. */
+    private void cinnamonAndVanillaFoods(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.JUNGLE_PLANKS, 4)
+                .requires(ModItemTagsProvider.CINNAMON_LOGS)
+                .group("planks")
+                .unlockedBy("has_cinnamon_log", has(ModItemTagsProvider.CINNAMON_LOGS))
+                .save(output, FarmersElation.id("jungle_planks_from_cinnamon_logs"));
+        // FD가 바닐라 원목을 벗기듯 도마에서도 벗긴다. 손으로 벗길 때의 가장 많은 만큼 나온다.
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.CINNAMON_LOG.get()), Ingredient.of(ItemTags.AXES),
+                        ModItems.STRIPPED_CINNAMON_LOG.get())
+                .addResult(ModItems.CINNAMON.get(), me.moonscenty.farmerselation.block.CinnamonLogBlock.MAX_BARK)
+                .addSound(net.minecraft.sounds.SoundEvents.AXE_STRIP)
+                .build(output, FarmersElation.id("cutting/cinnamon_log"));
+        drying(output, "vanilla_bean", Ingredient.of(ModItems.VANILLA_POD.get()), ModItems.VANILLA_BEAN.get(), DryingRecipe.DEFAULT_PROCESSING_TIME);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_CINNAMON_ROLL.get(), 2)
+                .requires(ModItems.CINNAMON.get())
+                .requires(WHEAT_DOUGH)
+                .requires(ModItems.BUTTER.get())
+                .requires(Items.SUGAR)
+                .unlockedBy("has_cinnamon", has(ModItems.CINNAMON.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/cinnamon_roll"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_CINNAMON_ROLL.get()),
+                        new ItemStack(ModItems.CINNAMON_ROLL.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_HOTTEOK.get(), 2)
+                .requires(ModItems.CINNAMON.get())
+                .requires(WHEAT_DOUGH)
+                .requires(ModItems.WALNUT.get())
+                .requires(Items.SUGAR)
+                .unlockedBy("has_cinnamon", has(ModItems.CINNAMON.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_HOTTEOK.get()), RecipeCategory.FOOD, ModItems.HOTTEOK.get(), 0.35F, 200)
+                .unlockedBy("has_raw_hotteok", has(ModItems.RAW_HOTTEOK.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_HOTTEOK.get()), RecipeCategory.FOOD, ModItems.HOTTEOK.get(), 0.35F, 100)
+                .unlockedBy("has_raw_hotteok", has(ModItems.RAW_HOTTEOK.get()))
+                .save(output, FarmersElation.id("hotteok_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_HOTTEOK.get()), RecipeCategory.FOOD, ModItems.HOTTEOK.get(), 0.35F, 600)
+                .unlockedBy("has_raw_hotteok", has(ModItems.RAW_HOTTEOK.get()))
+                .save(output, FarmersElation.id("hotteok_from_campfire_cooking"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.EGG_DIPPED_BREAD.get(), 2)
+                .requires(Items.BREAD, 2)
+                .requires(Tags.Items.EGGS)
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .requires(ModItems.CINNAMON.get())
+                .unlockedBy("has_cinnamon", has(ModItems.CINNAMON.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.EGG_DIPPED_BREAD.get()), RecipeCategory.FOOD, ModItems.FRENCH_TOAST.get(), 0.35F, 200)
+                .unlockedBy("has_egg_dipped_bread", has(ModItems.EGG_DIPPED_BREAD.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.EGG_DIPPED_BREAD.get()), RecipeCategory.FOOD, ModItems.FRENCH_TOAST.get(), 0.35F, 100)
+                .unlockedBy("has_egg_dipped_bread", has(ModItems.EGG_DIPPED_BREAD.get()))
+                .save(output, FarmersElation.id("french_toast_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.EGG_DIPPED_BREAD.get()), RecipeCategory.FOOD, ModItems.FRENCH_TOAST.get(), 0.35F, 600)
+                .unlockedBy("has_egg_dipped_bread", has(ModItems.EGG_DIPPED_BREAD.get()))
+                .save(output, FarmersElation.id("french_toast_from_campfire_cooking"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SUJEONGGWA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.CINNAMON.get())
+                .addIngredient(ModItems.GINGER.get())
+                .addIngredient(ModItems.DRIED_PERSIMMON.get())
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.CINNAMON.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/sujeonggwa"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VANILLA_ICE_CREAM.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.VANILLA_BEAN.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_vanilla_bean", has(ModItems.VANILLA_BEAN.get()))
+                .save(output);
+        // 바닐라 밀크셰이크: 딸기 밀크셰이크처럼 양동이 하나로 세 병을 담는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.VANILLA_MILKSHAKE.get(), 3)
+                .requires(ModItems.VANILLA_BEAN.get())
+                .requires(Tags.Items.BUCKETS_MILK)
+                .requires(Items.SUGAR)
+                .requires(Items.SNOWBALL)
+                .requires(Items.GLASS_BOTTLE, 3)
+                .unlockedBy("has_vanilla_bean", has(ModItems.VANILLA_BEAN.get()))
+                .save(output);
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

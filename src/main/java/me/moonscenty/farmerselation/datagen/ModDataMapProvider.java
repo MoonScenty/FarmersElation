@@ -54,6 +54,11 @@ final class ModDataMapProvider extends DataMapProvider {
         add(compostables, ModItems.VOID_APPLE.get(), CROP_CHANCE);
         add(compostables, ModItems.STARLIGHT_APPLE.get(), CROP_CHANCE);
         add(compostables, ModItems.CRYSTAL_LEAVES.get(), SEED_CHANCE);
+        add(compostables, ModItems.CINNAMON_LEAVES.get(), SEED_CHANCE);
+        add(compostables, ModItems.CINNAMON_SAPLING.get(), SEED_CHANCE);
+        add(compostables, ModItems.CINNAMON.get(), CROP_CHANCE);
+        add(compostables, ModItems.VANILLA_POD.get(), CROP_CHANCE);
+        add(compostables, ModItems.VANILLA_BEAN.get(), CROP_CHANCE);
         add(compostables, ModItems.OLIVE.get(), CROP_CHANCE);
         for (var fruit : java.util.List.of(ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY,
                 ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE,

@@ -67,6 +67,19 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
             add(tree.leaves().get(), fruitLeavesDrops(tree));
             dropSelf(tree.sapling().get());
         }
+        // 계피나무: 잎에서 묘목이 나온다. 바닐라 덩굴은 꼬투리 하나, 다 자랐으면 하나 더.
+        dropSelf(ModBlocks.CINNAMON_LOG.get());
+        dropSelf(ModBlocks.STRIPPED_CINNAMON_LOG.get());
+        dropSelf(ModBlocks.CINNAMON_SAPLING.get());
+        add(ModBlocks.CINNAMON_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.CINNAMON_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        add(ModBlocks.VANILLA_VINE.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.VANILLA_POD.get())
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(me.moonscenty.farmerselation.block.VanillaVineBlock.AGE,
+                                                        me.moonscenty.farmerselation.block.VanillaVineBlock.MAX_AGE))))))));
         // 수정나무: 원목은 그대로, 바탕 잎은 가위·섬세한 손길로만 (묘목은 열매 잎에서 나온다), 아니면 가끔 막대기.
         dropSelf(ModBlocks.CRYSTAL_LOG.get());
         for (var block : java.util.List.of(ModBlocks.CRYSTAL_WOOD, ModBlocks.STRIPPED_CRYSTAL_LOG, ModBlocks.STRIPPED_CRYSTAL_WOOD,

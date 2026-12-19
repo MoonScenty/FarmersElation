@@ -26,6 +26,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
     /** 압착기에서 베리 주스가 되는 베리 (farmerselation:juice_berries). */
     static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> JUICE_BERRIES = ItemTags.create(FarmersElation.id("juice_berries"));
 
+    /** 계피나무 원목 (껍질 벗긴 것 포함). 정글나무 판자로 켠다. */
+    static final TagKey<net.minecraft.world.item.Item> CINNAMON_LOGS = ItemTags.create(me.moonscenty.farmerselation.FarmersElation.id("cinnamon_logs"));
     /** 수정나무 원목·목재 (껍질 벗긴 것 포함). 판자 레시피가 받는다. */
     static final TagKey<net.minecraft.world.item.Item> CRYSTAL_LOGS = ItemTags.create(me.moonscenty.farmerselation.FarmersElation.id("crystal_logs"));
     ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
@@ -94,6 +96,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.LEAVES).add(tree.leaves().get().asItem());
             tag(ItemTags.SAPLINGS).add(tree.sapling().get().asItem());
         }
+        tag(CINNAMON_LOGS).add(ModItems.CINNAMON_LOG.get(), ModItems.STRIPPED_CINNAMON_LOG.get());
+        tag(ItemTags.LOGS_THAT_BURN).addTag(CINNAMON_LOGS);
+        tag(Tags.Items.STRIPPED_LOGS).add(ModItems.STRIPPED_CINNAMON_LOG.get());
+        tag(ItemTags.LEAVES).add(ModItems.CINNAMON_LEAVES.get());
+        tag(ItemTags.SAPLINGS).add(ModItems.CINNAMON_SAPLING.get());
         tag(ItemTags.LOGS).add(ModItems.CRYSTAL_LOG.get());
         tag(ItemTags.LEAVES).add(ModItems.CRYSTAL_LEAVES.get());
         // 수정나무 목재 세트 (블록 태그와 같다).
@@ -311,6 +318,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.SNACKS).add(ModItems.ROASTED_SUNFLOWER_SEEDS.get());
         tag(ModTags.Items.SWEETS).add(ModItems.BANANA_BREAD.get(), ModItems.MELON_BREAD.get());
         tag(ModTags.Items.DRINKS).add(ModItems.BANANA_MILK.get(), ModItems.KIWI_JUICE.get(), ModItems.MUSKMELON_JUICE.get());
+        // 계피와 바닐라로 만드는 것 (설계 문서 11.1).
+        tag(ModTags.Items.SWEETS).add(ModItems.CINNAMON_ROLL.get(), ModItems.HOTTEOK.get(), ModItems.FRENCH_TOAST.get(), ModItems.VANILLA_ICE_CREAM.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.SUJEONGGWA.get(), ModItems.VANILLA_MILKSHAKE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

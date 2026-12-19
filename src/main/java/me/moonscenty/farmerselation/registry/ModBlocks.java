@@ -54,7 +54,9 @@ import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.DimensionWildCropBlock;
 import me.moonscenty.farmerselation.block.CranberryCropBlock;
 import me.moonscenty.farmerselation.block.LotusRootCropBlock;
+import me.moonscenty.farmerselation.block.CinnamonLogBlock;
 import me.moonscenty.farmerselation.block.PalmSaplingBlock;
+import me.moonscenty.farmerselation.block.VanillaVineBlock;
 import me.moonscenty.farmerselation.block.SandCropBlock;
 import me.moonscenty.farmerselation.block.WildLotusRootBlock;
 import me.moonscenty.farmerselation.block.NetherWildSoils;
@@ -298,6 +300,17 @@ public final class ModBlocks {
     public static final DeferredBlock<FruitLeavesBlock> COCONUT_LEAVES = fruitLeaves("coconut_leaves");
     public static final DeferredBlock<SaplingBlock> COCONUT_SAPLING = BLOCKS.register("coconut_sapling",
             () -> new PalmSaplingBlock(ModTreeFeatures.COCONUT, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    /** 계피나무: 열매가 없고, 원목 껍질을 도끼로 벗기면 계피가 나온다. 판자 세트는 없고 정글나무 판자로 켠다. */
+    public static final DeferredBlock<RotatedPillarBlock> CINNAMON_LOG = BLOCKS.register("cinnamon_log",
+            () -> new CinnamonLogBlock(Block.Properties.ofFullCopy(Blocks.JUNGLE_LOG), () -> ModBlocks.STRIPPED_CINNAMON_LOG.get()));
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CINNAMON_LOG = BLOCKS.register("stripped_cinnamon_log",
+            () -> new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_JUNGLE_LOG)));
+    public static final DeferredBlock<LeavesBlock> CINNAMON_LEAVES = BLOCKS.register("cinnamon_leaves",
+            () -> new LeavesBlock(Block.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
+    public static final DeferredBlock<SaplingBlock> CINNAMON_SAPLING = sapling("cinnamon_sapling", ModTreeFeatures.CINNAMON);
+    /** 바닐라 덩굴: 원목 옆면을 타고 자란다. */
+    public static final DeferredBlock<VanillaVineBlock> VANILLA_VINE = BLOCKS.register("vanilla_vine",
+            () -> new VanillaVineBlock(Block.Properties.ofFullCopy(Blocks.COCOA).sound(SoundType.VINE).noCollission()));
     // 체리나무는 바닐라 벚나무 원목·분홍 잎 사이에 열매 잎이 섞인다. 소리·지도 색도 벚나무를 따른다.
     public static final DeferredBlock<FruitLeavesBlock> CHERRY_LEAVES = BLOCKS.register("cherry_leaves",
             () -> new FruitLeavesBlock(Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES), true));
@@ -932,6 +945,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CHESTNUT_CRATE = crate("chestnut_crate");
     public static final DeferredBlock<Block> BANANA_CRATE = crate("banana_crate");
     public static final DeferredBlock<Block> COCONUT_CRATE = crate("coconut_crate");
+    public static final DeferredBlock<Block> CINNAMON_CRATE = crate("cinnamon_crate");
+    public static final DeferredBlock<Block> VANILLA_BEAN_CRATE = crate("vanilla_bean_crate");
     public static final DeferredBlock<Block> KIWI_CRATE = crate("kiwi_crate");
     public static final DeferredBlock<Block> BAMBOO_SHOOT_CRATE = crate("bamboo_shoot_crate");
     public static final DeferredBlock<Block> SUNFLOWER_SEEDS_BAG = BLOCKS.register("sunflower_seeds_bag",

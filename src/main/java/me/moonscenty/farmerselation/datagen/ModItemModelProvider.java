@@ -192,6 +192,13 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.SUNFLOWER_OIL, ModItems.MUSKMELON_JUICE, ModItems.RAW_MELON_BREAD, ModItems.MELON_BREAD)) {
             basicItem(item.get());
         }
+        // 계피와 바닐라.
+        for (var item : java.util.List.of(ModItems.VANILLA_POD, ModItems.CINNAMON, ModItems.VANILLA_BEAN, ModItems.RAW_CINNAMON_ROLL,
+                ModItems.CINNAMON_ROLL, ModItems.RAW_HOTTEOK, ModItems.HOTTEOK, ModItems.EGG_DIPPED_BREAD,
+                ModItems.FRENCH_TOAST, ModItems.SUJEONGGWA, ModItems.VANILLA_ICE_CREAM, ModItems.VANILLA_MILKSHAKE)) {
+            basicItem(item.get());
+        }
+        withExistingParent("cinnamon_sapling", mcLoc("item/generated")).texture("layer0", modLoc("block/cinnamon_sapling"));
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

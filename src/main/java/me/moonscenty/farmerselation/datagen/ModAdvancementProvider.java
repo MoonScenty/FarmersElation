@@ -214,7 +214,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.DONUT, ModItems.CHERRY_PIE_SLICE, ModItems.PEACH_COMPOTE, ModItems.CUSTARD_PUDDING, ModItems.CHEESECAKE, ModItems.MACARON,
                 ModItems.CREAM_PUFF, ModItems.TIRAMISU, ModItems.STRAWBERRY_SHORTCAKE, ModItems.BLUEBERRY_MUFFIN, ModItems.BUNGEOPPANG, ModItems.PATBINGSU,
                 ModItems.OATMEAL_COOKIE, ModItems.RASPBERRY_TART, ModItems.BLACKBERRY_COBBLER, ModItems.LAVENDER_SHORTBREAD,
-                ModItems.CRANBERRY_SCONE, ModItems.ALMOND_COOKIE, ModItems.WALNUT_PASTRY);
+                ModItems.CRANBERRY_SCONE, ModItems.ALMOND_COOKIE, ModItems.WALNUT_PASTRY, ModItems.CINNAMON_ROLL, ModItems.FRENCH_TOAST);
     }
 
     /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
@@ -229,7 +229,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
                 ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE, ModItems.SPINACH_SOUP, ModItems.ZUCCHINI_JEON, ModItems.RED_BEAN_PORRIDGE, ModItems.PORK_SSAM, ModItems.BRAISED_LOTUS_ROOT,
-                ModItems.CHESTNUT_RICE);
+                ModItems.CHESTNUT_RICE, ModItems.SUJEONGGWA, ModItems.HOTTEOK);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */
@@ -325,7 +325,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
-        // 빵과 디저트: 빵 일곱은 밀가루에서, 디저트 열아홉은 빵에서 뻗는다.
+        // 빵과 디저트: 빵 일곱은 밀가루에서, 디저트 스물하나는 빵에서 뻗는다.
         AdvancementHolder breads = obtainAll(flour, "cooking", "every_bread", ModItems.BAGUETTE.get(), goal, 0, saver, fh, breads());
         obtainAll(breads, "cooking", "dessert_table", ModItems.CUSTARD_PUDDING.get(), goal, 0, saver, fh, desserts());
         // 서양 요리는 화덕에 굽는 피자에서 뻗는다.

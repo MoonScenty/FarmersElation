@@ -158,6 +158,23 @@ final class ModBlockStateProvider extends BlockStateProvider {
             fruitLeaves(tree);
             sapling(tree.sapling().get());
         }
+        // 계피나무. 잎은 붉은 새잎이 섞인 그림이라 바이옴 색을 입히지 않는다.
+        for (var log : java.util.List.of(ModBlocks.CINNAMON_LOG, ModBlocks.STRIPPED_CINNAMON_LOG)) {
+            logBlock(log.get());
+            simpleBlockItem(log.get(), models().getExistingFile(modLoc("block/" + name(log.get()))));
+        }
+        simpleBlockWithItem(ModBlocks.CINNAMON_LEAVES.get(), models().withExistingParent("cinnamon_leaves", mcLoc("block/leaves"))
+                .texture("all", modLoc("block/cinnamon_leaves")).renderType("cutout_mipped"));
+        sapling(ModBlocks.CINNAMON_SAPLING.get());
+        // 바닐라 덩굴: 사다리처럼 원목에 납작하게 붙는다. 사다리 모델은 남쪽 면에 붙어 있다.
+        getVariantBuilder(ModBlocks.VANILLA_VINE.get()).forAllStates(state -> {
+            String stage = "vanilla_vine_stage" + state.getValue(me.moonscenty.farmerselation.block.VanillaVineBlock.AGE);
+            return ConfiguredModel.builder()
+                    .modelFile(models().withExistingParent(stage, mcLoc("block/ladder")).texture("texture", modLoc("block/" + stage))
+                            .texture("particle", modLoc("block/" + stage)).renderType("cutout"))
+                    .rotationY((int) state.getValue(me.moonscenty.farmerselation.block.VanillaVineBlock.FACING).toYRot())
+                    .build();
+        });
         // 엔드 수정나무 원목·잎 (엔드 과일나무 두 종이 같이 쓴다).
         logBlock(ModBlocks.CRYSTAL_LOG.get());
         simpleBlockItem(ModBlocks.CRYSTAL_LOG.get(), models().getExistingFile(modLoc("block/crystal_log")));

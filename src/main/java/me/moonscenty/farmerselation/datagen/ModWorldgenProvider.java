@@ -14,6 +14,8 @@ import me.moonscenty.farmerselation.block.NetherWildSoils;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
 import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.block.VanillaVineBlock;
+import me.moonscenty.farmerselation.world.ModTreeFeatures;
 import me.moonscenty.farmerselation.world.WildCropRarityFilter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -407,10 +409,40 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new SurfaceStructure(ModStructures.DRYING_YARD, ModStructures.DRYING_YARD_SET, ModStructures.DRYING_YARD_POOL,
                     ModStructures.DRYING_YARD_TEMPLATE, ModStructures.HAS_DRYING_YARD, 36, 14, 1_602_993_151));
 
+    /** 계피나무 (열매가 없어 {@link FruitTreeSet}에 들지 않는다)와 원목에 붙어 나는 야생 바닐라 덩굴. */
+    static final String CINNAMON_TREE = "cinnamon_tree";
+    static final String WILD_VANILLA = "wild_vanilla_vine";
+    static final TagKey<Biome> SPAWNS_CINNAMON = TagKey.create(Registries.BIOME, FarmersElation.id("spawns_" + CINNAMON_TREE));
+    static final TagKey<Biome> SPAWNS_VANILLA = TagKey.create(Registries.BIOME, FarmersElation.id("spawns_" + WILD_VANILLA));
+
+    private static <T> ResourceKey<T> key(ResourceKey<? extends net.minecraft.core.Registry<T>> registry, String name) {
+        return ResourceKey.create(registry, FarmersElation.id(name));
+    }
+
+    /** 네 방향과 1~3단계를 섞는다. 붙을 원목이 없는 방향이 나오면 놓이지 않는다 (SIMPLE_BLOCK이 버틸 수 있는지 본다). */
+    private static BlockStateProvider wildVanilla() {
+        SimpleWeightedRandomList.Builder<BlockState> states = SimpleWeightedRandomList.builder();
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            for (int age = 1; age <= VanillaVineBlock.MAX_AGE; age++) {
+                states.add(ModBlocks.VANILLA_VINE.get().defaultBlockState().setValue(VanillaVineBlock.FACING, side)
+                        .setValue(VanillaVineBlock.AGE, age), age == VanillaVineBlock.MAX_AGE ? 2 : 1);
+            }
+        }
+        return new WeightedStateProvider(states);
+    }
+
     private static void configuredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             context.register(tree.tree(), new ConfiguredFeature<>(Feature.TREE, fruitTree(tree)));
         }
+        context.register(ModTreeFeatures.CINNAMON_TREE, new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.CINNAMON_LOG.get()),
+                new StraightTrunkPlacer(5, 2, 0),
+                BlockStateProvider.simple(ModBlocks.CINNAMON_LEAVES.get()),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1)).ignoreVines().build()));
+        context.register(key(Registries.CONFIGURED_FEATURE, WILD_VANILLA),
+                new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(wildVanilla())));
         for (WildPatch patch : PATCHES) {
             // FD 야생 작물과 같은 값: 64번 시도, 가로 6칸·세로 3칸 범위.
             context.register(patch.configuredFeature(), new ConfiguredFeature<>(ModBiomeFeatures.WILD_CROP.get(),
@@ -432,6 +464,15 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     : VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(TREE_RARITY), tree.sapling().get());
             context.register(tree.placedFeature(), new PlacedFeature(configured.getOrThrow(tree.tree()), placement));
         }
+        context.register(key(Registries.PLACED_FEATURE, CINNAMON_TREE), new PlacedFeature(configured.getOrThrow(ModTreeFeatures.CINNAMON_TREE),
+                VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(TREE_RARITY), ModBlocks.CINNAMON_SAPLING.get())));
+        // 바닐라 덩굴(VINES)처럼 높이 64~100에서 여러 번 찔러 본다. 빈 칸 옆에 원목이 있어야만 붙는다.
+        context.register(key(Registries.PLACED_FEATURE, WILD_VANILLA), new PlacedFeature(
+                configured.getOrThrow(key(Registries.CONFIGURED_FEATURE, WILD_VANILLA)),
+                List.of(new WildCropRarityFilter(1), net.minecraft.world.level.levelgen.placement.CountPlacement.of(127), InSquarePlacement.spread(),
+                        net.minecraft.world.level.levelgen.placement.HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(100)),
+                        net.minecraft.world.level.levelgen.placement.BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                        BiomeFilter.biome())));
         for (WildPatch patch : PATCHES) {
             // 네더는 천장이 있어 하늘 높이(HEIGHTMAP)로는 지붕 위에 놓이므로, 바닐라 진홍빛 뿌리처럼 층마다 바닥을 찾는다.
             List<PlacementModifier> placement = patch.layered()
@@ -450,6 +491,12 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             context.register(tree.biomeModifier(), new BiomeModifiers.AddFeaturesBiomeModifier(
                     biomes.getOrThrow(tree.biomeTag()),
                     HolderSet.direct(placed.getOrThrow(tree.placedFeature())),
+                    GenerationStep.Decoration.VEGETAL_DECORATION));
+        }
+        for (String plant : List.of(CINNAMON_TREE, WILD_VANILLA)) {
+            context.register(key(NeoForgeRegistries.Keys.BIOME_MODIFIERS, plant), new BiomeModifiers.AddFeaturesBiomeModifier(
+                    biomes.getOrThrow(plant.equals(CINNAMON_TREE) ? SPAWNS_CINNAMON : SPAWNS_VANILLA),
+                    HolderSet.direct(placed.getOrThrow(key(Registries.PLACED_FEATURE, plant))),
                     GenerationStep.Decoration.VEGETAL_DECORATION));
         }
         for (WildPatch patch : PATCHES) {

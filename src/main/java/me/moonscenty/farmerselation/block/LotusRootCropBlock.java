@@ -17,7 +17,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * 연근 (설계 문서 4.4): 한 칸 깊이의 물속, 흙이나 진흙 바닥에 심는다. 거둔 연근을 그대로 심는다.
+ * 연근 (설계 문서 4.1): 한 칸 깊이의 물속, 흙이나 진흙 바닥에 심는다. 거둔 연근을 그대로 심는다.
  * 물은 고인 물(물 원천)이어야 하고, 위로 물이 더 차면 뽑힌다. 거두거나 부순 자리에는 물이 그대로 남는다.
  */
 public class LotusRootCropBlock extends BareSoilCropBlock implements LiquidBlockContainer {

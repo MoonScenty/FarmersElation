@@ -22,7 +22,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * 크랜베리 (설계 문서 4.4): 젖은 땅에 바로 심는다. 진흙과 진흙투성이 맹그로브 뿌리는 그대로 되고, 다른 흙은 옆에 물이 닿아 있어야 한다.
+ * 크랜베리 (설계 문서 4.1): 젖은 땅에 바로 심는다. 진흙과 진흙투성이 맹그로브 뿌리는 그대로 되고, 다른 흙은 옆에 물이 닿아 있어야 한다.
  * 다 자라면 우클릭으로 열매만 {@link #MIN_PICK}~{@link #MAX_PICK}개 따고, 덤불은 {@link #PICKED_AGE}단계로 돌아가 다시 익는다.
  * 낫은 우클릭 따기보다 먼저 듣는다. 물이 마르면 더 자라지 않는다.
  */

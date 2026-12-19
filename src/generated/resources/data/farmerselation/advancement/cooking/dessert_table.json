@@ -61,6 +61,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cinnamon_roll": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cinnamon_roll"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cranberry_scone": {
       "conditions": {
         "items": [
@@ -96,6 +106,16 @@
         "items": [
           {
             "items": "farmerselation:donut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "french_toast": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:french_toast"
           }
         ]
       },
@@ -262,6 +282,12 @@
     ],
     [
       "walnut_pastry"
+    ],
+    [
+      "cinnamon_roll"
+    ],
+    [
+      "french_toast"
     ]
   ],
   "sends_telemetry_event": true

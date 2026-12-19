@@ -599,6 +599,45 @@ public final class ModItems {
     /** 멜론빵: 멜론 무늬 쿠키 껍질을 씌워 구운 일본 빵. */
     public static final DeferredItem<Item> MELON_BREAD = ITEMS.registerSimpleItem("melon_bread",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()));
+    // 계피와 바닐라 (설계 문서 4.4).
+    /** 계피: 계피나무 원목의 껍질을 도끼로 벗기면 나온다. */
+    public static final DeferredItem<Item> CINNAMON = ITEMS.registerSimpleItem("cinnamon");
+    public static final DeferredItem<BlockItem> CINNAMON_LOG = blockItem("cinnamon_log", () -> ModBlocks.CINNAMON_LOG.get());
+    public static final DeferredItem<BlockItem> STRIPPED_CINNAMON_LOG = blockItem("stripped_cinnamon_log", () -> ModBlocks.STRIPPED_CINNAMON_LOG.get());
+    public static final DeferredItem<BlockItem> CINNAMON_LEAVES = blockItem("cinnamon_leaves", () -> ModBlocks.CINNAMON_LEAVES.get());
+    public static final DeferredItem<BlockItem> CINNAMON_SAPLING = blockItem("cinnamon_sapling", () -> ModBlocks.CINNAMON_SAPLING.get());
+    /** 바닐라 꼬투리: 원목 옆면에 심는다. 건조대에 말리면 바닐라 빈이 된다. */
+    public static final DeferredItem<ItemNameBlockItem> VANILLA_POD = seed("vanilla_pod", () -> ModBlocks.VANILLA_VINE.get());
+    public static final DeferredItem<Item> VANILLA_BEAN = ITEMS.registerSimpleItem("vanilla_bean");
+
+    // 계피와 바닐라로 만드는 것 (설계 문서 11.1).
+    public static final DeferredItem<Item> RAW_CINNAMON_ROLL = ITEMS.registerSimpleItem("raw_cinnamon_roll");
+    public static final DeferredItem<Item> CINNAMON_ROLL = ITEMS.registerSimpleItem("cinnamon_roll",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()));
+    public static final DeferredItem<Item> RAW_HOTTEOK = ITEMS.registerSimpleItem("raw_hotteok");
+    /** 호떡: 계피 설탕과 호두를 넣어 지진 한국 길거리 간식. */
+    public static final DeferredItem<Item> HOTTEOK = ITEMS.registerSimpleItem("hotteok",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()));
+    /** 달걀물 입힌 빵: 구우면 프렌치 토스트. */
+    public static final DeferredItem<Item> EGG_DIPPED_BREAD = ITEMS.registerSimpleItem("egg_dipped_bread");
+    public static final DeferredItem<Item> FRENCH_TOAST = ITEMS.registerSimpleItem("french_toast",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.7F).build()));
+    /** 수정과: 계피와 생강을 달여 곶감을 띄운 한국 음료. 편안함 3분. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> SUJEONGGWA = ITEMS.register("sujeonggwa",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F).build())));
+    /** 바닐라 아이스크림: 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> VANILLA_ICE_CREAM = ITEMS.register("vanilla_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(7).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 바닐라 밀크셰이크: 편안함 1분. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> VANILLA_MILKSHAKE = ITEMS.register("vanilla_milkshake",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F).build())));
     /** 녹차: 편안함 3분. 빈 병이 남는다. */
     public static final DeferredItem<DrinkableItem> GREEN_TEA = ITEMS.register("green_tea",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
@@ -1932,6 +1971,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CHESTNUT_CRATE = blockItem("chestnut_crate", () -> ModBlocks.CHESTNUT_CRATE.get());
     public static final DeferredItem<BlockItem> BANANA_CRATE = blockItem("banana_crate", () -> ModBlocks.BANANA_CRATE.get());
     public static final DeferredItem<BlockItem> COCONUT_CRATE = blockItem("coconut_crate", () -> ModBlocks.COCONUT_CRATE.get());
+    public static final DeferredItem<BlockItem> CINNAMON_CRATE = blockItem("cinnamon_crate", () -> ModBlocks.CINNAMON_CRATE.get());
+    public static final DeferredItem<BlockItem> VANILLA_BEAN_CRATE = blockItem("vanilla_bean_crate", () -> ModBlocks.VANILLA_BEAN_CRATE.get());
     public static final DeferredItem<BlockItem> KIWI_CRATE = blockItem("kiwi_crate", () -> ModBlocks.KIWI_CRATE.get());
     public static final DeferredItem<BlockItem> BAMBOO_SHOOT_CRATE = blockItem("bamboo_shoot_crate", () -> ModBlocks.BAMBOO_SHOOT_CRATE.get());
     public static final DeferredItem<BlockItem> SUNFLOWER_SEEDS_BAG = blockItem("sunflower_seeds_bag", () -> ModBlocks.SUNFLOWER_SEEDS_BAG.get());

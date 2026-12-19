@@ -1,0 +1,38 @@
+{
+  "feature": "farmerselation:wild_vanilla_vine",
+  "placement": [
+    {
+      "type": "farmerselation:wild_crop_rarity",
+      "chance": 1
+    },
+    {
+      "type": "minecraft:count",
+      "count": 127
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 100
+        },
+        "min_inclusive": {
+          "absolute": 64
+        }
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

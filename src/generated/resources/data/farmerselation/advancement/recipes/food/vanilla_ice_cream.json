@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:vanilla_ice_cream"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vanilla_bean": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:vanilla_bean"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vanilla_bean"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:vanilla_ice_cream"
+    ]
+  }
+}

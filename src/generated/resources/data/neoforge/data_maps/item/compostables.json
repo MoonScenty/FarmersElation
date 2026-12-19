@@ -141,6 +141,15 @@
     "farmerselation:cilantro_seeds": {
       "chance": 0.3
     },
+    "farmerselation:cinnamon": {
+      "chance": 0.65
+    },
+    "farmerselation:cinnamon_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:cinnamon_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:coconut": {
       "chance": 0.65
     },
@@ -554,6 +563,12 @@
     },
     "farmerselation:turnip_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:vanilla_bean": {
+      "chance": 0.65
+    },
+    "farmerselation:vanilla_pod": {
+      "chance": 0.65
     },
     "farmerselation:void_apple": {
       "chance": 0.65
