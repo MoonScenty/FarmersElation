@@ -325,6 +325,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, ramen, tonkatsu, katsudon and tempura",
+                    "tavern_dish", "Something to Go with It", "Obtain a dish made with beer or fruit wine",
+                    "tavern_table", "The Tavern Table", "Obtain beer-battered fish, dark beer beef stew, cider-braised pork, pear wine chicken, peach wine salmon and beer cheese soup",
                     "grapes", "Grape Harvest", "Pick grapes",
                     "bottled_wine", "First Bottling", "Bottle a wine",
                     "vintage_wine", "Vintage", "Obtain a vintage wine (aged 30 days)",
@@ -439,6 +441,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FRIED_FISH.get(), "Beer-Battered Fish");
             add(ModItems.DARK_BEER_BEEF_STEW.get(), "Dark Beer Beef Stew");
             add(ModItems.CIDER_BRAISED_PORK.get(), "Cider-Braised Pork");
+            add(ModItems.PEAR_WINE_CHICKEN.get(), "Pear Wine Chicken");
+            add(ModItems.PEACH_WINE_SALMON.get(), "Peach Wine Salmon");
             add(ModItems.BEER_CHEESE_SOUP.get(), "Beer Cheese Soup");
             add(ModItems.ONIGIRI.get(), "Onigiri");
             add(ModItems.UDON.get(), "Udon");
@@ -1083,6 +1087,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 라멘, 돈카츠, 가츠동, 덴푸라를 모두 얻는다",
+                    "tavern_dish", "술에는 안주", "맥주나 과일주를 넣은 안주 요리를 하나 얻는다",
+                    "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프를 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
                     "bottled_wine", "첫 병입", "와인을 병에 담는다",
                     "vintage_wine", "빈티지", "빈티지 와인(30일 숙성)을 얻는다",
@@ -1197,6 +1203,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.FRIED_FISH.get(), "맥주 반죽 생선튀김");
             add(ModItems.DARK_BEER_BEEF_STEW.get(), "흑맥주 소고기 스튜");
             add(ModItems.CIDER_BRAISED_PORK.get(), "사과주 돼지고기 조림");
+            add(ModItems.PEAR_WINE_CHICKEN.get(), "배주 닭고기 조림");
+            add(ModItems.PEACH_WINE_SALMON.get(), "복숭아주 연어 조림");
             add(ModItems.BEER_CHEESE_SOUP.get(), "밀맥주 치즈 수프");
             add(ModItems.ONIGIRI.get(), "주먹밥");
             add(ModItems.UDON.get(), "우동");

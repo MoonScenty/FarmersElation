@@ -119,7 +119,7 @@ public final class BakeryGameTests {
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.BAKERY_CHEST));
         int flour = 0;
         int baked = 0;
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 40; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                     .create(LootContextParamSets.CHEST);

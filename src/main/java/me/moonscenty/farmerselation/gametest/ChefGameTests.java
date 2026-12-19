@@ -96,17 +96,20 @@ public final class ChefGameTests {
         helper.succeed();
     }
 
-    /** 신참은 볶은 보리 16개를 산다. 보리 음식과 일본 요리는 단계가 오를수록 큰 요리를 팔고, 볶은 보리는 팔지 않는다. */
+    /** 신참은 볶은 보리 16개를 산다. 보리 음식, 일본 요리, 안주 요리는 단계가 오를수록 큰 요리를 팔고, 볶은 보리는 팔지 않는다. */
     @GameTest(template = "empty_5x4x5")
-    public static void chefSellsBarleyAndJapaneseDishes(GameTestHelper helper) {
+    public static void chefSellsBarleyJapaneseAndTavernDishes(GameTestHelper helper) {
         var trades = VillagerTrades.TRADES.get(ModVillagers.CHEF.get());
         helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.ROASTED_BARLEY.get())
                 && o.getCostA().getCount() == 16 && o.getResult().is(Items.EMERALD)), "신참: 볶은 보리 16");
         List<List<Item>> dishes = List.of(
                 List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get()),
                 List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get()),
-                List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get()),
-                List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get()));
+                List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
+                        ModItems.BEER_CHEESE_SOUP.get()),
+                List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get(),
+                        ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
+                        ModItems.PEACH_WINE_SALMON.get()));
         for (int level = 1; level <= dishes.size(); level++) {
             List<MerchantOffer> offers = offers(helper, trades.get(level));
             for (Item dish : dishes.get(level - 1)) {

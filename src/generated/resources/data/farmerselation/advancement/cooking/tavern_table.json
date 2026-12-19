@@ -1,0 +1,99 @@
+{
+  "parent": "farmerselation:cooking/tavern_dish",
+  "criteria": {
+    "beer_cheese_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:beer_cheese_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cider_braised_pork": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cider_braised_pork"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "dark_beer_beef_stew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dark_beer_beef_stew"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "fried_fish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:fried_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "peach_wine_salmon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peach_wine_salmon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pear_wine_chicken": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pear_wine_chicken"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.tavern_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:dark_beer_beef_stew"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.tavern_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "fried_fish"
+    ],
+    [
+      "dark_beer_beef_stew"
+    ],
+    [
+      "cider_braised_pork"
+    ],
+    [
+      "pear_wine_chicken"
+    ],
+    [
+      "peach_wine_salmon"
+    ],
+    [
+      "beer_cheese_soup"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -183,6 +183,12 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.BEEF_BARLEY_SOUP);
     }
 
+    /** 술을 넣은 안주 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> tavernDishes() {
+        return List.of(ModItems.FRIED_FISH, ModItems.DARK_BEER_BEEF_STEW, ModItems.CIDER_BRAISED_PORK, ModItems.PEAR_WINE_CHICKEN,
+                ModItems.PEACH_WINE_SALMON, ModItems.BEER_CHEESE_SOUP);
+    }
+
     /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> japaneseDishes() {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
@@ -262,6 +268,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder beer = obtain(crops, "brewing", "first_beer", ModItems.BEER.get(), task, 0, saver, fh,
                 anyOf(beers().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(beer, "brewing", "every_beer", ModItems.DARK_BEER.get(), goal, 0, saver, fh, beers());
+        // 안주 요리는 첫 맥주에서 뻗는다.
+        AdvancementHolder tavern = obtain(beer, "cooking", "tavern_dish", ModItems.FRIED_FISH.get(), task, 0, saver, fh,
+                anyOf(tavernDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(tavern, "cooking", "tavern_table", ModItems.DARK_BEER_BEEF_STEW.get(), goal, 0, saver, fh, tavernDishes());
         // 과일주는 과일나무 열매에서 뻗는다.
         AdvancementHolder fruitWine = obtain(fruit, "brewing", "first_fruit_wine", ModItems.APPLE_CIDER.get(), task, 0, saver, fh,
                 anyOf(fruitWines().stream().map(Supplier::get).toArray(ItemLike[]::new)));

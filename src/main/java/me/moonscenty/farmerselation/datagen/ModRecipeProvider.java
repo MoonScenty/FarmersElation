@@ -1602,6 +1602,22 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.APPLE_CIDER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/cider_braised_pork"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PEAR_WINE_CHICKEN.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_CHICKEN)
+                .addIngredient(ModItems.PEAR.get())
+                .addIngredient(ModItems.GARLIC.get())
+                .addIngredient(ModItems.PEAR_WINE.get())
+                .unlockedByAnyIngredient(ModItems.PEAR_WINE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pear_wine_chicken"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PEACH_WINE_SALMON.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(CommonTags.Items.FOODS_RAW_SALMON)
+                .addIngredient(ModItems.PEACH.get())
+                .addIngredient(ModItems.LEMON.get())
+                .addIngredient(ModItems.PEACH_WINE.get())
+                .unlockedByAnyIngredient(ModItems.PEACH_WINE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/peach_wine_salmon"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BEER_CHEESE_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.CHEESE_SLICE.get())
                 .addIngredient(ModItems.BUTTER.get())

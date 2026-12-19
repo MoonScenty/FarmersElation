@@ -1,0 +1,40 @@
+{
+  "parent": "farmerselation:brewing/first_beer",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:fried_fish",
+              "farmerselation:dark_beer_beef_stew",
+              "farmerselation:cider_braised_pork",
+              "farmerselation:pear_wine_chicken",
+              "farmerselation:peach_wine_salmon",
+              "farmerselation:beer_cheese_soup"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.tavern_dish.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:fried_fish"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.tavern_dish.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

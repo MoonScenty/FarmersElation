@@ -271,6 +271,18 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(13).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+    /** 배주 닭고기 조림: 닭고기와 배를 배주에 조린다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> PEAR_WINE_CHICKEN = ITEMS.register("pear_wine_chicken",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 복숭아주 연어 조림: 연어와 복숭아를 복숭아주에 조린다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> PEACH_WINE_SALMON = ITEMS.register("peach_wine_salmon",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 밀맥주 치즈 수프: 치즈와 버터를 밀맥주에 녹인다. 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> BEER_CHEESE_SOUP = ITEMS.register("beer_cheese_soup",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
