@@ -32,6 +32,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
     static final ResourceKey<LootTable> ORCHARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST);
     static final ResourceKey<LootTable> WINDMILL = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINDMILL_CHEST);
     static final ResourceKey<LootTable> BAKERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.BAKERY_CHEST);
+    static final ResourceKey<LootTable> TAVERN = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.TAVERN_CHEST);
     static final ResourceKey<LootTable> WINERY = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST);
     static final ResourceKey<LootTable> OASIS_FARM = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.OASIS_FARM_CHEST);
     static final ResourceKey<LootTable> DRYING_YARD = ResourceKey.create(Registries.LOOT_TABLE, ModStructures.DRYING_YARD_CHEST);
@@ -142,6 +143,33 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.CHERRY_PIE.get(), 1, 1, 2))
                         .add(count(ModItems.CHERRY_PIE_SLICE.get(), 1, 3, 3))
                         .add(count(Items.PUMPKIN_PIE, 1, 2, 3))));
+        // 선술집: 술 2~4묶음 (맥주가 흔하고 과일주와 쌀 술은 가끔), 안주 요리 1~2묶음, 술과 안주 재료 2~3묶음.
+        output.accept(TAVERN, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(2, 4))
+                        .add(count(ModItems.BEER.get(), 1, 3, 8))
+                        .add(count(ModItems.WHEAT_BEER.get(), 1, 2, 6))
+                        .add(count(ModItems.DARK_BEER.get(), 1, 2, 5))
+                        .add(count(ModItems.APPLE_CIDER.get(), 1, 2, 4))
+                        .add(count(ModItems.PEAR_WINE.get(), 1, 2, 3))
+                        .add(count(ModItems.PEACH_WINE.get(), 1, 2, 3))
+                        .add(count(ModItems.MAKGEOLLI.get(), 1, 2, 4))
+                        .add(count(ModItems.CHEONGJU.get(), 1, 2, 3)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
+                        .add(count(ModItems.FRIED_FISH.get(), 2, 4, 8))
+                        .add(count(ModItems.PAJEON.get(), 2, 4, 8))
+                        .add(count(ModItems.BEER_CHEESE_SOUP.get(), 1, 1, 3))
+                        .add(count(ModItems.DARK_BEER_BEEF_STEW.get(), 1, 1, 2))
+                        .add(count(ModItems.CIDER_BRAISED_PORK.get(), 1, 1, 2))
+                        .add(count(ModItems.PEAR_WINE_CHICKEN.get(), 1, 1, 2))
+                        .add(count(ModItems.PEACH_WINE_SALMON.get(), 1, 1, 2))
+                        .add(count(ModItems.CHEONGJU_COD.get(), 1, 1, 2)))
+                .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(2, 3))
+                        .add(count(ModItems.HOPS.get(), 2, 6, 8))
+                        .add(count(ModItems.HOP_SEEDS.get(), 2, 4, 5))
+                        .add(count(ModItems.BARLEY.get(), 3, 8, 8))
+                        .add(count(ModItems.YEAST.get(), 1, 3, 8))
+                        .add(count(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), 3, 8, 6))
+                        .add(count(Items.GLASS_BOTTLE, 2, 5, 6))));
         // 풍차 방앗간: 밀가루·밀·보리·씨앗·빵 3~5묶음, 옥수수 알갱이와 재밀가루는 가끔 (멀리서 온 곡물), 뼛가루.
         output.accept(WINDMILL, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))

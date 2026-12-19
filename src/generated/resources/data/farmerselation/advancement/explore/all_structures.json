@@ -113,6 +113,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "tavern": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "farmerselation:tavern"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "vineyard": {
       "conditions": {
         "player": [
@@ -181,6 +197,9 @@
     ],
     [
       "winery"
+    ],
+    [
+      "tavern"
     ],
     [
       "orchard"

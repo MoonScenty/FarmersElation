@@ -350,6 +350,8 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
                     ModStructures.WINDMILL_TEMPLATE, ModStructures.HAS_WINDMILL, 40, 16, 1_627_404_119),
             new SurfaceStructure(ModStructures.BAKERY, ModStructures.BAKERY_SET, ModStructures.BAKERY_POOL,
                     ModStructures.BAKERY_TEMPLATE, ModStructures.HAS_BAKERY, 44, 18, 1_093_518_847),
+            new SurfaceStructure(ModStructures.TAVERN, ModStructures.TAVERN_SET, ModStructures.TAVERN_POOL,
+                    ModStructures.TAVERN_TEMPLATE, ModStructures.HAS_TAVERN, 46, 18, 1_846_205_693),
             // 오아시스 농장: 사막에만 나서 격자를 조금 촘촘히 한다. 맨 아래 사암 받침층은 땅속에 묻는다.
             new SurfaceStructure(ModStructures.OASIS_FARM, ModStructures.OASIS_FARM_SET, ModStructures.OASIS_FARM_POOL,
                     ModStructures.OASIS_FARM_TEMPLATE, ModStructures.HAS_OASIS_FARM, 32, 12, 1_318_377_401, -1),

@@ -274,14 +274,14 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "decoration": "farmerselation:vineyard",
-              "destination": "farmerselation:on_vineyard_maps",
+              "decoration": "farmerselation:tavern",
+              "destination": "farmerselation:on_tavern_maps",
               "function": "minecraft:exploration_map"
             },
             {
               "function": "minecraft:set_name",
               "name": {
-                "translate": "filled_map.farmerselation.vineyard"
+                "translate": "filled_map.farmerselation.tavern"
               },
               "target": "item_name"
             }

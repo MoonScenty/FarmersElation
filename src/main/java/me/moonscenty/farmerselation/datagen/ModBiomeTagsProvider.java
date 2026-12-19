@@ -40,6 +40,9 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 제과점: 평원, 해바라기 평원, 초원, 눈 덮인 평원 (굴뚝 연기 나는 겨울 빵집).
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_BAKERY)
                 .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.SNOWY_PLAINS);
+        // 선술집: 평원, 해바라기 평원, 사바나, 눈 덮인 평원 (길 가던 사람이 쉬어 가는 너른 들).
+        tag(me.moonscenty.farmerselation.world.ModStructures.HAS_TAVERN)
+                .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA, Biomes.SNOWY_PLAINS);
         // 사암 건조장: 사막.
         tag(me.moonscenty.farmerselation.world.ModStructures.HAS_DRYING_YARD).add(Biomes.DESERT);
         // 오아시스 농장: 사막.

@@ -22,11 +22,11 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** 구조물 발견 발전과제 (설계 문서 12.3): 구조물 안에 들어서면 받고, 열 곳을 모두 받으면 도전 과제가 끝난다. */
+/** 구조물 발견 발전과제 (설계 문서 12.3): 구조물 안에 들어서면 받고, 열한 곳을 모두 받으면 도전 과제가 끝난다. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class StructureAdvancementGameTests {
-    private static final List<String> NAMES = List.of("vineyard", "winery", "orchard", "windmill", "bakery", "oasis_farm", "drying_yard",
+    private static final List<String> NAMES = List.of("vineyard", "winery", "orchard", "windmill", "bakery", "tavern", "oasis_farm", "drying_yard",
             "abandoned_nether_farm", "soul_brewery", "ancient_greenhouse");
 
     private StructureAdvancementGameTests() {
@@ -38,7 +38,7 @@ public final class StructureAdvancementGameTests {
         return holder;
     }
 
-    /** 뿌리 아래 여덟 구조물 발전과제와 도전 과제가 있고, 도전 과제는 여덟 조건을 모두 요구하며 경험치를 준다. */
+    /** 뿌리 아래 열한 구조물 발전과제와 도전 과제가 있고, 도전 과제는 열한 조건을 모두 요구하며 경험치를 준다. */
     @GameTest(template = "empty_5x4x5")
     public static void structureAdvancementsAreLoaded(GameTestHelper helper) {
         AdvancementHolder root = advancement(helper, FarmersElation.id("root"));
@@ -50,7 +50,7 @@ public final class StructureAdvancementGameTests {
         }
         AdvancementHolder all = advancement(helper, FarmersElation.id("explore/all_structures"));
         helper.assertTrue(all.value().display().orElseThrow().getType() == AdvancementType.CHALLENGE, "도전 과제");
-        helper.assertTrue(all.value().requirements().size() == NAMES.size(), "열 조건을 모두: " + all.value().requirements());
+        helper.assertTrue(all.value().requirements().size() == NAMES.size(), "열한 조건을 모두: " + all.value().requirements());
         helper.assertTrue(all.value().criteria().keySet().containsAll(NAMES), "조건 이름: " + all.value().criteria().keySet());
         helper.succeed();
     }
@@ -90,7 +90,7 @@ public final class StructureAdvancementGameTests {
         for (String name : NAMES) {
             player.getAdvancements().award(all, name);
         }
-        helper.assertTrue(player.getAdvancements().getOrStartProgress(all).isDone(), "여덟 곳을 다 찾으면 도전 과제 완료");
+        helper.assertTrue(player.getAdvancements().getOrStartProgress(all).isDone(), "열한 곳을 다 찾으면 도전 과제 완료");
         helper.assertTrue(player.totalExperience >= xp + 100, "경험치 100: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }

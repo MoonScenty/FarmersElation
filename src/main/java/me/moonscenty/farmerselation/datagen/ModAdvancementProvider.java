@@ -57,6 +57,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
     static final List<Discovery> DISCOVERIES = List.of(
             new Discovery("vineyard", ModStructures.VINEYARD, ModItems.RED_GRAPE, null),
             new Discovery("winery", ModStructures.WINERY, ModItems.BOTTLED_WINE, "vineyard"),
+            new Discovery("tavern", ModStructures.TAVERN, ModItems.BEER, "winery"),
             new Discovery("orchard", ModStructures.ORCHARD, ModItems.PEACH, null),
             new Discovery("windmill", ModStructures.WINDMILL, ModItems.MILLSTONE, null),
             new Discovery("bakery", ModStructures.BAKERY, ModItems.CHERRY_PIE, "windmill"),

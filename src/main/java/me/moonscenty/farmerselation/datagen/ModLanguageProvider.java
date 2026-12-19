@@ -293,11 +293,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(CHEF, "Chef");
             structureMaps("orchard", "Orchard Explorer Map", "windmill", "Windmill Explorer Map", "vineyard", "Vineyard Explorer Map",
                     "bakery", "Bakery Explorer Map", "winery", "Winery Explorer Map", "oasis_farm", "Oasis Farm Explorer Map",
-                    "drying_yard", "Drying Yard Explorer Map");
+                    "drying_yard", "Drying Yard Explorer Map", "tavern", "Tavern Explorer Map");
             advancements(
                     "root", "Farmer's Elation", "Farms, kitchens and breweries across three dimensions",
                     "vineyard", "Follow the Grapes", "Find a vineyard",
                     "winery", "Something Aged", "Find a winery",
+                    "tavern", "One for the Road", "Find a tavern",
                     "orchard", "Fenced Fruit", "Find an orchard",
                     "windmill", "Wind-Turned Stone", "Find a windmill",
                     "bakery", "Chimney Smoke", "Find a bakery",
@@ -306,7 +307,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "abandoned_nether_farm", "Cold Ashes", "Find an abandoned Nether farm",
                     "soul_brewery", "Bottled Souls", "Find a soul brewery",
                     "ancient_greenhouse", "Under Starlit Glass", "Find an ancient greenhouse",
-                    "all_structures", "Farmer's Pilgrimage", "Find all ten farm structures",
+                    "all_structures", "Farmer's Pilgrimage", "Find all eleven farm structures",
                     "new_crops", "Fresh from the Field", "Harvest a new crop",
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
@@ -1064,11 +1065,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(CHEF, "요리사");
             structureMaps("orchard", "과수원 탐험 지도", "windmill", "풍차 방앗간 탐험 지도", "vineyard", "포도 농장 탐험 지도",
                     "bakery", "제과점 탐험 지도", "winery", "와인 양조장 탐험 지도", "oasis_farm", "오아시스 농장 탐험 지도",
-                    "drying_yard", "사암 건조장 탐험 지도");
+                    "drying_yard", "사암 건조장 탐험 지도", "tavern", "선술집 탐험 지도");
             advancements(
                     "root", "파머스 일레이션", "세 차원의 밭과 부엌, 양조장",
                     "vineyard", "포도 향기를 따라", "포도 농장을 찾는다",
                     "winery", "오래 묵은 것", "와인 양조장을 찾는다",
+                    "tavern", "한잔하고 가세요", "선술집을 찾는다",
                     "orchard", "열매 맺힌 울타리", "과수원을 찾는다",
                     "windmill", "바람이 돌리는 맷돌", "풍차 방앗간을 찾는다",
                     "bakery", "굴뚝 연기", "제과점을 찾는다",
@@ -1077,7 +1079,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "abandoned_nether_farm", "식은 잿더미", "버려진 네더 농장을 찾는다",
                     "soul_brewery", "병에 담긴 영혼", "영혼 양조장을 찾는다",
                     "ancient_greenhouse", "별빛 유리 아래", "고대 온실을 찾는다",
-                    "all_structures", "농부의 순례", "농장 구조물 열 곳을 모두 찾는다",
+                    "all_structures", "농부의 순례", "농장 구조물 열한 곳을 모두 찾는다",
                     "new_crops", "갓 거둔 것", "새 작물을 거둔다",
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",

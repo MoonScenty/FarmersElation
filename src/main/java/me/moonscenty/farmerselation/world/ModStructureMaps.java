@@ -23,7 +23,8 @@ public record ModStructureMaps(String name, ResourceKey<Structure> structure, in
             new ModStructureMaps("orchard", ModStructures.ORCHARD, 3, 10, "windmill"),
             new ModStructureMaps("windmill", ModStructures.WINDMILL, 3, 10, "bakery"),
             new ModStructureMaps("vineyard", ModStructures.VINEYARD, 4, 12, "winery"),
-            new ModStructureMaps("bakery", ModStructures.BAKERY, 4, 12, "vineyard"),
+            new ModStructureMaps("bakery", ModStructures.BAKERY, 4, 12, "tavern"),
+            new ModStructureMaps("tavern", ModStructures.TAVERN, 5, 14, "vineyard"),
             new ModStructureMaps("winery", ModStructures.WINERY, 5, 14, "oasis_farm"),
             new ModStructureMaps("oasis_farm", ModStructures.OASIS_FARM, 4, 12, "drying_yard"),
             new ModStructureMaps("drying_yard", ModStructures.DRYING_YARD, 3, 10, "orchard"));
