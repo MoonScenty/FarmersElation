@@ -1473,6 +1473,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('W', vectorwing.farmersdelight.common.registry.ModItems.STRAW.get())
                 .unlockedBy("has_straw", has(vectorwing.farmersdelight.common.registry.ModItems.STRAW.get()))
                 .save(output);
+        // 대형 화분: 테라코타 다섯에 흙을 담는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LARGE_POT.get())
+                .pattern("TDT")
+                .pattern("TTT")
+                .define('T', Items.TERRACOTTA)
+                .define('D', ItemTags.DIRT)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
         // 묘목 화분: 벽돌 다섯에 흙을 담는다.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SAPLING_POT.get())
                 .pattern("BDB")

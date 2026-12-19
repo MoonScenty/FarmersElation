@@ -470,6 +470,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
                         .texture("plant", modLoc("block/" + sapling.getId().getPath())).renderType("cutout")));
         // 묘목 화분: 화분만 (나무는 렌더러가 그린다).
         simpleBlockWithItem(ModBlocks.SAPLING_POT.get(), models().getExistingFile(modLoc("block/sapling_pot")));
+        // 대형 화분: 물기가 있으면 흙이 젖은 모습.
+        ModelFile dryPot = models().getExistingFile(modLoc("block/large_pot"));
+        ModelFile moistPot = models().withExistingParent("large_pot_moist", modLoc("block/large_pot")).texture("soil", mcLoc("block/farmland_moist"));
+        getVariantBuilder(ModBlocks.LARGE_POT.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.minecraft.world.level.block.FarmBlock.MOISTURE) > 0 ? moistPot : dryPot).build());
+        simpleBlockItem(ModBlocks.LARGE_POT.get(), dryPot);
 
         // 줄기 작물(네더·엔드, 머스크멜론): 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
         // (바닐라 줄기는 블록 색 처리로 물들지만, 우리 줄기는 색 처리 없이 그림 색 그대로 보인다).

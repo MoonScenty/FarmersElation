@@ -1518,6 +1518,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Warped aged · Otherworldly", "Crystal aged · Crystalline");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.SEASONING_SHELF.get(), "Seasoning Shelf");
+            add(ModBlocks.LARGE_POT.get(), "Large Pot");
             add(ModBlocks.SAPLING_POT.get(), "Sapling Pot");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "Sapling Pot");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "Not growing: too dark");
@@ -2780,6 +2781,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "진홍빛 숙성 · 네더의 매운 풍미", "뒤틀린 숙성 · 이계의 풍미", "수정나무 숙성 · 맑은 수정의 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.SEASONING_SHELF.get(), "조미료 선반");
+            add(ModBlocks.LARGE_POT.get(), "대형 화분");
             add(ModBlocks.SAPLING_POT.get(), "묘목 화분");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "묘목 화분");
             add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "자라지 않음: 너무 어두움");

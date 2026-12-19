@@ -1,0 +1,6 @@
+{
+  "parent": "farmerselation:block/large_pot",
+  "textures": {
+    "soil": "minecraft:block/farmland_moist"
+  }
+}

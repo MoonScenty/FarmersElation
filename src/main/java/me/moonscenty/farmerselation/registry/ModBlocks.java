@@ -1067,6 +1067,14 @@ public final class ModBlocks {
             LIME_SAPLING, PLUM_SAPLING, PERSIMMON_SAPLING, POMEGRANATE_SAPLING, MANGO_SAPLING, ALMOND_SAPLING,
             WALNUT_SAPLING, CHESTNUT_SAPLING, BANANA_SAPLING, COCONUT_SAPLING, GREEN_PLUM_SAPLING, CHERRY_SAPLING,
             CINNAMON_SAPLING, VOID_APPLE_SAPLING, STARLIGHT_APPLE_SAPLING));
+    /** 대형 화분: 어디에나 놓는, 흙이 되지 않는 경작지 ({@link me.moonscenty.farmerselation.block.LargePotBlock}). */
+    public static final DeferredBlock<me.moonscenty.farmerselation.block.LargePotBlock> LARGE_POT = BLOCKS.register("large_pot",
+            () -> new me.moonscenty.farmerselation.block.LargePotBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(1.25F)
+                    .sound(SoundType.DECORATED_POT)
+                    .randomTicks()
+                    .noOcclusion()));
     /** 묘목 화분: 과일나무 묘목이 작은 나무로 자라 열매를 거듭 맺는 화분 ({@link me.moonscenty.farmerselation.block.SaplingPotBlock}). */
     public static final DeferredBlock<me.moonscenty.farmerselation.block.SaplingPotBlock> SAPLING_POT = BLOCKS.register("sapling_pot",
             () -> new me.moonscenty.farmerselation.block.SaplingPotBlock(Block.Properties.of()
