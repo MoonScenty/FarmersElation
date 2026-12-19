@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/safe_raw_fish"
+    },
+    {
+      "tag": "c:foods/safe_raw_fish"
+    },
+    {
+      "item": "farmerselation:wheat_flour"
+    },
+    {
+      "item": "farmerselation:beer"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:battered_fish"
+  }
+}

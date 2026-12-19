@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "item": "farmerselation:wheat_beer"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:beer_cheese_soup"
+  }
+}

@@ -82,6 +82,7 @@ final class ModRecipeProvider extends RecipeProvider {
         barleyFoods(output);
         beers(output);
         fruitWines(output);
+        tavernFoods(output);
         japaneseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
@@ -1571,6 +1572,44 @@ final class ModRecipeProvider extends RecipeProvider {
         fermenting(output, "beer", ModItems.WORT.get(), ModItems.BEER.get());
         fermenting(output, "dark_beer", ModItems.DARK_WORT.get(), ModItems.DARK_BEER.get());
         fermenting(output, "wheat_beer", ModItems.WHEAT_WORT.get(), ModItems.WHEAT_BEER.get());
+    }
+
+    /** 안주 요리 (설계 문서 11.1): 술을 넣은 요리. 술병은 제작대와 냄비가 빈 병으로 돌려준다. */
+    private void tavernFoods(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_FISH.get(), 2)
+                .requires(RAW_FISH)
+                .requires(RAW_FISH)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.BEER.get())
+                .unlockedBy("has_beer", has(ModItems.BEER.get()))
+                .save(output);
+        frying(output, "fried_fish", SizedIngredient.of(ModItems.BATTERED_FISH.get(), 1), ModItems.FRIED_FISH.get(),
+                FryingRecipe.DEFAULT_PROCESSING_TIME);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DARK_BEER_BEEF_STEW.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_BEEF)
+                .addIngredient(Tags.Items.CROPS_CARROT)
+                .addIngredient(Tags.Items.CROPS_POTATO)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.DARK_BEER.get())
+                .unlockedByAnyIngredient(ModItems.DARK_BEER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/dark_beer_beef_stew"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CIDER_BRAISED_PORK.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(Items.APPLE)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.APPLE_CIDER.get())
+                .unlockedByAnyIngredient(ModItems.APPLE_CIDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cider_braised_pork"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BEER_CHEESE_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.WHEAT_BEER.get())
+                .unlockedByAnyIngredient(ModItems.WHEAT_BEER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/beer_cheese_soup"));
     }
 
     /** 과일주 (설계 문서 5.6): 압착기로 짠 주스를 그대로 발효통에 붓고 효모로 띄운다. */

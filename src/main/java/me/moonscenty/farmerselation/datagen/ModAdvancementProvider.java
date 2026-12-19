@@ -230,7 +230,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         obtain(flour, "cooking", "pizza", ModItems.CHEESE_PIZZA.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.CHEESE_PIZZA, ModItems.MUSHROOM_PIZZA, ModItems.SMOKED_MEAT_PIZZA)));
         obtain(flour, "cooking", "fried", ModItems.FRIED_CHICKEN.get(), task, 0, saver, fh,
-                anyOf(items(ModItems.FRENCH_FRIES, ModItems.FRIED_CHICKEN, ModItems.TONKATSU, ModItems.TEMPURA,
+                anyOf(items(ModItems.FRENCH_FRIES, ModItems.FRIED_CHICKEN, ModItems.TONKATSU, ModItems.TEMPURA, ModItems.FRIED_FISH,
                         ModItems.ONION_RINGS, ModItems.DONUT, ModItems.POPCORN)));
         AdvancementHolder fermented = obtain(root, "cooking", "fermented", ModItems.KIMCHI.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.KIMCHI, ModItems.KKAKDUGI, ModItems.PICKLE, ModItems.DOENJANG, ModItems.GOCHUJANG,

@@ -253,6 +253,31 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
+    // 안주 요리 (설계 문서 11.1). 술을 넣어 만들지만 끓이거나 튀기면서 술기운이 날아가 어지럽지 않다. 빈 병은 돌려받는다.
+    /** 생선에 맥주로 갠 튀김옷을 입혔다. 튀김솥에 넣어 맥주 반죽 생선튀김을 만든다. */
+    public static final DeferredItem<Item> BATTERED_FISH = ITEMS.registerSimpleItem("battered_fish");
+    /** 맥주 반죽 생선튀김: 익힌 연어(6)보다 튀김옷만큼 더 든든하다. */
+    public static final DeferredItem<Item> FRIED_FISH = ITEMS.registerSimpleItem("fried_fish",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
+    /** 흑맥주 소고기 스튜: 소고기와 뿌리채소를 흑맥주에 졸인다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> DARK_BEER_BEEF_STEW = ITEMS.register("dark_beer_beef_stew",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 사과주 돼지고기 조림: 돼지고기와 사과를 사과주에 조린다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CIDER_BRAISED_PORK = ITEMS.register("cider_braised_pork",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 밀맥주 치즈 수프: 치즈와 버터를 밀맥주에 녹인다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BEER_CHEESE_SOUP = ITEMS.register("beer_cheese_soup",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+
     // 일본 요리 (설계 문서 11.1). 초밥은 FD 대구·연어 초밥을 그대로 쓴다.
     /** 주먹밥: 쌀밥에 익힌 생선을 넣고 김(말린 다시마)으로 싸서 둘. 빨리 먹는 휴대 음식. */
     public static final DeferredItem<Item> ONIGIRI = ITEMS.registerSimpleItem("onigiri",

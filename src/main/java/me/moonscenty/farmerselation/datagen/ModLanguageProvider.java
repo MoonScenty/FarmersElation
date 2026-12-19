@@ -435,6 +435,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "Apple Cider");
             add(ModItems.PEAR_WINE.get(), "Pear Wine");
             add(ModItems.PEACH_WINE.get(), "Peach Wine");
+            add(ModItems.BATTERED_FISH.get(), "Battered Fish");
+            add(ModItems.FRIED_FISH.get(), "Beer-Battered Fish");
+            add(ModItems.DARK_BEER_BEEF_STEW.get(), "Dark Beer Beef Stew");
+            add(ModItems.CIDER_BRAISED_PORK.get(), "Cider-Braised Pork");
+            add(ModItems.BEER_CHEESE_SOUP.get(), "Beer Cheese Soup");
             add(ModItems.ONIGIRI.get(), "Onigiri");
             add(ModItems.UDON.get(), "Udon");
             add(ModItems.RAMEN.get(), "Ramen");
@@ -1188,6 +1193,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.APPLE_CIDER.get(), "사과주");
             add(ModItems.PEAR_WINE.get(), "배주");
             add(ModItems.PEACH_WINE.get(), "복숭아주");
+            add(ModItems.BATTERED_FISH.get(), "맥주 반죽 입힌 생선");
+            add(ModItems.FRIED_FISH.get(), "맥주 반죽 생선튀김");
+            add(ModItems.DARK_BEER_BEEF_STEW.get(), "흑맥주 소고기 스튜");
+            add(ModItems.CIDER_BRAISED_PORK.get(), "사과주 돼지고기 조림");
+            add(ModItems.BEER_CHEESE_SOUP.get(), "밀맥주 치즈 수프");
             add(ModItems.ONIGIRI.get(), "주먹밥");
             add(ModItems.UDON.get(), "우동");
             add(ModItems.RAMEN.get(), "라멘");
