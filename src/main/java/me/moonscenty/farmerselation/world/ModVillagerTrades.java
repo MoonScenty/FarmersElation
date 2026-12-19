@@ -120,6 +120,7 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.BARLEY_BREAD, null, 1, 4), new Sell(1, ModItems.BARLEY_TEA, null, 1, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
+            new Sell(2, ModItems.KIMBAP, null, 1, 2),
             new Sell(3, ModItems.CHEESE_PIZZA, null, 3, 1), new Sell(3, ModItems.FRIED_CHICKEN, null, 2, 1),
             new Sell(3, ModItems.UDON, null, 2, 1), new Sell(3, ModItems.TONKATSU, null, 2, 1), new Sell(3, ModItems.TEMPURA, null, 3, 2),
             new Sell(3, ModItems.FRIED_FISH, null, 3, 2), new Sell(3, ModItems.BEER_CHEESE_SOUP, null, 2, 1),

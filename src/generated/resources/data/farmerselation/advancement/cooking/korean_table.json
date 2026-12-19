@@ -81,6 +81,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "kimbap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimbap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "kimchi_fried_rice": {
       "conditions": {
         "items": [
@@ -210,6 +220,9 @@
     ],
     [
       "steamed_pear"
+    ],
+    [
+      "kimbap"
     ]
   ],
   "rewards": {

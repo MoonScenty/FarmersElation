@@ -172,7 +172,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 일본 요리: 우동과 라멘은 수프. 주먹밥과 덴푸라는 FD 간식, 나머지는 FD 식사.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());
         tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get());
-        tag(ModTags.Items.SNACKS).add(ModItems.ONIGIRI.get(), ModItems.TEMPURA.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ONIGIRI.get(), ModItems.TEMPURA.get(), ModItems.KIMBAP.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             tag(set.itemTag()).add(set.block().get().asItem());

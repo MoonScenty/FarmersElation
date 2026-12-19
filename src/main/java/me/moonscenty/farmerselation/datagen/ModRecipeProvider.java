@@ -558,6 +558,15 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.SOY_SAUCE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/soy_sauce_egg_rice"));
+        // 김밥: 쌀밥 그릇은 주먹밥처럼 제작대에 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.KIMBAP.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.COOKED_RICE.get())
+                .requires(Items.DRIED_KELP)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.FRIED_EGG.get())
+                .requires(Items.CARROT)
+                .requires(ModItems.CUCUMBER.get())
+                .unlockedBy("has_cooked_rice", has(vectorwing.farmersdelight.common.registry.ModItems.COOKED_RICE.get()))
+                .save(output);
         // 석쇠: 쇠창살 그물을 무쇠 화로(철 주괴 다섯) 위에 얹는다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GRILL.get())
                 .pattern("BBB")

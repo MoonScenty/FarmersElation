@@ -1295,6 +1295,9 @@ public final class ModItems {
     public static final DeferredItem<ConsumableItem> SOY_SAUCE_EGG_RICE = ITEMS.register("soy_sauce_egg_rice",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                     new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()), true));
+    /** 김밥: 쌀밥에 달걀부침, 당근, 오이를 넣고 김(말린 다시마)으로 만 휴대 음식. 빨리 먹는다. */
+    public static final DeferredItem<Item> KIMBAP = ITEMS.registerSimpleItem("kimbap",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).fast().build()));
     // 석쇠: 숯불에 직화로 굽는다. 양념에 재운 고기는 석쇠에서만 굽는다.
     public static final DeferredItem<BlockItem> GRILL = blockItem("grill", () -> ModBlocks.GRILL.get());
     public static final DeferredItem<Item> MARINATED_BEEF = ITEMS.registerSimpleItem("marinated_beef");

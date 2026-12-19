@@ -104,7 +104,7 @@ public final class ChefGameTests {
                 && o.getCostA().getCount() == 16 && o.getResult().is(Items.EMERALD)), "신참: 볶은 보리 16");
         List<List<Item>> dishes = List.of(
                 List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get()),
-                List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get()),
+                List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get(), ModItems.KIMBAP.get()),
                 List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
                         ModItems.BEER_CHEESE_SOUP.get(), ModItems.PAJEON.get()),
                 List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get(),

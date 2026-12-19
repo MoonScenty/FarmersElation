@@ -337,7 +337,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "Have You Eaten?", "Obtain a Korean dish",
                     "kimchi_kitchen", "Never Without Kimchi", "Obtain kimchi, kkakdugi, kimchi jjigae and kimchi fried rice",
                     "rainy_day", "When It Rains", "Obtain pajeon and makgeolli",
-                    "korean_table", "A Korean Table", "Obtain all fifteen Korean dishes, from bibimbap to honey steamed pear",
+                    "korean_table", "A Korean Table", "Obtain all sixteen Korean dishes, from bibimbap to honey steamed pear",
                     "tavern_dish", "Something to Go with It", "Obtain a dish made with beer, fruit wine or rice wine",
                     "tavern_table", "The Tavern Table", "Obtain beer-battered fish, dark beer beef stew, cider-braised pork, pear wine chicken, peach wine salmon, beer cheese soup, cheongju-steamed cod and pajeon",
                     "grapes", "Grape Harvest", "Pick grapes",
@@ -604,6 +604,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.TTEOKBOKKI.get(), "Tteokbokki");
             add(ModItems.BIBIMBAP.get(), "Bibimbap");
             add(ModItems.SOY_SAUCE_EGG_RICE.get(), "Soy Sauce Egg Rice");
+            add(ModItems.KIMBAP.get(), "Gimbap");
             add(ModItems.KIMCHI_JJIGAE.get(), "Kimchi Jjigae");
             add(ModItems.KIMCHI_FRIED_RICE.get(), "Kimchi Fried Rice");
             add(ModItems.GRAPE_JUICE.get(), "Grape Juice");
@@ -1123,7 +1124,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "밥은 먹었어?", "한국 요리를 하나 얻는다",
                     "kimchi_kitchen", "김치 없이는 못 살아", "김치, 깍두기, 김치찌개, 김치볶음밥을 모두 얻는다",
                     "rainy_day", "비 오는 날엔", "파전과 막걸리를 모두 얻는다",
-                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 열다섯 가지를 모두 얻는다",
+                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 열여섯 가지를 모두 얻는다",
                     "tavern_dish", "술에는 안주", "맥주, 과일주, 쌀 술을 넣은 안주 요리를 하나 얻는다",
                     "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프, 청주 대구찜, 파전을 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
@@ -1390,6 +1391,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.TTEOKBOKKI.get(), "떡볶이");
             add(ModItems.BIBIMBAP.get(), "비빔밥");
             add(ModItems.SOY_SAUCE_EGG_RICE.get(), "간장계란밥");
+            add(ModItems.KIMBAP.get(), "김밥");
             add(ModItems.KIMCHI_JJIGAE.get(), "김치찌개");
             add(ModItems.KIMCHI_FRIED_RICE.get(), "김치볶음밥");
             add(ModItems.GRAPE_JUICE.get(), "포도 주스");

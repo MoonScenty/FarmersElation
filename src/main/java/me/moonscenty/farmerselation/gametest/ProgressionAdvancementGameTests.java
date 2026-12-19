@@ -148,7 +148,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 열다섯 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
+    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 열여섯 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void koreanTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -162,7 +162,7 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.JEYUK.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(),
                 ModItems.CHEESE_TTEOKBOKKI.get(), ModItems.KIMCHI_FRIED_RICE.get(), ModItems.SOY_SAUCE_EGG_RICE.get(),
                 ModItems.BARLEY_RICE.get(), ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.PAJEON.get(),
-                ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get()));
+                ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get(), ModItems.KIMBAP.get()));
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }
