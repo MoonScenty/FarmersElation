@@ -281,6 +281,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.SEASONING_SHELF.get(), shelfModel);
         simpleBlockItem(ModBlocks.SEASONING_SHELF.get(), shelfModel);
 
+        // 서빙 접시: 접시만 돌린다 (음식은 렌더러가 그린다).
+        ModelFile plateModel = models().getExistingFile(modLoc("block/serving_plate"));
+        horizontalBlock(ModBlocks.SERVING_PLATE.get(), plateModel);
+        simpleBlockItem(ModBlocks.SERVING_PLATE.get(), plateModel);
+
         // 농산물 바구니: 바구니만 돌린다 (담긴 것은 렌더러가 그린다).
         ModelFile produceBasketModel = models().getExistingFile(modLoc("block/produce_basket"));
         horizontalBlock(ModBlocks.PRODUCE_BASKET.get(), produceBasketModel);

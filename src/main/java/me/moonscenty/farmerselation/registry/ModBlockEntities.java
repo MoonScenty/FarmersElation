@@ -146,6 +146,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineCoolerBlockEntity>> WINE_COOLER =
             BLOCK_ENTITY_TYPES.register("wine_cooler",
                     () -> BlockEntityType.Builder.of(WineCoolerBlockEntity::new, ModBlocks.WINE_COOLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.farmerselation.block.entity.ServingPlateBlockEntity>> SERVING_PLATE =
+            BLOCK_ENTITY_TYPES.register("serving_plate",
+                    () -> BlockEntityType.Builder.of(me.moonscenty.farmerselation.block.entity.ServingPlateBlockEntity::new, ModBlocks.SERVING_PLATE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SeasoningShelfBlockEntity>> SEASONING_SHELF =
             BLOCK_ENTITY_TYPES.register("seasoning_shelf",
                     () -> BlockEntityType.Builder.of(SeasoningShelfBlockEntity::new, ModBlocks.SEASONING_SHELF.get()).build(null));

@@ -32,6 +32,8 @@ public final class ModCapabilities {
         event.registerBlockEntity(item, ModBlockEntities.COMPOST_BIN.get(), (be, side) -> be.automation(side));
         // 조미료 선반: 위·옆에서 채우고 아래로 꺼낸다.
         event.registerBlockEntity(item, ModBlockEntities.SEASONING_SHELF.get(), (be, side) -> be.automation(side));
+        // 서빙 접시: 위·옆에서 차리고 아래로 치운다.
+        event.registerBlockEntity(item, ModBlockEntities.SERVING_PLATE.get(), (be, side) -> be.automation(side));
         // 농산물 바구니: 위·옆에서 채우고 아래로 꺼낸다.
         event.registerBlockEntity(item, ModBlockEntities.PRODUCE_BASKET.get(), (be, side) -> be.automation(side));
         // 발효 항아리: 위·옆에서 버무린 재료를 넣고, 아래로 다 익은 김치·깍두기를 꺼낸다.

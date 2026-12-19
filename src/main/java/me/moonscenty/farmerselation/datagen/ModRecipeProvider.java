@@ -1526,6 +1526,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('N', Items.IRON_NUGGET)
                 .unlockedBy("has_mug_drink", has(me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity.MUG_DRINKS))
                 .save(output);
+        // 서빙 접시: 벽돌 셋을 빚고 하얀 유약을 바른다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SERVING_PLATE.get(), 2)
+                .pattern(" W ")
+                .pattern("BBB")
+                .define('W', Tags.Items.DYES_WHITE)
+                .define('B', Items.BRICK)
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
         // 조미료 선반: 나무 반 블록 두 줄 사이에 막대 기둥 둘과 유리병.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SEASONING_SHELF.get())
                 .pattern("HHH")

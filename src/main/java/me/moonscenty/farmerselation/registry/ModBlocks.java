@@ -548,6 +548,13 @@ public final class ModBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()
                     .ignitedByLava()));
+    /** 서빙 접시: 음식 한 가지를 네 개까지 차려 놓고 그 자리에서 먹는다 ({@link me.moonscenty.farmerselation.block.ServingPlateBlock}). */
+    public static final DeferredBlock<me.moonscenty.farmerselation.block.ServingPlateBlock> SERVING_PLATE = BLOCKS.register("serving_plate",
+            () -> new me.moonscenty.farmerselation.block.ServingPlateBlock(Block.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(0.3F)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()));
     /** 조미료 선반: 벽에 붙이는 얇은 두 줄 선반. 여섯 칸에 조미료를 한 묶음씩 둔다 ({@link SeasoningShelfBlock}). */
     public static final DeferredBlock<SeasoningShelfBlock> SEASONING_SHELF = BLOCKS.register("seasoning_shelf",
             () -> new SeasoningShelfBlock(Block.Properties.of()

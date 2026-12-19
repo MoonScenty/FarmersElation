@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/serving_plate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/serving_plate"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/serving_plate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/serving_plate",
+      "y": 270
+    }
+  }
+}
