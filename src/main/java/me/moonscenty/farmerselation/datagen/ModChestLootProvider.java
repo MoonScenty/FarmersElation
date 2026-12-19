@@ -149,6 +149,8 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.PRETZEL.get(), 2, 4, 4))
                         .add(count(ModItems.BAGEL.get(), 2, 4, 4))
                         .add(count(ModItems.MACARON.get(), 2, 5, 2))
+                        .add(count(ModItems.CREAM_PUFF.get(), 1, 3, 3))
+                        .add(count(ModItems.CHOCOLATE.get(), 1, 3, 3))
                         .add(count(Items.PUMPKIN_PIE, 1, 2, 3))));
         // 선술집: 술 2~4묶음 (맥주가 흔하고 과일주와 쌀 술, 벌꿀주, 베리 와인은 가끔), 안주 요리 1~2묶음, 술과 안주 재료 2~3묶음.
         output.accept(TAVERN, LootTable.lootTable()

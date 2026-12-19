@@ -21,6 +21,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cafe_mocha": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cafe_mocha"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "coffee": {
       "conditions": {
         "items": [
@@ -80,6 +90,9 @@
     ],
     [
       "cafe_latte"
+    ],
+    [
+      "cafe_mocha"
     ]
   ],
   "sends_telemetry_event": true

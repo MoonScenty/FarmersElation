@@ -247,14 +247,17 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.CHEESE_PIZZA_SLICE.get(), ModItems.MUSHROOM_PIZZA_SLICE.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get(),
                 ModItems.FLAME_PEPPER_FRITTERS.get(), ModItems.BLAZE_POPCORN.get(), ModItems.VOID_POTATO_FRIES.get(),
                 ModItems.STARLIGHT_CROISSANT.get());
-        tag(ModTags.Items.SWEETS).add(ModItems.CUSTARD_PUDDING.get(), ModItems.CHEESECAKE.get(), ModItems.MACARON.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.CUSTARD_PUDDING.get(), ModItems.CHEESECAKE.get(), ModItems.MACARON.get(),
+                ModItems.CHOCOLATE.get(), ModItems.CARAMEL.get(), ModItems.CREAM_PUFF.get(), ModItems.TIRAMISU.get(), ModItems.STRAWBERRY_SHORTCAKE.get(),
+                ModItems.MILK_ICE_CREAM.get(), ModItems.STRAWBERRY_ICE_CREAM.get(), ModItems.CHOCOLATE_ICE_CREAM.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.CARAMEL_POPCORN.get());
         tag(ModTags.Items.SNACKS).add(ModItems.PRETZEL.get(), ModItems.BAGEL.get());
         tag(ModTags.Items.SWEETS).add(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(),
                 ModItems.STEAMED_PEAR.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
                 ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), ModItems.GALAXY_CAKE.get(), ModItems.GALAXY_CAKE_SLICE.get(),
                 ModItems.DRAGON_BERRY_TART.get(), ModItems.STARLIGHT_ICE_CREAM.get(), ModItems.VOID_ICE_CREAM.get(),
                 ModItems.CHORUS_JELLY.get(), ModItems.CHORUS_FRUIT_SALAD.get());
-        tag(ModTags.Items.DRINKS).add(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get(), ModItems.CAFE_MOCHA.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

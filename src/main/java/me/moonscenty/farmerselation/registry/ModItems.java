@@ -133,6 +133,12 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200), 1.0F).build())));
+    /** 카페모카: 성급함 1분, 신속 30초. 빈 병이 남는다. */
+    public static final DeferredItem<DrinkableItem> CAFE_MOCHA = ITEMS.register("cafe_mocha",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build())));
     /** 카페라떼: 성급함 1분. 빈 병이 남는다. */
     public static final DeferredItem<DrinkableItem> CAFE_LATTE = ITEMS.register("cafe_latte",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
@@ -607,6 +613,44 @@ public final class ModItems {
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                     new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F)
                             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build()), true));
+    public static final DeferredItem<Item> CARAMEL_POPCORN = ITEMS.registerSimpleItem("caramel_popcorn",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).fast().build()));
+    // 생크림, 초콜릿, 캐러멜 (설계 문서 10장)과 그것을 쓰는 디저트.
+    public static final DeferredItem<Item> WHIPPED_CREAM = ITEMS.registerSimpleItem("whipped_cream");
+    public static final DeferredItem<Item> CHOCOLATE = ITEMS.registerSimpleItem("chocolate",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));
+    public static final DeferredItem<Item> CARAMEL = ITEMS.registerSimpleItem("caramel",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).fast().build()));
+    public static final DeferredItem<Item> RAW_CHOUX = ITEMS.registerSimpleItem("raw_choux");
+    public static final DeferredItem<Item> CHOUX = ITEMS.registerSimpleItem("choux",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).build()));
+    /** 슈크림: 구운 슈에 생크림을 채웠다. */
+    public static final DeferredItem<Item> CREAM_PUFF = ITEMS.registerSimpleItem("cream_puff",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).build()));
+    /** 티라미수: 커피가 들어 신속 30초. */
+    public static final DeferredItem<ConsumableItem> TIRAMISU = ITEMS.register("tiramisu",
+            () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F)
+                    .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F).build()), true));
+    public static final DeferredItem<Item> STRAWBERRY_SHORTCAKE = ITEMS.registerSimpleItem("strawberry_shortcake",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F).build()));
+    /** 우유 아이스크림: 편안함 1분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> MILK_ICE_CREAM = ITEMS.register("milk_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
+    /** 딸기 아이스크림: 재생 5초. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> STRAWBERRY_ICE_CREAM = ITEMS.register("strawberry_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F)
+                            .build()), true));
+    /** 초콜릿 아이스크림: 신속 30초. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CHOCOLATE_ICE_CREAM = ITEMS.register("chocolate_ice_cream",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600), 1.0F)
+                            .build()), true));
     /** 옥수수 알을 튀겨 터뜨렸다. 주전부리라 배는 덜 차지만 빨리 먹는다. */
     public static final DeferredItem<Item> POPCORN = ITEMS.registerSimpleItem("popcorn",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).fast().build()));

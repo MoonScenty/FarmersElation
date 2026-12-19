@@ -92,6 +92,7 @@ final class ModRecipeProvider extends RecipeProvider {
         roastPig(output);
         teaAndCoffee(output);
         sausageAndSauces(output);
+        creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -2075,6 +2076,93 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.SAUSAGE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/budae_jjigae"));
+    }
+
+    /** 생크림, 초콜릿, 캐러멜 (설계 문서 10장)과 디저트. 초콜릿과 캐러멜은 냄비에 졸이고, 슈는 화덕에 구워 생크림을 채운다. */
+    private void creamAndChocolate(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WHIPPED_CREAM.get())
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .requires(Items.SUGAR)
+                .unlockedBy("has_milk", has(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk"))))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHOCOLATE.get(), 2, 200, 0.35F)
+                .addIngredient(Items.COCOA_BEANS, 2)
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .unlockedByAnyIngredient(Items.COCOA_BEANS)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/chocolate"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CARAMEL.get(), 2, 200, 0.35F)
+                .addIngredient(Items.SUGAR, 2)
+                .addIngredient(ModItems.BUTTER.get())
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .unlockedByAnyIngredient(ModItems.BUTTER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/caramel"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_CHOUX.get(), 4)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.BUTTER.get())
+                .requires(Tags.Items.EGGS)
+                .unlockedBy("has_butter", has(ModItems.BUTTER.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/choux"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_CHOUX.get()),
+                        new ItemStack(ModItems.CHOUX.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CREAM_PUFF.get(), 2)
+                .requires(ModItems.CHOUX.get(), 2)
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .unlockedBy("has_choux", has(ModItems.CHOUX.get()))
+                .save(output);
+        // 티라미수: 커피 병이 제작대에 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.TIRAMISU.get(), 2)
+                .requires(ModItems.MILK_BREAD.get())
+                .requires(ModItems.COFFEE.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Items.COCOA_BEANS)
+                .unlockedBy("has_coffee", has(ModItems.COFFEE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STRAWBERRY_SHORTCAKE.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.CAKE_SLICE.get(), 2)
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.STRAWBERRY.get(), 2)
+                .unlockedBy("has_whipped_cream", has(ModItems.WHIPPED_CREAM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MILK_ICE_CREAM.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(Items.SUGAR)
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_whipped_cream", has(ModItems.WHIPPED_CREAM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.STRAWBERRY_ICE_CREAM.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.STRAWBERRY.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_whipped_cream", has(ModItems.WHIPPED_CREAM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_ICE_CREAM.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.CHOCOLATE.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_whipped_cream", has(ModItems.WHIPPED_CREAM.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CARAMEL_POPCORN.get(), 2)
+                .requires(ModItems.POPCORN.get(), 2)
+                .requires(ModItems.CARAMEL.get())
+                .unlockedBy("has_caramel", has(ModItems.CARAMEL.get()))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CAFE_MOCHA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.GROUND_COFFEE.get(), 2)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(ModItems.CHOCOLATE.get())
+                .unlockedByAnyIngredient(ModItems.GROUND_COFFEE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/cafe_mocha"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

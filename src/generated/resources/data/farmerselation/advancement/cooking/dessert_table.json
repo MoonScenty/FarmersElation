@@ -21,6 +21,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cream_puff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cream_puff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "custard_pudding": {
       "conditions": {
         "items": [
@@ -60,6 +70,26 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "strawberry_shortcake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:strawberry_shortcake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tiramisu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:tiramisu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -93,6 +123,15 @@
     ],
     [
       "macaron"
+    ],
+    [
+      "cream_puff"
+    ],
+    [
+      "tiramisu"
+    ],
+    [
+      "strawberry_shortcake"
     ]
   ],
   "sends_telemetry_event": true

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:wheat_flour"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:raw_choux"
+  }
+}

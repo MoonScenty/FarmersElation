@@ -335,9 +335,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon, omurice and tempura",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
-                    "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake and a macaron",
-                    "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee or a cafe latte",
-                    "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee and a cafe latte",
+                    "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake, a macaron, a cream puff, tiramisu and strawberry shortcake",
+                    "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee, a cafe latte or a cafe mocha",
+                    "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee, a cafe latte and a cafe mocha",
                     "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog and potato salad",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
@@ -566,6 +566,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "Marinated Beef");
             add(ModItems.MARINATED_PORK.get(), "Gochujang Marinated Pork");
             add(ModItems.BULGOGI.get(), "Bulgogi");
+            add(ModItems.WHIPPED_CREAM.get(), "Whipped Cream");
+            add(ModItems.CHOCOLATE.get(), "Chocolate");
+            add(ModItems.CARAMEL.get(), "Caramel");
+            add(ModItems.RAW_CHOUX.get(), "Raw Choux");
+            add(ModItems.CHOUX.get(), "Choux");
+            add(ModItems.CREAM_PUFF.get(), "Cream Puff");
+            add(ModItems.TIRAMISU.get(), "Tiramisu");
+            add(ModItems.STRAWBERRY_SHORTCAKE.get(), "Strawberry Shortcake");
+            add(ModItems.MILK_ICE_CREAM.get(), "Milk Ice Cream");
+            add(ModItems.STRAWBERRY_ICE_CREAM.get(), "Strawberry Ice Cream");
+            add(ModItems.CHOCOLATE_ICE_CREAM.get(), "Chocolate Ice Cream");
+            add(ModItems.CAFE_MOCHA.get(), "Cafe Mocha");
+            add(ModItems.CARAMEL_POPCORN.get(), "Caramel Popcorn");
             add(ModItems.KETCHUP.get(), "Ketchup");
             add(ModItems.MAYONNAISE.get(), "Mayonnaise");
             add(ModItems.RAW_SAUSAGE.get(), "Raw Sausage");
@@ -1196,9 +1209,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 오므라이스, 덴푸라를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
-                    "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱을 모두 얻는다",
-                    "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼 중 하나를 우린다",
-                    "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼를 모두 얻는다",
+                    "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱, 슈크림, 티라미수, 딸기 생크림 케이크를 모두 얻는다",
+                    "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카 중 하나를 우린다",
+                    "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카를 모두 얻는다",
                     "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
@@ -1427,6 +1440,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "간장 양념 소고기");
             add(ModItems.MARINATED_PORK.get(), "고추장 양념 돼지고기");
             add(ModItems.BULGOGI.get(), "불고기");
+            add(ModItems.WHIPPED_CREAM.get(), "생크림");
+            add(ModItems.CHOCOLATE.get(), "초콜릿");
+            add(ModItems.CARAMEL.get(), "캐러멜");
+            add(ModItems.RAW_CHOUX.get(), "날 슈");
+            add(ModItems.CHOUX.get(), "슈");
+            add(ModItems.CREAM_PUFF.get(), "슈크림");
+            add(ModItems.TIRAMISU.get(), "티라미수");
+            add(ModItems.STRAWBERRY_SHORTCAKE.get(), "딸기 생크림 케이크");
+            add(ModItems.MILK_ICE_CREAM.get(), "우유 아이스크림");
+            add(ModItems.STRAWBERRY_ICE_CREAM.get(), "딸기 아이스크림");
+            add(ModItems.CHOCOLATE_ICE_CREAM.get(), "초콜릿 아이스크림");
+            add(ModItems.CAFE_MOCHA.get(), "카페모카");
+            add(ModItems.CARAMEL_POPCORN.get(), "캐러멜 팝콘");
             add(ModItems.KETCHUP.get(), "케첩");
             add(ModItems.MAYONNAISE.get(), "마요네즈");
             add(ModItems.RAW_SAUSAGE.get(), "생소시지");

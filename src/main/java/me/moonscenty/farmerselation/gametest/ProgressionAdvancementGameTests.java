@@ -164,14 +164,15 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 빵 다섯, 디저트 여섯을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
+    /** 빵 다섯, 디저트 아홉을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void breadAndDessertGoalsNeedWholeSets(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         var sets = java.util.Map.of(
                 "cooking/every_bread", List.<ItemLike>of(ModItems.BARLEY_BREAD.get(), ModItems.BAGUETTE.get(), ModItems.MILK_BREAD.get(), ModItems.PRETZEL.get(), ModItems.BAGEL.get()),
                 "cooking/dessert_table", List.<ItemLike>of(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(), ModItems.CUSTARD_PUDDING.get(),
-                        ModItems.CHEESECAKE.get(), ModItems.MACARON.get()));
+                        ModItems.CHEESECAKE.get(), ModItems.MACARON.get(), ModItems.CREAM_PUFF.get(), ModItems.TIRAMISU.get(),
+                        ModItems.STRAWBERRY_SHORTCAKE.get()));
         for (ItemLike raw : List.of(ModItems.RAW_BAGUETTE.get(), ModItems.RAW_MACARON.get(), ModItems.RAW_CHEESECAKE.get())) {
             obtain(player, new ItemStack(raw));
         }
@@ -194,14 +195,14 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 차나 커피 한 잔으로 첫 과제를, 다섯 가지를 모두 얻어야 "동네 찻집 주인". 잎과 콩은 치지 않는다. */
+    /** 차나 커피 한 잔으로 첫 과제를, 여섯 가지를 모두 얻어야 "동네 찻집 주인". 잎과 콩은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void baristaNeedsEveryCup(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (ItemLike raw : List.of(ModItems.TEA_LEAVES.get(), ModItems.GREEN_TEA_LEAVES.get(), ModItems.BLACK_TEA_LEAVES.get(), ModItems.GROUND_COFFEE.get())) {
             obtain(player, new ItemStack(raw));
         }
-        needsEvery(helper, player, "cooking/tea_time", "cooking/barista", List.of(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get()));
+        needsEvery(helper, player, "cooking/tea_time", "cooking/barista", List.of(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get(), ModItems.CAFE_MOCHA.get()));
         helper.succeed();
     }
 

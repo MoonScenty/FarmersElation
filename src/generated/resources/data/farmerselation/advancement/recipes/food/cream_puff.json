@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_choux": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:choux"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:cream_puff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_choux"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:cream_puff"
+    ]
+  }
+}
