@@ -1,0 +1,769 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/anvil",
+    "metal": "minecraft:block/anvil",
+    "post": "minecraft:block/stripped_spruce_log"
+  },
+  "elements": [
+    {
+      "name": "기둥",
+      "from": [
+        0.05,
+        0,
+        7.25
+      ],
+      "to": [
+        1.05,
+        7,
+        8.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "받침",
+      "from": [
+        0.05,
+        7,
+        6
+      ],
+      "to": [
+        1.05,
+        7.5,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            10,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            10,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "갈래",
+      "from": [
+        0.05,
+        7.5,
+        6
+      ],
+      "to": [
+        1.05,
+        9.75,
+        6.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "갈래",
+      "from": [
+        0.05,
+        7.5,
+        9.25
+      ],
+      "to": [
+        1.05,
+        9.75,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "기둥",
+      "from": [
+        14.95,
+        0,
+        7.25
+      ],
+      "to": [
+        15.95,
+        7,
+        8.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.0,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "받침",
+      "from": [
+        14.95,
+        7,
+        6
+      ],
+      "to": [
+        15.95,
+        7.5,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.5
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            10,
+            0.5
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            10,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "갈래",
+      "from": [
+        14.95,
+        7.5,
+        6
+      ],
+      "to": [
+        15.95,
+        9.75,
+        6.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "갈래",
+      "from": [
+        14.95,
+        7.5,
+        9.25
+      ],
+      "to": [
+        15.95,
+        9.75,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            0.75
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            7.0,
+            2.25
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.75,
+            2.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "꼬챙이",
+      "from": [
+        -0.5,
+        7.6,
+        7.6
+      ],
+      "to": [
+        16.5,
+        8.4,
+        8.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            16,
+            0.8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.8,
+            0.8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.8,
+            0.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "손잡이",
+      "from": [
+        16.5,
+        5.6,
+        7.6
+      ],
+      "to": [
+        17,
+        8.4,
+        8.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.5,
+            0.8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.5,
+            0.8
+          ]
+        },
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.5,
+            2.8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.5,
+            2.8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.8,
+            2.8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            6.8,
+            2.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "손잡이 자루",
+      "from": [
+        17,
+        5.6,
+        7.6
+      ],
+      "to": [
+        18.25,
+        6.4,
+        8.4
+      ],
+      "faces": {
+        "down": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.25,
+            0.8
+          ]
+        },
+        "up": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.25,
+            0.8
+          ]
+        },
+        "north": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.25,
+            0.8
+          ]
+        },
+        "south": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            7.25,
+            0.8
+          ]
+        },
+        "west": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            6.8,
+            0.8
+          ]
+        },
+        "east": {
+          "texture": "#post",
+          "uv": [
+            6,
+            0,
+            6.8,
+            0.8
+          ]
+        }
+      }
+    }
+  ]
+}

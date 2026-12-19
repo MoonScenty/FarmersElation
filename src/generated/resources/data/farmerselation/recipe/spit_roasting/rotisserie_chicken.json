@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:spit_roasting",
+  "ingredient": {
+    "item": "farmerselation:seasoned_whole_chicken"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:rotisserie_chicken"
+  }
+}

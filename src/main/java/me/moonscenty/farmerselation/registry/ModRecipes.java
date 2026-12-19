@@ -12,6 +12,7 @@ import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
+import me.moonscenty.farmerselation.recipe.RotisserieRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
 import me.moonscenty.farmerselation.recipe.PreservingRecipe;
@@ -78,6 +79,12 @@ public final class ModRecipes {
             RECIPE_TYPES.register("smoking", () -> RecipeType.simple(FarmersElation.id("smoking")));
     public static final DeferredHolder<RecipeSerializer<?>, SmokehouseRecipe.Serializer> SMOKEHOUSE_SERIALIZER =
             RECIPE_SERIALIZERS.register("smoking", SmokehouseRecipe.Serializer::new);
+
+    /** 회전식 구이대 꼬챙이 구이 (통닭구이, 케밥 고기, 포르케타). 열원 위에서만 익는다. */
+    public static final DeferredHolder<RecipeType<?>, RecipeType<RotisserieRecipe>> ROTISSERIE =
+            RECIPE_TYPES.register("spit_roasting", () -> RecipeType.simple(FarmersElation.id("spit_roasting")));
+    public static final DeferredHolder<RecipeSerializer<?>, RotisserieRecipe.Serializer> ROTISSERIE_SERIALIZER =
+            RECIPE_SERIALIZERS.register("spit_roasting", RotisserieRecipe.Serializer::new);
 
     /** 숙성 선반 숙성 (생치즈 덩이 → 숙성 치즈 덩이). */
     public static final DeferredHolder<RecipeType<?>, RecipeType<AgingRecipe>> AGING =

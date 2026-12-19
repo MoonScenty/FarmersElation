@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:spit_roasting",
+  "ingredient": {
+    "item": "farmerselation:raw_kebab_meat"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:kebab_meat"
+  }
+}

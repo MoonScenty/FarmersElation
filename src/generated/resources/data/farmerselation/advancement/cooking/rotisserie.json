@@ -1,0 +1,60 @@
+{
+  "parent": "farmerselation:cooking/pizza",
+  "criteria": {
+    "doner_kebab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:doner_kebab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "porchetta": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:porchetta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rotisserie_chicken": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rotisserie_chicken"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.rotisserie.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:rotisserie_chicken"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.rotisserie.title"
+    }
+  },
+  "requirements": [
+    [
+      "rotisserie_chicken"
+    ],
+    [
+      "porchetta"
+    ],
+    [
+      "doner_kebab"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

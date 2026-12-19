@@ -18,6 +18,7 @@ import me.moonscenty.farmerselation.recipe.SteamingRecipe;
 import me.moonscenty.farmerselation.recipe.DryingRecipe;
 import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.recipe.GrillingRecipe;
+import me.moonscenty.farmerselation.recipe.RotisserieRecipe;
 import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
 import me.moonscenty.farmerselation.block.PastaMakerBlock;
@@ -636,6 +637,49 @@ final class ModRecipeProvider extends RecipeProvider {
         smoking(output, "smoked_beef", Items.BEEF, ModItems.SMOKED_BEEF.get());
         smoking(output, "smoked_ham", vectorwing.farmersdelight.common.registry.ModItems.HAM.get(),
                 vectorwing.farmersdelight.common.registry.ModItems.SMOKED_HAM.get());
+        // 회전식 구이대: 쇠꼬챙이 하나를 나무 기둥 둘에 걸친다. 굽는 데 1분 30초.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ROTISSERIE.get())
+                .pattern("III")
+                .pattern("S S")
+                .pattern("S S")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_campfire", has(Items.CAMPFIRE))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SEASONED_WHOLE_CHICKEN.get())
+                .requires(Items.CHICKEN)
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.THYME.get())
+                .requires(ModItems.BLACK_PEPPER.get())
+                .unlockedBy("has_rotisserie", has(ModItems.ROTISSERIE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_PORCHETTA.get())
+                .requires(Items.PORKCHOP)
+                .requires(Items.PORKCHOP)
+                .requires(ModItems.ROSEMARY.get())
+                .requires(ModItems.GARLIC.get())
+                .requires(Items.STRING)
+                .unlockedBy("has_rotisserie", has(ModItems.ROTISSERIE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_KEBAB_MEAT.get())
+                .requires(RAW_MUTTON)
+                .requires(RAW_MUTTON)
+                .requires(ONIONS)
+                .requires(ModItems.OREGANO.get())
+                .requires(ModItems.CHILI_POWDER.get())
+                .unlockedBy("has_rotisserie", has(ModItems.ROTISSERIE.get()))
+                .save(output);
+        spitRoasting(output, "rotisserie_chicken", ModItems.SEASONED_WHOLE_CHICKEN.get(), ModItems.ROTISSERIE_CHICKEN.get(), 1);
+        spitRoasting(output, "porchetta", ModItems.RAW_PORCHETTA.get(), ModItems.PORCHETTA.get(), 2);
+        spitRoasting(output, "kebab_meat", ModItems.RAW_KEBAB_MEAT.get(), ModItems.KEBAB_MEAT.get(), 4);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.DONER_KEBAB.get())
+                .requires(Items.BREAD)
+                .requires(ModItems.KEBAB_MEAT.get())
+                .requires(CABBAGES)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .requires(ModItems.MAYONNAISE.get())
+                .unlockedBy("has_kebab_meat", has(ModItems.KEBAB_MEAT.get()))
+                .save(output);
         // 유제품 장비: 버터 제조기는 판자 통에 양동이와 막대(교반봉), 치즈 제조대는 막대 다리 위 판자 통, 숙성 선반은 판자 두 칸.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BUTTER_CHURN.get())
                 .pattern(" S ")
@@ -1653,6 +1697,11 @@ final class ModRecipeProvider extends RecipeProvider {
     private static void steaming(RecipeOutput output, String name, SizedIngredient ingredient, ItemStack result) {
         output.accept(FarmersElation.id("steaming/" + name),
                 new SteamingRecipe(ingredient, result, SteamingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
+    private static void spitRoasting(RecipeOutput output, String name, ItemLike ingredient, ItemLike result, int count) {
+        output.accept(FarmersElation.id("spit_roasting/" + name), new RotisserieRecipe(Ingredient.of(ingredient),
+                new ItemStack(result, count), RotisserieRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
     private static void smoking(RecipeOutput output, String name, ItemLike ingredient, ItemLike result) {

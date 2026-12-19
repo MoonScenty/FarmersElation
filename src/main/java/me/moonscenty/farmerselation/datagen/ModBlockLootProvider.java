@@ -218,6 +218,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FERMENTATION_JAR.get());
         dropSelf(ModBlocks.GRILL.get());
         dropSelf(ModBlocks.SMOKEHOUSE.get());
+        dropSelf(ModBlocks.ROTISSERIE.get());
         dropSelf(ModBlocks.BUTTER_CHURN.get());
         dropSelf(ModBlocks.CHEESE_STATION.get());
         dropSelf(ModBlocks.AGING_RACK.get());

@@ -268,6 +268,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.STRAWBERRY_MILKSHAKE.get());
         basicItem(ModItems.CHOCOLATE_MILKSHAKE.get());
         basicItem(ModItems.JEYUK.get());
+        for (var item : java.util.List.of(ModItems.SEASONED_WHOLE_CHICKEN, ModItems.ROTISSERIE_CHICKEN, ModItems.RAW_PORCHETTA, ModItems.PORCHETTA,
+                ModItems.RAW_KEBAB_MEAT, ModItems.KEBAB_MEAT, ModItems.DONER_KEBAB)) {
+            basicItem(item.get());
+        }
         basicItem(ModItems.SMOKED_SALMON.get());
         basicItem(ModItems.SMOKED_CHICKEN.get());
         basicItem(ModItems.SMOKED_BEEF.get());

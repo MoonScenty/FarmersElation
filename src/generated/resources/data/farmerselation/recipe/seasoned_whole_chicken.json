@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "item": "farmerselation:thyme"
+    },
+    {
+      "item": "farmerselation:black_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:seasoned_whole_chicken"
+  }
+}

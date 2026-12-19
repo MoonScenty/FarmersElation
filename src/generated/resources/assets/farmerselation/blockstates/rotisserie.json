@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/rotisserie",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/rotisserie"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/rotisserie",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/rotisserie",
+      "y": 270
+    }
+  }
+}

@@ -2211,6 +2211,23 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build()));
     public static final DeferredItem<Item> SMOKED_BEEF = ITEMS.registerSimpleItem("smoked_beef",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.9F).build()));
+    // 회전식 구이대: 통째로 꽂아 천천히 돌려 굽는 고기. 날것은 먹을 수 없다.
+    public static final DeferredItem<BlockItem> ROTISSERIE = blockItem("rotisserie", () -> ModBlocks.ROTISSERIE.get());
+    public static final DeferredItem<Item> SEASONED_WHOLE_CHICKEN = ITEMS.registerSimpleItem("seasoned_whole_chicken");
+    /** 통닭구이: 겉은 바삭하고 속은 촉촉하다. 영양 3분. */
+    public static final DeferredItem<ConsumableItem> ROTISSERIE_CHICKEN = ITEMS.register("rotisserie_chicken",
+            () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F).build()), true));
+    public static final DeferredItem<Item> RAW_PORCHETTA = ITEMS.registerSimpleItem("raw_porchetta");
+    /** 포르케타: 허브를 말아 구운 돼지고기. */
+    public static final DeferredItem<Item> PORCHETTA = ITEMS.registerSimpleItem("porchetta",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9F).build()));
+    public static final DeferredItem<Item> RAW_KEBAB_MEAT = ITEMS.registerSimpleItem("raw_kebab_meat");
+    /** 케밥 고기: 층층이 쌓아 돌려 구운 양고기. 도네르 케밥에 넣는다. */
+    public static final DeferredItem<Item> KEBAB_MEAT = ITEMS.registerSimpleItem("kebab_meat",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).build()));
+    public static final DeferredItem<Item> DONER_KEBAB = ITEMS.registerSimpleItem("doner_kebab",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.9F).build()));
     // 유제품: 버터 제조기·치즈 제조대·숙성 선반, 생치즈·숙성 치즈 덩이 (땅에 놓는다), 치즈 조각과 치즈 샌드위치.
     public static final DeferredItem<BlockItem> BUTTER_CHURN = blockItem("butter_churn", () -> ModBlocks.BUTTER_CHURN.get());
     public static final DeferredItem<BlockItem> CHEESE_STATION = blockItem("cheese_station", () -> ModBlocks.CHEESE_STATION.get());

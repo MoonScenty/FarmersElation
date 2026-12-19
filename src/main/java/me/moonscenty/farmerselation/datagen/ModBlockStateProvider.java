@@ -383,6 +383,9 @@ final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile smokehouse = models().getExistingFile(modLoc("block/smokehouse"));
         horizontalBlock(ModBlocks.SMOKEHOUSE.get(), smokehouse);
         simpleBlockItem(ModBlocks.SMOKEHOUSE.get(), smokehouse);
+        // 회전식 구이대: 놓은 모델은 기둥이 아래 칸까지 내려오고, 아이템은 짧은 기둥 모델이다.
+        horizontalBlock(ModBlocks.ROTISSERIE.get(), models().getExistingFile(modLoc("block/rotisserie")));
+        simpleBlockItem(ModBlocks.ROTISSERIE.get(), models().getExistingFile(modLoc("block/rotisserie_inventory")));
 
         // 유제품: 버터 제조기(돌지 않는 둥근 통, 교반봉은 렌더러), 치즈 제조대(FACING, 통에 든 것), 숙성 선반(FACING).
         ModelFile churn = models().getExistingFile(modLoc("block/butter_churn"));

@@ -63,7 +63,7 @@ public class JeiCompat implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var guiHelper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
-                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new AgingCategory(guiHelper), new PreservingCategory(guiHelper), new PastaMakingCategory(guiHelper),
+                new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new RotisserieCategory(guiHelper), new AgingCategory(guiHelper), new PreservingCategory(guiHelper), new PastaMakingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
                 new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
     }
@@ -82,6 +82,7 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(JarFermentingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.JAR_FERMENTING.get()));
         registration.addRecipes(GrillingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.GRILLING.get()));
         registration.addRecipes(SmokehouseCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.SMOKEHOUSE.get()));
+        registration.addRecipes(RotisserieCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.ROTISSERIE.get()));
         registration.addRecipes(AgingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.AGING.get()));
         registration.addRecipes(PastaMakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PASTA_MAKING.get()));
         registration.addRecipes(PreservingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESERVING.get()));
@@ -106,6 +107,7 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.DRYING_RACK.get(), DryingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FERMENTATION_JAR.get(), JarFermentingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.SMOKEHOUSE.get(), SmokehouseCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.ROTISSERIE.get(), RotisserieCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.AGING_RACK.get(), AgingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.PRESERVING_JAR.get(), PreservingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.PASTA_MAKER.get(), PastaMakingCategory.TYPE);

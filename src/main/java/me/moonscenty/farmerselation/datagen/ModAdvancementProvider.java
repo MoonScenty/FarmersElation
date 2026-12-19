@@ -336,6 +336,9 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 ModItems.CAESAR_SALAD, ModItems.STUFFED_BELL_PEPPER, ModItems.BROCCOLI_CHEESE_SOUP, ModItems.HAWAIIAN_PIZZA,
                 ModItems.POT_AU_FEU, ModItems.MINESTRONE, ModItems.CAULIFLOWER_GRATIN, ModItems.PASTRAMI_SANDWICH,
                 ModItems.ROSEMARY_LAMB_CHOPS, ModItems.CREAM_OF_MUSHROOM_SOUP, ModItems.AGLIO_E_OLIO, ModItems.GREEK_SALAD, ModItems.PAELLA));
+        // 회전식 구이대로 굽는 셋.
+        obtainAll(pizza, "cooking", "rotisserie", ModItems.ROTISSERIE_CHICKEN.get(), goal, 0, saver, fh,
+                List.of(ModItems.ROTISSERIE_CHICKEN, ModItems.PORCHETTA, ModItems.DONER_KEBAB));
         // 중국 요리는 만두피와 빵 반죽이 드는 밀가루에서 뻗는다.
         AdvancementHolder chinese = obtain(flour, "cooking", "chinese_dish", ModItems.STEAMED_DUMPLING.get(), task, 0, saver, fh,
                 anyOf(chineseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));

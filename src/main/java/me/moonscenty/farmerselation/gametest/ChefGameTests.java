@@ -125,7 +125,7 @@ public final class ChefGameTests {
                         ModItems.YUXIANG_EGGPLANT.get(), ModItems.CURRY_RICE.get(), ModItems.PESTO_PASTA.get(), ModItems.HONEY_MUSTARD_CHICKEN.get(),
                         ModItems.SPINACH_SOUP.get(), ModItems.PEA_SOUP.get(), ModItems.RED_BEAN_PORRIDGE.get(),
                         ModItems.PORK_SSAM.get(), ModItems.BROCCOLI_CHEESE_SOUP.get(), ModItems.RASPBERRY_TART.get(),
-                        ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get(), ModItems.PASTRAMI_SANDWICH.get(), ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.CEVICHE.get(), ModItems.BRAISED_LOTUS_ROOT.get(), ModItems.MANGO_STICKY_RICE.get(), ModItems.BAMBOO_SHOOT_RICE.get(), ModItems.SUJEONGGWA.get()),
+                        ModItems.MINESTRONE.get(), ModItems.CAULIFLOWER_GRATIN.get(), ModItems.PASTRAMI_SANDWICH.get(), ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.CEVICHE.get(), ModItems.BRAISED_LOTUS_ROOT.get(), ModItems.MANGO_STICKY_RICE.get(), ModItems.BAMBOO_SHOOT_RICE.get(), ModItems.SUJEONGGWA.get(), ModItems.DONER_KEBAB.get()),
                 List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get(),
                         ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
                         ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
@@ -135,7 +135,7 @@ public final class ChefGameTests {
                         ModItems.TIRAMISU.get(), ModItems.STRAWBERRY_SHORTCAKE.get(), ModItems.DANDAN_NOODLES.get(), ModItems.JAPCHAE.get(),
                         ModItems.KATSU_CURRY.get(), ModItems.CARBONARA.get(), ModItems.PHO.get(), ModItems.MARGHERITA_PIZZA.get(), ModItems.SPINACH_CURRY.get(),
                         ModItems.STUFFED_BELL_PEPPER.get(), ModItems.PINEAPPLE_FRIED_RICE.get(), ModItems.HAWAIIAN_PIZZA.get(), ModItems.POT_AU_FEU.get(), ModItems.ROSEMARY_LAMB_CHOPS.get(), ModItems.PAELLA.get(),
-                        ModItems.PAD_THAI.get(), ModItems.POMEGRANATE_CHICKEN.get(), ModItems.CRANBERRY_CHICKEN.get(), ModItems.GREEN_CURRY.get()));
+                        ModItems.PAD_THAI.get(), ModItems.POMEGRANATE_CHICKEN.get(), ModItems.CRANBERRY_CHICKEN.get(), ModItems.GREEN_CURRY.get(), ModItems.ROTISSERIE_CHICKEN.get()));
         for (int level = 1; level <= dishes.size(); level++) {
             List<MerchantOffer> offers = offers(helper, trades.get(level));
             for (Item dish : dishes.get(level - 1)) {

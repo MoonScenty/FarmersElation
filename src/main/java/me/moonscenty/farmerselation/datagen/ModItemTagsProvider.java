@@ -143,8 +143,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.END_SPECIAL_MEAL.get(), ModItems.CHORUS_TOMATO_PASTA.get(), ModItems.GALAXY_MUSHROOM_RISOTTO.get(),
                 ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get(), ModItems.BUDAE_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.RAW_SAUSAGE.get(), ModItems.SEASONED_STEAK.get(), ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.SAUSAGE.get(), ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.SEASONED_WHOLE_CHICKEN.get(), ModItems.RAW_PORCHETTA.get(), ModItems.RAW_KEBAB_MEAT.get(), ModItems.RAW_SAUSAGE.get(), ModItems.SEASONED_STEAK.get(), ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.ROTISSERIE_CHICKEN.get(), ModItems.PORCHETTA.get(), ModItems.KEBAB_MEAT.get(), ModItems.SAUSAGE.get(), ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.SMOKED_CHICKEN.get(), ModItems.SMOKED_BEEF.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"))).add(ModItems.SMOKED_SALMON.get());
         // 치즈 제조대 응고제: 레몬즙 (다른 모드가 식초 등을 더할 수 있다).
@@ -297,7 +297,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 허브 요리 (설계 문서 11.1).
         tag(Tags.Items.FOODS_SOUP).add(ModItems.CREAM_OF_MUSHROOM_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.CREAM_OF_MUSHROOM_SOUP.get(), ModItems.AGLIO_E_OLIO.get(), ModItems.GREEK_SALAD.get(), ModItems.PAELLA.get());
-        tag(ModTags.Items.SNACKS).add(ModItems.ROSEMARY_LAMB_CHOPS.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ROSEMARY_LAMB_CHOPS.get(), ModItems.PORCHETTA.get(), ModItems.DONER_KEBAB.get());
+        tag(ModTags.Items.MEALS).add(ModItems.ROTISSERIE_CHICKEN.get());
         tag(ModTags.Items.SWEETS).add(ModItems.LAVENDER_SHORTBREAD.get());
         tag(ModTags.Items.DRINKS).add(ModItems.LAVENDER_TEA.get());
         // 라임, 자두, 감, 석류와 그 음식 (설계 문서 11.1).

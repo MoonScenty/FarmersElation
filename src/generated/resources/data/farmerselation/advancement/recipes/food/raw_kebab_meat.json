@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rotisserie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rotisserie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:raw_kebab_meat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rotisserie"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:raw_kebab_meat"
+    ]
+  }
+}

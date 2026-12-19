@@ -339,6 +339,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake, a macaron, a cream puff, tiramisu, strawberry shortcake, a blueberry muffin, bungeoppang, patbingsu, an oatmeal cookie, a raspberry tart, a blackberry cobbler, lavender shortbread, a cranberry scone, an almond cookie, a walnut pastry, a cinnamon roll and french toast",
                     "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee, a cafe latte or a cafe mocha",
                     "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee, a cafe latte, a cafe mocha, mint tea and lavender tea",
+                    "rotisserie", "Round and Round", "Roast a whole chicken and a porchetta on a rotisserie, and fill a doner kebab",
                     "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog, potato salad, a margherita pizza, carbonara, pesto pasta, pea soup, caesar salad, a stuffed bell pepper, broccoli cheese soup, a hawaiian pizza, pot-au-feu, minestrone, cauliflower gratin, a pastrami sandwich, rosemary lamb chops, cream of mushroom soup, aglio e olio, a greek salad and paella",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice, jajangmyeon, Yuxiang eggplant and dandan noodles",
@@ -1022,6 +1023,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jade." + FarmersElation.MOD_ID + ".cheese_station.done", "Curdled");
             add("jade." + FarmersElation.MOD_ID + ".aging_rack.progress", "%s%%");
             add("jade." + FarmersElation.MOD_ID + ".aging_rack.done", "Aged");
+            add(ModBlocks.ROTISSERIE.get(), "Rotisserie");
+            add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "Seasoned Whole Chicken");
+            add(ModItems.ROTISSERIE_CHICKEN.get(), "Rotisserie Chicken");
+            add(ModItems.RAW_PORCHETTA.get(), "Raw Porchetta");
+            add(ModItems.PORCHETTA.get(), "Porchetta");
+            add(ModItems.RAW_KEBAB_MEAT.get(), "Raw Kebab Meat");
+            add(ModItems.KEBAB_MEAT.get(), "Kebab Meat");
+            add(ModItems.DONER_KEBAB.get(), "Doner Kebab");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".rotisserie", "Rotisserie");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.progress", "%s%%");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.done", "Roasted");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.no_fire", "Needs a heat source below");
+            add("jei." + FarmersElation.MOD_ID + ".spit_roasting", "Spit Roasting");
             add(ModItems.SMOKED_SALMON.get(), "Smoked Salmon");
             add(ModItems.SMOKED_CHICKEN.get(), "Smoked Chicken");
             add(ModItems.SMOKED_BEEF.get(), "Smoked Brisket");
@@ -1579,6 +1593,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱, 슈크림, 티라미수, 딸기 생크림 케이크, 블루베리 머핀, 붕어빵, 팥빙수, 귀리 쿠키, 라즈베리 타르트, 블랙베리 코블러, 라벤더 쇼트브레드, 크랜베리 스콘, 아몬드 쿠키, 호두과자, 시나몬 롤, 프렌치 토스트를 모두 얻는다",
                     "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카 중 하나를 우린다",
                     "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카, 민트차, 라벤더차를 모두 얻는다",
+                    "rotisserie", "빙글빙글", "회전식 구이대로 통닭구이와 포르케타를 굽고 도네르 케밥을 만든다",
                     "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드, 마르게리타 피자, 카르보나라, 페스토 파스타, 완두콩 수프, 시저 샐러드, 속 채운 파프리카, 브로콜리 치즈 수프, 하와이안 피자, 포토푀, 미네스트로네, 콜리플라워 그라탱, 파스트라미 샌드위치, 로즈마리 양갈비, 크림 버섯 수프, 알리오 올리오, 그릭 샐러드, 파에야를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면, 어향가지, 탄탄면을 모두 얻는다",
@@ -2262,6 +2277,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add("jade." + FarmersElation.MOD_ID + ".cheese_station.done", "다 엉김");
             add("jade." + FarmersElation.MOD_ID + ".aging_rack.progress", "%s%%");
             add("jade." + FarmersElation.MOD_ID + ".aging_rack.done", "다 숙성됨");
+            add(ModBlocks.ROTISSERIE.get(), "회전식 구이대");
+            add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "양념 통닭");
+            add(ModItems.ROTISSERIE_CHICKEN.get(), "통닭구이");
+            add(ModItems.RAW_PORCHETTA.get(), "날 포르케타");
+            add(ModItems.PORCHETTA.get(), "포르케타");
+            add(ModItems.RAW_KEBAB_MEAT.get(), "날 케밥 고기");
+            add(ModItems.KEBAB_MEAT.get(), "케밥 고기");
+            add(ModItems.DONER_KEBAB.get(), "도네르 케밥");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".rotisserie", "회전식 구이대");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.progress", "%s%%");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.done", "다 구워짐");
+            add("jade." + FarmersElation.MOD_ID + ".rotisserie.no_fire", "아래에 열원이 필요하다");
+            add("jei." + FarmersElation.MOD_ID + ".spit_roasting", "꼬챙이 구이");
             add(ModItems.SMOKED_SALMON.get(), "훈제 연어");
             add(ModItems.SMOKED_CHICKEN.get(), "훈제 닭");
             add(ModItems.SMOKED_BEEF.get(), "훈제 소고기");

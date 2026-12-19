@@ -40,6 +40,7 @@ import me.moonscenty.farmerselation.block.FruitLeavesBlock;
 import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.block.FermentationJarBlock;
 import me.moonscenty.farmerselation.block.GrillBlock;
+import me.moonscenty.farmerselation.block.RotisserieBlock;
 import me.moonscenty.farmerselation.block.SeasoningShelfBlock;
 import me.moonscenty.farmerselation.block.SmokehouseBlock;
 import me.moonscenty.farmerselation.block.AgedCheeseWheelBlock;
@@ -1180,6 +1181,15 @@ public final class ModBlocks {
                     .strength(2.5F)
                     .sound(SoundType.WOOD)
                     .ignitedByLava()
+                    .noOcclusion()));
+
+    /** 회전식 구이대: 열원 위에서 꼬챙이에 꽂은 고기를 돌려 굽는다 ({@link RotisserieBlock}). */
+    public static final DeferredBlock<RotisserieBlock> ROTISSERIE = BLOCKS.register("rotisserie",
+            () -> new RotisserieBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0F)
+                    .sound(SoundType.LANTERN)
+                    .forceSolidOff()
                     .noOcclusion()));
 
     // 유제품 (설계 문서 3장): 버터 제조기, 치즈 제조대, 숙성 선반과 치즈 덩이.

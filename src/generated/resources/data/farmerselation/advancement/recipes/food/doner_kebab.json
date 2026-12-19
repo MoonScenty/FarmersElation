@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_kebab_meat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kebab_meat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:doner_kebab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_kebab_meat"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:doner_kebab"
+    ]
+  }
+}

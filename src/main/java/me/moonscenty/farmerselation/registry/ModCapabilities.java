@@ -38,6 +38,8 @@ public final class ModCapabilities {
         event.registerBlockEntity(item, ModBlockEntities.GRILL.get(), (be, side) -> be.automation(side));
         // 훈연실: 위·옆에서 재료를 걸고, 옆으로 다 훈연된 것만 꺼낸다 (아래는 모닥불 자리).
         event.registerBlockEntity(item, ModBlockEntities.SMOKEHOUSE.get(), (be, side) -> be.automation(side));
+        // 회전식 구이대: 위·옆에서 재료를 꽂고, 옆으로 다 구워진 것만 꺼낸다 (아래는 열원 자리).
+        event.registerBlockEntity(item, ModBlockEntities.ROTISSERIE.get(), (be, side) -> be.automation(side));
         // 버터 제조기·치즈 제조대: 위·옆으로 우유 양동이(치즈 제조대는 응고제도)를 붓고, 아래로 결과와 빈 그릇을 꺼낸다.
         event.registerBlockEntity(item, ModBlockEntities.BUTTER_CHURN.get(), (be, side) -> be.automation(side));
         event.registerBlockEntity(item, ModBlockEntities.CHEESE_STATION.get(), (be, side) -> be.automation(side));

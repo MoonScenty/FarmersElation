@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:spit_roasting",
+  "ingredient": {
+    "item": "farmerselation:raw_porchetta"
+  },
+  "result": {
+    "count": 2,
+    "id": "farmerselation:porchetta"
+  }
+}

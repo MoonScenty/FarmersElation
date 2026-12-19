@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "farmerselation:kebab_meat"
+    },
+    {
+      "tag": "c:crops/cabbage"
+    },
+    {
+      "item": "farmersdelight:tomato"
+    },
+    {
+      "item": "farmerselation:mayonnaise"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:doner_kebab"
+  }
+}
