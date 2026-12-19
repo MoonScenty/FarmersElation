@@ -103,14 +103,19 @@ public final class ModVillagerTrades {
     /** 요리사 (설계 문서 12.8): 밀가루·달걀·버터 같은 재료를 사들이고, 간식에서 시작해 단계가 오를수록 큰 요리와 연회 요리를 판다. */
     public static final List<Buy> CHEF_BUYS = List.of(
             new Buy(1, ModItems.WHEAT_FLOUR, 12), new Buy(1, () -> net.minecraft.world.item.Items.EGG, 16),
+            new Buy(1, ModItems.ROASTED_BARLEY, 16),
             new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 8),
             new Buy(3, ModItems.KIMCHI, 4), new Buy(4, ModItems.AGED_CHEESE_WHEEL, 1));
 
     public static final List<Sell> CHEF_SELLS = List.of(
             new Sell(1, ModItems.STEAMED_BUN, null, 1, 3), new Sell(1, ModItems.POPCORN, null, 1, 4),
+            new Sell(1, ModItems.BARLEY_BREAD, null, 1, 4), new Sell(1, ModItems.BARLEY_TEA, null, 1, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
+            new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(3, ModItems.CHEESE_PIZZA, null, 3, 1), new Sell(3, ModItems.FRIED_CHICKEN, null, 2, 1),
+            new Sell(3, ModItems.UDON, null, 2, 1), new Sell(3, ModItems.TONKATSU, null, 2, 1), new Sell(3, ModItems.TEMPURA, null, 3, 2),
             new Sell(4, ModItems.BULGOGI, null, 4, 1), new Sell(4, ModItems.CHERRY_PIE, null, 5, 1),
+            new Sell(4, ModItems.RAMEN, null, 3, 1), new Sell(4, ModItems.KATSUDON, null, 4, 1), new Sell(4, ModItems.BEEF_BARLEY_SOUP, null, 3, 1),
             new Sell(5, ModItems.CHEESE_PLATTER_BLOCK, null, 16, 1), new Sell(5, ModItems.WINE_BRAISED_BEEF_BLOCK, null, 16, 1));
 
     /** 사막 요리사만 하는 거래 (설계 문서 12.8): 말린 과일과 무화과 잼을 사들이고, 알로에 주스에서 시작해 사막 과일 샐러드까지 판다. */

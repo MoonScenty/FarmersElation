@@ -96,6 +96,27 @@ public final class ChefGameTests {
         helper.succeed();
     }
 
+    /** 신참은 볶은 보리 16개를 산다. 보리 음식과 일본 요리는 단계가 오를수록 큰 요리를 팔고, 볶은 보리는 팔지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void chefSellsBarleyAndJapaneseDishes(GameTestHelper helper) {
+        var trades = VillagerTrades.TRADES.get(ModVillagers.CHEF.get());
+        helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.ROASTED_BARLEY.get())
+                && o.getCostA().getCount() == 16 && o.getResult().is(Items.EMERALD)), "신참: 볶은 보리 16");
+        List<List<Item>> dishes = List.of(
+                List.of(ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_TEA.get()),
+                List.of(ModItems.ONIGIRI.get(), ModItems.BARLEY_RICE.get()),
+                List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get()),
+                List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get()));
+        for (int level = 1; level <= dishes.size(); level++) {
+            List<MerchantOffer> offers = offers(helper, trades.get(level));
+            for (Item dish : dishes.get(level - 1)) {
+                helper.assertTrue(sells(offers, dish), level + "단계에서 판다: " + dish);
+            }
+            helper.assertFalse(sells(offers, ModItems.ROASTED_BARLEY.get()), "볶은 보리는 팔지 않는다: " + level);
+        }
+        helper.succeed();
+    }
+
     /**
      * 사막 요리사는 신참에 말린 대추야자 10개를 사고 알로에 주스를 팔며, 견습은 용과 스무디, 숙련은 무화과 잼을 사고 무화과 타르트를,
      * 전문가는 사막 과일 샐러드를 판다. 평원 요리사에게는 사막 요리 거래가 하나도 없다.
