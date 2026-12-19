@@ -193,12 +193,14 @@ final class ModAdvancementProvider extends AdvancementProvider {
 
     /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> japaneseDishes() {
-        return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
+        return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA,
+                ModItems.OYAKODON, ModItems.SOBA);
     }
 
     /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
     static List<Supplier<? extends ItemLike>> chineseDishes() {
-        return List.of(ModItems.STEAMED_DUMPLING, ModItems.STEAMED_BUN, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG);
+        return List.of(ModItems.STEAMED_DUMPLING, ModItems.STEAMED_BUN, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG,
+                ModItems.YANGZHOU_FRIED_RICE, ModItems.JAJANGMYEON);
     }
 
     /** 한국 요리 (설계 문서 11.1). 하나면 과제, 모두면 도전. */
@@ -273,7 +275,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         // 요리
         AdvancementHolder flour = obtain(root, "cooking", "flour", ModItems.WHEAT_FLOUR.get(), task, 0, saver, fh,
                 anyOf(ModItems.WHEAT_FLOUR.get(), ModItems.ASH_FLOUR.get(), ModItems.STARLIGHT_FLOUR.get()));
-        obtain(flour, "cooking", "pizza", ModItems.CHEESE_PIZZA.get(), task, 0, saver, fh,
+        AdvancementHolder pizza = obtain(flour, "cooking", "pizza", ModItems.CHEESE_PIZZA.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.CHEESE_PIZZA, ModItems.MUSHROOM_PIZZA, ModItems.SMOKED_MEAT_PIZZA)));
         obtain(flour, "cooking", "fried", ModItems.FRIED_CHICKEN.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.FRENCH_FRIES, ModItems.FRIED_CHICKEN, ModItems.TONKATSU, ModItems.TEMPURA, ModItems.FRIED_FISH,
@@ -292,6 +294,9 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
+        // 서양 요리는 화덕에 굽는 피자에서 뻗는다.
+        obtainAll(pizza, "cooking", "western_table", ModItems.LASAGNA.get(), goal, 0, saver, fh, List.of(ModItems.CHEESE_PIZZA, ModItems.CREAM_PASTA,
+                ModItems.CHEESE_OMELETTE, ModItems.GRILLED_CHEESE_SANDWICH, ModItems.LASAGNA, ModItems.POTATO_GRATIN));
         // 중국 요리는 만두피와 빵 반죽이 드는 밀가루에서 뻗는다.
         AdvancementHolder chinese = obtain(flour, "cooking", "chinese_dish", ModItems.STEAMED_DUMPLING.get(), task, 0, saver, fh,
                 anyOf(chineseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));

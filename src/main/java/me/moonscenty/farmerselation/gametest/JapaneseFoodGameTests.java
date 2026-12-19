@@ -87,9 +87,11 @@ public final class JapaneseFoodGameTests {
         assertStack(helper, cook(level, noodles.copy(), pork.copy(), egg.copy(), soy.copy(), onion.copy()), ModItems.RAMEN.get(), 1);
         assertStack(helper, cook(level, fd("rice"), new ItemStack(ModItems.TONKATSU.get()), egg.copy(), fd("onion"), soy.copy()),
                 ModItems.KATSUDON.get(), 1);
+        assertStack(helper, cook(level, fd("rice"), new ItemStack(Items.CHICKEN), egg.copy(), fd("onion"), soy.copy()), ModItems.OYAKODON.get(), 1);
+        assertStack(helper, cook(level, noodles.copy(), soy.copy(), kelp.copy(), new ItemStack(ModItems.RADISH.get())), ModItems.SOBA.get(), 1);
         assertStack(helper, cook(level, noodles.copy(), egg.copy(), kelp.copy(), pork.copy()), fd("noodle_soup").getItem(), 1);
 
-        for (Item bowl : List.of(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.KATSUDON.get())) {
+        for (Item bowl : List.of(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.OYAKODON.get(), ModItems.SOBA.get())) {
             helper.assertTrue(new ItemStack(bowl).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다: " + bowl);
         }
         helper.assertTrue(food(ModItems.UDON.get()).effects().stream().anyMatch(e -> e.effect().is(ModEffects.COMFORT)), "우동은 편안함");

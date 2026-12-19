@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/chinese_dish",
   "criteria": {
+    "jajangmyeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:jajangmyeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "malatang": {
       "conditions": {
         "items": [
@@ -50,6 +60,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "yangzhou_fried_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:yangzhou_fried_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -80,6 +100,12 @@
     ],
     [
       "malatang"
+    ],
+    [
+      "yangzhou_fried_rice"
+    ],
+    [
+      "jajangmyeon"
     ]
   ],
   "sends_telemetry_event": true

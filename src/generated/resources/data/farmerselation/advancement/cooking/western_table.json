@@ -1,0 +1,99 @@
+{
+  "parent": "farmerselation:cooking/pizza",
+  "criteria": {
+    "cheese_omelette": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheese_omelette"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cheese_pizza": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheese_pizza"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cream_pasta": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cream_pasta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "grilled_cheese_sandwich": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:grilled_cheese_sandwich"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "lasagna": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:lasagna"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "potato_gratin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:potato_gratin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.western_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:lasagna"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.western_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "cheese_pizza"
+    ],
+    [
+      "cream_pasta"
+    ],
+    [
+      "cheese_omelette"
+    ],
+    [
+      "grilled_cheese_sandwich"
+    ],
+    [
+      "lasagna"
+    ],
+    [
+      "potato_gratin"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

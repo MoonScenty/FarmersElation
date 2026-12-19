@@ -14,9 +14,13 @@
     "farmerselation:ramen",
     "farmerselation:tonkatsu",
     "farmerselation:katsudon",
+    "farmerselation:oyakodon",
+    "farmerselation:soba",
     "farmerselation:mapo_tofu",
     "farmerselation:sweet_and_sour_pork",
     "farmerselation:malatang",
+    "farmerselation:yangzhou_fried_rice",
+    "farmerselation:jajangmyeon",
     "farmerselation:date_mutton_stew",
     "farmerselation:aloe_chicken_soup",
     "farmerselation:dried_fruit_pilaf",
@@ -50,6 +54,8 @@
     "farmerselation:kalguksu",
     "farmerselation:bibim_guksu",
     "farmerselation:cream_pasta",
-    "farmerselation:cheese_omelette"
+    "farmerselation:cheese_omelette",
+    "farmerselation:lasagna",
+    "farmerselation:potato_gratin"
   ]
 }

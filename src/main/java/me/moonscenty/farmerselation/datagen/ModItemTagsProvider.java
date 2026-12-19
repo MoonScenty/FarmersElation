@@ -171,12 +171,14 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.MEAD_RABBIT.get(), ModItems.BERRY_WINE_LAMB.get());
         tag(ModTags.Items.SNACKS).add(ModItems.FRIED_FISH.get(), ModItems.PAJEON.get());
         // 일본 요리: 우동과 라멘은 수프. 주먹밥과 덴푸라는 FD 간식, 나머지는 FD 식사.
-        tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());
-        tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get());
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.SOBA.get());
+        tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(),
+                ModItems.OYAKODON.get(), ModItems.SOBA.get());
         tag(ModTags.Items.SNACKS).add(ModItems.ONIGIRI.get(), ModItems.TEMPURA.get(), ModItems.KIMBAP.get());
         // 중국 요리: 마라탕은 수프이고, 셋 다 FD 식사.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.MALATANG.get());
-        tag(ModTags.Items.MEALS).add(ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get());
+        tag(ModTags.Items.MEALS).add(ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(),
+                ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.JAJANGMYEON.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             tag(set.itemTag()).add(set.block().get().asItem());
@@ -234,7 +236,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.SEAFOOD_PLATTER.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get(),
                 ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(), ModItems.CHEESE_TTEOKBOKKI.get(),
                 ModItems.BIBIMBAP.get(), ModItems.SOY_SAUCE_EGG_RICE.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
-                ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get());
+                ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get(),
+                ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get());
         tag(ModTags.Items.SNACKS).add(ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
                 ModItems.POPCORN.get(), ModItems.STEAMED_DUMPLING.get(), ModItems.STEAMED_BUN.get(), ModItems.STEAMED_CORN.get(),
                 ModItems.RICE_CAKE.get(), ModItems.JERKY.get(), ModItems.CHEESE_SANDWICH.get(),

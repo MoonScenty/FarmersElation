@@ -332,9 +332,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "Toasty and Nutty", "Obtain a barley food",
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
-                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, ramen, tonkatsu, katsudon and tempura",
+                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon and tempura",
+                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna and potato gratin",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
-                    "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork and malatang",
+                    "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
                     "jang", "Crocks in the Sun", "Obtain doenjang, gochujang and soy sauce",
                     "korean_dish", "Have You Eaten?", "Obtain a Korean dish",
                     "kimchi_kitchen", "Never Without Kimchi", "Obtain kimchi, kkakdugi, kimchi jjigae and kimchi fried rice",
@@ -477,6 +478,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEONGJU_COD.get(), "Cheongju-Steamed Cod");
             add(ModItems.PAJEON_BATTER.get(), "Pajeon Batter");
             add(ModItems.PAJEON.get(), "Pajeon");
+            add(ModItems.OYAKODON.get(), "Oyakodon");
+            add(ModItems.SOBA.get(), "Soba");
+            add(ModItems.YANGZHOU_FRIED_RICE.get(), "Yangzhou Fried Rice");
+            add(ModItems.JAJANGMYEON.get(), "Jajangmyeon");
+            add(ModItems.RAW_LASAGNA.get(), "Raw Lasagna");
+            add(ModItems.LASAGNA.get(), "Lasagna");
+            add(ModItems.RAW_POTATO_GRATIN.get(), "Raw Potato Gratin");
+            add(ModItems.POTATO_GRATIN.get(), "Potato Gratin");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1127,9 +1136,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "구수한 냄새", "보리 음식을 하나 얻는다",
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
-                    "japanese_table", "일식 한 상", "주먹밥, 우동, 라멘, 돈카츠, 가츠동, 덴푸라를 모두 얻는다",
+                    "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 덴푸라를 모두 얻는다",
+                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱을 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
-                    "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕을 모두 얻는다",
+                    "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
                     "jang", "장 담그는 날", "된장, 고추장, 간장을 모두 얻는다",
                     "korean_dish", "밥은 먹었어?", "한국 요리를 하나 얻는다",
                     "kimchi_kitchen", "김치 없이는 못 살아", "김치, 깍두기, 김치찌개, 김치볶음밥을 모두 얻는다",
@@ -1272,6 +1282,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEONGJU_COD.get(), "청주 대구찜");
             add(ModItems.PAJEON_BATTER.get(), "파전 반죽");
             add(ModItems.PAJEON.get(), "파전");
+            add(ModItems.OYAKODON.get(), "오야코동");
+            add(ModItems.SOBA.get(), "소바");
+            add(ModItems.YANGZHOU_FRIED_RICE.get(), "양저우 볶음밥");
+            add(ModItems.JAJANGMYEON.get(), "짜장면");
+            add(ModItems.RAW_LASAGNA.get(), "날 라자냐");
+            add(ModItems.LASAGNA.get(), "라자냐");
+            add(ModItems.RAW_POTATO_GRATIN.get(), "날 감자 그라탱");
+            add(ModItems.POTATO_GRATIN.get(), "감자 그라탱");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

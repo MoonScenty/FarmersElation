@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 마흔아홉 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 쉰 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -144,11 +144,12 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.BARLEY_TEA.get(), ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get()));
         helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
         needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
-                ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get()));
+                ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get(),
+                ModItems.OYAKODON.get(), ModItems.SOBA.get()));
         helper.succeed();
     }
 
-    /** 두부나 날만두는 중국 요리가 아니고, 하나로 첫 과제를, 다섯 가지를 모두 얻어야 "중식 한 상"을 받는다. */
+    /** 두부나 날만두는 중국 요리가 아니고, 하나로 첫 과제를, 일곱 가지를 모두 얻어야 "중식 한 상"을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void chineseTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -157,7 +158,19 @@ public final class ProgressionAdvancementGameTests {
             helper.assertFalse(done(player, advancement(helper, "cooking/chinese_dish")), "중국 요리가 아니다: " + other);
         }
         needsEvery(helper, player, "cooking/chinese_dish", "cooking/chinese_table", List.of(ModItems.STEAMED_DUMPLING.get(),
-                ModItems.STEAMED_BUN.get(), ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get()));
+                ModItems.STEAMED_BUN.get(), ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(),
+                ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.JAJANGMYEON.get()));
+        helper.succeed();
+    }
+
+    /** 피자로 화덕 과제를 받고, 굽지 않은 라자냐나 그라탱은 치지 않으며, 여섯 가지를 모두 얻어야 "양식 한 상"을 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void westernTableNeedsEveryDish(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        obtain(player, new ItemStack(ModItems.RAW_LASAGNA.get()));
+        obtain(player, new ItemStack(ModItems.RAW_POTATO_GRATIN.get()));
+        needsEvery(helper, player, "cooking/pizza", "cooking/western_table", List.of(ModItems.CHEESE_PIZZA.get(), ModItems.CREAM_PASTA.get(),
+                ModItems.CHEESE_OMELETTE.get(), ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get()));
         helper.succeed();
     }
 

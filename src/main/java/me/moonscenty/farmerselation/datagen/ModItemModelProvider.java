@@ -93,11 +93,12 @@ final class ModItemModelProvider extends ItemModelProvider {
         }
         // 일본 요리.
         for (var item : java.util.List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.BATTERED_PORK, ModItems.TONKATSU,
-                ModItems.KATSUDON, ModItems.BATTERED_TEMPURA, ModItems.TEMPURA)) {
+                ModItems.KATSUDON, ModItems.BATTERED_TEMPURA, ModItems.TEMPURA, ModItems.OYAKODON, ModItems.SOBA)) {
             basicItem(item.get());
         }
         // 중국 요리.
-        for (var item : java.util.List.of(ModItems.TOFU, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG)) {
+        for (var item : java.util.List.of(ModItems.TOFU, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG,
+                ModItems.YANGZHOU_FRIED_RICE, ModItems.JAJANGMYEON)) {
             basicItem(item.get());
         }
         // 사막 작물 요리.
@@ -170,6 +171,10 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.KALGUKSU.get());
         basicItem(ModItems.BIBIM_GUKSU.get());
         basicItem(ModItems.CREAM_PASTA.get());
+        basicItem(ModItems.RAW_LASAGNA.get());
+        basicItem(ModItems.LASAGNA.get());
+        basicItem(ModItems.RAW_POTATO_GRATIN.get());
+        basicItem(ModItems.POTATO_GRATIN.get());
         basicItem(ModItems.STRAWBERRY_JAM.get());
         basicItem(ModItems.CHERRY_JAM.get());
         basicItem(ModItems.PEACH_JAM.get());

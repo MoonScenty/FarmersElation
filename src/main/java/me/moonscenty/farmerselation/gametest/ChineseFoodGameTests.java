@@ -51,7 +51,14 @@ public final class ChineseFoodGameTests {
                 ModItems.SWEET_AND_SOUR_PORK.get(), 1);
         assertStack(helper, cook(level, ModItems.RAW_NOODLES.get(), tofu, chili, ModItems.NAPA_CABBAGE.get(), Items.BROWN_MUSHROOM, Items.BEEF),
                 ModItems.MALATANG.get(), 1);
-        for (Item bowl : List.of(ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get())) {
+        Item rice = vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), onion = vectorwing.farmersdelight.common.registry.ModItems.ONION.get();
+        assertStack(helper, cook(level, rice, Items.EGG, Items.PORKCHOP, ModItems.GREEN_ONION.get(), ModItems.SOY_SAUCE.get()),
+                ModItems.YANGZHOU_FRIED_RICE.get(), 1);
+        assertStack(helper, cook(level, rice, Items.EGG, Items.CARROT, onion), vectorwing.farmersdelight.common.registry.ModItems.FRIED_RICE.get(), 1);
+        assertStack(helper, cook(level, ModItems.RAW_NOODLES.get(), ModItems.DOENJANG.get(), Items.SUGAR, Items.PORKCHOP, onion, ModItems.CUCUMBER.get()),
+                ModItems.JAJANGMYEON.get(), 1);
+        for (Item bowl : List.of(ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(),
+                ModItems.YANGZHOU_FRIED_RICE.get(), ModItems.JAJANGMYEON.get())) {
             helper.assertTrue(new ItemStack(bowl).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다: " + bowl);
             var effect = bowl == ModItems.MALATANG.get() ? ModEffects.COMFORT : ModEffects.NOURISHMENT;
             helper.assertTrue(new ItemStack(bowl).get(DataComponents.FOOD).effects().stream().anyMatch(e -> e.effect().is(effect)), "효과: " + bowl);

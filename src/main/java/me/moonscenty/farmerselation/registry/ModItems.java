@@ -365,6 +365,18 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
+    /** 오야코동: 쌀밥에 닭고기와 달걀을 얹은 덮밥. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> OYAKODON = ITEMS.register("oyakodon",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 소바: 생면을 간장과 다시마 국물에 말고 간 무를 얹었다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> SOBA = ITEMS.register("soba",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 돼지고기에 밀가루 튀김옷을 입혔다. 튀김솥에 넣어 돈카츠를 만든다. */
     public static final DeferredItem<Item> BATTERED_PORK = ITEMS.registerSimpleItem("battered_pork");
     /** 돈카츠: 익힌 돼지고기(8)보다 튀김옷만큼 더 든든하다. */
@@ -403,6 +415,19 @@ public final class ModItems {
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                     new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
+
+    /** 양저우 볶음밥: 달걀, 돼지고기, 대파를 간장으로 볶은 밥. 영양 공급 3분. 그릇이 남는다. 기본 볶음밥은 FD 것을 쓴다. */
+    public static final DeferredItem<ConsumableItem> YANGZHOU_FRIED_RICE = ITEMS.register("yangzhou_fried_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 짜장면: 볶은 된장 소스를 얹은 국수. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> JAJANGMYEON = ITEMS.register("jajangmyeon",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
 
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
@@ -1422,6 +1447,19 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.SMOKED_MEAT_PIZZA.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> SMOKED_MEAT_PIZZA_SLICE = ITEMS.registerSimpleItem("smoked_meat_pizza_slice",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build()));
+    // 화덕에 굽는 치즈 요리: 라자냐, 감자 그라탱.
+    public static final DeferredItem<Item> RAW_LASAGNA = ITEMS.registerSimpleItem("raw_lasagna");
+    /** 라자냐: 면, 토마토 소스, 다진 소고기, 치즈를 켜켜이 쌓아 화덕에 구웠다. 영양 공급 3분. */
+    public static final DeferredItem<ConsumableItem> LASAGNA = ITEMS.register("lasagna",
+            () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                    .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F).build()), true));
+    public static final DeferredItem<Item> RAW_POTATO_GRATIN = ITEMS.registerSimpleItem("raw_potato_gratin");
+    /** 감자 그라탱: 감자에 우유와 치즈를 얹어 화덕에 구웠다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> POTATO_GRATIN = ITEMS.register("potato_gratin",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     // 치즈 요리.
     /** 버터 감자구이: 구운 감자보다 훨씬 든든하다. */
     public static final DeferredItem<Item> BUTTER_POTATO = ITEMS.registerSimpleItem("butter_potato",

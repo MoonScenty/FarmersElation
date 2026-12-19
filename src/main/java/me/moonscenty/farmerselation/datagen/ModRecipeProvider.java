@@ -86,6 +86,7 @@ final class ModRecipeProvider extends RecipeProvider {
         tavernFoods(output);
         japaneseFoods(output);
         chineseFoods(output);
+        ricebowlsAndOvenDishes(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1798,6 +1799,50 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id(name + "_from_bunch"));
     }
 
+    /** 오야코동과 소바, 화덕에 굽는 라자냐와 감자 그라탱 (설계 문서 11.1). */
+    private void ricebowlsAndOvenDishes(RecipeOutput output) {
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.OYAKODON.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/oyakodon"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SOBA.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(Items.DRIED_KELP)
+                .addIngredient(ModItems.RADISH.get())
+                .unlockedByAnyIngredient(ModItems.RAW_NOODLES.get(), ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/soba"));
+        // 토마토 소스 그릇은 제작대에 남는다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_LASAGNA.get(), 2)
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta")))
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta")))
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.TOMATO_SAUCE.get())
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.MINCED_BEEF.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_POTATO_GRATIN.get())
+                .requires(ModItems.POTATO_SLICES.get(), 2)
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_cheese_slice", has(ModItems.CHEESE_SLICE.get()))
+                .save(output);
+        for (var dish : List.of(List.of(ModItems.RAW_LASAGNA, ModItems.LASAGNA), List.of(ModItems.RAW_POTATO_GRATIN, ModItems.POTATO_GRATIN))) {
+            output.accept(FarmersElation.id("baking/" + dish.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(dish.get(0).get()),
+                            new ItemStack(dish.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -1816,6 +1861,26 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.TOFU.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/mapo_tofu"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.YANGZHOU_FRIED_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .unlockedByAnyIngredient(ModItems.SOY_SAUCE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/yangzhou_fried_rice"));
+        // 짜장면: 춘장 대신 된장을 설탕과 함께 볶는다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.JAJANGMYEON.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.DOENJANG.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.CUCUMBER.get())
+                .unlockedByAnyIngredient(ModItems.DOENJANG.get(), ModItems.RAW_NOODLES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/jajangmyeon"));
         // 탕수육: 튀긴 돼지고기(돈카츠)에 설탕과 간장 소스, 당근과 오이.
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SWEET_AND_SOUR_PORK.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.TONKATSU.get())

@@ -21,11 +21,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "oyakodon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:oyakodon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "ramen": {
       "conditions": {
         "items": [
           {
             "items": "farmerselation:ramen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "soba": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:soba"
           }
         ]
       },
@@ -93,6 +113,12 @@
     ],
     [
       "tempura"
+    ],
+    [
+      "oyakodon"
+    ],
+    [
+      "soba"
     ]
   ],
   "sends_telemetry_event": true
