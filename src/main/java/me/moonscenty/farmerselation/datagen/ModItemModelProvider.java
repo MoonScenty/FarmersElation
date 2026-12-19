@@ -217,6 +217,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.EMPTY_WINE_BOTTLE.get());
         basicItem(ModItems.CORK.get());
         basicItem(ModItems.WINE_GLASS.get());
+        basicItem(ModItems.BEER_MUG.get());
         // 와인 한 잔: 유리잔(layer0), 품종 색 와인(layer1).
         withExistingParent("glass_of_wine", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/glass_of_wine"))

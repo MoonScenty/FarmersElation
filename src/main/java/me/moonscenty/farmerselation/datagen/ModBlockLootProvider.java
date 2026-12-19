@@ -128,6 +128,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
                         .include(ModDataComponents.GRAPE_BASKET_CONTENTS.get())));
         // 와인잔은 블록이 담긴 그대로(와인 한 잔이나 빈 잔) 떨군다 (WineGlassBlock#onRemove).
         add(ModBlocks.WINE_GLASS.get(), noDrop());
+        dropSelf(ModBlocks.BEER_MUG.get());
         // FD 파이처럼 부수면 남는 것이 없다 (떠먹거나 칼로 잘라 가져간다).
         add(ModBlocks.CHERRY_PIE.get(), noDrop());
         add(ModBlocks.SOUL_BERRY_PIE.get(), noDrop());

@@ -249,6 +249,9 @@ final class ModBlockStateProvider extends BlockStateProvider {
         // 와인잔: 방향 없음. 아이템은 손에 든 잔 그림(item/wine_glass)이다.
         simpleBlock(ModBlocks.WINE_GLASS.get(), models().getExistingFile(modLoc("block/wine_glass")));
 
+        // 맥주잔: 손잡이가 돌아간다. 술과 거품은 렌더러가 그린다. 아이템은 손에 든 잔 그림(item/beer_mug)이다.
+        horizontalBlock(ModBlocks.BEER_MUG.get(), models().getExistingFile(modLoc("block/beer_mug")));
+
         // 와인 보관대: 선반만 돌린다 (병은 렌더러가 그린다).
         ModelFile rackModel = models().getExistingFile(modLoc("block/wine_rack"));
         horizontalBlock(ModBlocks.WINE_RACK.get(), rackModel);

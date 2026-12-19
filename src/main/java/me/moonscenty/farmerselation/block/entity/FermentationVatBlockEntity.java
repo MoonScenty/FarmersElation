@@ -222,7 +222,8 @@ public class FermentationVatBlockEntity extends BlockEntity {
         return lerp(from, colorOf(result), getProgressRatio());
     }
 
-    private static int colorOf(ItemStack stack) {
+    /** 술·주스 색 (RGB). 맥주잔도 이 색을 쓴다. */
+    public static int colorOf(ItemStack stack) {
         for (var entry : COLORS.entrySet()) {
             if (stack.is(entry.getKey().get())) {
                 return entry.getValue();

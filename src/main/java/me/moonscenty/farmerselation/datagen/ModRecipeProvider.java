@@ -1346,6 +1346,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bottled_wine", has(ModItems.BOTTLED_WINE.get()))
                 .unlockedBy("has_aged_wine", has(ModItems.AGED_WINE.get()))
                 .save(output);
+        // 맥주잔: 유리 넷으로 통, 오른쪽에 철 조각 둘로 손잡이.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BEER_MUG.get(), 2)
+                .pattern("GGN")
+                .pattern("GGN")
+                .define('G', Items.GLASS)
+                .define('N', Items.IRON_NUGGET)
+                .unlockedBy("has_mug_drink", has(me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity.MUG_DRINKS))
+                .save(output);
         // 와인 보관대: 네 귀퉁이 판자, 가운데 열십자로 막대 넷 (칸막이). 가운데는 비운다.
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WINE_RACK.get())
                 .pattern("PSP")

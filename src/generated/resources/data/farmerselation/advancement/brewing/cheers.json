@@ -1,0 +1,44 @@
+{
+  "parent": "farmerselation:brewing/first_beer",
+  "criteria": {
+    "poured": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "farmerselation:beer_mug"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "#farmerselation:mug_drinks"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.cheers.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:beer_mug"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.cheers.title"
+    }
+  },
+  "requirements": [
+    [
+      "poured"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

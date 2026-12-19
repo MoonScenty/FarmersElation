@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "GGN",
+    "GGN"
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:beer_mug"
+  }
+}

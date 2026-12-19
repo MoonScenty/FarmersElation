@@ -4,6 +4,7 @@ import java.util.List;
 
 import java.util.concurrent.CompletableFuture;
 
+import me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.block.entity.GrapeBasketBlockEntity;
 import me.moonscenty.farmerselation.FarmersElation;
@@ -254,6 +255,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),
                 ModItems.STARLIGHT_COOKING_OIL.get());
+
+        // 맥주잔에 따를 수 있는 술과, 따르면 거품이 이는 맥주.
+        tag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get());
+        tag(BeerMugBlockEntity.MUG_DRINKS).addTag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
+                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
 
         // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());

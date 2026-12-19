@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mug_drink": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#farmerselation:mug_drinks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:beer_mug"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mug_drink"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:beer_mug"
+    ]
+  }
+}

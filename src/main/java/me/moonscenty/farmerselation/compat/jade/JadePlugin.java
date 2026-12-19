@@ -90,6 +90,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(BottlingStationProvider.INSTANCE, BottlingStationBlockEntity.class);
         registration.registerBlockDataProvider(WineRackProvider.INSTANCE, WineRackBlockEntity.class);
         registration.registerBlockDataProvider(WineGlassProvider.INSTANCE, WineGlassBlockEntity.class);
+        registration.registerBlockDataProvider(BeerMugProvider.INSTANCE, me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity.class);
         registration.registerBlockDataProvider(WineCoolerProvider.INSTANCE, WineCoolerBlockEntity.class);
         registration.registerBlockDataProvider(GrapeBasketProvider.INSTANCE, GrapeBasketBlockEntity.class);
         registration.registerBlockDataProvider(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlockEntity.class);
@@ -118,6 +119,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(BottlingStationProvider.INSTANCE, BottlingStationBlock.class);
         registration.registerBlockComponent(WineRackProvider.INSTANCE, WineRackBlock.class);
         registration.registerBlockComponent(WineGlassProvider.INSTANCE, WineGlassBlock.class);
+        registration.registerBlockComponent(BeerMugProvider.INSTANCE, me.moonscenty.farmerselation.block.BeerMugBlock.class);
         registration.registerBlockComponent(WineCoolerProvider.INSTANCE, WineCoolerBlock.class);
         registration.registerBlockComponent(GrapeBasketProvider.INSTANCE, GrapeBasketBlock.class);
         registration.registerBlockComponent(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlock.class);

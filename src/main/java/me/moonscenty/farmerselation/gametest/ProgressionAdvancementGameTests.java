@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 마흔여섯 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 마흔일곱 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -177,6 +177,24 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get()));
         obtain(player, new ItemStack(ModItems.CHEONGJU.get()));
         needsEvery(helper, player, "cooking/korean_dish", "cooking/rainy_day", List.of(ModItems.PAJEON.get(), ModItems.MAKGEOLLI.get()));
+        helper.succeed();
+    }
+
+    /** 맥주잔에 술을 따르면 건배 과제를 받는다. 술이 아닌 것을 들고 누르면 받지 않는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void pouringIntoMugIsCheers(GameTestHelper helper) {
+        net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(2, 1, 2);
+        helper.setBlock(pos, me.moonscenty.farmerselation.registry.ModBlocks.BEER_MUG.get());
+        net.minecraft.core.BlockPos at = helper.absolutePos(pos);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at),
+                net.minecraft.core.Direction.UP, at, false);
+        ServerPlayer player = player(helper);
+        for (ItemStack stack : List.of(new ItemStack(ModItems.APPLE_JUICE.get()), new ItemStack(ModItems.CHEONGJU.get()))) {
+            boolean drink = stack.is(ModItems.CHEONGJU.get());
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+            player.gameMode.useItemOn(player, helper.getLevel(), stack, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            helper.assertTrue(done(player, advancement(helper, "brewing/cheers")) == drink, "따라야 건배: " + stack);
+        }
         helper.succeed();
     }
 

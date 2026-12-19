@@ -1,0 +1,241 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "farmerselation:block/wine_glass",
+    "glass": "farmerselation:block/wine_glass",
+    "rim": "farmerselation:block/wine_glass_rim",
+    "foot": "farmerselation:block/wine_glass_foot",
+    "glass_floor": "farmerselation:block/wine_glass_floor"
+  },
+  "elements": [
+    {
+      "name": "두꺼운 바닥",
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "east": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        },
+        "up": {
+          "texture": "#glass_floor"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "벽 서",
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        6,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "벽 동",
+      "from": [
+        10,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "east": {
+          "texture": "#glass"
+        },
+        "west": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "벽 북",
+      "from": [
+        6,
+        1,
+        5
+      ],
+      "to": [
+        10,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "벽 남",
+      "from": [
+        6,
+        1,
+        10
+      ],
+      "to": [
+        10,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass"
+        },
+        "south": {
+          "texture": "#glass"
+        },
+        "up": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "손잡이 아래",
+      "from": [
+        3,
+        2,
+        7.5
+      ],
+      "to": [
+        5,
+        3,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        },
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "손잡이 위",
+      "from": [
+        3,
+        6,
+        7.5
+      ],
+      "to": [
+        5,
+        7,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        },
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "name": "손잡이 기둥",
+      "from": [
+        3,
+        3,
+        7.5
+      ],
+      "to": [
+        4,
+        6,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "east": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        }
+      }
+    }
+  ]
+}

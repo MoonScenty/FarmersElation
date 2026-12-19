@@ -616,6 +616,8 @@ public final class ModItems {
                     0x8A1C2C, 2));
     /** 와인잔: 놓아 두고 병입 와인이나 숙성 와인을 따른다. 와인 한 잔을 마시면 돌아온다. */
     public static final DeferredItem<BlockItem> WINE_GLASS = blockItem("wine_glass", () -> ModBlocks.WINE_GLASS.get());
+    /** 맥주잔: 놓아 두고 맥주, 과일주, 쌀 술, 벌꿀주, 베리 와인을 따른다. */
+    public static final DeferredItem<BlockItem> BEER_MUG = blockItem("beer_mug", () -> ModBlocks.BEER_MUG.get());
     /** 와인 한 잔: 숙성 와인 한 병 분량. 품종·숙성을 그대로 잇는다. 색은 잔에 비치는 와인 색 (숙성 와인과 같다). */
     public static final DeferredItem<AgedWineItem> GLASS_OF_WINE = ITEMS.register("glass_of_wine",
             () -> new AgedWineItem(new Item.Properties()

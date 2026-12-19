@@ -154,6 +154,13 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     ModItems.MUSCAT_GRAPE, ModItems.GOLDEN_GRAPE, ModItems.FROST_GRAPE, ModItems.WILD_GRAPE,
                     ModItems.CRIMSON_GRAPE, ModItems.SOUL_GRAPE, ModItems.VOID_GRAPE, ModItems.STARLIGHT_GRAPE);
 
+    /** 맥주잔: 블록·아이템 이름, Jade 설정과 빈 잔 표시. */
+    protected void beerMug(String name, String config, String empty) {
+        add(ModItems.BEER_MUG.get(), name);
+        add("config.jade.plugin_" + FarmersElation.MOD_ID + ".beer_mug", config);
+        add("jade." + FarmersElation.MOD_ID + ".beer_mug.empty", empty);
+    }
+
     /** 와인잔: 블록·아이템 이름, 품종별 와인 한 잔, 병에 남은 양, Jade. 품종 순서는 {@link #youngWines}와 같다. */
     protected void wineGlass(String glass, String config, String empty, String servings, String base, String... names) {
         add(ModItems.WINE_GLASS.get(), glass);
@@ -346,6 +353,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "berry_wine", "Out of the Bushes", "Ferment berry juice into berry wine",
                     "mead", "What the Bees Began", "Ferment honey into mead",
                     "every_drink", "The Whole Cellar", "Obtain all ten drinks brewed in the fermentation vat, from beer to mead",
+                    "cheers", "Cheers!", "Pour a drink into a beer mug",
                     "volcanic_soil", "Burning Ground", "Obtain volcanic soil",
                     "nether_crops", "Fields of Fire", "Harvest a Nether crop",
                     "nether_greenhouse", "Glass Against the Heat", "Obtain Nether greenhouse glass",
@@ -1038,6 +1046,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             grapeBasket("Grape Basket", "%s/%s", "The basket is empty", "Holds another variety", "The basket is full",
                     "%s %s/%s");
             wineCooler("Wine Cooler", "Ice: %s/%s", "Put in a bottle of wine", "Fill it with ice", "Chilled");
+            beerMug("Beer Mug", "Beer Mug", "Empty");
             wineGlass("Wine Glass", "Wine Glass", "Empty", "Servings left: %s/%s", "Glass of Wine",
                     "Glass of Red Wine", "Glass of White Wine", "Glass of Black Grape Wine", "Glass of Rosé Wine",
                     "Glass of Muscat Wine", "Glass of Golden Wine", "Glass of Ice Wine", "Glass of Wild Grape Wine",
@@ -1130,6 +1139,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "berry_wine", "덤불에서 잔으로", "베리 주스를 발효시켜 베리 와인을 빚는다",
                     "mead", "벌이 시작한 술", "꿀을 발효시켜 벌꿀주를 빚는다",
                     "every_drink", "술 익는 마을", "맥주부터 벌꿀주까지 발효통에서 빚는 술 열 가지를 모두 얻는다",
+                    "cheers", "건배!", "맥주잔에 술을 따른다",
                     "volcanic_soil", "타오르는 땅", "화산 토양을 얻는다",
                     "nether_crops", "불의 밭", "네더 작물을 거둔다",
                     "nether_greenhouse", "열기를 막는 유리", "네더 온실 유리를 얻는다",
@@ -1820,6 +1830,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             grapeBasket("포도 바구니", "%s/%s개", "바구니가 비어 있어요", "다른 품종의 포도가 담겨 있어요",
                     "바구니가 가득 찼어요", "%s %s/%s개");
             wineCooler("와인 냉각통", "얼음: %s/%s칸", "병입 와인을 꽂아 주세요", "얼음을 채워 주세요", "차갑게 식힘");
+            beerMug("맥주잔", "맥주잔", "비어 있음");
             wineGlass("와인잔", "와인잔", "비어 있음", "남은 양: %s/%s잔", "와인 한 잔",
                     "레드 와인 한 잔", "화이트 와인 한 잔", "흑포도 와인 한 잔", "로제 와인 한 잔",
                     "머스캣 와인 한 잔", "황금 와인 한 잔", "아이스 와인 한 잔", "야생포도 와인 한 잔",

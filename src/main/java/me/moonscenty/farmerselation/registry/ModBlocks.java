@@ -356,6 +356,14 @@ public final class ModBlocks {
                     .sound(SoundType.GLASS)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
+    /** 맥주잔: 손잡이 달린 유리잔. 술을 따라 술판이나 탁자에 놓는다. */
+    public static final DeferredBlock<me.moonscenty.farmerselation.block.BeerMugBlock> BEER_MUG = BLOCKS.register("beer_mug",
+            () -> new me.moonscenty.farmerselation.block.BeerMugBlock(Block.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .strength(0.3F)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
     /** 포도 바구니: 버들가지 수확 바구니. 담긴 포도째 들고 다닌다. 도끼로 캔다. */
     public static final DeferredBlock<GrapeBasketBlock> GRAPE_BASKET = BLOCKS.register("grape_basket",
             () -> new GrapeBasketBlock(Block.Properties.of()

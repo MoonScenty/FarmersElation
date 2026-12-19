@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/snow",
+    "foam": "minecraft:block/snow"
+  },
+  "elements": [
+    {
+      "name": "거품",
+      "from": [
+        6,
+        6.5,
+        6
+      ],
+      "to": [
+        10,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#foam",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "넘친 거품",
+      "from": [
+        5.5,
+        8,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#foam",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#foam",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

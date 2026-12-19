@@ -77,8 +77,13 @@ public final class TavernGameTests {
 
             helper.assertBlockPresent(ModBlocks.CHEESE_PLATTER_BLOCK.get(), at(4, 2, 4));
             helper.assertBlockPresent(Blocks.CANDLE, at(2, 2, 4));
-            helper.assertBlockPresent(Blocks.BROWN_CARPET, at(9, 2, 5));
-            helper.assertBlockPresent(Blocks.BROWN_CARPET, at(9, 2, 9));
+            var mugs = java.util.Map.of(at(3, 2, 4), ModItems.DARK_BEER.get(), at(5, 2, 4), ModItems.BEER.get(),
+                    at(9, 2, 5), ModItems.BERRY_WINE.get(), at(9, 2, 9), ModItems.WHEAT_BEER.get());
+            mugs.forEach((pos, drink) -> {
+                helper.assertBlockPresent(ModBlocks.BEER_MUG.get(), pos);
+                me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity mug = helper.getBlockEntity(pos);
+                helper.assertTrue(mug.getDrink().is(drink), "잔에 든 술: " + mug.getDrink());
+            });
             for (int x : new int[]{3, 6, 9}) {
                 helper.assertBlockPresent(Blocks.LANTERN, at(x, 3, 4));
             }

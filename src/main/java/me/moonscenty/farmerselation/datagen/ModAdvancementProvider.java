@@ -325,6 +325,18 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder mead = obtain(crops, "brewing", "mead", ModItems.MEAD.get(), task, 0, saver, fh, anyOf(ModItems.MEAD.get()));
         obtainAll(mead, "brewing", "every_drink", ModItems.FERMENTATION_VAT.get(), challenge, 50, saver, fh, vatDrinks());
 
+        // 맥주잔에 술을 따르면 받는다. 어느 술이든 된다.
+        net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(beer)
+                .display(ModItems.BEER_MUG.get(), Component.translatable(titleKey("cheers")), Component.translatable(descriptionKey("cheers")),
+                        null, task, true, true, false)
+                .addCriterion("poured", net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                        net.minecraft.advancements.critereon.LocationPredicate.Builder.location().setBlock(
+                                net.minecraft.advancements.critereon.BlockPredicate.Builder.block().of(
+                                        me.moonscenty.farmerselation.registry.ModBlocks.BEER_MUG.get())),
+                        ItemPredicate.Builder.item().of(me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity.MUG_DRINKS)))
+                .save(saver, FarmersElation.id("brewing/cheers"), fh);
+
         // 네더
         AdvancementHolder volcanic = obtain(root, "nether", "volcanic_soil", ModItems.VOLCANIC_SOIL.get(), task, 0, saver, fh,
                 anyOf(ModItems.VOLCANIC_SOIL.get()));

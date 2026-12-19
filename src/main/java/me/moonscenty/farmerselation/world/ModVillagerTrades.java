@@ -103,6 +103,7 @@ public final class ModVillagerTrades {
             new Sell(3, ModItems.DARK_BEER, null, 2, 1), new Sell(3, ModItems.APPLE_CIDER, null, 2, 1),
             new Sell(4, ModItems.PEAR_WINE, null, 2, 1), new Sell(4, ModItems.PEACH_WINE, null, 2, 1),
             new Sell(3, ModItems.MEAD, null, 2, 1), new Sell(4, ModItems.BERRY_WINE, null, 2, 1),
+            new Sell(2, ModItems.BEER_MUG, null, 1, 2),
             new Sell(3, ModItems.WINE_GLASS, null, 1, 2), Sell.wine(3, ModItems.RED_GRAPE, WineGrade.COMMON, 5),
             Sell.wine(4, ModItems.WHITE_GRAPE, WineGrade.AGED, 10), Sell.wine(4, ModItems.BLACK_GRAPE, WineGrade.AGED, 10),
             Sell.wine(5, ModItems.MUSCAT_GRAPE, WineGrade.FINE, 18), Sell.wine(5, ModItems.GOLDEN_GRAPE, WineGrade.FINE, 24));

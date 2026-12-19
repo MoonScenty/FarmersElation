@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "farmerselation:block/beer_mug",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "farmerselation:block/beer_mug"
+    },
+    "facing=south": {
+      "model": "farmerselation:block/beer_mug",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "farmerselation:block/beer_mug",
+      "y": 270
+    }
+  }
+}

@@ -54,12 +54,13 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.BOTTLING_STATION.get(), BottlingStationRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_RACK.get(), WineRackRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_GLASS.get(), WineGlassRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BEER_MUG.get(), BeerMugRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_COOLER.get(), WineCoolerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRAPE_BASKET.get(), GrapeBasketRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.YEAST_CULTIVATOR.get(), YeastCultivatorRenderer::new);
     }
 
-    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체, 병입기 누름대·레버, 와인 보관대 병, 효모 배양통 거품, 와인잔 와인, 와인 냉각통 얼음·병, 포도 바구니 포도 더미 모델도 굽게 한다. */
+    /** 블록 상태가 쓰지 않는 맷돌 윗돌, 압착기 나사, 튀김솥 기름·바구니, 발효통 액체, 병입기 누름대·레버, 와인 보관대 병, 효모 배양통 거품, 와인잔 와인, 맥주잔 술·거품, 와인 냉각통 얼음·병, 포도 바구니 포도 더미 모델도 굽게 한다. */
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(MillstoneRenderer.UPPER_MODEL);
@@ -71,6 +72,8 @@ public final class ClientSetup {
         event.register(BottlingStationRenderer.LEVER_MODEL);
         event.register(WineRackRenderer.BOTTLE_MODEL);
         event.register(WineGlassRenderer.WINE_MODEL);
+        event.register(BeerMugRenderer.DRINK_MODEL);
+        event.register(BeerMugRenderer.FOAM_MODEL);
         WineRackRenderer.VARIETY_BOTTLE_MODELS.forEach(event::register);
         event.register(WineCoolerRenderer.ICE_MODEL);
         event.register(WineCoolerRenderer.BOTTLE_MODEL);

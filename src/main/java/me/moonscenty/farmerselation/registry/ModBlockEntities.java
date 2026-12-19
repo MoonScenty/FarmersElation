@@ -118,6 +118,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WineGlassBlockEntity>> WINE_GLASS =
             BLOCK_ENTITY_TYPES.register("wine_glass",
                     () -> BlockEntityType.Builder.of(WineGlassBlockEntity::new, ModBlocks.WINE_GLASS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity>> BEER_MUG =
+            BLOCK_ENTITY_TYPES.register("beer_mug",
+                    () -> BlockEntityType.Builder.of(me.moonscenty.farmerselation.block.entity.BeerMugBlockEntity::new, ModBlocks.BEER_MUG.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrapeBasketBlockEntity>> GRAPE_BASKET =
             BLOCK_ENTITY_TYPES.register("grape_basket",
                     () -> BlockEntityType.Builder.of(GrapeBasketBlockEntity::new, ModBlocks.GRAPE_BASKET.get()).build(null));
