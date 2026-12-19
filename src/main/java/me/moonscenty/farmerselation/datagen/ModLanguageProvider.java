@@ -318,6 +318,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "Fresh from the Field", "Harvest a new crop",
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
+                    "farm_tools", "Well-Kept Field", "Obtain a sprinkler, a scarecrow and a seed pouch",
                     "every_field", "Every Field", "Harvest all nineteen new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
@@ -870,6 +871,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
+            add(ModBlocks.SPRINKLER.get(), "Sprinkler");
+            add(ModBlocks.SCARECROW.get(), "Scarecrow");
+            add(ModItems.SEED_POUCH.get(), "Seed Pouch");
+            add(me.moonscenty.farmerselation.item.SeedPouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
+            add(me.moonscenty.farmerselation.item.SeedPouchItem.EMPTY_KEY, "Empty (sneak and use to gather seeds)");
             add(ModBlocks.FERMENTATION_JAR.get(), "Fermentation Jar");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "Fermentation Jar");
             add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "Fermenting %s%%");
@@ -1228,6 +1234,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "갓 거둔 것", "새 작물을 거둔다",
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
+                    "farm_tools", "잘 돌본 밭", "스프링클러, 허수아비, 종자 주머니를 모두 얻는다",
                     "every_field", "온 들판의 농부", "오버월드 새 작물 열아홉 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
@@ -1779,6 +1786,11 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");
+            add(ModBlocks.SPRINKLER.get(), "스프링클러");
+            add(ModBlocks.SCARECROW.get(), "허수아비");
+            add(ModItems.SEED_POUCH.get(), "종자 주머니");
+            add(me.moonscenty.farmerselation.item.SeedPouchItem.CONTENTS_KEY, "%1$s: %2$s/%3$s");
+            add(me.moonscenty.farmerselation.item.SeedPouchItem.EMPTY_KEY, "비어 있음 (웅크리고 사용하면 씨앗을 담음)");
             add(ModBlocks.FERMENTATION_JAR.get(), "발효 항아리");
             add("config.jade.plugin_" + FarmersElation.MOD_ID + ".fermentation_jar", "발효 항아리");
             add("jade." + FarmersElation.MOD_ID + ".fermentation_jar.progress", "익는 중 %s%%");

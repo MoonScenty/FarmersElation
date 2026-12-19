@@ -273,6 +273,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
+        obtainAll(crops, "farming", "farm_tools", ModItems.SCARECROW.get(), goal, 0, saver, fh,
+                List.of(ModItems.SPRINKLER, ModItems.SCARECROW, ModItems.SEED_POUCH));
         obtainAll(crops, "farming", "every_field", ModItems.BARLEY_BAG.get(), challenge, 50, saver, fh, overworldCrops());
 
         // 사막: 사막 작물 하나로 시작해, 말린 과일·사막 음료와 네 가지를 모두 거두는 목표로 뻗는다.

@@ -1,0 +1,60 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "scarecrow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:scarecrow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "seed_pouch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:seed_pouch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sprinkler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sprinkler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.farm_tools.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:scarecrow"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.farm_tools.title"
+    }
+  },
+  "requirements": [
+    [
+      "sprinkler"
+    ],
+    [
+      "scarecrow"
+    ],
+    [
+      "seed_pouch"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

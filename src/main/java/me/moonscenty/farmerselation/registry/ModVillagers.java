@@ -42,6 +42,13 @@ public final class ModVillagers {
             () -> new VillagerProfession("chef", poi -> poi.is(CHEF_POI.getKey()), poi -> poi.is(CHEF_POI.getKey()),
                     ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_BUTCHER));
 
+    /** 허수아비 자리 (아랫칸). 일터가 아니라 둘레의 밭을 지킬 때 찾는 데만 쓴다 ({@link me.moonscenty.farmerselation.block.ScarecrowBlock}). */
+    public static final DeferredHolder<PoiType, PoiType> SCARECROW_POI = POI_TYPES.register("scarecrow",
+            () -> new PoiType(ModBlocks.SCARECROW.get().getStateDefinition().getPossibleStates().stream()
+                    .filter(state -> state.getValue(me.moonscenty.farmerselation.block.ScarecrowBlock.HALF)
+                            == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER)
+                    .collect(Collectors.toUnmodifiableSet()), 0, 1));
+
     private ModVillagers() {
     }
 

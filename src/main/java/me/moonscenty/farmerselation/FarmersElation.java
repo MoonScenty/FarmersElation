@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation;
 
+import me.moonscenty.farmerselation.block.ScarecrowBlock;
 import com.mojang.logging.LogUtils;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.NyliumFarmlandBlock;
@@ -79,6 +80,9 @@ public final class FarmersElation {
         NeoForge.EVENT_BUS.addListener(VolcanicSoilBlock::tillBasalt);
         NeoForge.EVENT_BUS.addListener(EndSoilBlock::tillEndStone);
         NeoForge.EVENT_BUS.addListener(NyliumFarmlandBlock::tillNylium);
+        // 허수아비 둘레의 밭은 밟히지 않고, 토끼와 여우가 먹지 못한다.
+        NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onTrample);
+        NeoForge.EVENT_BUS.addListener(ScarecrowBlock::onMobGriefing);
     }
 
     /** {@code farmerselation:<path>} 형태의 ResourceLocation을 만든다. */

@@ -1,0 +1,149 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "wood": "minecraft:block/stripped_oak_log",
+    "shirt": "minecraft:block/brown_wool",
+    "straw": "minecraft:block/hay_block_side",
+    "particle": "minecraft:block/hay_block_side"
+  },
+  "elements": [
+    {
+      "name": "post",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            7,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "south": {
+          "uv": [
+            7,
+            7,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            16
+          ],
+          "texture": "#wood"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#wood"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "name": "shirt_low",
+      "from": [
+        4,
+        9,
+        5
+      ],
+      "to": [
+        12,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            7
+          ],
+          "texture": "#shirt"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            7
+          ],
+          "texture": "#shirt"
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            11,
+            7
+          ],
+          "texture": "#shirt"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            11,
+            7
+          ],
+          "texture": "#shirt"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#shirt"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            11
+          ],
+          "texture": "#straw"
+        }
+      }
+    }
+  ]
+}

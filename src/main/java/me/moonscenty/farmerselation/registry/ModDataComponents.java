@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.registry;
 
+import me.moonscenty.farmerselation.item.SeedPouchContents;
 import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
@@ -59,6 +60,11 @@ public final class ModDataComponents {
     public static final Supplier<DataComponentType<GrapeBasketContents>> GRAPE_BASKET_CONTENTS =
             COMPONENTS.registerComponentType("grape_basket_contents",
                     builder -> builder.persistent(GrapeBasketContents.CODEC).networkSynchronized(GrapeBasketContents.STREAM_CODEC));
+
+    /** 종자 주머니에 든 씨앗 (종류와 개수). */
+    public static final Supplier<DataComponentType<SeedPouchContents>> SEED_POUCH_CONTENTS =
+            COMPONENTS.registerComponentType("seed_pouch_contents",
+                    builder -> builder.persistent(SeedPouchContents.CODEC).networkSynchronized(SeedPouchContents.STREAM_CODEC));
 
     private ModDataComponents() {
     }

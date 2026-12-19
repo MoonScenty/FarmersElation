@@ -1,0 +1,701 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "copper": "minecraft:block/copper_block",
+    "cut": "minecraft:block/cut_copper",
+    "iron": "minecraft:block/iron_block",
+    "particle": "minecraft:block/copper_block"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            4,
+            15,
+            12,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "foot",
+      "from": [
+        6,
+        1,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            13,
+            10,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            6,
+            13,
+            10,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "west": {
+          "uv": [
+            6,
+            13,
+            10,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            6,
+            13,
+            10,
+            15
+          ],
+          "texture": "#cut"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#cut"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#cut"
+        }
+      }
+    },
+    {
+      "name": "pipe",
+      "from": [
+        7,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            7,
+            9,
+            13
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            7,
+            7,
+            9,
+            13
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            7,
+            7,
+            9,
+            13
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            7,
+            7,
+            9,
+            13
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [
+        6,
+        9,
+        6
+      ],
+      "to": [
+        10,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ],
+          "texture": "#cut"
+        },
+        "south": {
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ],
+          "texture": "#cut"
+        },
+        "west": {
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ],
+          "texture": "#cut"
+        },
+        "east": {
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ],
+          "texture": "#cut"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#cut"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#cut"
+        }
+      }
+    },
+    {
+      "name": "arm_x",
+      "from": [
+        2,
+        9.5,
+        7.5
+      ],
+      "to": [
+        14,
+        10.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5.5,
+            14,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            5.5,
+            14,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            7.5,
+            14,
+            8.5
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "arm_z",
+      "from": [
+        7.5,
+        9.5,
+        2
+      ],
+      "to": [
+        8.5,
+        10.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            5.5,
+            8.5,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            2,
+            5.5,
+            14,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            2,
+            5.5,
+            14,
+            6.5
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            14
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            2,
+            8.5,
+            14
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "nozzle_w",
+      "from": [
+        1,
+        9,
+        7
+      ],
+      "to": [
+        2,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            5,
+            15,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            2,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            2,
+            9
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            2,
+            9
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "nozzle_e",
+      "from": [
+        14,
+        9,
+        7
+      ],
+      "to": [
+        15,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            2,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            14,
+            5,
+            15,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            14,
+            7,
+            15,
+            9
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            14,
+            7,
+            15,
+            9
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "nozzle_n",
+      "from": [
+        7,
+        9,
+        1
+      ],
+      "to": [
+        9,
+        11,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            2,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            14,
+            5,
+            15,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "nozzle_s",
+      "from": [
+        7,
+        9,
+        14
+      ],
+      "to": [
+        9,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            14,
+            5,
+            15,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            2,
+            7
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            7,
+            14,
+            9,
+            15
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            7,
+            1,
+            9,
+            2
+          ],
+          "texture": "#copper"
+        }
+      }
+    }
+  ]
+}

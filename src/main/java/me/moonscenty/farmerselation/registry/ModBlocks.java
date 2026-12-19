@@ -1,5 +1,7 @@
 package me.moonscenty.farmerselation.registry;
 
+import me.moonscenty.farmerselation.block.ScarecrowBlock;
+import me.moonscenty.farmerselation.block.SprinklerBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -921,6 +923,25 @@ public final class ModBlocks {
                     .strength(2.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
+
+    /** 스프링클러: 물을 한 번 채우면 둘레 13×13의 경작지를 적신다 ({@link SprinklerBlock}). 밭 위에 놓아도 경작지가 흙이 되지 않는다. */
+    public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.register("sprinkler",
+            () -> new SprinklerBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(2.0F)
+                    .sound(SoundType.COPPER)
+                    .forceSolidOff()
+                    .noOcclusion()));
+    /** 허수아비: 둘레 17×17의 밭이 밟히지 않게 하고 토끼와 여우를 쫓는다 ({@link ScarecrowBlock}). */
+    public static final DeferredBlock<ScarecrowBlock> SCARECROW = BLOCKS.register("scarecrow",
+            () -> new ScarecrowBlock(Block.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.0F)
+                    .sound(SoundType.GRASS)
+                    .forceSolidOff()
+                    .noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
 
     /** 발효 항아리 (옹기): 버무린 배추·무를 넣고 뚜껑을 덮어 김치·깍두기로 익힌다 ({@link FermentationJarBlock}). */
     public static final DeferredBlock<FermentationJarBlock> FERMENTATION_JAR = BLOCKS.register("fermentation_jar",

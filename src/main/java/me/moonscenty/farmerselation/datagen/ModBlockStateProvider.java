@@ -294,6 +294,15 @@ final class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(model).build();
         });
         simpleBlockItem(ModBlocks.FERTILIZER_SPREADER.get(), emptySpreader);
+        simpleBlockWithItem(ModBlocks.SPRINKLER.get(), models().getExistingFile(modLoc("block/sprinkler")));
+        // 허수아비: 위아래 칸 모델은 북쪽을 본다. 아이템은 둘을 이은 모델.
+        ModelFile scarecrowLower = models().getExistingFile(modLoc("block/scarecrow_lower"));
+        ModelFile scarecrowUpper = models().getExistingFile(modLoc("block/scarecrow_upper"));
+        getVariantBuilder(ModBlocks.SCARECROW.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(me.moonscenty.farmerselation.block.ScarecrowBlock.HALF)
+                        == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? scarecrowLower : scarecrowUpper)
+                .rotationY(((int) state.getValue(me.moonscenty.farmerselation.block.ScarecrowBlock.FACING).toYRot() + 180) % 360).build());
+        simpleBlockItem(ModBlocks.SCARECROW.get(), models().getExistingFile(modLoc("block/scarecrow_inventory")));
 
         // 연회 음식: 남은 인분(4 → 단계 0, 1 → 단계 3, 0 → 빈 냄비·빈 판)과 놓은 방향.
         feast(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), "wine_braised_beef_block");

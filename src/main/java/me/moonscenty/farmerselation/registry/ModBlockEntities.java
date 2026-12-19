@@ -1,5 +1,6 @@
 package me.moonscenty.farmerselation.registry;
 
+import me.moonscenty.farmerselation.block.entity.SprinklerBlockEntity;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.BakingOvenBlockEntity;
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
@@ -91,6 +92,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FertilizerSpreaderBlockEntity>> FERTILIZER_SPREADER =
             BLOCK_ENTITY_TYPES.register("fertilizer_spreader",
                     () -> BlockEntityType.Builder.of(FertilizerSpreaderBlockEntity::new, ModBlocks.FERTILIZER_SPREADER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER =
+            BLOCK_ENTITY_TYPES.register("sprinkler",
+                    () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FermentationJarBlockEntity>> FERMENTATION_JAR =
             BLOCK_ENTITY_TYPES.register("fermentation_jar",
                     () -> BlockEntityType.Builder.of(FermentationJarBlockEntity::new, ModBlocks.FERMENTATION_JAR.get()).build(null));

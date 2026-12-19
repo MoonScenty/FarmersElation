@@ -1238,6 +1238,35 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.STICK)
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(output);
+        // 스프링클러: 구리 노즐 둘과 쇠 대롱 머리, 구리 기둥.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER.get())
+                .pattern("CIC")
+                .pattern(" C ")
+                .pattern(" C ")
+                .define('C', Items.COPPER_INGOT)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_copper", has(Items.COPPER_INGOT))
+                .save(output);
+        // 허수아비: 조각한 호박 머리, 건초 몸통, 막대기 팔과 다리.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SCARECROW.get())
+                .pattern(" P ")
+                .pattern("SHS")
+                .pattern(" S ")
+                .define('P', Items.CARVED_PUMPKIN)
+                .define('H', Items.HAY_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_carved_pumpkin", has(Items.CARVED_PUMPKIN))
+                .unlockedBy("has_hay", has(Items.HAY_BLOCK))
+                .save(output);
+        // 종자 주머니: FD 캔버스 셋을 실로 여민다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SEED_POUCH.get())
+                .pattern(" T ")
+                .pattern("C C")
+                .pattern(" C ")
+                .define('T', Items.STRING)
+                .define('C', vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get())
+                .unlockedBy("has_canvas", has(vectorwing.farmersdelight.common.registry.ModItems.CANVAS.get()))
+                .save(output);
         // 농산물 상자·곡물 자루: FD 상자처럼 농산물 아홉 개로 짜고, 다시 아홉 개로 푼다.
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             Item produce = set.produce().get();
