@@ -1,0 +1,6 @@
+{
+  "parent": "farmerselation:block/sapling_pot_trunk",
+  "textures": {
+    "log": "farmerselation:block/crystal_log"
+  }
+}

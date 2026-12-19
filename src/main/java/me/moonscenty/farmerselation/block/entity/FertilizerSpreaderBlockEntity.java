@@ -118,7 +118,8 @@ public class FertilizerSpreaderBlockEntity extends BlockEntity {
                     && crop.canFertilize(level, pos, state);
         }
         return state.getBlock() instanceof BonemealableBlock crop
-                && (state.is(BlockTags.CROPS) || state.is(BlockTags.SAPLINGS) || state.getBlock() instanceof GrapeVineBlock)
+                && (state.is(BlockTags.CROPS) || state.is(BlockTags.SAPLINGS) || state.getBlock() instanceof GrapeVineBlock
+                        || state.getBlock() instanceof me.moonscenty.farmerselation.block.SaplingPotBlock)
                 && crop.isValidBonemealTarget(level, pos, state);
     }
 

@@ -1473,6 +1473,14 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('W', vectorwing.farmersdelight.common.registry.ModItems.STRAW.get())
                 .unlockedBy("has_straw", has(vectorwing.farmersdelight.common.registry.ModItems.STRAW.get()))
                 .save(output);
+        // 묘목 화분: 벽돌 다섯에 흙을 담는다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SAPLING_POT.get())
+                .pattern("BDB")
+                .pattern("BBB")
+                .define('B', Items.BRICK)
+                .define('D', ItemTags.DIRT)
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
         // 와인 냉각통: 철 주괴로 양동이(U자 두 줄 + 바닥), 맨 위 양옆에 철 조각 손잡이. 가마솥(맨 위가 철 주괴)과 다르다.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WINE_COOLER.get())
                 .pattern("N N")

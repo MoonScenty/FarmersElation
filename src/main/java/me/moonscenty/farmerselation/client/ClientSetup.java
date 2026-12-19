@@ -60,6 +60,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.WINE_COOLER.get(), WineCoolerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GRAPE_BASKET.get(), GrapeBasketRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PRODUCE_BASKET.get(), ProduceBasketRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SAPLING_POT.get(), SaplingPotRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.YEAST_CULTIVATOR.get(), YeastCultivatorRenderer::new);
     }
 
@@ -82,6 +83,7 @@ public final class ClientSetup {
         event.register(WineCoolerRenderer.BOTTLE_MODEL);
         WineCoolerRenderer.VARIETY_BOTTLE_MODELS.forEach(event::register);
         event.register(GrapeBasketRenderer.GRAPES_MODEL);
+        SaplingPotRenderer.TRUNKS.forEach(wood -> event.register(SaplingPotRenderer.trunkModel(wood)));
         event.register(YeastCultivatorRenderer.CULTURE_MODEL);
         event.register(ButterChurnRenderer.DASHER_MODEL);
         event.register(PastaMakerRenderer.CRANK_MODEL);

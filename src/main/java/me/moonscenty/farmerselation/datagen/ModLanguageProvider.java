@@ -13,9 +13,21 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 /** en_us, ko_kr 언어 파일. 같은 키를 두 언어가 빠짐없이 채우도록 한 파일에 나란히 둔다. */
 abstract class ModLanguageProvider extends LanguageProvider {
     private static final String CONFIG = FarmersElation.MOD_ID + ".configuration";
+    private final String pottedPrefix;
 
     ModLanguageProvider(PackOutput output, String locale) {
         super(output, FarmersElation.MOD_ID, locale);
+        this.pottedPrefix = locale.equals("ko_kr") ? "화분에 심은 " : "Potted ";
+    }
+
+    /** 묘목 이름을 넣으면 바닐라 화분에 꽂은 묘목 이름도 같이 넣는다. */
+    @Override
+    public void add(String key, String value) {
+        super.add(key, value);
+        String block = "block." + FarmersElation.MOD_ID + ".";
+        if (key.startsWith(block) && key.endsWith("_sapling")) {
+            super.add(block + "potted_" + key.substring(block.length()), pottedPrefix + value);
+        }
     }
 
     /** 발전과제 제목과 설명: 이름, 제목, 설명 순으로 줄줄이 (root, explore/*, all_structures). */
@@ -1506,6 +1518,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "Warped aged · Otherworldly", "Crystal aged · Crystalline");
             add(ModBlocks.BOTTLING_STATION.get(), "Bottling Station");
             add(ModBlocks.SEASONING_SHELF.get(), "Seasoning Shelf");
+            add(ModBlocks.SAPLING_POT.get(), "Sapling Pot");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "Sapling Pot");
+            add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "Not growing: too dark");
+            add(me.moonscenty.farmerselation.block.SaplingPotBlock.NO_ROOM_KEY, "Not growing: needs an open space above");
             add(ModBlocks.PRODUCE_BASKET.get(), "Produce Basket");
             add(me.moonscenty.farmerselation.block.ProduceBasketBlock.EMPTY_KEY, "The basket is empty");
             add(me.moonscenty.farmerselation.block.ProduceBasketBlock.FULL_KEY, "The basket has no room for this");
@@ -2764,6 +2780,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "진홍빛 숙성 · 네더의 매운 풍미", "뒤틀린 숙성 · 이계의 풍미", "수정나무 숙성 · 맑은 수정의 풍미");
             add(ModBlocks.BOTTLING_STATION.get(), "병입기");
             add(ModBlocks.SEASONING_SHELF.get(), "조미료 선반");
+            add(ModBlocks.SAPLING_POT.get(), "묘목 화분");
+            add("config.jade.plugin_" + FarmersElation.MOD_ID + ".sapling_pot", "묘목 화분");
+            add(me.moonscenty.farmerselation.block.SaplingPotBlock.DARK_KEY, "자라지 않음: 너무 어두움");
+            add(me.moonscenty.farmerselation.block.SaplingPotBlock.NO_ROOM_KEY, "자라지 않음: 위 칸이 비어야 함");
             add(ModBlocks.PRODUCE_BASKET.get(), "농산물 바구니");
             add(me.moonscenty.farmerselation.block.ProduceBasketBlock.EMPTY_KEY, "바구니가 비어 있습니다");
             add(me.moonscenty.farmerselation.block.ProduceBasketBlock.FULL_KEY, "바구니에 담을 자리가 없습니다");

@@ -83,7 +83,7 @@ public final class GrowthConditions {
     }
 
     @Nullable
-    private static Component greenhouseProblem(Greenhouse.Climate climate, BlockGetter level, BlockPos pos) {
+    static Component greenhouseProblem(Greenhouse.Climate climate, BlockGetter level, BlockPos pos) {
         if (Greenhouse.allowsGrowth(climate, level, pos)) {
             return null;
         }

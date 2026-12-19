@@ -1061,6 +1061,19 @@ public final class ModBlocks {
     public static final DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> POTTED_ALOE = BLOCKS.register("potted_aloe",
             () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
                     ALOE_CROP, Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));
+    /** 바닐라 화분에 꽂은 이 모드의 묘목 (묘목 → 화분). 꾸미기용이라 자라지 않는다. */
+    public static final java.util.Map<DeferredBlock<SaplingBlock>, DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock>> POTTED_SAPLINGS = pottedSaplings(java.util.List.of(
+            APPLE_SAPLING, ORANGE_SAPLING, OLIVE_SAPLING, LEMON_SAPLING, PEACH_SAPLING, PEAR_SAPLING,
+            LIME_SAPLING, PLUM_SAPLING, PERSIMMON_SAPLING, POMEGRANATE_SAPLING, MANGO_SAPLING, ALMOND_SAPLING,
+            WALNUT_SAPLING, CHESTNUT_SAPLING, BANANA_SAPLING, COCONUT_SAPLING, GREEN_PLUM_SAPLING, CHERRY_SAPLING,
+            CINNAMON_SAPLING, VOID_APPLE_SAPLING, STARLIGHT_APPLE_SAPLING));
+    /** 묘목 화분: 과일나무 묘목이 작은 나무로 자라 열매를 거듭 맺는 화분 ({@link me.moonscenty.farmerselation.block.SaplingPotBlock}). */
+    public static final DeferredBlock<me.moonscenty.farmerselation.block.SaplingPotBlock> SAPLING_POT = BLOCKS.register("sapling_pot",
+            () -> new me.moonscenty.farmerselation.block.SaplingPotBlock(Block.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(1.0F)
+                    .sound(SoundType.DECORATED_POT)
+                    .noOcclusion()));
     public static final DeferredBlock<Block> MAGMA_TOMATO_CRATE = crate("magma_tomato_crate");
     public static final DeferredBlock<Block> ASH_POTATO_CRATE = crate("ash_potato_crate");
     public static final DeferredBlock<Block> GOLDEN_ROOT_CRATE = crate("golden_root_crate");
@@ -1382,6 +1395,16 @@ public final class ModBlocks {
 
     private static DeferredBlock<SaplingBlock> sapling(String name, TreeGrower grower) {
         return BLOCKS.register(name, () -> new SaplingBlock(grower, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    }
+
+    private static java.util.Map<DeferredBlock<SaplingBlock>, DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock>> pottedSaplings(java.util.List<DeferredBlock<SaplingBlock>> saplings) {
+        var potted = new java.util.LinkedHashMap<DeferredBlock<SaplingBlock>, DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock>>();
+        for (DeferredBlock<SaplingBlock> sapling : saplings) {
+            potted.put(sapling, BLOCKS.register("potted_" + sapling.getId().getPath(),
+                    () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT, sapling,
+                            Block.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING))));
+        }
+        return java.util.Collections.unmodifiableMap(potted);
     }
 
     public static void register(IEventBus modEventBus) {

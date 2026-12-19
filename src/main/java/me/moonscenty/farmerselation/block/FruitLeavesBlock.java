@@ -159,20 +159,29 @@ public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
         if (!(state.getBlock() instanceof FruitLeavesBlock leaves) || state.getValue(AGE) < MAX_AGE) {
             return List.of();
         }
-        LootParams params = new LootParams.Builder(level)
-                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withParameter(LootContextParams.TOOL, tool)
-                .withParameter(LootContextParams.BLOCK_STATE, state)
-                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
-                .create(LootContextParamSets.BLOCK);
-        List<ItemStack> drops = level.getServer().reloadableRegistries().getLootTable(leaves.harvestLootTable())
-                .getRandomItems(params);
+        List<ItemStack> drops = leaves.rollHarvest(state, level, pos, player, tool);
         level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F,
                 0.8F + level.random.nextFloat() * 0.4F);
         BlockState picked = state.setValue(AGE, 0);
         level.setBlock(pos, picked, Block.UPDATE_CLIENTS);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
         return drops;
+    }
+
+    /** 다 익은 잎의 블록 상태. */
+    public BlockState ripe() {
+        return defaultBlockState().setValue(AGE, MAX_AGE);
+    }
+
+    /** 수확 루트 테이블만 굴린다 (블록은 그대로). 묘목 화분의 작은 나무도 이것으로 거둔다. */
+    public List<ItemStack> rollHarvest(BlockState state, ServerLevel level, BlockPos pos, @Nullable Player player, ItemStack tool) {
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.TOOL, tool)
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
+                .create(LootContextParamSets.BLOCK);
+        return level.getServer().reloadableRegistries().getLootTable(harvestLootTable()).getRandomItems(params);
     }
 
     /** 과일 수확기를 들고 누르면 잎이 아니라 수확기가 딴다 (둘레를 한꺼번에, 바구니로). */

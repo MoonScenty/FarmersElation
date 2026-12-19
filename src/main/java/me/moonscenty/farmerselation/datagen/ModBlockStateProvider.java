@@ -465,6 +465,11 @@ final class ModBlockStateProvider extends BlockStateProvider {
         hangingProduce(ModBlocks.STARLIGHT_WHEAT_BUNCH.get());
         simpleBlock(ModBlocks.POTTED_ALOE.get(), models().withExistingParent("potted_aloe", mcLoc("block/flower_pot_cross"))
                 .texture("plant", modLoc("block/aloe_crop_stage3")).renderType("cutout"));
+        ModBlocks.POTTED_SAPLINGS.forEach((sapling, potted) -> simpleBlock(potted.get(),
+                models().withExistingParent(name(potted.get()), mcLoc("block/flower_pot_cross"))
+                        .texture("plant", modLoc("block/" + sapling.getId().getPath())).renderType("cutout")));
+        // 묘목 화분: 화분만 (나무는 렌더러가 그린다).
+        simpleBlockWithItem(ModBlocks.SAPLING_POT.get(), models().getExistingFile(modLoc("block/sapling_pot")));
 
         // 줄기 작물(네더·엔드, 머스크멜론): 열매는 바닐라 호박·수박처럼 옆·위 텍스처 기둥. 줄기는 바닐라 줄기 틀에 미리 색을 입힌 텍스처
         // (바닐라 줄기는 블록 색 처리로 물들지만, 우리 줄기는 색 처리 없이 그림 색 그대로 보인다).

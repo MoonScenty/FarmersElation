@@ -122,6 +122,8 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GALAXY_MUSHROOM_STRING.get());
         dropSelf(ModBlocks.STARLIGHT_WHEAT_BUNCH.get());
         dropPottedContents(ModBlocks.POTTED_ALOE.get());
+        ModBlocks.POTTED_SAPLINGS.values().forEach(potted -> dropPottedContents(potted.get()));
+        dropSelf(ModBlocks.SAPLING_POT.get());
         dropSelf(ModBlocks.MORTAR.get());
         dropSelf(ModBlocks.FOOD_PRESS.get());
         dropSelf(ModBlocks.DEEP_FRYER.get());

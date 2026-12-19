@@ -67,6 +67,10 @@ public final class FarmersElation {
             // 빈 화분에 알로에를 심으면 알로에 화분이 된다.
             ((net.minecraft.world.level.block.FlowerPotBlock) net.minecraft.world.level.block.Blocks.FLOWER_POT)
                     .addPlant(ModBlocks.ALOE_CROP.getId(), ModBlocks.POTTED_ALOE);
+            // 이 모드의 묘목도 바닐라 화분에 꽂을 수 있다.
+            ModBlocks.POTTED_SAPLINGS.forEach((sapling, potted) ->
+                    ((net.minecraft.world.level.block.FlowerPotBlock) net.minecraft.world.level.block.Blocks.FLOWER_POT)
+                            .addPlant(sapling.getId(), potted));
         }));
         // 수정나무 표지판을 바닐라 표지판 블록 엔티티에 끼운다 (글 쓰기·렌더러를 그대로 쓴다).
         modEventBus.addListener(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent.class, event -> {

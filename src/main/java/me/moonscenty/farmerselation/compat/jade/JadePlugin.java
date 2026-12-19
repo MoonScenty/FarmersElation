@@ -126,6 +126,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(BeerMugProvider.INSTANCE, me.moonscenty.farmerselation.block.BeerMugBlock.class);
         registration.registerBlockComponent(WineCoolerProvider.INSTANCE, WineCoolerBlock.class);
         registration.registerBlockComponent(GrapeBasketProvider.INSTANCE, GrapeBasketBlock.class);
+        registration.registerBlockComponent(SaplingPotProvider.INSTANCE, me.moonscenty.farmerselation.block.SaplingPotBlock.class);
         registration.registerBlockComponent(YeastCultivatorProvider.INSTANCE, YeastCultivatorBlock.class);
         // 차원 작물(땅 작물·2칸 작물·줄기·포도·엔드 묘목·엔드 열매 잎)의 성장 조건.
         for (Class<? extends Block> crop : List.of(SoilBoundCropBlock.class, SoilBoundTallCropBlock.class,
