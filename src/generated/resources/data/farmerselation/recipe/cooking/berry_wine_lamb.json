@@ -1,0 +1,27 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_mutton"
+    },
+    {
+      "tag": "farmerselation:juice_berries"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:berry_wine"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:berry_wine_lamb"
+  }
+}

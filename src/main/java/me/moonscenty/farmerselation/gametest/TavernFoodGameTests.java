@@ -82,7 +82,7 @@ public final class TavernFoodGameTests {
         helper.succeed();
     }
 
-    /** 냄비에서 술을 넣은 요리 여섯을 끓인다. 술이 없으면 안 되고, 그릇이 남으며, 효과는 있지만 어지럽지 않다. */
+    /** 냄비에서 술을 넣은 요리 여덟을 끓인다. 술이 없으면 안 되고, 그릇이 남으며, 효과는 있지만 어지럽지 않다. */
     @GameTest(template = "empty_5x4x5")
     public static void tavernPotDishes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -99,11 +99,17 @@ public final class TavernFoodGameTests {
                 ModItems.BEER_CHEESE_SOUP.get(), 1);
         assertStack(helper, cook(level, of(Items.COD), of(ModItems.RADISH.get()), of(ModItems.GREEN_ONION.get()), of(ModItems.CHEONGJU.get())),
                 ModItems.CHEONGJU_COD.get(), 1);
+        assertStack(helper, cook(level, of(Items.RABBIT), of(Items.CARROT), of(ModItems.GINGER.get()), of(ModItems.MEAD.get())),
+                ModItems.MEAD_RABBIT.get(), 1);
+        for (Item berry : List.of(Items.SWEET_BERRIES, ModItems.MOONLIGHT_BERRY.get())) {
+            assertStack(helper, cook(level, of(Items.MUTTON), of(berry), of(ModItems.GARLIC.get()), of(ModItems.BERRY_WINE.get())),
+                    ModItems.BERRY_WINE_LAMB.get(), 1);
+        }
         helper.assertFalse(cook(level, of(Items.BEEF), of(Items.CARROT), of(Items.POTATO), onion.copy())
                 .is(ModItems.DARK_BEER_BEEF_STEW.get()), "흑맥주가 있어야 한다");
         for (Item dish : List.of(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(),
                 ModItems.PEAR_WINE_CHICKEN.get(), ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get(),
-                ModItems.CHEONGJU_COD.get())) {
+                ModItems.CHEONGJU_COD.get(), ModItems.MEAD_RABBIT.get(), ModItems.BERRY_WINE_LAMB.get())) {
             helper.assertTrue(of(dish).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다: " + dish);
             var effects = food(dish).effects();
             helper.assertTrue(effects.stream().anyMatch(e -> e.effect().is(dish == ModItems.BEER_CHEESE_SOUP.get()

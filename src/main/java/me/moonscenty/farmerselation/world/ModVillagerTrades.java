@@ -131,6 +131,7 @@ public final class ModVillagerTrades {
             new Sell(3, ModItems.MAPO_TOFU, null, 2, 1), new Sell(4, ModItems.SWEET_AND_SOUR_PORK, null, 4, 1),
             new Sell(4, ModItems.MALATANG, null, 3, 1),
             new Sell(4, ModItems.PEAR_WINE_CHICKEN, null, 4, 1), new Sell(4, ModItems.PEACH_WINE_SALMON, null, 4, 1),
+            new Sell(4, ModItems.MEAD_RABBIT, null, 4, 1), new Sell(4, ModItems.BERRY_WINE_LAMB, null, 4, 1),
             new Sell(5, ModItems.CHEESE_PLATTER_BLOCK, null, 16, 1), new Sell(5, ModItems.WINE_BRAISED_BEEF_BLOCK, null, 16, 1));
 
     /** 사막 요리사만 하는 거래 (설계 문서 12.8): 말린 과일과 무화과 잼을 사들이고, 알로에 주스에서 시작해 사막 과일 샐러드까지 판다. */

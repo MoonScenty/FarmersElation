@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "berry_wine_lamb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:berry_wine_lamb"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cheongju_cod": {
       "conditions": {
         "items": [
@@ -46,6 +56,16 @@
         "items": [
           {
             "items": "farmerselation:fried_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mead_rabbit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mead_rabbit"
           }
         ]
       },
@@ -119,6 +139,12 @@
     ],
     [
       "pajeon"
+    ],
+    [
+      "mead_rabbit"
+    ],
+    [
+      "berry_wine_lamb"
     ]
   ],
   "sends_telemetry_event": true

@@ -167,7 +167,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 안주 요리: 스튜와 치즈 수프는 수프, 그릇 요리는 FD 식사, 생선튀김과 파전은 FD 간식.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.BEER_CHEESE_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.BEER_CHEESE_SOUP.get());
-        tag(ModTags.Items.MEALS).add(ModItems.PEAR_WINE_CHICKEN.get(), ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get());
+        tag(ModTags.Items.MEALS).add(ModItems.PEAR_WINE_CHICKEN.get(), ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
+                ModItems.MEAD_RABBIT.get(), ModItems.BERRY_WINE_LAMB.get());
         tag(ModTags.Items.SNACKS).add(ModItems.FRIED_FISH.get(), ModItems.PAJEON.get());
         // 일본 요리: 우동과 라멘은 수프. 주먹밥과 덴푸라는 FD 간식, 나머지는 FD 식사.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());

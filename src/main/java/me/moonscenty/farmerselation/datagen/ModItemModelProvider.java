@@ -88,7 +88,7 @@ final class ModItemModelProvider extends ItemModelProvider {
         // 안주 요리.
         for (var item : java.util.List.of(ModItems.BATTERED_FISH, ModItems.FRIED_FISH, ModItems.DARK_BEER_BEEF_STEW,
                 ModItems.CIDER_BRAISED_PORK, ModItems.PEAR_WINE_CHICKEN, ModItems.PEACH_WINE_SALMON, ModItems.BEER_CHEESE_SOUP,
-                ModItems.CHEONGJU_COD, ModItems.PAJEON_BATTER, ModItems.PAJEON)) {
+                ModItems.CHEONGJU_COD, ModItems.PAJEON_BATTER, ModItems.PAJEON, ModItems.MEAD_RABBIT, ModItems.BERRY_WINE_LAMB)) {
             basicItem(item.get());
         }
         // 일본 요리.

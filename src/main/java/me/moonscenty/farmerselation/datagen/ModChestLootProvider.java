@@ -164,6 +164,8 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.CIDER_BRAISED_PORK.get(), 1, 1, 2))
                         .add(count(ModItems.PEAR_WINE_CHICKEN.get(), 1, 1, 2))
                         .add(count(ModItems.PEACH_WINE_SALMON.get(), 1, 1, 2))
+                        .add(count(ModItems.MEAD_RABBIT.get(), 1, 1, 2))
+                        .add(count(ModItems.BERRY_WINE_LAMB.get(), 1, 1, 2))
                         .add(count(ModItems.CHEONGJU_COD.get(), 1, 1, 2)))
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(2, 3))
                         .add(count(ModItems.HOPS.get(), 2, 6, 8))

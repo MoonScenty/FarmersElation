@@ -242,7 +242,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 술 자체나 덴푸라, 반죽만 입힌 생선은 안주 요리가 아니고, 하나로 첫 과제를, 여덟 가지를 모두 얻어야 목표를 받는다. */
+    /** 술 자체나 덴푸라, 반죽만 입힌 생선은 안주 요리가 아니고, 하나로 첫 과제를, 열 가지를 모두 얻어야 목표를 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void tavernGoalNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -253,7 +253,8 @@ public final class ProgressionAdvancementGameTests {
         }
         needsEvery(helper, player, "cooking/tavern_dish", "cooking/tavern_table", List.of(ModItems.FRIED_FISH.get(),
                 ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
-                ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get(), ModItems.CHEONGJU_COD.get(), ModItems.PAJEON.get()));
+                ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get(), ModItems.CHEONGJU_COD.get(), ModItems.PAJEON.get(),
+                ModItems.MEAD_RABBIT.get(), ModItems.BERRY_WINE_LAMB.get()));
         helper.succeed();
     }
 

@@ -319,6 +319,18 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+    /** 벌꿀주 토끼 조림: 토끼고기와 당근을 벌꿀주에 조린다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> MEAD_RABBIT = ITEMS.register("mead_rabbit",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 베리 와인 양고기 조림: 양고기와 베리를 베리 와인에 조린다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BERRY_WINE_LAMB = ITEMS.register("berry_wine_lamb",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 청주 대구찜: 대구와 무를 청주에 찐다. 영양 공급 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> CHEONGJU_COD = ITEMS.register("cheongju_cod",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

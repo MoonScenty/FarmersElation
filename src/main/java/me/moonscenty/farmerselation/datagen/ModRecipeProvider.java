@@ -1643,6 +1643,22 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.PEACH_WINE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/peach_wine_salmon"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MEAD_RABBIT.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(Items.RABBIT)
+                .addIngredient(Items.CARROT)
+                .addIngredient(ModItems.GINGER.get())
+                .addIngredient(ModItems.MEAD.get())
+                .unlockedByAnyIngredient(ModItems.MEAD.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/mead_rabbit"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BERRY_WINE_LAMB.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RAW_MUTTON)
+                .addIngredient(ModItemTagsProvider.JUICE_BERRIES)
+                .addIngredient(ModItems.GARLIC.get())
+                .addIngredient(ModItems.BERRY_WINE.get())
+                .unlockedByAnyIngredient(ModItems.BERRY_WINE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/berry_wine_lamb"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHEONGJU_COD.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(CommonTags.Items.FOODS_RAW_COD)
                 .addIngredient(ModItems.RADISH.get())

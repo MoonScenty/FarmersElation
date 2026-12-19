@@ -187,7 +187,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 술을 넣은 안주 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> tavernDishes() {
         return List.of(ModItems.FRIED_FISH, ModItems.DARK_BEER_BEEF_STEW, ModItems.CIDER_BRAISED_PORK, ModItems.PEAR_WINE_CHICKEN,
-                ModItems.PEACH_WINE_SALMON, ModItems.BEER_CHEESE_SOUP, ModItems.CHEONGJU_COD, ModItems.PAJEON);
+                ModItems.PEACH_WINE_SALMON, ModItems.BEER_CHEESE_SOUP, ModItems.CHEONGJU_COD, ModItems.PAJEON,
+                ModItems.MEAD_RABBIT, ModItems.BERRY_WINE_LAMB);
     }
 
     /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */

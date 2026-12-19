@@ -110,7 +110,8 @@ public final class ChefGameTests {
                 List.of(ModItems.RAMEN.get(), ModItems.KATSUDON.get(), ModItems.BEEF_BARLEY_SOUP.get(),
                         ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
                         ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
-                        ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get()));
+                        ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get(), ModItems.MEAD_RABBIT.get(),
+                        ModItems.BERRY_WINE_LAMB.get()));
         for (int level = 1; level <= dishes.size(); level++) {
             List<MerchantOffer> offers = offers(helper, trades.get(level));
             for (Item dish : dishes.get(level - 1)) {

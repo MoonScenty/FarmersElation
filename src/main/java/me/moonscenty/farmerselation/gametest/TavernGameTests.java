@@ -157,7 +157,8 @@ public final class TavernGameTests {
                 ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
         List<Item> dishes = List.of(ModItems.FRIED_FISH.get(), ModItems.PAJEON.get(), ModItems.BEER_CHEESE_SOUP.get(),
                 ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
-                ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get());
+                ModItems.PEACH_WINE_SALMON.get(), ModItems.CHEONGJU_COD.get(),
+                ModItems.MEAD_RABBIT.get(), ModItems.BERRY_WINE_LAMB.get());
         for (int i = 0; i < 40; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
