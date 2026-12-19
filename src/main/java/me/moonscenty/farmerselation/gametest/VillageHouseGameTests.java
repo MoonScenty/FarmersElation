@@ -1,10 +1,12 @@
 package me.moonscenty.farmerselation.gametest;
 
 import java.util.List;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModVillagers;
 import me.moonscenty.farmerselation.world.ModVillageHouses;
+import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
+import net.minecraft.world.level.block.entity.JigsawBlockEntity;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -226,8 +229,32 @@ public final class VillageHouseGameTests {
         helper.succeed();
     }
 
+    /**
+     * 집을 실제 마을에 지은 모습으로 만든다. 마을에서는 틀의 공기를 놓지 않아 집 둘레가 땅 그대로이고 직소는 계단과 바닥으로 바뀌지만,
+     * 시험에서는 둘레가 깊이 2칸 홈으로 비어, 일터를 잡기 전에 문을 열고 나간 주민이 빠져 돌아오지 못한다.
+     */
+    private static void settleIntoGround(GameTestHelper helper) {
+        var blocks = helper.getLevel().holderLookup(Registries.BLOCK);
+        for (int x = 0; x < 9; x++) {
+            for (int z = 0; z < 7; z++) {
+                BlockPos floor = new BlockPos(x, 1, z);
+                if (helper.getBlockState(floor).isAir()) {
+                    helper.setBlock(floor, Blocks.DIRT);
+                } else if (helper.getBlockState(floor).is(Blocks.JIGSAW)) {
+                    JigsawBlockEntity jigsaw = helper.getBlockEntity(floor);
+                    try {
+                        helper.setBlock(floor, BlockStateParser.parseForBlock(blocks, jigsaw.getFinalState(), false).blockState());
+                    } catch (CommandSyntaxException e) {
+                        helper.fail("직소의 놓인 뒤 블록: " + jigsaw.getFinalState());
+                    }
+                }
+            }
+        }
+    }
+
     private static void becomes(GameTestHelper helper, VillagerProfession profession) {
-        // 틀 바닥(y 0)은 시험 좌표 y 1이다. 직소 블록은 시험에선 그대로 남지만 주민 길찾기에는 바닥일 뿐이다.
+        settleIntoGround(helper);
+        // 틀 바닥(y 0)은 시험 좌표 y 1이다.
         Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(3, 2, 3));
         villager.setVillagerData(villager.getVillagerData().setProfession(VillagerProfession.NONE));
         helper.succeedWhen(() -> helper.assertTrue(villager.getVillagerData().getProfession() == profession,
