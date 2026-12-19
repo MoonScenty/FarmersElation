@@ -12,6 +12,9 @@
     "contents=gochujang": {
       "model": "farmerselation:block/fermentation_jar_gochujang"
     },
+    "contents=green_plum_syrup": {
+      "model": "farmerselation:block/fermentation_jar_green_plum_syrup"
+    },
     "contents=kimchi": {
       "model": "farmerselation:block/fermentation_jar_kimchi"
     },

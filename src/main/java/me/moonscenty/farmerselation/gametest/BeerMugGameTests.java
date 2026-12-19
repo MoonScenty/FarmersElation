@@ -36,12 +36,13 @@ public final class BeerMugGameTests {
         return helper.getBlockEntity(POS);
     }
 
-    /** 발효통 술 열 가지는 모두 따를 수 있고 빈 병이 돌아온다. 주스·맥즙·와인은 안 되고, 맥주만 거품이 인다. */
+    /** 발효통 술 열두 가지는 모두 따를 수 있고 빈 병이 돌아온다. 주스·맥즙·와인은 안 되고, 맥주만 거품이 인다. */
     @GameTest(template = "empty_5x4x5")
     public static void everyVatDrinkPours(GameTestHelper helper) {
         List<Item> beers = List.of(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get());
         List<Item> others = List.of(ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get(),
-                ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
+                ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get(),
+                ModItems.GREEN_PLUM_WINE.get(), ModItems.SPARKLING_WINE.get());
         BeerMugBlockEntity mug = place(helper);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         for (Item drink : java.util.stream.Stream.concat(beers.stream(), others.stream()).toList()) {

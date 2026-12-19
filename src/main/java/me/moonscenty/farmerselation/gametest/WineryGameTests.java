@@ -124,6 +124,7 @@ public final class WineryGameTests {
         int fruitWines = 0;
         int riceWines = 0;
         int meadOrBerry = 0;
+        int sparkling = 0;
         for (int i = 0; i < 120; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
@@ -136,12 +137,15 @@ public final class WineryGameTests {
                     wines++;
                 } else if (stack.is(ModItems.HOPS.get()) || stack.is(ModItems.BEER.get()) || stack.is(ModItems.DARK_BEER.get())) {
                     brewing++;
-                } else if (stack.is(ModItems.APPLE_CIDER.get()) || stack.is(ModItems.PEAR_WINE.get()) || stack.is(ModItems.PEACH_WINE.get())) {
+                } else if (stack.is(ModItems.APPLE_CIDER.get()) || stack.is(ModItems.PEAR_WINE.get()) || stack.is(ModItems.PEACH_WINE.get())
+                        || stack.is(ModItems.GREEN_PLUM_WINE.get())) {
                     fruitWines++;
                 } else if (stack.is(ModItems.MAKGEOLLI.get()) || stack.is(ModItems.CHEONGJU.get())) {
                     riceWines++;
                 } else if (stack.is(ModItems.MEAD.get()) || stack.is(ModItems.BERRY_WINE.get())) {
                     meadOrBerry++;
+                } else if (stack.is(ModItems.SPARKLING_WINE.get())) {
+                    sparkling++;
                 }
             }
         }
@@ -150,6 +154,7 @@ public final class WineryGameTests {
         helper.assertTrue(fruitWines > 0, "120번에 과일주가 나온다");
         helper.assertTrue(riceWines > 0, "120번에 쌀 술이 나온다");
         helper.assertTrue(meadOrBerry > 0, "120번에 벌꿀주나 베리 와인이 나온다");
+        helper.assertTrue(sparkling > 0, "120번에 스파클링 와인이 나온다");
         helper.succeed();
     }
 

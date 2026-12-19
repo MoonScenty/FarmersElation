@@ -69,7 +69,7 @@ public final class ModVillagerTrades {
             new Buy(3, ModItems.ORANGE, 12), new Buy(3, ModItems.LEMON, 12), new Buy(3, ModItems.PEACH, 12), new Buy(3, ModItems.PEAR, 12),
             new Buy(3, ModItems.LIME, 12), new Buy(3, ModItems.PLUM, 12), new Buy(3, ModItems.PERSIMMON, 12), new Buy(3, ModItems.POMEGRANATE, 12),
             new Buy(3, ModItems.MANGO, 12), new Buy(3, ModItems.ALMOND, 20), new Buy(3, ModItems.WALNUT, 20), new Buy(3, ModItems.CHESTNUT, 20),
-            new Buy(3, ModItems.BANANA, 12), new Buy(3, ModItems.COCONUT, 12),
+            new Buy(3, ModItems.BANANA, 12), new Buy(3, ModItems.COCONUT, 12), new Buy(3, ModItems.GREEN_PLUM, 16),
             new Buy(3, ModItems.CINNAMON, 16), new Buy(3, ModItems.VANILLA_BEAN, 12),
             new Buy(4, ModItems.CHERRY, 20), new Buy(4, ModItems.OLIVE, 20));
 
@@ -108,6 +108,7 @@ public final class ModVillagerTrades {
             new Sell(0, ModItems.MANGO_SAPLING, null, 5, 1), new Sell(0, ModItems.ALMOND_SAPLING, null, 5, 1),
             new Sell(0, ModItems.WALNUT_SAPLING, null, 5, 1), new Sell(0, ModItems.CHESTNUT_SAPLING, null, 5, 1),
             new Sell(0, ModItems.BANANA_SAPLING, null, 5, 1), new Sell(0, ModItems.COCONUT_SAPLING, null, 5, 1),
+            new Sell(0, ModItems.GREEN_PLUM_SAPLING, null, 5, 1),
             new Sell(0, ModItems.CINNAMON_SAPLING, null, 5, 1), new Sell(0, ModItems.VANILLA_POD, null, 3, 1),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.BLACK_GRAPE, 3, 2), new Sell(0, ModItems.GRAPE_CUTTING, ModItems.PINK_GRAPE, 3, 2),
             new Sell(0, ModItems.GRAPE_CUTTING, ModItems.FROST_GRAPE, 3, 2),
@@ -116,7 +117,7 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.FLAME_PEPPER_SEEDS, null, 10, 2), new Sell(1, ModItems.MAGMA_TOMATO_SEEDS, null, 10, 2),
             new Sell(1, ModItems.STARLIGHT_WHEAT_SEEDS, null, 12, 2), new Sell(1, ModItems.CHORUS_TOMATO_SEEDS, null, 12, 2));
 
-    /** 와인 양조사 (설계 문서 12.7): 포도와 홉을 사들이고, 코르크·병·효모·포도즙에서 시작해 맥주 셋, 과일주 셋, 쌀 술 둘, 벌꿀주와 베리 와인, 단계가 오를수록 더 오래 묵은 와인을 판다. */
+    /** 와인 양조사 (설계 문서 12.7): 포도와 홉을 사들이고, 코르크·병·효모·포도즙에서 시작해 맥주 셋, 과일주 넷, 쌀 술 둘, 벌꿀주와 베리 와인, 스파클링 와인, 단계가 오를수록 더 오래 묵은 와인을 판다. */
     public static final List<Buy> VINTNER_BUYS = List.of(
             new Buy(1, ModItems.RED_GRAPE, 20), new Buy(1, ModItems.WHITE_GRAPE, 20),
             new Buy(1, ModItems.HOPS, 20),
@@ -131,6 +132,7 @@ public final class ModVillagerTrades {
             new Sell(3, ModItems.DARK_BEER, null, 2, 1), new Sell(3, ModItems.APPLE_CIDER, null, 2, 1),
             new Sell(4, ModItems.PEAR_WINE, null, 2, 1), new Sell(4, ModItems.PEACH_WINE, null, 2, 1),
             new Sell(3, ModItems.MEAD, null, 2, 1), new Sell(4, ModItems.BERRY_WINE, null, 2, 1),
+            new Sell(3, ModItems.GREEN_PLUM_WINE, null, 2, 1), new Sell(4, ModItems.SPARKLING_WINE, null, 3, 1),
             new Sell(2, ModItems.BEER_MUG, null, 1, 2),
             new Sell(3, ModItems.WINE_GLASS, null, 1, 2), Sell.wine(3, ModItems.RED_GRAPE, WineGrade.COMMON, 5),
             Sell.wine(4, ModItems.WHITE_GRAPE, WineGrade.AGED, 10), Sell.wine(4, ModItems.BLACK_GRAPE, WineGrade.AGED, 10),
@@ -183,6 +185,7 @@ public final class ModVillagerTrades {
             new Sell(2, ModItems.MELON_BREAD, null, 1, 2), new Sell(3, ModItems.BAMBOO_SHOOT_RICE, null, 2, 1), new Sell(4, ModItems.GREEN_CURRY, null, 4, 1),
             new Sell(1, ModItems.HOTTEOK, null, 1, 2), new Sell(2, ModItems.CINNAMON_ROLL, null, 1, 2), new Sell(2, ModItems.FRENCH_TOAST, null, 1, 2),
             new Sell(2, ModItems.VANILLA_ICE_CREAM, null, 1, 1), new Sell(2, ModItems.VANILLA_MILKSHAKE, null, 1, 1), new Sell(3, ModItems.SUJEONGGWA, null, 1, 1),
+            new Sell(2, ModItems.GREEN_PLUM_SYRUP, null, 1, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
             new Sell(2, ModItems.KIMBAP, null, 1, 2),

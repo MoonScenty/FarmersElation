@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table", "cooking/every_feast", "cooking/tea_time", "cooking/barista",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/sparkling_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table", "cooking/western_table", "cooking/every_bread", "cooking/dessert_table", "cooking/every_feast", "cooking/tea_time", "cooking/barista",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -301,9 +301,9 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 과일 주스나 맥주, 포도 와인은 과일주가 아니고, 하나로 첫 과제를, 세 가지를 모두 얻어야 목표를 받는다. */
+    /** 과일 주스나 맥주, 포도 와인은 과일주가 아니고, 하나로 첫 과제를, 네 가지를 모두 얻어야 목표를 받는다. */
     @GameTest(template = "empty_5x4x5")
-    public static void fruitWineGoalNeedsAllThree(GameTestHelper helper) {
+    public static void fruitWineGoalNeedsAllFour(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (ItemStack other : List.of(new ItemStack(ModItems.APPLE_JUICE.get()), new ItemStack(ModItems.PEAR_JUICE.get()),
                 new ItemStack(ModItems.BEER.get()), wine(WineGrade.COMMON))) {
@@ -311,7 +311,7 @@ public final class ProgressionAdvancementGameTests {
             helper.assertFalse(done(player, advancement(helper, "brewing/first_fruit_wine")), "과일주가 아니다: " + other);
         }
         needsEvery(helper, player, "brewing/first_fruit_wine", "brewing/every_fruit_wine", List.of(ModItems.APPLE_CIDER.get(),
-                ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get()));
+                ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get(), ModItems.GREEN_PLUM_WINE.get()));
         helper.succeed();
     }
 
@@ -344,9 +344,9 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 꿀과 베리 주스는 술이 아니고, 벌꿀주와 베리 와인이 저마다 과제를 준다. 열 가지 술을 모두 얻어야 "술 익는 마을"과 경험치 50을 받고, 포도 와인은 치지 않는다. */
+    /** 꿀과 베리 주스는 술이 아니고, 벌꿀주와 베리 와인, 스파클링 와인이 저마다 과제를 준다. 열두 가지 술을 모두 얻어야 "술 익는 마을"과 경험치 50을 받고, 포도 와인은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
-    public static void everyDrinkNeedsAllTen(GameTestHelper helper) {
+    public static void everyDrinkNeedsAllTwelve(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (ItemStack other : List.of(new ItemStack(net.minecraft.world.item.Items.HONEY_BOTTLE), new ItemStack(ModItems.BERRY_JUICE.get()),
                 wine(WineGrade.COMMON))) {
@@ -357,8 +357,9 @@ public final class ProgressionAdvancementGameTests {
         int xp = player.totalExperience;
         needsEvery(helper, player, "brewing/mead", "brewing/every_drink", List.of(ModItems.MEAD.get(), ModItems.BERRY_WINE.get(),
                 ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
-                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get()));
+                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.GREEN_PLUM_WINE.get(), ModItems.SPARKLING_WINE.get()));
         helper.assertTrue(done(player, advancement(helper, "brewing/berry_wine")), "베리 와인 과제");
+        helper.assertTrue(done(player, advancement(helper, "brewing/sparkling_wine")), "스파클링 와인 과제");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }

@@ -87,6 +87,7 @@ public final class VillagerTradeGameTests {
             helper.assertTrue(sells(apprentice, seeds), "견습: " + seeds);
         }
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.PEACH.get(), 12), "숙련: 복숭아");
+        helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.GREEN_PLUM.get(), 16), "숙련: 매실");
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.CINNAMON.get(), 16) && buys(offers(helper, farmer.get(3)), ModItems.VANILLA_BEAN.get(), 12), "숙련: 계피와 바닐라 빈");
         for (Item nut : List.<Item>of(ModItems.ALMOND.get(), ModItems.WALNUT.get(), ModItems.CHESTNUT.get())) {
             helper.assertTrue(buys(offers(helper, farmer.get(3)), nut, 20), "숙련: " + nut);
@@ -141,6 +142,7 @@ public final class VillagerTradeGameTests {
                 && sells(generic, ModItems.PERSIMMON_SAPLING.get()) && sells(generic, ModItems.POMEGRANATE_SAPLING.get()), "흔한: 새 과일나무 묘목");
         helper.assertTrue(sells(generic, ModItems.CINNAMON_SAPLING.get()) && sells(generic, ModItems.VANILLA_POD.get()), "흔한: 계피나무 묘목과 바닐라 꼬투리");
         helper.assertTrue(sells(generic, ModItems.BANANA_SAPLING.get()) && sells(generic, ModItems.COCONUT_SAPLING.get()), "흔한: 열대 나무 묘목");
+        helper.assertTrue(sells(generic, ModItems.GREEN_PLUM_SAPLING.get()), "흔한: 매실나무 묘목");
         helper.assertTrue(sells(generic, ModItems.MANGO_SAPLING.get()) && sells(generic, ModItems.ALMOND_SAPLING.get())
                 && sells(generic, ModItems.WALNUT_SAPLING.get()) && sells(generic, ModItems.CHESTNUT_SAPLING.get()), "흔한: 망고와 견과류 묘목");
         helper.assertTrue(sellsCutting(generic, ModItems.FROST_GRAPE.get()), "흔한: 서리포도 삽목");

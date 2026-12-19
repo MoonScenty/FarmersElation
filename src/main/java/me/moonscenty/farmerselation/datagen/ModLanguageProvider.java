@@ -355,13 +355,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "legendary_wine", "A Legend in a Bottle", "Obtain a legendary wine (aged 60 days)",
                     "first_beer", "Foam on Top", "Brew a beer in the fermentation vat",
                     "every_beer", "Light and Dark", "Obtain beer, wheat beer and dark beer",
-                    "first_fruit_wine", "Orchard in a Glass", "Ferment fruit juice into apple cider, pear wine or peach wine",
-                    "every_fruit_wine", "The Orchard Cellar", "Obtain apple cider, pear wine and peach wine",
+                    "first_fruit_wine", "Orchard in a Glass", "Ferment fruit juice into apple cider, pear wine, peach wine or green plum wine",
+                    "every_fruit_wine", "The Orchard Cellar", "Obtain apple cider, pear wine, peach wine and green plum wine",
                     "first_rice_wine", "Rice in a Bowl, Rice in a Cup", "Ferment rice mash into makgeolli or cheongju",
                     "every_rice_wine", "Cloudy Cup, Clear Cup", "Obtain makgeolli and cheongju",
+                    "sparkling_wine", "Bubbling Over", "Ferment sweetened grape must into sparkling wine",
                     "berry_wine", "Out of the Bushes", "Ferment berry juice into berry wine",
                     "mead", "What the Bees Began", "Ferment honey into mead",
-                    "every_drink", "The Whole Cellar", "Obtain all ten drinks brewed in the fermentation vat, from beer to mead",
+                    "every_drink", "The Whole Cellar", "Obtain all twelve drinks brewed in the fermentation vat, from beer to mead",
                     "cheers", "Cheers!", "Pour a drink into a beer mug",
                     "volcanic_soil", "Burning Ground", "Obtain volcanic soil",
                     "nether_crops", "Fields of Fire", "Harvest a Nether crop",
@@ -870,6 +871,15 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VANILLA_VINE.get(), "Vanilla Vine");
             add(ModBlocks.CINNAMON_CRATE.get(), "Cinnamon Crate");
             add(ModBlocks.VANILLA_BEAN_CRATE.get(), "Vanilla Bean Crate");
+            add(ModItems.GREEN_PLUM.get(), "Green Plum");
+            add(ModItems.SUGARED_GREEN_PLUMS.get(), "Sugared Green Plums");
+            add(ModItems.GREEN_PLUM_SYRUP.get(), "Green Plum Syrup");
+            add(ModItems.GREEN_PLUM_WINE.get(), "Green Plum Wine");
+            add(ModItems.SPARKLING_MUST.get(), "Sparkling Must");
+            add(ModItems.SPARKLING_WINE.get(), "Sparkling Wine");
+            add(ModBlocks.GREEN_PLUM_LEAVES.get(), "Green Plum Leaves");
+            add(ModBlocks.GREEN_PLUM_SAPLING.get(), "Green Plum Sapling");
+            add(ModBlocks.GREEN_PLUM_CRATE.get(), "Green Plum Crate");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1581,13 +1591,14 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "legendary_wine", "병에 담긴 전설", "전설 와인(60일 숙성)을 얻는다",
                     "first_beer", "거품 한 모금", "발효통에서 맥주를 빚는다",
                     "every_beer", "밝은 잔, 어두운 잔", "맥주, 밀맥주, 흑맥주를 모두 얻는다",
-                    "first_fruit_wine", "한 잔의 과수원", "과일 주스를 발효시켜 사과주, 배주, 복숭아주 중 하나를 빚는다",
-                    "every_fruit_wine", "과수원 술 창고", "사과주, 배주, 복숭아주를 모두 얻는다",
+                    "first_fruit_wine", "한 잔의 과수원", "과일 주스나 매실청을 발효시켜 사과주, 배주, 복숭아주, 매실주 중 하나를 빚는다",
+                    "every_fruit_wine", "과수원 술 창고", "사과주, 배주, 복숭아주, 매실주를 모두 얻는다",
                     "first_rice_wine", "쌀로 빚은 한 사발", "술밑을 발효시켜 막걸리나 청주를 빚는다",
                     "every_rice_wine", "흐린 술, 맑은 술", "막걸리와 청주를 모두 얻는다",
+                    "sparkling_wine", "톡톡 터지는 축배", "포도와 설탕으로 만든 밑술을 발효시켜 스파클링 와인을 빚는다",
                     "berry_wine", "덤불에서 잔으로", "베리 주스를 발효시켜 베리 와인을 빚는다",
                     "mead", "벌이 시작한 술", "꿀을 발효시켜 벌꿀주를 빚는다",
-                    "every_drink", "술 익는 마을", "맥주부터 벌꿀주까지 발효통에서 빚는 술 열 가지를 모두 얻는다",
+                    "every_drink", "술 익는 마을", "맥주부터 벌꿀주까지 발효통에서 빚는 술 열두 가지를 모두 얻는다",
                     "cheers", "건배!", "맥주잔에 술을 따른다",
                     "volcanic_soil", "타오르는 땅", "화산 토양을 얻는다",
                     "nether_crops", "불의 밭", "네더 작물을 거둔다",
@@ -2096,6 +2107,15 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.VANILLA_VINE.get(), "바닐라 덩굴");
             add(ModBlocks.CINNAMON_CRATE.get(), "계피 상자");
             add(ModBlocks.VANILLA_BEAN_CRATE.get(), "바닐라 빈 상자");
+            add(ModItems.GREEN_PLUM.get(), "매실");
+            add(ModItems.SUGARED_GREEN_PLUMS.get(), "설탕에 재운 매실");
+            add(ModItems.GREEN_PLUM_SYRUP.get(), "매실청");
+            add(ModItems.GREEN_PLUM_WINE.get(), "매실주");
+            add(ModItems.SPARKLING_MUST.get(), "스파클링 밑술");
+            add(ModItems.SPARKLING_WINE.get(), "스파클링 와인");
+            add(ModBlocks.GREEN_PLUM_LEAVES.get(), "매실나무 잎");
+            add(ModBlocks.GREEN_PLUM_SAPLING.get(), "매실나무 묘목");
+            add(ModBlocks.GREEN_PLUM_CRATE.get(), "매실 상자");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

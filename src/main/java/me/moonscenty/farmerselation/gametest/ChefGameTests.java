@@ -117,7 +117,7 @@ public final class ChefGameTests {
                         ModItems.ZUCCHINI_JEON.get(), ModItems.PATBINGSU.get(), ModItems.OATMEAL.get(), ModItems.BLT_SANDWICH.get(),
                         ModItems.CAESAR_SALAD.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.BACON_WRAPPED_ASPARAGUS.get(), ModItems.BLACKBERRY_COBBLER.get(),
                         ModItems.GREEK_SALAD.get(), ModItems.LAVENDER_SHORTBREAD.get(), ModItems.DRIED_PERSIMMON.get(), ModItems.POMEGRANATE_JUICE.get(), ModItems.CRANBERRY_JUICE.get(), ModItems.CRANBERRY_SCONE.get(),
-                        ModItems.MANGO_JUICE.get(), ModItems.WALNUT_PASTRY.get(), ModItems.CHESTNUT_RICE.get(), ModItems.BANANA_MILK.get(), ModItems.MELON_BREAD.get(),
+                        ModItems.MANGO_JUICE.get(), ModItems.WALNUT_PASTRY.get(), ModItems.CHESTNUT_RICE.get(), ModItems.BANANA_MILK.get(), ModItems.MELON_BREAD.get(), ModItems.GREEN_PLUM_SYRUP.get(),
                         ModItems.CINNAMON_ROLL.get(), ModItems.FRENCH_TOAST.get(), ModItems.VANILLA_ICE_CREAM.get(), ModItems.VANILLA_MILKSHAKE.get()),
                 List.of(ModItems.UDON.get(), ModItems.TONKATSU.get(), ModItems.TEMPURA.get(), ModItems.FRIED_FISH.get(),
                         ModItems.BEER_CHEESE_SOUP.get(), ModItems.PAJEON.get(), ModItems.MAPO_TOFU.get(),

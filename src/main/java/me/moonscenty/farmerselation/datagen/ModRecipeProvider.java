@@ -1777,12 +1777,31 @@ final class ModRecipeProvider extends RecipeProvider {
         fermenting(output, "cheongju", ModItems.CLEAR_RICE_MASH.get(), ModItems.CHEONGJU.get());
     }
 
-    /** 과일주와 베리 와인, 벌꿀주 (설계 문서 5.6): 압착기로 짠 주스나 꿀병을 그대로 발효통에 붓고 효모로 띄운다. */
+    /** 과일주와 베리 와인, 매실주, 스파클링 와인, 벌꿀주 (설계 문서 5.6): 압착기로 짠 주스나 꿀병, 매실청, 포도 밑술을 발효통에 붓고 효모로 띄운다. */
     private void fruitWines(RecipeOutput output) {
         fermenting(output, "apple_cider", ModItems.APPLE_JUICE.get(), ModItems.APPLE_CIDER.get());
         fermenting(output, "pear_wine", ModItems.PEAR_JUICE.get(), ModItems.PEAR_WINE.get());
         fermenting(output, "peach_wine", ModItems.PEACH_JUICE.get(), ModItems.PEACH_WINE.get());
         fermenting(output, "berry_wine", ModItems.BERRY_JUICE.get(), ModItems.BERRY_WINE.get());
+        // 매실주: 매실 셋과 설탕을 병에 재워 항아리에서 반나절 우린 매실청을 띄운다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.SUGARED_GREEN_PLUMS.get())
+                .requires(ModItems.GREEN_PLUM.get(), 3)
+                .requires(Items.SUGAR)
+                .requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_green_plum", has(ModItems.GREEN_PLUM.get()))
+                .save(output);
+        jarFermenting(output, "green_plum_syrup", ModItems.SUGARED_GREEN_PLUMS.get(), ModItems.GREEN_PLUM_SYRUP.get(),
+                JarFermentingRecipe.DEFAULT_PROCESSING_TIME);
+        fermenting(output, "green_plum_wine", ModItems.GREEN_PLUM_SYRUP.get(), ModItems.GREEN_PLUM_WINE.get());
+        // 스파클링 와인: 포도(품종 무관) 둘과 설탕을 끓인 밑술을 띄운다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SPARKLING_MUST.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(GrapeBasketBlockEntity.GRAPES)
+                .addIngredient(GrapeBasketBlockEntity.GRAPES)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_grapes", has(GrapeBasketBlockEntity.GRAPES))
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/sparkling_must"));
+        fermenting(output, "sparkling_wine", ModItems.SPARKLING_MUST.get(), ModItems.SPARKLING_WINE.get());
         // 벌꿀주: 꿀병을 그대로 붓는다. 꿀병도 한 병이라 빈 병이 돌아온다.
         fermenting(output, "mead", Items.HONEY_BOTTLE, ModItems.MEAD.get());
     }

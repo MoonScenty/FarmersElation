@@ -111,6 +111,7 @@ public final class VintnerGameTests {
         List<MerchantOffer> expert = offers(helper, trades.get(4));
         helper.assertTrue(sellsDrink(expert, ModItems.PEAR_WINE.get(), 2) && sellsDrink(expert, ModItems.PEACH_WINE.get(), 2), "전문가: 배주·복숭아주");
         helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.MEAD.get(), 2) && sellsDrink(expert, ModItems.BERRY_WINE.get(), 2), "숙련 벌꿀주, 전문가 베리 와인");
+        helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.GREEN_PLUM_WINE.get(), 2) && sellsDrink(expert, ModItems.SPARKLING_WINE.get(), 3), "숙련 매실주, 전문가 스파클링 와인");
         helper.succeed();
     }
 

@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "green_plum_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:green_plum_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "peach_wine": {
       "conditions": {
         "items": [
@@ -54,6 +64,9 @@
     ],
     [
       "peach_wine"
+    ],
+    [
+      "green_plum_wine"
     ]
   ],
   "sends_telemetry_event": true

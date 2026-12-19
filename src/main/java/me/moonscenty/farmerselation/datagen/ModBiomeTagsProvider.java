@@ -202,6 +202,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 바나나는 정글과 대나무 정글, 코코넛은 해변.
         tag(tree("banana")).add(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE);
         tag(tree("coconut")).add(Biomes.BEACH);
+        // 매실은 벚나무 숲과 초원.
+        tag(tree("green_plum")).add(Biomes.CHERRY_GROVE, Biomes.MEADOW);
         // 계피나무는 정글과 듬성한 정글, 바닐라 덩굴은 정글이면 어디나.
         tag(ModWorldgenProvider.SPAWNS_CINNAMON).add(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE);
         tag(ModWorldgenProvider.SPAWNS_VANILLA).addTag(BiomeTags.IS_JUNGLE);

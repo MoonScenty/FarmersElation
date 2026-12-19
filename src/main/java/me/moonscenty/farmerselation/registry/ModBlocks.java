@@ -300,6 +300,9 @@ public final class ModBlocks {
     public static final DeferredBlock<FruitLeavesBlock> COCONUT_LEAVES = fruitLeaves("coconut_leaves");
     public static final DeferredBlock<SaplingBlock> COCONUT_SAPLING = BLOCKS.register("coconut_sapling",
             () -> new PalmSaplingBlock(ModTreeFeatures.COCONUT, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    // 매실나무: 참나무 원목·잎 사이에 열매 잎이 섞인다.
+    public static final DeferredBlock<FruitLeavesBlock> GREEN_PLUM_LEAVES = fruitLeaves("green_plum_leaves");
+    public static final DeferredBlock<SaplingBlock> GREEN_PLUM_SAPLING = sapling("green_plum_sapling", ModTreeFeatures.GREEN_PLUM);
     /** 계피나무: 열매가 없고, 원목 껍질을 도끼로 벗기면 계피가 나온다. 판자 세트는 없고 정글나무 판자로 켠다. */
     public static final DeferredBlock<RotatedPillarBlock> CINNAMON_LOG = BLOCKS.register("cinnamon_log",
             () -> new CinnamonLogBlock(Block.Properties.ofFullCopy(Blocks.JUNGLE_LOG), () -> ModBlocks.STRIPPED_CINNAMON_LOG.get()));
@@ -945,6 +948,7 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CHESTNUT_CRATE = crate("chestnut_crate");
     public static final DeferredBlock<Block> BANANA_CRATE = crate("banana_crate");
     public static final DeferredBlock<Block> COCONUT_CRATE = crate("coconut_crate");
+    public static final DeferredBlock<Block> GREEN_PLUM_CRATE = crate("green_plum_crate");
     public static final DeferredBlock<Block> CINNAMON_CRATE = crate("cinnamon_crate");
     public static final DeferredBlock<Block> VANILLA_BEAN_CRATE = crate("vanilla_bean_crate");
     public static final DeferredBlock<Block> KIWI_CRATE = crate("kiwi_crate");

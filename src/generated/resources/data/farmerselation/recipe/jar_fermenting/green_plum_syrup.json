@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:jar_fermenting",
+  "ingredient": {
+    "item": "farmerselation:sugared_green_plums"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:green_plum_syrup"
+  }
+}

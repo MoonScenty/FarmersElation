@@ -51,6 +51,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "green_plum_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:green_plum_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "makgeolli": {
       "conditions": {
         "items": [
@@ -86,6 +96,16 @@
         "items": [
           {
             "items": "farmerselation:pear_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sparkling_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sparkling_wine"
           }
         ]
       },
@@ -135,6 +155,9 @@
       "peach_wine"
     ],
     [
+      "green_plum_wine"
+    ],
+    [
       "makgeolli"
     ],
     [
@@ -142,6 +165,9 @@
     ],
     [
       "berry_wine"
+    ],
+    [
+      "sparkling_wine"
     ],
     [
       "mead"

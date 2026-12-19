@@ -170,6 +170,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.WHEAT_WORT.get(), ModItems.BEER.get(), ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(),
                 ModItems.PEAR_JUICE.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.BERRY_JUICE.get(), ModItems.BERRY_WINE.get(), ModItems.MEAD.get());
+        // 매실은 과일, 매실청과 밑술, 새 술은 음료.
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.GREEN_PLUM.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.GREEN_PLUM_SYRUP.get(), ModItems.GREEN_PLUM_WINE.get(), ModItems.SPARKLING_MUST.get(), ModItems.SPARKLING_WINE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get());
         // 안주 요리: 스튜와 치즈 수프는 수프, 그릇 요리는 FD 식사, 생선튀김과 파전은 FD 간식.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.BEER_CHEESE_SOUP.get());
@@ -337,7 +340,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         // 맥주잔에 따를 수 있는 술과, 따르면 거품이 이는 맥주.
         tag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.DARK_BEER.get());
         tag(BeerMugBlockEntity.MUG_DRINKS).addTag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
-                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
+                ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get(),
+                ModItems.GREEN_PLUM_WINE.get(), ModItems.SPARKLING_WINE.get());
 
         // 딸기, 블루베리, 라즈베리, 블랙베리, 크랜베리는 열매 음식(c:foods/berry)으로도 받는다.
         tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get(), ModItems.BLUEBERRY.get(), ModItems.RASPBERRY.get(), ModItems.BLACKBERRY.get(), ModItems.CRANBERRY.get());

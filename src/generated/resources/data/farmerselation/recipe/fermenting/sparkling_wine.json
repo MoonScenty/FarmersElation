@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:fermenting",
+  "ingredient": {
+    "item": "farmerselation:sparkling_must"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:sparkling_wine"
+  },
+  "starter": [
+    {
+      "item": "farmerselation:yeast"
+    },
+    {
+      "item": "farmerselation:soul_yeast"
+    },
+    {
+      "item": "farmerselation:void_yeast"
+    }
+  ]
+}

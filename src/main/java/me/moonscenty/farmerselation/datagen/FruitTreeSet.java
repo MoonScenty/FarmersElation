@@ -67,6 +67,8 @@ record FruitTreeSet(String name, Supplier<FruitLeavesBlock> leaves, Supplier<? e
                     ModTreeFeatures.BANANA_TREE, Shape.JUNGLE, 2, 3),
             new FruitTreeSet("coconut", ModBlocks.COCONUT_LEAVES, ModBlocks.COCONUT_SAPLING, ModItems.COCONUT,
                     ModTreeFeatures.COCONUT_TREE, Shape.PALM, 1, 2),
+            new FruitTreeSet("green_plum", ModBlocks.GREEN_PLUM_LEAVES, ModBlocks.GREEN_PLUM_SAPLING, ModItems.GREEN_PLUM,
+                    ModTreeFeatures.GREEN_PLUM_TREE, Shape.OAK, 2, 3),
             // 체리도 작은 열매라 한 번에 더 딴다.
             new FruitTreeSet("cherry", ModBlocks.CHERRY_LEAVES, ModBlocks.CHERRY_SAPLING, ModItems.CHERRY,
                     ModTreeFeatures.CHERRY_TREE, Shape.CHERRY, 2, 3),

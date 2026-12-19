@@ -264,6 +264,15 @@
     "farmerselation:green_onion_seeds": {
       "chance": 0.3
     },
+    "farmerselation:green_plum": {
+      "chance": 0.65
+    },
+    "farmerselation:green_plum_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:green_plum_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:hop_seeds": {
       "chance": 0.3
     },

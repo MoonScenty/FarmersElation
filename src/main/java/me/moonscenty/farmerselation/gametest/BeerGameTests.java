@@ -152,6 +152,51 @@ public final class BeerGameTests {
         ferment(helper, ModItems.BERRY_JUICE.get(), Items.HONEY_BOTTLE, ModItems.SOUL_YEAST.get(), ModItems.BERRY_WINE.get());
     }
 
+    /** 매실청은 매실주가 된다. 베리 주스와는 섞이지 않는다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void greenPlumSyrupFermentsIntoGreenPlumWine(GameTestHelper helper) {
+        ferment(helper, ModItems.GREEN_PLUM_SYRUP.get(), ModItems.BERRY_JUICE.get(), ModItems.YEAST.get(), ModItems.GREEN_PLUM_WINE.get());
+    }
+
+    /** 스파클링 밑술은 스파클링 와인이 된다. 포도 주스와는 섞이지 않는다. 공허 효모로도 띄운다. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void sparklingMustFermentsIntoSparklingWine(GameTestHelper helper) {
+        ferment(helper, ModItems.SPARKLING_MUST.get(), ModItems.GRAPE_JUICE.get(), ModItems.VOID_YEAST.get(), ModItems.SPARKLING_WINE.get());
+    }
+
+    /** 포도 둘과 설탕을 끓이면 스파클링 밑술. 품종은 섞여도 되고, 설탕이 빠지면 안 된다. */
+    @GameTest(template = EMPTY)
+    public static void grapesCookIntoSparklingMust(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Item red = ModItems.RED_GRAPE.get();
+        helper.assertTrue(cook(level, red, red, Items.SUGAR).is(ModItems.SPARKLING_MUST.get()), "적포도 둘");
+        helper.assertTrue(cook(level, red, ModItems.GOLDEN_GRAPE.get(), Items.SUGAR).is(ModItems.SPARKLING_MUST.get()), "섞은 포도");
+        helper.assertFalse(cook(level, red, red).is(ModItems.SPARKLING_MUST.get()), "설탕 없이는 안 된다");
+        helper.succeed();
+    }
+
+    /** 매실 셋과 설탕, 빈 병으로 재운 매실은 항아리에서 매실청이 되고, 항아리에 매실청 모습이 보인다. */
+    @GameTest(template = EMPTY)
+    public static void sugaredGreenPlumsSteepIntoSyrup(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Item plum = ModItems.GREEN_PLUM.get();
+        var grid = net.minecraft.world.item.crafting.CraftingInput.of(3, 2, java.util.stream.Stream.of(plum, plum, plum, Items.SUGAR, Items.GLASS_BOTTLE, Items.AIR)
+                .map(ItemStack::new).toList());
+        var recipe = level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, level).orElseThrow().value();
+        ItemStack sugared = recipe.assemble(grid, level.registryAccess());
+        helper.assertTrue(sugared.is(ModItems.SUGARED_GREEN_PLUMS.get()) && sugared.getCount() == 1, "재운 매실: " + sugared);
+        helper.setBlock(POS, ModBlocks.FERMENTATION_JAR.get());
+        me.moonscenty.farmerselation.block.entity.FermentationJarBlockEntity jar = helper.getBlockEntity(POS);
+        helper.assertTrue(jar.insert(sugared.copyWithCount(2)).isEmpty(), "항아리에 들어간다");
+        for (int i = 0; i < me.moonscenty.farmerselation.recipe.JarFermentingRecipe.DEFAULT_PROCESSING_TIME; i++) {
+            me.moonscenty.farmerselation.block.entity.FermentationJarBlockEntity.serverTick(level, helper.absolutePos(POS), helper.getBlockState(POS), jar);
+        }
+        helper.assertTrue(jar.getOutput().is(ModItems.GREEN_PLUM_SYRUP.get()) && jar.getOutput().getCount() == 2, "매실청 둘: " + jar.getOutput());
+        helper.assertBlockProperty(POS, me.moonscenty.farmerselation.block.FermentationJarBlock.CONTENTS,
+                me.moonscenty.farmerselation.block.FermentationJarBlock.Contents.GREEN_PLUM_SYRUP);
+        helper.succeed();
+    }
+
     /** 쌀 둘과 밀은 술밑, 쌀 셋은 맑은 술밑. 쌀 하나는 그대로 FD 쌀밥이고, 쌀과 보리는 그대로 보리밥이다. */
     @GameTest(template = EMPTY)
     public static void riceCooksIntoMash(GameTestHelper helper) {
@@ -201,13 +246,14 @@ public final class BeerGameTests {
                 .thenSucceed();
     }
 
-    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수, 막걸리는 편안함, 청주는 야간 투시, 베리 와인은 행운을 2분, 벌꿀주는 재생을 20초 주고 잠깐 어지럽다. 맥즙과 술밑은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
+    /** 맥주는 성급함, 흑맥주는 저항, 밀맥주는 점프 강화, 과일주는 신속·화염 저항·흡수, 막걸리는 편안함, 청주는 야간 투시, 베리 와인은 행운, 매실주는 영양 공급, 스파클링 와인은 느린 낙하를 2분, 벌꿀주는 재생을 20초 주고 잠깐 어지럽다. 맥즙과 술밑은 효과가 없다. 모두 배불러도 마시고 병이 남는다. */
     @GameTest(template = EMPTY)
     public static void beerEffects(GameTestHelper helper) {
         for (Item drink : List.of(ModItems.WORT.get(), ModItems.DARK_WORT.get(), ModItems.WHEAT_WORT.get(), ModItems.BEER.get(),
                 ModItems.DARK_BEER.get(), ModItems.WHEAT_BEER.get(), ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
                 ModItems.PEACH_WINE.get(), ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.MAKGEOLLI.get(),
-                ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get())) {
+                ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get(), ModItems.GREEN_PLUM_SYRUP.get(),
+                ModItems.SPARKLING_MUST.get(), ModItems.GREEN_PLUM_WINE.get(), ModItems.SPARKLING_WINE.get())) {
             ItemStack stack = new ItemStack(drink);
             helper.assertTrue(stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE), "병이 남는다: " + stack);
             helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "배불러도 마신다: " + stack);
@@ -219,6 +265,8 @@ public final class BeerGameTests {
         assertDrunk(helper, ModItems.PEAR_WINE.get(), MobEffects.FIRE_RESISTANCE);
         assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION);
         assertDrunk(helper, ModItems.BERRY_WINE.get(), MobEffects.LUCK);
+        assertDrunk(helper, ModItems.GREEN_PLUM_WINE.get(), vectorwing.farmersdelight.common.registry.ModEffects.NOURISHMENT);
+        assertDrunk(helper, ModItems.SPARKLING_WINE.get(), MobEffects.SLOW_FALLING);
         Player mead = drink(helper, ModItems.MEAD.get());
         helper.assertTrue(mead.hasEffect(MobEffects.REGENERATION) && mead.getEffect(MobEffects.REGENERATION).getDuration() == 400
                 && mead.hasEffect(MobEffects.CONFUSION), "벌꿀주: 재생 20초, 잠깐 어지럽다");
@@ -226,6 +274,8 @@ public final class BeerGameTests {
         assertDrunk(helper, ModItems.CHEONGJU.get(), MobEffects.NIGHT_VISION);
         helper.assertTrue(drink(helper, ModItems.WORT.get()).getActiveEffects().isEmpty(), "맥즙은 술이 아니다");
         helper.assertTrue(drink(helper, ModItems.RICE_MASH.get()).getActiveEffects().isEmpty(), "술밑은 술이 아니다");
+        helper.assertTrue(drink(helper, ModItems.GREEN_PLUM_SYRUP.get()).getActiveEffects().isEmpty(), "매실청은 술이 아니다");
+        helper.assertTrue(drink(helper, ModItems.SPARKLING_MUST.get()).getActiveEffects().isEmpty(), "밑술은 술이 아니다");
         helper.succeed();
     }
 

@@ -249,7 +249,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
 
     /** 과일주 (설계 문서 5.6). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> fruitWines() {
-        return List.of(ModItems.APPLE_CIDER, ModItems.PEAR_WINE, ModItems.PEACH_WINE);
+        return List.of(ModItems.APPLE_CIDER, ModItems.PEAR_WINE, ModItems.PEACH_WINE, ModItems.GREEN_PLUM_WINE);
     }
 
     /** 쌀 술 (설계 문서 5.6). 하나면 과제, 둘 다면 목표. 술밑은 아직 술이 아니라 치지 않는다. */
@@ -257,12 +257,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.MAKGEOLLI, ModItems.CHEONGJU);
     }
 
-    /** 발효통에서 바로 떠 마시는 술 열 가지 (설계 문서 5.6). 포도 와인은 숙성 갈래가 따로 있어 뺀다. */
+    /** 발효통에서 바로 떠 마시는 술 열두 가지 (설계 문서 5.6). 포도 와인은 숙성 갈래가 따로 있어 뺀다. */
     static List<Supplier<? extends ItemLike>> vatDrinks() {
         List<Supplier<? extends ItemLike>> drinks = new java.util.ArrayList<>(beers());
         drinks.addAll(fruitWines());
         drinks.addAll(riceWines());
         drinks.add(ModItems.BERRY_WINE);
+        drinks.add(ModItems.SPARKLING_WINE);
         drinks.add(ModItems.MEAD);
         return List.copyOf(drinks);
     }
@@ -281,7 +282,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder fruit = obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY,
                         ModItems.LIME, ModItems.PLUM, ModItems.PERSIMMON, ModItems.POMEGRANATE,
-                        ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT, ModItems.BANANA, ModItems.COCONUT)));
+                        ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT, ModItems.BANANA, ModItems.COCONUT, ModItems.GREEN_PLUM)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
         obtainAll(crops, "farming", "farm_tools", ModItems.SCARECROW.get(), goal, 0, saver, fh,
@@ -358,6 +359,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 wineAtLeast(WineGrade.VINTAGE));
         obtain(vintage, "brewing", "legendary_wine", ModItems.CRYSTAL_AGING_BARREL.get(), challenge, 100, saver, fh,
                 wineAtLeast(WineGrade.LEGENDARY));
+        // 스파클링 와인은 숙성 없이 발효통에서 바로 뜨므로 포도에서 뻗는다.
+        obtain(grapes, "brewing", "sparkling_wine", ModItems.SPARKLING_WINE.get(), task, 0, saver, fh, anyOf(ModItems.SPARKLING_WINE.get()));
         // 맥주는 포도가 아니라 홉과 보리로 빚으므로 새 작물에서 뻗는다.
         AdvancementHolder beer = obtain(crops, "brewing", "first_beer", ModItems.BEER.get(), task, 0, saver, fh,
                 anyOf(beers().stream().map(Supplier::get).toArray(ItemLike[]::new)));
@@ -374,7 +377,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder riceWine = obtain(crops, "brewing", "first_rice_wine", ModItems.MAKGEOLLI.get(), task, 0, saver, fh,
                 anyOf(riceWines().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(riceWine, "brewing", "every_rice_wine", ModItems.CHEONGJU.get(), goal, 0, saver, fh, riceWines());
-        // 베리 와인은 과일주에서, 벌꿀주는 새 작물에서 뻗고, 벌꿀주 끝에서 열 가지 술을 모두 모은다.
+        // 베리 와인은 과일주에서, 벌꿀주는 새 작물에서 뻗고, 벌꿀주 끝에서 열두 가지 술을 모두 모은다.
         obtain(fruitWine, "brewing", "berry_wine", ModItems.BERRY_WINE.get(), task, 0, saver, fh, anyOf(ModItems.BERRY_WINE.get()));
         AdvancementHolder mead = obtain(crops, "brewing", "mead", ModItems.MEAD.get(), task, 0, saver, fh, anyOf(ModItems.MEAD.get()));
         obtainAll(mead, "brewing", "every_drink", ModItems.FERMENTATION_VAT.get(), challenge, 50, saver, fh, vatDrinks());

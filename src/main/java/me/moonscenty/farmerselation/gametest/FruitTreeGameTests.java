@@ -259,6 +259,12 @@ public final class FruitTreeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void greenPlumSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.GREEN_PLUM_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.GREEN_PLUM_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
     /** 코코넛 묘목은 모래에도 심기지만 다른 묘목은 모래에 못 심는다. */
     @GameTest(template = "empty_5x4x5")
     public static void coconutSaplingSurvivesOnSand(GameTestHelper helper) {
@@ -278,7 +284,7 @@ public final class FruitTreeGameTests {
                 Blocks.CHERRY_LEAVES, Blocks.OAK_LEAVES);
     }
 
-    /** 익은 체리 잎은 한 번에 체리 2~3개, 아몬드·호두·밤·바나나도 2~3개, 레몬·복숭아·배·라임·자두·감·석류·망고·코코넛은 1~2개 (행운 없이). */
+    /** 익은 체리 잎은 한 번에 체리 2~3개, 아몬드·호두·밤·바나나·매실도 2~3개, 레몬·복숭아·배·라임·자두·감·석류·망고·코코넛은 1~2개 (행운 없이). */
     @GameTest(template = "empty_5x4x5")
     public static void newFruitHarvestCounts(GameTestHelper helper) {
         record Case(FruitLeavesBlock leaves, net.minecraft.world.item.Item fruit, int min, int max) {
@@ -296,7 +302,8 @@ public final class FruitTreeGameTests {
                 new Case(ModBlocks.WALNUT_LEAVES.get(), ModItems.WALNUT.get(), 2, 3),
                 new Case(ModBlocks.CHESTNUT_LEAVES.get(), ModItems.CHESTNUT.get(), 2, 3),
                 new Case(ModBlocks.BANANA_LEAVES.get(), ModItems.BANANA.get(), 2, 3),
-                new Case(ModBlocks.COCONUT_LEAVES.get(), ModItems.COCONUT.get(), 1, 2))) {
+                new Case(ModBlocks.COCONUT_LEAVES.get(), ModItems.COCONUT.get(), 1, 2),
+                new Case(ModBlocks.GREEN_PLUM_LEAVES.get(), ModItems.GREEN_PLUM.get(), 2, 3))) {
             helper.setBlock(POS, leaves(c.leaves(), FruitLeavesBlock.MAX_AGE, true));
             helper.useBlock(POS, helper.makeMockPlayer(GameType.SURVIVAL));
             helper.assertBlockProperty(POS, FruitLeavesBlock.AGE, 0);
@@ -348,6 +355,16 @@ public final class FruitTreeGameTests {
             }
             helper.assertFalse(hasFeature(helper, Biomes.PLAINS, tree), "평원에 있으면 안 된다: " + tree);
         });
+        helper.succeed();
+    }
+
+    /** 매실은 벚나무 숲과 초원. 평원에는 없다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void greenPlumTreesGrowInCherryGrovesAndMeadows(GameTestHelper helper) {
+        for (ResourceKey<Biome> biome : java.util.List.of(Biomes.CHERRY_GROVE, Biomes.MEADOW)) {
+            helper.assertTrue(hasFeature(helper, biome, "green_plum_tree"), biome.location() + "에 매실나무");
+        }
+        helper.assertFalse(hasFeature(helper, Biomes.PLAINS, "green_plum_tree"), "평원에는 없다");
         helper.succeed();
     }
 

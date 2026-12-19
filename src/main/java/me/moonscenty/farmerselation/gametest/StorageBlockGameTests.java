@@ -58,6 +58,7 @@ public final class StorageBlockGameTests {
                 Map.entry(ModBlocks.CHESTNUT_CRATE.get(), ModItems.CHESTNUT.get()),
                 Map.entry(ModBlocks.BANANA_CRATE.get(), ModItems.BANANA.get()),
                 Map.entry(ModBlocks.COCONUT_CRATE.get(), ModItems.COCONUT.get()),
+                Map.entry(ModBlocks.GREEN_PLUM_CRATE.get(), ModItems.GREEN_PLUM.get()),
                 Map.entry(ModBlocks.CINNAMON_CRATE.get(), ModItems.CINNAMON.get()),
                 Map.entry(ModBlocks.VANILLA_BEAN_CRATE.get(), ModItems.VANILLA_BEAN.get()),
                 Map.entry(ModBlocks.KIWI_CRATE.get(), ModItems.KIWI.get()),

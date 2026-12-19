@@ -851,6 +851,31 @@ public final class ModItems {
                             .effect(() -> new MobEffectInstance(MobEffects.LUCK, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
+    // 매실주와 스파클링 와인 (설계 문서 5.6).
+    /** 설탕에 재운 매실: 매실 셋과 설탕을 병에 담았다. 발효 항아리에서 매실청이 된다. */
+    public static final DeferredItem<Item> SUGARED_GREEN_PLUMS = ITEMS.registerSimpleItem("sugared_green_plums",
+            new Item.Properties().stacksTo(16));
+    /** 매실청: 항아리에서 우러난 새콤달콤한 청. 그냥 마셔도 되고 발효통에 부으면 매실주가 된다. */
+    public static final DeferredItem<DrinkableItem> GREEN_PLUM_SYRUP = ITEMS.register("green_plum_syrup",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 매실주: 매실청을 띄운 술. 속이 든든해 영양 공급 2분. 술이라 잠깐 어지럽다. */
+    public static final DeferredItem<DrinkableItem> GREEN_PLUM_WINE = ITEMS.register("green_plum_wine",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 스파클링 밑술: 포도 둘과 설탕을 끓인 달콤한 즙. 품종은 가리지 않는다. 스파클링 와인이 된다. */
+    public static final DeferredItem<DrinkableItem> SPARKLING_MUST = ITEMS.register("sparkling_must",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 스파클링 와인: 거품이 이는 가벼운 와인. 포도 와인과 달리 숙성·병입하지 않는다. 느린 낙하 2분. 술이라 잠깐 어지럽다. */
+    public static final DeferredItem<DrinkableItem> SPARKLING_WINE = ITEMS.register("sparkling_wine",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+
     // 쌀 술 (설계 문서 5.6). 쌀을 쪄 담근 술밑을 발효통에서 효모로 띄운다. 맥주처럼 숙성은 하지 않고, 술이라 잠깐 어지럽다.
     /** 술밑: 쌀 둘에 밀(누룩)을 섞은 걸쭉한 밑술. 막걸리가 된다. */
     public static final DeferredItem<DrinkableItem> RICE_MASH = ITEMS.register("rice_mash",
@@ -1078,6 +1103,11 @@ public final class ModItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build()));
     public static final DeferredItem<BlockItem> COCONUT_SAPLING = blockItem("coconut_sapling", () -> ModBlocks.COCONUT_SAPLING.get());
     public static final DeferredItem<BlockItem> COCONUT_LEAVES = blockItem("coconut_leaves", () -> ModBlocks.COCONUT_LEAVES.get());
+    /** 매실: 덜 익은 푸른 열매라 시다. 설탕에 재워 매실청을 담근다. */
+    public static final DeferredItem<Item> GREEN_PLUM = ITEMS.registerSimpleItem("green_plum",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+    public static final DeferredItem<BlockItem> GREEN_PLUM_SAPLING = blockItem("green_plum_sapling", () -> ModBlocks.GREEN_PLUM_SAPLING.get());
+    public static final DeferredItem<BlockItem> GREEN_PLUM_LEAVES = blockItem("green_plum_leaves", () -> ModBlocks.GREEN_PLUM_LEAVES.get());
     public static final DeferredItem<Item> PEAR = ITEMS.registerSimpleItem("pear",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()));
     public static final DeferredItem<BlockItem> PEAR_SAPLING = blockItem("pear_sapling", () -> ModBlocks.PEAR_SAPLING.get());
@@ -1971,6 +2001,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CHESTNUT_CRATE = blockItem("chestnut_crate", () -> ModBlocks.CHESTNUT_CRATE.get());
     public static final DeferredItem<BlockItem> BANANA_CRATE = blockItem("banana_crate", () -> ModBlocks.BANANA_CRATE.get());
     public static final DeferredItem<BlockItem> COCONUT_CRATE = blockItem("coconut_crate", () -> ModBlocks.COCONUT_CRATE.get());
+    public static final DeferredItem<BlockItem> GREEN_PLUM_CRATE = blockItem("green_plum_crate", () -> ModBlocks.GREEN_PLUM_CRATE.get());
     public static final DeferredItem<BlockItem> CINNAMON_CRATE = blockItem("cinnamon_crate", () -> ModBlocks.CINNAMON_CRATE.get());
     public static final DeferredItem<BlockItem> VANILLA_BEAN_CRATE = blockItem("vanilla_bean_crate", () -> ModBlocks.VANILLA_BEAN_CRATE.get());
     public static final DeferredItem<BlockItem> KIWI_CRATE = blockItem("kiwi_crate", () -> ModBlocks.KIWI_CRATE.get());

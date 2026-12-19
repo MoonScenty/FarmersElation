@@ -40,8 +40,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * 발효 항아리 (설계 문서 3장, 옹기). 화면 없이 우클릭으로 다룬다.
  * <ul>
- *   <li>버무린 배추·무, 피클용 오이, 메주, 고추장 반죽을 들고 우클릭: 항아리에 넣고 뚜껑을 덮는다 (한 가지만 16개까지).</li>
- *   <li>다 익으면 뚜껑이 열려 김치·깍두기·피클·된장·고추장이 보인다. 빈손 우클릭으로 모두 꺼낸다.</li>
+ *   <li>버무린 배추·무, 피클용 오이, 메주, 고추장 반죽, 설탕에 재운 매실을 들고 우클릭: 항아리에 넣고 뚜껑을 덮는다 (한 가지만 16개까지).</li>
+ *   <li>다 익으면 뚜껑이 열려 김치·깍두기·피클·된장·고추장·매실청이 보인다. 빈손 우클릭으로 모두 꺼낸다.</li>
  *   <li>익는 중에 빈손 우클릭: 넣은 재료를 도로 꺼낸다.</li>
  *   <li>호퍼로 위·옆에서 넣고, 아래로 다 익은 것을 꺼낸다.</li>
  * </ul>
@@ -58,9 +58,9 @@ public class FermentationJarBlock extends BaseEntityBlock {
             Block.box(3, 10, 3, 13, 12, 13),
             Block.box(4, 12, 4, 12, 14, 12));
 
-    /** 항아리 모습: 비었음, 뚜껑 덮고 익는 중, 김치, 깍두기, 피클, 된장, 고추장 (모델 이름에 쓴다). */
+    /** 항아리 모습: 비었음, 뚜껑 덮고 익는 중, 김치, 깍두기, 피클, 된장, 고추장, 매실청 (모델 이름에 쓴다). */
     public enum Contents implements StringRepresentable {
-        EMPTY, FERMENTING, KIMCHI, KKAKDUGI, PICKLE, DOENJANG, GOCHUJANG;
+        EMPTY, FERMENTING, KIMCHI, KKAKDUGI, PICKLE, DOENJANG, GOCHUJANG, GREEN_PLUM_SYRUP;
 
         @Override
         public String getSerializedName() {
@@ -78,6 +78,9 @@ public class FermentationJarBlock extends BaseEntityBlock {
                 }
                 if (output.is(ModItems.DOENJANG.get())) {
                     return DOENJANG;
+                }
+                if (output.is(ModItems.GREEN_PLUM_SYRUP.get())) {
+                    return GREEN_PLUM_SYRUP;
                 }
                 return output.is(ModItems.GOCHUJANG.get()) ? GOCHUJANG : KIMCHI;
             }
