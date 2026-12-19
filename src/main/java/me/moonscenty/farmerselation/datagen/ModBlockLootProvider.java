@@ -100,6 +100,7 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.MILLSTONE.get());
         dropSelf(ModBlocks.KNEADING_BOARD.get());
         dropSelf(ModBlocks.GRAPE_TRELLIS.get());
+        dropSelf(ModBlocks.IRON_TRELLIS.get());
         for (var vine : ModBlocks.GRAPE_VINES) {
             add(vine.get(), grapeVineDrops(vine.get()));
         }
@@ -314,13 +315,19 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         return LootTable.lootTable()
                 .withPool(applyExplosionCondition(vine, LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootItem.lootTableItem(ModBlocks.GRAPE_TRELLIS.get()))))
+                        .add(LootItem.lootTableItem(ModBlocks.GRAPE_TRELLIS.get()).when(onIron(vine, false)))
+                        .add(LootItem.lootTableItem(ModBlocks.IRON_TRELLIS.get()).when(onIron(vine, true)))))
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(vine)
                                 .setProperties(StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(GrapeVineBlock.AGE, GrapeVineBlock.MAX_AGE)))
                         .add(applyExplosionCondition(vine, LootItem.lootTableItem(vine.getGrape()))));
+    }
+
+    private static LootItemBlockStatePropertyCondition.Builder onIron(GrapeVineBlock vine, boolean iron) {
+        return LootItemBlockStatePropertyCondition.hasBlockStateProperties(vine)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(GrapeVineBlock.IRON, iron));
     }
 
     private LootTable.Builder wildCropDrops(Block wild, Item seed) {

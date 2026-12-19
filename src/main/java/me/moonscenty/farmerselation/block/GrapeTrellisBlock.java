@@ -27,6 +27,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * 그쪽으로 가로대 세 줄을 내어 울타리처럼 이어진다. 포도 덩굴은 이 지지대를 타고 자란다.
  * 흙·경작지 바로 위 지지대를 포도로 우클릭하면 그 품종 덩굴({@link GrapeVineBlock})이 된다.
  * <p>
+ * 나무로 만든 포도 지지대와 철제 지지대가 이 블록을 함께 쓰고, 서로 이어진다. 철제의 다른 점은 {@link GrapeVineBlock#IRON}에 있다.
+ * <p>
  * 이어지는 상대는 지지대뿐이다 (울타리나 벽에는 붙지 않는다). 모양은 멀티파트로,
  * models/block/grape_trellis_post(기둥)와 grape_trellis_side(북쪽 가로대)를 방향마다 돌려 붙인다.
  * 물에 잠길 수 있고, 충돌 높이는 한 칸이라 울타리와 달리 올라탈 수 있다.

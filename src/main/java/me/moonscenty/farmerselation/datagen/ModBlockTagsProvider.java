@@ -113,7 +113,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SCARECROW.get(), ModBlocks.COMPOST_BIN.get());
         tag(BlockTags.FLOWER_POTS).add(ModBlocks.POTTED_ALOE.get());
         ModBlocks.POTTED_SAPLINGS.values().forEach(potted -> tag(BlockTags.FLOWER_POTS).add(potted.get()));
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SAPLING_POT.get(), ModBlocks.LARGE_POT.get(), ModBlocks.SPRINKLER.get(), ModBlocks.ROTISSERIE.get(), ModBlocks.IRRIGATION_CHANNEL.get(), ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.IRON_TRELLIS.get(), ModBlocks.SAPLING_POT.get(), ModBlocks.LARGE_POT.get(), ModBlocks.SPRINKLER.get(), ModBlocks.ROTISSERIE.get(), ModBlocks.IRRIGATION_CHANNEL.get(), ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
                 ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get(),

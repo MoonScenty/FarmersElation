@@ -1,0 +1,10 @@
+{
+  "parent": "farmerselation:block/grape_trellis_side",
+  "textures": {
+    "particle": "farmerselation:block/iron_trellis_post",
+    "post": "farmerselation:block/iron_trellis_post",
+    "post_top": "farmerselation:block/iron_trellis_post_top",
+    "rail": "farmerselation:block/iron_trellis_rail",
+    "twine": "farmerselation:block/iron_trellis_collar"
+  }
+}

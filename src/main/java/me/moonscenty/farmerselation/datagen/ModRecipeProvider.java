@@ -141,6 +141,16 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_string", has(Tags.Items.STRINGS))
                 .save(output);
 
+        // 철제 지지대: 철 주괴 기둥 셋에 철창 가로대. 나무 지지대보다 비싼 만큼 8개.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.IRON_TRELLIS.get(), 8)
+                .pattern(" I ")
+                .pattern("#I#")
+                .pattern(" I ")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('#', Items.IRON_BARS)
+                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
+                .save(output);
+
         // 설계 문서 3.4: 반죽대 - 밀가루 2개 + 물 -> 빵 반죽 2개.
         // 반죽은 FD의 밀가루 반죽을 쓴다 (10장: 이미 있는 재료는 새로 만들지 않는다). 빈 양동이는 돌려준다.
         output.accept(FarmersElation.id("kneading/wheat_dough"),

@@ -1860,6 +1860,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEP_FRYER = blockItem("deep_fryer", () -> ModBlocks.DEEP_FRYER.get());
     public static final DeferredItem<BlockItem> KNEADING_BOARD = blockItem("kneading_board", () -> ModBlocks.KNEADING_BOARD.get());
     public static final DeferredItem<BlockItem> GRAPE_TRELLIS = blockItem("grape_trellis", () -> ModBlocks.GRAPE_TRELLIS.get());
+    public static final DeferredItem<BlockItem> IRON_TRELLIS = blockItem("iron_trellis", () -> ModBlocks.IRON_TRELLIS.get());
     public static final DeferredItem<BlockItem> FERMENTATION_VAT = blockItem("fermentation_vat", () -> ModBlocks.FERMENTATION_VAT.get());
     public static final DeferredItem<BlockItem> OAK_AGING_BARREL = blockItem("oak_aging_barrel", () -> ModBlocks.OAK_AGING_BARREL.get());
     public static final DeferredItem<BlockItem> BIRCH_AGING_BARREL = blockItem("birch_aging_barrel", () -> ModBlocks.BIRCH_AGING_BARREL.get());

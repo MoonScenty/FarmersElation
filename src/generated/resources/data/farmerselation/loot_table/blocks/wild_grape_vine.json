@@ -11,7 +11,29 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:wild_grape_vine",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "iron": "false"
+              }
+            }
+          ],
           "name": "farmerselation:grape_trellis"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "farmerselation:wild_grape_vine",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "iron": "true"
+              }
+            }
+          ],
+          "name": "farmerselation:iron_trellis"
         }
       ],
       "rolls": 1.0

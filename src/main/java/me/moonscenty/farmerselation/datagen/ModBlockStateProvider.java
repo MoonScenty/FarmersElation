@@ -540,9 +540,26 @@ final class ModBlockStateProvider extends BlockStateProvider {
      * 아이템은 남북으로 가로대가 난 한 칸짜리 모양(grape_trellis_inventory).
      */
     private void grapeTrellis() {
-        Block trellis = ModBlocks.GRAPE_TRELLIS.get();
         ModelFile post = models().getExistingFile(modLoc("block/grape_trellis_post"));
         ModelFile side = models().getExistingFile(modLoc("block/grape_trellis_side"));
+        ModelFile ironPost = ironTrellisPart("post");
+        ModelFile ironSide = ironTrellisPart("side");
+        trellis(ModBlocks.GRAPE_TRELLIS.get(), post, side, models().getExistingFile(modLoc("block/grape_trellis_inventory")));
+        trellis(ModBlocks.IRON_TRELLIS.get(), ironPost, ironSide, ironTrellisPart("inventory"));
+        for (var vine : ModBlocks.GRAPE_VINES) {
+            grapeVine(vine.get(), post, side, ironPost, ironSide);
+        }
+    }
+
+    /** 철제 지지대 조각: 나무 지지대 모델에 쇠 텍스처를 입힌다. */
+    private ModelFile ironTrellisPart(String part) {
+        return models().withExistingParent("iron_trellis_" + part, modLoc("block/grape_trellis_" + part))
+                .texture("particle", modLoc("block/iron_trellis_post")).texture("post", modLoc("block/iron_trellis_post"))
+                .texture("post_top", modLoc("block/iron_trellis_post_top")).texture("rail", modLoc("block/iron_trellis_rail"))
+                .texture("twine", modLoc("block/iron_trellis_collar"));
+    }
+
+    private void trellis(Block trellis, ModelFile post, ModelFile side, ModelFile inventory) {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(trellis);
         builder.part().modelFile(post).addModel().end();
         int rotation = 0;
@@ -551,11 +568,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
             builder.part().modelFile(side).rotationY(rotation).addModel().condition(direction, true).end();
             rotation += 90;
         }
-        simpleBlockItem(trellis, models().getExistingFile(modLoc("block/grape_trellis_inventory")));
-
-        for (var vine : ModBlocks.GRAPE_VINES) {
-            grapeVine(vine.get(), post, side);
-        }
+        simpleBlockItem(trellis, inventory);
     }
 
     private static final BooleanProperty[] SIDES = {
@@ -566,7 +579,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
      * 0단계 새순(아래 절반), 1단계부터 기둥 전체, 2단계부터 이어진 가로대마다 잎, 3단계에 품종 송이
      * (기둥 옆과 이어진 가로대 아래).
      */
-    private void grapeVine(GrapeVineBlock vine, ModelFile post, ModelFile side) {
+    private void grapeVine(GrapeVineBlock vine, ModelFile post, ModelFile side, ModelFile ironPost, ModelFile ironSide) {
         String variety = name(vine).replace("_vine", "");
         ModelFile sprout = models().getExistingFile(modLoc("block/grape_vine_stem_sprout"));
         ModelFile stem = models().getExistingFile(modLoc("block/grape_vine_stem"));
@@ -589,13 +602,17 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/template_grape_vine_cluster_side")).texture("cluster", cluster).renderType("cutout");
 
         MultiPartBlockStateBuilder builder = getMultipartBuilder(vine);
-        builder.part().modelFile(post).addModel().end();
+        builder.part().modelFile(post).addModel().condition(GrapeVineBlock.IRON, false).end();
+        builder.part().modelFile(ironPost).addModel().condition(GrapeVineBlock.IRON, true).end();
         builder.part().modelFile(sprout).addModel().condition(GrapeVineBlock.AGE, 0).end();
         builder.part().modelFile(stem).addModel().condition(GrapeVineBlock.AGE, 1, 2, 3).end();
         builder.part().modelFile(clusterPost).addModel().condition(GrapeVineBlock.AGE, GrapeVineBlock.MAX_AGE).end();
         for (int i = 0; i < SIDES.length; i++) {
             int rotation = i * 90;
-            builder.part().modelFile(side).rotationY(rotation).addModel().condition(SIDES[i], true).end();
+            builder.part().modelFile(side).rotationY(rotation).addModel()
+                    .condition(SIDES[i], true).condition(GrapeVineBlock.IRON, false).end();
+            builder.part().modelFile(ironSide).rotationY(rotation).addModel()
+                    .condition(SIDES[i], true).condition(GrapeVineBlock.IRON, true).end();
             builder.part().modelFile(canopy).rotationY(rotation).addModel()
                     .condition(SIDES[i], true).condition(GrapeVineBlock.AGE, 2, 3).end();
             builder.part().modelFile(clusterSide).rotationY(rotation).addModel()

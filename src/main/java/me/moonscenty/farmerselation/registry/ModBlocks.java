@@ -566,6 +566,14 @@ public final class ModBlocks {
                     .noOcclusion()
                     .ignitedByLava()));
 
+    /** 철제 지지대: 포도 지지대와 이어지고, 타지 않으며 포도가 위로 길이 제한 없이 오른다 ({@link GrapeVineBlock#IRON}). */
+    public static final DeferredBlock<GrapeTrellisBlock> IRON_TRELLIS = BLOCKS.register("iron_trellis",
+            () -> new GrapeTrellisBlock(Block.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5F, GrapeVineBlock.IRON_EXPLOSION_RESISTANCE)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
+
     /** 야생 포도 덤불: 품종마다 하나. FD 야생 작물처럼 가위로 캐면 덤불 그대로, 아니면 그 품종 포도가 떨어진다. */
     public static final DeferredBlock<WildCropBlock> RED_GRAPE_BUSH = wildCrop("red_grape_bush", MobEffects.REGENERATION, 4);
     public static final DeferredBlock<WildCropBlock> WHITE_GRAPE_BUSH = wildCrop("white_grape_bush", MobEffects.REGENERATION, 4);

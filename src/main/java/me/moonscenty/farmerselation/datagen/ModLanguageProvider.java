@@ -1140,6 +1140,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "Millstone");
             add(ModBlocks.KNEADING_BOARD.get(), "Kneading Board");
             add(ModBlocks.GRAPE_TRELLIS.get(), "Grape Trellis");
+            add(ModBlocks.IRON_TRELLIS.get(), "Iron Trellis");
             add(ModBlocks.RED_GRAPE_BUSH.get(), "Red Grape Bush");
             add(ModBlocks.WHITE_GRAPE_BUSH.get(), "White Grape Bush");
             add(ModBlocks.BLACK_GRAPE_BUSH.get(), "Black Grape Bush");
@@ -2403,6 +2404,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.MILLSTONE.get(), "맷돌");
             add(ModBlocks.KNEADING_BOARD.get(), "반죽대");
             add(ModBlocks.GRAPE_TRELLIS.get(), "포도 지지대");
+            add(ModBlocks.IRON_TRELLIS.get(), "철제 지지대");
             add(ModBlocks.RED_GRAPE_BUSH.get(), "적포도 덤불");
             add(ModBlocks.WHITE_GRAPE_BUSH.get(), "청포도 덤불");
             add(ModBlocks.BLACK_GRAPE_BUSH.get(), "흑포도 덤불");

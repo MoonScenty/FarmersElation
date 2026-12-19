@@ -3,6 +3,17 @@
     {
       "apply": {
         "model": "farmerselation:block/grape_trellis_post"
+      },
+      "when": {
+        "iron": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/iron_trellis_post"
+      },
+      "when": {
+        "iron": "true"
       }
     },
     {
@@ -34,6 +45,16 @@
         "model": "farmerselation:block/grape_trellis_side"
       },
       "when": {
+        "iron": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/iron_trellis_side"
+      },
+      "when": {
+        "iron": "true",
         "north": "true"
       }
     },
@@ -61,7 +82,18 @@
         "y": 90
       },
       "when": {
-        "east": "true"
+        "east": "true",
+        "iron": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/iron_trellis_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "iron": "true"
       }
     },
     {
@@ -90,6 +122,17 @@
         "y": 180
       },
       "when": {
+        "iron": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/iron_trellis_side",
+        "y": 180
+      },
+      "when": {
+        "iron": "true",
         "south": "true"
       }
     },
@@ -119,6 +162,17 @@
         "y": 270
       },
       "when": {
+        "iron": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/iron_trellis_side",
+        "y": 270
+      },
+      "when": {
+        "iron": "true",
         "west": "true"
       }
     },

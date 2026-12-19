@@ -14,6 +14,10 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -65,6 +69,8 @@ import net.neoforged.neoforge.common.CommonHooks;
  *       뼛가루로 한 단계씩 키울 수 있다.</li>
  *   <li>뻗기: AGE 2 이상이면 이어진 이웃 지지대나 바로 위 지지대로 같은 품종 새순을 낸다.
  *       새 덩굴의 DISTANCE는 하나씩 늘고, {@link #MAX_DISTANCE}에서 멈춘다 (덩굴 길이 제한).</li>
+ *   <li>철제 지지대의 덩굴({@link #IRON}): 불과 용암에 타지 않고 폭발을 더 견딘다. 철제에서 바로 위 철제로 뻗을 때는
+ *       DISTANCE가 늘지 않아, 높은 시렁도 뿌리 하나로 올리고 나서 옆으로 네 칸을 뻗는다.</li>
  *   <li>수확: 익은 덩굴(AGE 3)을 우클릭하면 수확 루트 테이블(farmerselation:harvest/&lt;덩굴 이름&gt;)대로
  *       포도가 떨어지고 AGE 2로 돌아간다. 덩굴은 남는다. 포도 수확 가위로 거두면 포도가 하나 더 나오고
  *       1/4 확률로 그 품종 삽목이 나온다.</li>
@@ -86,6 +92,10 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
     public static final int MAX_DISTANCE = 4;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, MAX_DISTANCE);
+    /** 철제 지지대에 감긴 덩굴. 부수면 철제 지지대가 나온다. */
+    public static final BooleanProperty IRON = BooleanProperty.create("iron");
+    /** 철제 지지대와 그 덩굴의 폭발 저항 (철창과 같다). */
+    public static final float IRON_EXPLOSION_RESISTANCE = 6.0F;
     /** 무작위 틱마다 1/이 값 확률로 한 단계 자란다 (밀보다 조금 느리다). */
     private static final int GROWTH_CHANCE = 6;
     /** 무작위 틱마다 1/이 값 확률로 이웃 지지대로 뻗는다. */
@@ -111,7 +121,7 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         super(properties);
         this.grape = grape;
         this.dimensionSoil = dimensionSoil;
-        registerDefaultState(defaultBlockState().setValue(AGE, 0).setValue(DISTANCE, 0));
+        registerDefaultState(defaultBlockState().setValue(AGE, 0).setValue(DISTANCE, 0).setValue(IRON, false));
     }
 
     @Override
@@ -122,7 +132,7 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(AGE, DISTANCE);
+        builder.add(AGE, DISTANCE, IRON);
     }
 
     public ItemLike getGrape() {
@@ -187,11 +197,12 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return isDimensional() ? 0 : MIN_LIGHT;
     }
 
-    /** 지지대 상태(가로대 방향)를 그대로 두고 이 덩굴의 새순으로 바꾼 상태. */
+    /** 지지대 상태(가로대 방향, 철제인지)를 그대로 두고 이 덩굴의 새순으로 바꾼 상태. */
     public BlockState fromTrellis(BlockState trellis, int distance) {
         return defaultBlockState()
                 .setValue(NORTH, trellis.getValue(NORTH)).setValue(EAST, trellis.getValue(EAST))
                 .setValue(SOUTH, trellis.getValue(SOUTH)).setValue(WEST, trellis.getValue(WEST))
+                .setValue(IRON, trellis.is(ModBlocks.IRON_TRELLIS.get()))
                 .setValue(DISTANCE, distance);
     }
 
@@ -204,7 +215,7 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
         return !state.getValue(WATERLOGGED)
-                && (state.getValue(AGE) < MAX_AGE || state.getValue(DISTANCE) < MAX_DISTANCE);
+                && (state.getValue(AGE) < MAX_AGE || state.getValue(DISTANCE) < MAX_DISTANCE || state.getValue(IRON));
     }
 
     @Override
@@ -223,30 +234,33 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         }
     }
 
-    /** 이어진 이웃 지지대 하나 또는 바로 위 지지대로 새순을 낸다. 빈 지지대가 없거나 길이 끝이면 아무 일도 없다. */
+    /** 이어진 이웃 지지대 하나 또는 바로 위 지지대로 새순을 낸다. 빈 지지대가 없거나 길이 끝이면 아무 일도 없다 (철제에서 위 철제로는 길이와 상관없이 오른다). */
     public boolean spread(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int distance = state.getValue(DISTANCE);
-        if (distance >= MAX_DISTANCE) {
-            return false;
-        }
+        boolean climbsIron = state.getValue(IRON) && level.getBlockState(pos.above()).is(ModBlocks.IRON_TRELLIS.get());
         List<BlockPos> targets = new ArrayList<>();
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            if (state.getValue(PROPERTY_BY_DIRECTION.get(direction))) {
-                targets.add(pos.relative(direction));
+        if (distance < MAX_DISTANCE) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                if (state.getValue(PROPERTY_BY_DIRECTION.get(direction))) {
+                    targets.add(pos.relative(direction));
+                }
             }
         }
-        targets.add(pos.above());
+        if (distance < MAX_DISTANCE || climbsIron) {
+            targets.add(pos.above());
+        }
         targets.removeIf(target -> !isBareTrellis(level.getBlockState(target)));
         if (targets.isEmpty()) {
             return false;
         }
         BlockPos target = targets.get(random.nextInt(targets.size()));
-        level.setBlock(target, fromTrellis(level.getBlockState(target), distance + 1), Block.UPDATE_ALL);
+        int reached = climbsIron && target.equals(pos.above()) ? distance : distance + 1;
+        level.setBlock(target, fromTrellis(level.getBlockState(target), reached), Block.UPDATE_ALL);
         return true;
     }
 
     private static boolean isBareTrellis(BlockState state) {
-        return state.is(ModBlocks.GRAPE_TRELLIS.get()) && !state.getValue(WATERLOGGED);
+        return (state.is(ModBlocks.GRAPE_TRELLIS.get()) || state.is(ModBlocks.IRON_TRELLIS.get())) && !state.getValue(WATERLOGGED);
     }
 
     /**
@@ -332,14 +346,29 @@ public class GrapeVineBlock extends GrapeTrellisBlock implements BonemealableBlo
         return new ItemStack(getGrape());
     }
 
-    /** 바닐라 덩굴과 같은 불 붙는 정도. 차원 품종은 진홍빛 자루처럼 타지 않는다. */
+    /** 바닐라 덩굴과 같은 불 붙는 정도. 차원 품종은 진홍빛 자루처럼, 철제 지지대의 덩굴은 지지대처럼 타지 않는다. */
     @Override
     public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return isDimensional() ? 0 : 100;
+        return isDimensional() || state.getValue(IRON) ? 0 : 100;
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return isDimensional() ? 0 : 15;
+        return isDimensional() || state.getValue(IRON) ? 0 : 15;
+    }
+
+    @Override
+    public boolean ignitedByLava(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return !state.getValue(IRON) && super.ignitedByLava(state, level, pos, direction);
+    }
+
+    @Override
+    public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+        return state.getValue(IRON) ? IRON_EXPLOSION_RESISTANCE : super.getExplosionResistance(state, level, pos, explosion);
+    }
+
+    @Override
+    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        return state.getValue(IRON) ? SoundType.METAL : super.getSoundType(state, level, pos, entity);
     }
 }
