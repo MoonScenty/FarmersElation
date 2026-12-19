@@ -100,6 +100,9 @@ public final class ClientSetup {
                 ModBlocks.LIME_LEAVES.get(), ModBlocks.PLUM_LEAVES.get(), ModBlocks.PERSIMMON_LEAVES.get(), ModBlocks.POMEGRANATE_LEAVES.get(),
                 ModBlocks.MANGO_LEAVES.get(), ModBlocks.ALMOND_LEAVES.get(), ModBlocks.WALNUT_LEAVES.get(), ModBlocks.CHESTNUT_LEAVES.get(),
                 ModBlocks.BANANA_LEAVES.get(), ModBlocks.COCONUT_LEAVES.get(), ModBlocks.GREEN_PLUM_LEAVES.get());
+        // 관개 수로의 물은 바이옴 물 색.
+        event.register((state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4,
+                ModBlocks.IRRIGATION_CHANNEL.get());
         // 체리 열매 잎은 바닐라 벚나무 잎처럼 분홍 그대로 (색 처리기를 달지 않는다).
     }
 

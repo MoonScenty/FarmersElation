@@ -31,6 +31,7 @@ import me.moonscenty.farmerselation.block.RichEndSoilBlock;
 import me.moonscenty.farmerselation.block.EndFarmlandBlock;
 import me.moonscenty.farmerselation.block.ChorusCompostBlock;
 import me.moonscenty.farmerselation.block.Greenhouse;
+import me.moonscenty.farmerselation.block.IrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.KneadingBoardBlock;
 import me.moonscenty.farmerselation.block.SoilBoundCropBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
@@ -1106,6 +1107,10 @@ public final class ModBlocks {
                     .strength(2.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
+
+    /** 관개 수로: 물을 끌어다 둘레 밭을 적신다 ({@link IrrigationChannelBlock}). 벽돌로 만든다. */
+    public static final DeferredBlock<IrrigationChannelBlock> IRRIGATION_CHANNEL = BLOCKS.register("irrigation_channel",
+            () -> new IrrigationChannelBlock(Block.Properties.ofFullCopy(Blocks.BRICKS)));
 
     /** 스프링클러: 물을 한 번 채우면 둘레 13×13의 경작지를 적신다 ({@link SprinklerBlock}). 밭 위에 놓아도 경작지가 흙이 되지 않는다. */
     public static final DeferredBlock<SprinklerBlock> SPRINKLER = BLOCKS.register("sprinkler",

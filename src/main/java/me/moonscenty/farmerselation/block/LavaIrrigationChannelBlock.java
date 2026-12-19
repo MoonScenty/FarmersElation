@@ -88,6 +88,11 @@ public class LavaIrrigationChannelBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return channelShape(state);
+    }
+
+    /** 이어지지 않은 쪽만 테두리가 선 수로 모양 ({@link IrrigationChannelBlock}도 같이 쓴다). */
+    static VoxelShape channelShape(BlockState state) {
         VoxelShape shape = BODY;
         for (Map.Entry<Direction, BooleanProperty> e : CONNECTIONS.entrySet()) {
             if (!state.getValue(e.getValue())) {

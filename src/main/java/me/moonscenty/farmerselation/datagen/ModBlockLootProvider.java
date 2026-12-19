@@ -204,8 +204,9 @@ final class ModBlockLootProvider extends BlockLootSubProvider {
         // 온실 유리는 바닐라 유리와 달리 그냥 부숴도 나온다 (차원 재료로 만든 것이라).
         dropSelf(ModBlocks.NETHER_GREENHOUSE_GLASS.get());
         dropSelf(ModBlocks.END_GREENHOUSE_GLASS.get());
-        // 관개로는 빈 채로 떨어진다 (담긴 용암은 가마솥처럼 사라진다).
+        // 관개로와 수로는 빈 채로 떨어진다 (담긴 용암과 물은 가마솥처럼 사라진다).
         dropSelf(ModBlocks.LAVA_IRRIGATION_CHANNEL.get());
+        dropSelf(ModBlocks.IRRIGATION_CHANNEL.get());
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             dropSelf(set.block().get());
         }

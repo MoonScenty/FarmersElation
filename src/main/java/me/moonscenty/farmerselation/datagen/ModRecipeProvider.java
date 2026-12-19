@@ -1250,6 +1250,13 @@ final class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.STICK)
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(output);
+        // 관개 수로: 용암 관개로와 같은 모양, 벽돌로. 밭을 따라 길게 놓으니 넷씩 나온다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.IRRIGATION_CHANNEL.get(), 4)
+                .pattern("B B")
+                .pattern("BBB")
+                .define('B', Items.BRICK)
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
         // 스프링클러: 구리 노즐 둘과 쇠 대롱 머리, 구리 기둥.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPRINKLER.get())
                 .pattern("CIC")

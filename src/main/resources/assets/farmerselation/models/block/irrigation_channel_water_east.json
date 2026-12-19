@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/water_still",
+    "water": "minecraft:block/water_still"
+  },
+  "elements": [
+    {
+      "name": "물 (east)",
+      "from": [
+        13,
+        10,
+        3
+      ],
+      "to": [
+        16,
+        13,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water",
+          "tintindex": 0
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

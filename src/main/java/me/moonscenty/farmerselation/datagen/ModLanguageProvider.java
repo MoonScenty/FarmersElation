@@ -1191,6 +1191,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "Iron Sickle");
             add(ModItems.FRUIT_PICKER.get(), "Fruit Picker");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "Fertilizer Spreader");
+            add(ModBlocks.IRRIGATION_CHANNEL.get(), "Irrigation Channel");
             add(ModBlocks.SPRINKLER.get(), "Sprinkler");
             add(ModBlocks.SCARECROW.get(), "Scarecrow");
             add(ModItems.SEED_POUCH.get(), "Seed Pouch");
@@ -2426,6 +2427,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.IRON_SICKLE.get(), "철 낫");
             add(ModItems.FRUIT_PICKER.get(), "과일 수확기");
             add(ModBlocks.FERTILIZER_SPREADER.get(), "비료 살포기");
+            add(ModBlocks.IRRIGATION_CHANNEL.get(), "관개 수로");
             add(ModBlocks.SPRINKLER.get(), "스프링클러");
             add(ModBlocks.SCARECROW.get(), "허수아비");
             add(ModItems.SEED_POUCH.get(), "종자 주머니");

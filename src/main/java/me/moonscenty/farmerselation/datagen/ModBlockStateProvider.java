@@ -13,6 +13,7 @@ import me.moonscenty.farmerselation.block.ChorusCompostBlock;
 import me.moonscenty.farmerselation.block.EndSoilBlock;
 import me.moonscenty.farmerselation.block.EnderHiveBlock;
 import me.moonscenty.farmerselation.block.GrapeVineBlock;
+import me.moonscenty.farmerselation.block.IrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.LavaIrrigationChannelBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.block.VolcanicSoilBlock;
@@ -299,7 +300,10 @@ final class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(EndEnergyCrystalBlock.isCharged(state) ? crystalModel : emptyCrystalModel).build());
         simpleBlockItem(ModBlocks.END_ENERGY_CRYSTAL.get(), crystalModel);
 
-        lavaIrrigationChannel();
+        channel(ModBlocks.LAVA_IRRIGATION_CHANNEL.get(), "block/lava_irrigation_channel", "_lava", LavaIrrigationChannelBlock.FILLED,
+                new Boolean[] {true});
+        channel(ModBlocks.IRRIGATION_CHANNEL.get(), "block/irrigation_channel", "_water", IrrigationChannelBlock.FLOW,
+                java.util.stream.IntStream.rangeClosed(1, IrrigationChannelBlock.MAX_FLOW).boxed().toArray(Integer[]::new));
 
         // 비료 살포기: 통에 든 비료 종류와 양(3단계)마다 모델. 아이템은 빈 통.
         ModelFile emptySpreader = models().getExistingFile(modLoc("block/fertilizer_spreader"));
@@ -477,24 +481,23 @@ final class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /**
-     * 용암 관개로: 손으로 만든 부품을 멀티파트로 쌓는다. 몸통은 늘, 방향마다 막혔으면 테두리·이어졌으면 열린 바닥,
-     * 찼으면 가운데 용암과 이어진 쪽 용암. 아이템은 손에 들 때 그대로 놓이는 빈 관개로 한 칸.
+     * 용암 관개로와 관개 수로: 손으로 만든 부품을 멀티파트로 쌓는다. 몸통은 늘, 방향마다 막혔으면 테두리·이어졌으면 열린 바닥,
+     * 찼으면 가운데 용암(물)과 이어진 쪽 용암(물). 아이템은 손에 들 때 그대로 놓이는 빈 수로 한 칸.
      */
-    private void lavaIrrigationChannel() {
-        Block channel = ModBlocks.LAVA_IRRIGATION_CHANNEL.get();
-        String base = "block/lava_irrigation_channel";
+    private <T extends Comparable<T>> void channel(Block channel, String base, String liquid,
+                                                   net.minecraft.world.level.block.state.properties.Property<T> property, T[] filled) {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(channel);
         builder.part().modelFile(models().getExistingFile(modLoc(base + "_base"))).addModel().end();
-        builder.part().modelFile(models().getExistingFile(modLoc(base + "_lava"))).addModel()
-                .condition(LavaIrrigationChannelBlock.FILLED, true).end();
+        builder.part().modelFile(models().getExistingFile(modLoc(base + liquid))).addModel()
+                .condition(property, filled).end();
         LavaIrrigationChannelBlock.CONNECTIONS.forEach((direction, side) -> {
             String name = direction.getSerializedName();
             builder.part().modelFile(models().getExistingFile(modLoc(base + "_rim_" + name))).addModel()
                     .condition(side, false).end();
             builder.part().modelFile(models().getExistingFile(modLoc(base + "_open_" + name))).addModel()
                     .condition(side, true).end();
-            builder.part().modelFile(models().getExistingFile(modLoc(base + "_lava_" + name))).addModel()
-                    .condition(side, true).condition(LavaIrrigationChannelBlock.FILLED, true).end();
+            builder.part().modelFile(models().getExistingFile(modLoc(base + liquid + "_" + name))).addModel()
+                    .condition(side, true).condition(property, filled).end();
         });
         simpleBlockItem(channel, models().getExistingFile(modLoc(base + "_empty")));
     }

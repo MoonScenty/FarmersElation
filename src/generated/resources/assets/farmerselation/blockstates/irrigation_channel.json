@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_base"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_water"
+      },
+      "when": {
+        "flow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_rim_north"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_open_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_water_north"
+      },
+      "when": {
+        "flow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_rim_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_open_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_water_south"
+      },
+      "when": {
+        "flow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_rim_west"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_open_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_water_west"
+      },
+      "when": {
+        "flow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_rim_east"
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_open_east"
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmerselation:block/irrigation_channel_water_east"
+      },
+      "when": {
+        "east": "true",
+        "flow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      }
+    }
+  ]
+}

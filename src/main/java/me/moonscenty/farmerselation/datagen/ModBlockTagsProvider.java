@@ -111,7 +111,7 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
         // 스프링클러와 허수아비는 밭 위에 선다: 마른 경작지도 흙으로 돌아가지 않는다.
         tag(BlockTags.MAINTAINS_FARMLAND).add(ModBlocks.SPRINKLER.get(), ModBlocks.SCARECROW.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SCARECROW.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SPRINKLER.get(), ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SPRINKLER.get(), ModBlocks.IRRIGATION_CHANNEL.get(), ModBlocks.FERMENTATION_JAR.get(), ModBlocks.PASTA_MAKER.get(), ModBlocks.GRILL.get(), ModBlocks.MILLSTONE.get(), ModBlocks.BAKING_OVEN.get(),
                 ModBlocks.MORTAR.get(), ModBlocks.DEEP_FRYER.get(), ModBlocks.YEAST_CULTIVATOR.get(),
                 ModBlocks.WINE_COOLER.get(), ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.LAVA_IRRIGATION_CHANNEL.get(),
                 ModBlocks.END_SOIL.get(), ModBlocks.END_ENERGY_CRYSTAL.get(),

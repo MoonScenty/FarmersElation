@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/bricks",
+    "side": "minecraft:block/bricks",
+    "top": "minecraft:block/terracotta",
+    "inner": "minecraft:block/terracotta"
+  },
+  "elements": [
+    {
+      "name": "바닥 (west)",
+      "from": [
+        0,
+        10,
+        3
+      ],
+      "to": [
+        3,
+        10,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#inner"
+        }
+      }
+    }
+  ]
+}
