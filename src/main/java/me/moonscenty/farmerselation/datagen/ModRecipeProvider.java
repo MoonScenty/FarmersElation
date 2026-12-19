@@ -85,6 +85,7 @@ final class ModRecipeProvider extends RecipeProvider {
         riceWines(output);
         tavernFoods(output);
         japaneseFoods(output);
+        chineseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1779,6 +1780,46 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(bunch)
                 .unlockedBy("has_" + name + "_bunch", has(bunch))
                 .save(output, FarmersElation.id(name + "_from_bunch"));
+    }
+
+    /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
+    private void chineseFoods(RecipeOutput output) {
+        // 두부: 물 양동이는 빈 양동이로 돌아온다.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.TOFU.get(), 2, 200, 1.0F)
+                .addIngredient(ModItems.SOYBEAN.get(), 3)
+                .addIngredient(Items.WATER_BUCKET)
+                .unlockedByAnyIngredient(ModItems.SOYBEAN.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/tofu"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MAPO_TOFU.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.TOFU.get(), 2)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ModItems.CHILI_POWDER.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .addIngredient(ModItems.GARLIC.get())
+                .unlockedByAnyIngredient(ModItems.TOFU.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/mapo_tofu"));
+        // 탕수육: 튀긴 돼지고기(돈카츠)에 설탕과 간장 소스, 당근과 오이.
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.SWEET_AND_SOUR_PORK.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.TONKATSU.get())
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(Items.CARROT)
+                .addIngredient(ModItems.CUCUMBER.get())
+                .unlockedByAnyIngredient(ModItems.TONKATSU.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/sweet_and_sour_pork"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MALATANG.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.TOFU.get())
+                .addIngredient(ModItems.CHILI_POWDER.get())
+                .addIngredient(ModItems.NAPA_CABBAGE.get())
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.BEEF)
+                .unlockedByAnyIngredient(ModItems.TOFU.get(), ModItems.CHILI_POWDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/malatang"));
     }
 
     /** 일본 요리 (설계 문서 11.1): 제작대 주먹밥, 냄비 우동·라멘·가츠동, 튀김솥 돈카츠·덴푸라. */

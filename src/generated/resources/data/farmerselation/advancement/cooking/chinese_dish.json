@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:cooking/flour",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:steamed_dumpling",
+              "farmerselation:steamed_bun",
+              "farmerselation:mapo_tofu",
+              "farmerselation:sweet_and_sour_pork",
+              "farmerselation:malatang"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.chinese_dish.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:steamed_dumpling"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.chinese_dish.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

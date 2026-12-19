@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:tonkatsu"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "farmerselation:soy_sauce"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "farmerselation:cucumber"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:sweet_and_sour_pork"
+  }
+}

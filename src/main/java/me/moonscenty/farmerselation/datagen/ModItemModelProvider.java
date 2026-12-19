@@ -96,6 +96,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.KATSUDON, ModItems.BATTERED_TEMPURA, ModItems.TEMPURA)) {
             basicItem(item.get());
         }
+        // 중국 요리.
+        for (var item : java.util.List.of(ModItems.TOFU, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

@@ -195,6 +195,11 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
     }
 
+    /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
+    static List<Supplier<? extends ItemLike>> chineseDishes() {
+        return List.of(ModItems.STEAMED_DUMPLING, ModItems.STEAMED_BUN, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG);
+    }
+
     /** 한국 요리 (설계 문서 11.1). 하나면 과제, 모두면 도전. */
     static List<Supplier<? extends ItemLike>> koreanDishes() {
         return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
@@ -286,6 +291,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
+        // 중국 요리는 만두피와 빵 반죽이 드는 밀가루에서 뻗는다.
+        AdvancementHolder chinese = obtain(flour, "cooking", "chinese_dish", ModItems.STEAMED_DUMPLING.get(), task, 0, saver, fh,
+                anyOf(chineseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(chinese, "cooking", "chinese_table", ModItems.MAPO_TOFU.get(), goal, 0, saver, fh, chineseDishes());
         // 한국 요리도 장과 김치가 드는 발효에서 뻗는다. 김치, 비 오는 날 파전과 막걸리를 거쳐 한식 한 상으로 모인다.
         obtainAll(fermented, "cooking", "jang", ModItems.DOENJANG.get(), goal, 0, saver, fh, jang());
         AdvancementHolder korean = obtain(fermented, "cooking", "korean_dish", ModItems.KIMCHI_JJIGAE.get(), task, 0, saver, fh,

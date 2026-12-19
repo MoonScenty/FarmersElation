@@ -370,6 +370,29 @@ public final class ModItems {
     public static final DeferredItem<Item> TEMPURA = ITEMS.registerSimpleItem("tempura",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build()));
 
+    // 중국 요리 (설계 문서 11.1). 찐만두와 찐빵은 찜기 항목에 있다.
+    /** 두부: 콩을 물에 끓여 굳혔다. 그냥 먹어도 되고 요리 재료로 쓴다. */
+    public static final DeferredItem<Item> TOFU = ITEMS.registerSimpleItem("tofu",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).build()));
+    /** 마파두부: 두부와 돼지고기를 고춧가루에 볶았다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> MAPO_TOFU = ITEMS.register("mapo_tofu",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 탕수육: 돼지고기 튀김(돈카츠)에 새콤달콤한 소스를 부었다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> SWEET_AND_SOUR_PORK = ITEMS.register("sweet_and_sour_pork",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 마라탕: 국수, 두부, 배추, 버섯, 소고기를 얼큰하게 끓였다. 편안함 5분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> MALATANG = ITEMS.register("malatang",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
+
     // 과일나무. 사과는 바닐라 사과를 그대로 쓴다. 오렌지 수치는 사과와 같다.
     public static final DeferredItem<BlockItem> APPLE_SAPLING = blockItem("apple_sapling", () -> ModBlocks.APPLE_SAPLING.get());
     public static final DeferredItem<BlockItem> APPLE_LEAVES = blockItem("apple_leaves", () -> ModBlocks.APPLE_LEAVES.get());

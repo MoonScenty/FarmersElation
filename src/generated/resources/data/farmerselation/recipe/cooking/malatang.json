@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_noodles"
+    },
+    {
+      "item": "farmerselation:tofu"
+    },
+    {
+      "item": "farmerselation:chili_powder"
+    },
+    {
+      "item": "farmerselation:napa_cabbage"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:beef"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:malatang"
+  }
+}

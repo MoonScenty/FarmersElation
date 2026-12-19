@@ -173,6 +173,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());
         tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get());
         tag(ModTags.Items.SNACKS).add(ModItems.ONIGIRI.get(), ModItems.TEMPURA.get(), ModItems.KIMBAP.get());
+        // 중국 요리: 마라탕은 수프이고, 셋 다 FD 식사.
+        tag(Tags.Items.FOODS_SOUP).add(ModItems.MALATANG.get());
+        tag(ModTags.Items.MEALS).add(ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get());
         // 농산물 상자·곡물 자루: 공용 저장 블록 태그 (c:storage_blocks/<농산물>).
         for (StorageBlockSet set : StorageBlockSet.ALL) {
             tag(set.itemTag()).add(set.block().get().asItem());

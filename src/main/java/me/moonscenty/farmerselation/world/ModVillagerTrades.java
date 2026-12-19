@@ -128,6 +128,8 @@ public final class ModVillagerTrades {
             new Sell(4, ModItems.BULGOGI, null, 4, 1), new Sell(4, ModItems.CHERRY_PIE, null, 5, 1),
             new Sell(4, ModItems.RAMEN, null, 3, 1), new Sell(4, ModItems.KATSUDON, null, 4, 1), new Sell(4, ModItems.BEEF_BARLEY_SOUP, null, 3, 1),
             new Sell(4, ModItems.DARK_BEER_BEEF_STEW, null, 4, 1), new Sell(4, ModItems.CIDER_BRAISED_PORK, null, 4, 1),
+            new Sell(3, ModItems.MAPO_TOFU, null, 2, 1), new Sell(4, ModItems.SWEET_AND_SOUR_PORK, null, 4, 1),
+            new Sell(4, ModItems.MALATANG, null, 3, 1),
             new Sell(4, ModItems.PEAR_WINE_CHICKEN, null, 4, 1), new Sell(4, ModItems.PEACH_WINE_SALMON, null, 4, 1),
             new Sell(5, ModItems.CHEESE_PLATTER_BLOCK, null, 16, 1), new Sell(5, ModItems.WINE_BRAISED_BEEF_BLOCK, null, 16, 1));
 

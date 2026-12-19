@@ -28,7 +28,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
-            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers",
+            "brewing/first_rice_wine", "brewing/every_rice_wine", "brewing/berry_wine", "brewing/mead", "brewing/every_drink", "brewing/cheers", "cooking/chinese_dish", "cooking/chinese_table",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -78,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 마흔일곱 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 마흔아홉 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -145,6 +145,19 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
         needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
                 ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get()));
+        helper.succeed();
+    }
+
+    /** 두부나 날만두는 중국 요리가 아니고, 하나로 첫 과제를, 다섯 가지를 모두 얻어야 "중식 한 상"을 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void chineseTableNeedsEveryDish(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemLike other : List.of(ModItems.TOFU.get(), ModItems.RAW_DUMPLING.get(), ModItems.TONKATSU.get())) {
+            obtain(player, new ItemStack(other));
+            helper.assertFalse(done(player, advancement(helper, "cooking/chinese_dish")), "중국 요리가 아니다: " + other);
+        }
+        needsEvery(helper, player, "cooking/chinese_dish", "cooking/chinese_table", List.of(ModItems.STEAMED_DUMPLING.get(),
+                ModItems.STEAMED_BUN.get(), ModItems.MAPO_TOFU.get(), ModItems.SWEET_AND_SOUR_PORK.get(), ModItems.MALATANG.get()));
         helper.succeed();
     }
 

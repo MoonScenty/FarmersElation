@@ -1,0 +1,86 @@
+{
+  "parent": "farmerselation:cooking/chinese_dish",
+  "criteria": {
+    "malatang": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:malatang"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mapo_tofu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mapo_tofu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steamed_bun": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:steamed_bun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steamed_dumpling": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:steamed_dumpling"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sweet_and_sour_pork": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sweet_and_sour_pork"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.chinese_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:mapo_tofu"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.chinese_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "steamed_dumpling"
+    ],
+    [
+      "steamed_bun"
+    ],
+    [
+      "mapo_tofu"
+    ],
+    [
+      "sweet_and_sour_pork"
+    ],
+    [
+      "malatang"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
