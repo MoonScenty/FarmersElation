@@ -111,13 +111,14 @@ public final class WineryGameTests {
         helper.succeed();
     }
 
-    /** 상자를 여러 번 굴리면 보통 등급 이상의 병입 와인과, 홉이나 맥주가 나온다. */
+    /** 상자를 여러 번 굴리면 보통 등급 이상의 병입 와인과, 홉이나 맥주, 과일주가 나온다. */
     @GameTest(template = "empty_5x4x5")
     public static void wineryChestHoldsWine(GameTestHelper helper) {
         LootTable table = helper.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.WINERY_CHEST));
         int wines = 0;
         int brewing = 0;
+        int fruitWines = 0;
         for (int i = 0; i < 40; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
@@ -130,11 +131,14 @@ public final class WineryGameTests {
                     wines++;
                 } else if (stack.is(ModItems.HOPS.get()) || stack.is(ModItems.BEER.get()) || stack.is(ModItems.DARK_BEER.get())) {
                     brewing++;
+                } else if (stack.is(ModItems.APPLE_CIDER.get()) || stack.is(ModItems.PEAR_WINE.get()) || stack.is(ModItems.PEACH_WINE.get())) {
+                    fruitWines++;
                 }
             }
         }
         helper.assertTrue(wines >= 40, "40번에 와인 40병 이상: " + wines);
         helper.assertTrue(brewing > 0, "40번에 홉이나 맥주가 나온다");
+        helper.assertTrue(fruitWines > 0, "40번에 과일주가 나온다");
         helper.succeed();
     }
 

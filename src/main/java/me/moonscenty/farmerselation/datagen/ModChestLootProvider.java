@@ -154,7 +154,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.CORN_KERNELS.get(), 1, 4, 3))
                         .add(count(ModItems.ASH_FLOUR.get(), 1, 3, 1))
                         .add(count(Items.BONE_MEAL, 2, 5, 4))));
-        // 과수원: 과일 3~5묶음, 과일나무 묘목 1~2개 (올리브는 사바나 나무라 드묾), 뼛가루, 가끔 가지치기 가위.
+        // 과수원: 과일 3~5묶음 (가끔 그 과일로 빚은 술), 과일나무 묘목 1~2개 (올리브는 사바나 나무라 드묾), 뼛가루, 가끔 가지치기 가위.
         output.accept(ORCHARD, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(3, 5))
                         .add(count(Items.APPLE, 2, 6, 10))
@@ -163,6 +163,9 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.ORANGE.get(), 2, 5, 6))
                         .add(count(ModItems.LEMON.get(), 2, 5, 6))
                         .add(count(ModItems.CHERRY.get(), 3, 8, 6))
+                        .add(count(ModItems.APPLE_CIDER.get(), 1, 2, 3))
+                        .add(count(ModItems.PEAR_WINE.get(), 1, 2, 2))
+                        .add(count(ModItems.PEACH_WINE.get(), 1, 2, 2))
                         .add(count(Items.BONE_MEAL, 2, 6, 6)))
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 2))
                         .add(count(ModItems.APPLE_SAPLING.get(), 1, 1, 4))
@@ -243,7 +246,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.END_GREENHOUSE_GLASS.get(), 2, 6, 3))));
     }
 
-    /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크, 홉과 맥주. */
+    /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크, 홉과 맥주, 드물게 과일주. */
     private void winery(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         output.accept(WINERY, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
@@ -265,7 +268,11 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.HOPS.get(), 2, 6, 6))
                         .add(count(ModItems.HOP_SEEDS.get(), 2, 4, 4))
                         .add(count(ModItems.BEER.get(), 1, 2, 4))
-                        .add(count(ModItems.DARK_BEER.get(), 1, 2, 2))));
+                        .add(count(ModItems.DARK_BEER.get(), 1, 2, 2))
+                        .add(count(ModItems.WHEAT_BEER.get(), 1, 2, 3))
+                        .add(count(ModItems.APPLE_CIDER.get(), 1, 2, 2))
+                        .add(count(ModItems.PEAR_WINE.get(), 1, 1, 1))
+                        .add(count(ModItems.PEACH_WINE.get(), 1, 1, 1))));
     }
 
     /** 그 품종·등급의 병입 와인 한 병 (숙성 틱은 그 등급이 되는 최솟값, 오크 숙성으로 친다). */

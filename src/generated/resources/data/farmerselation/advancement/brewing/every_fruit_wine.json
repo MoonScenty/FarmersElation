@@ -1,0 +1,60 @@
+{
+  "parent": "farmerselation:brewing/first_fruit_wine",
+  "criteria": {
+    "apple_cider": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:apple_cider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "peach_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peach_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pear_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pear_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_fruit_wine.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:peach_wine"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_fruit_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "apple_cider"
+    ],
+    [
+      "pear_wine"
+    ],
+    [
+      "peach_wine"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -118,14 +118,15 @@ public final class OrchardGameTests {
         helper.succeed();
     }
 
-    /** 상자를 여러 번 굴리면 과일과 과일나무 묘목이 나온다. */
+    /** 상자를 여러 번 굴리면 과일과 과일나무 묘목, 가끔 과일주가 나온다. */
     @GameTest(template = "empty_5x4x5")
     public static void orchardChestHoldsFruitAndSaplings(GameTestHelper helper) {
         LootTable table = helper.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ModStructures.ORCHARD_CHEST));
         int saplings = 0;
         boolean fruit = false;
-        for (int i = 0; i < 10; i++) {
+        boolean fruitWine = false;
+        for (int i = 0; i < 40; i++) {
             LootParams params = new LootParams.Builder(helper.getLevel())
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(BlockPos.ZERO)))
                     .create(LootContextParamSets.CHEST);
@@ -134,9 +135,11 @@ public final class OrchardGameTests {
                     saplings++;
                 }
                 fruit |= stack.is(Items.APPLE) || stack.is(ModItems.PEAR.get()) || stack.is(ModItems.PEACH.get());
+                fruitWine |= stack.is(ModItems.APPLE_CIDER.get()) || stack.is(ModItems.PEAR_WINE.get()) || stack.is(ModItems.PEACH_WINE.get());
             }
         }
-        helper.assertTrue(fruit && saplings >= 10, "과일: " + fruit + ", 묘목 10묶음 이상: " + saplings);
+        helper.assertTrue(fruit && saplings >= 40, "과일: " + fruit + ", 묘목 40묶음 이상: " + saplings);
+        helper.assertTrue(fruitWine, "40번에 과일주가 나온다");
         helper.succeed();
     }
 

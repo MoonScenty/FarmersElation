@@ -193,6 +193,11 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.BEER, ModItems.WHEAT_BEER, ModItems.DARK_BEER);
     }
 
+    /** 과일주 (설계 문서 5.6). 하나면 과제, 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> fruitWines() {
+        return List.of(ModItems.APPLE_CIDER, ModItems.PEAR_WINE, ModItems.PEACH_WINE);
+    }
+
     /**
      * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
      * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
@@ -204,7 +209,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         // 농사
         AdvancementHolder crops = obtain(root, "farming", "new_crops", ModItems.CORN.get(), task, 0, saver, fh,
                 anyOf(overworldCrops().stream().map(Supplier::get).toArray(ItemLike[]::new)));
-        obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
+        AdvancementHolder fruit = obtain(crops, "farming", "fruit", ModItems.ORANGE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
@@ -257,6 +262,10 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder beer = obtain(crops, "brewing", "first_beer", ModItems.BEER.get(), task, 0, saver, fh,
                 anyOf(beers().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(beer, "brewing", "every_beer", ModItems.DARK_BEER.get(), goal, 0, saver, fh, beers());
+        // 과일주는 과일나무 열매에서 뻗는다.
+        AdvancementHolder fruitWine = obtain(fruit, "brewing", "first_fruit_wine", ModItems.APPLE_CIDER.get(), task, 0, saver, fh,
+                anyOf(fruitWines().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(fruitWine, "brewing", "every_fruit_wine", ModItems.PEACH_WINE.get(), goal, 0, saver, fh, fruitWines());
 
         // 네더
         AdvancementHolder volcanic = obtain(root, "nether", "volcanic_soil", ModItems.VOLCANIC_SOIL.get(), task, 0, saver, fh,

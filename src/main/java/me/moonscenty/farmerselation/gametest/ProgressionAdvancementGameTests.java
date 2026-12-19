@@ -25,7 +25,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/flour", "cooking/pizza", "cooking/fried", "cooking/fermented", "cooking/aged_cheese", "cooking/feast",
             "cooking/barley_food", "cooking/barley_kitchen", "cooking/japanese_dish", "cooking/japanese_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
-            "brewing/first_beer", "brewing/every_beer",
+            "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -75,7 +75,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 서른두 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 서른네 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -159,6 +159,20 @@ public final class ProgressionAdvancementGameTests {
         ServerPlayer other = player(helper);
         obtain(other, new ItemStack(ModItems.DARK_BEER.get()));
         helper.assertTrue(done(other, advancement(helper, "brewing/first_beer")), "흑맥주로도 첫 과제");
+        helper.succeed();
+    }
+
+    /** 과일 주스나 맥주, 포도 와인은 과일주가 아니고, 하나로 첫 과제를, 세 가지를 모두 얻어야 목표를 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void fruitWineGoalNeedsAllThree(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemStack other : List.of(new ItemStack(ModItems.APPLE_JUICE.get()), new ItemStack(ModItems.PEAR_JUICE.get()),
+                new ItemStack(ModItems.BEER.get()), wine(WineGrade.COMMON))) {
+            obtain(player, other);
+            helper.assertFalse(done(player, advancement(helper, "brewing/first_fruit_wine")), "과일주가 아니다: " + other);
+        }
+        needsEvery(helper, player, "brewing/first_fruit_wine", "brewing/every_fruit_wine", List.of(ModItems.APPLE_CIDER.get(),
+                ModItems.PEAR_WINE.get(), ModItems.PEACH_WINE.get()));
         helper.succeed();
     }
 
