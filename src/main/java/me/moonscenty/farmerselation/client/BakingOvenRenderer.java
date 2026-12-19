@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class BakingOvenRenderer implements BlockEntityRenderer<BakingOvenBlockEntity> {
     private static final float FLOOR = 5.0F;
     private static final float DEPTH = 3.6F;
-    /** FIXED 아이템은 8픽셀 크기다. 0.38배 = 약 3픽셀. */
-    private static final float SCALE = 0.38F;
+    /** 아이템 크기 (픽셀). */
+    private static final float SIZE = 3.0F;
 
     private final ItemRenderer itemRenderer;
 
@@ -67,7 +67,7 @@ public class BakingOvenRenderer implements BlockEntityRenderer<BakingOvenBlockEn
         poseStack.translate(x / 16.0F, (FLOOR + 0.3F) / 16.0F, DEPTH / 16.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
-        poseStack.scale(SCALE, SCALE, SCALE);
+        ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, poseStack, bufferSource, null, seed);
         poseStack.popPose();
     }

@@ -25,8 +25,8 @@ public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEn
             {5.25F, 10.75F, -10.0F},
             {10.75F, 10.75F, 25.0F},
     };
-    /** FIXED로 그린 아이템은 8픽셀 크기다. 칸 하나(5.5픽셀)에 맞춰 5.2픽셀로 줄인다. */
-    private static final float SCALE = 0.65F;
+    /** 아이템 크기 (픽셀): 칸 하나(5.5픽셀)에 맞춘다. */
+    private static final float SIZE = 5.2F;
 
     private final ItemRenderer itemRenderer;
 
@@ -51,7 +51,7 @@ public class DryingRackRenderer implements BlockEntityRenderer<DryingRackBlockEn
             poseStack.translate(spot[0] / 16.0F, (MESH_TOP + 0.3F) / 16.0F, spot[1] / 16.0F);
             poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(spot[2]));
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, rack.getLevel(), seed + slot);
             poseStack.popPose();

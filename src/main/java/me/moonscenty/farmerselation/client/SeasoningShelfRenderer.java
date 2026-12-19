@@ -18,8 +18,8 @@ public class SeasoningShelfRenderer implements BlockEntityRenderer<SeasoningShel
     private static final float[] BOARDS = {1.0F, 8.5F};
     /** 아이템이 서는 깊이 (픽셀, 턱과 뒤판 사이). */
     private static final float DEPTH = 13.0F;
-    /** FIXED로 그린 아이템은 8픽셀 크기다. 칸(4.7픽셀)에 맞춰 줄인다. */
-    private static final float SCALE = 0.62F;
+    /** 아이템 크기 (픽셀): 칸 너비(4.7픽셀)에 맞춘다. */
+    private static final float SIZE = 4.7F;
 
     private final ItemRenderer itemRenderer;
 
@@ -46,10 +46,10 @@ public class SeasoningShelfRenderer implements BlockEntityRenderer<SeasoningShel
                 continue;
             }
             float x = 1.0F + 14.0F * (slot % SeasoningShelfBlockEntity.COLUMNS + 0.5F) / SeasoningShelfBlockEntity.COLUMNS;
-            float y = BOARDS[slot / SeasoningShelfBlockEntity.COLUMNS] + 4.0F * SCALE;
+            float y = BOARDS[slot / SeasoningShelfBlockEntity.COLUMNS] + SIZE / 2.0F;
             poseStack.pushPose();
             poseStack.translate(x / 16.0F, y / 16.0F, DEPTH / 16.0F);
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, shelf.getLevel(), seed + slot);
             poseStack.popPose();

@@ -16,8 +16,10 @@ import net.minecraft.world.item.ItemStack;
 public class ServingPlateRenderer implements BlockEntityRenderer<ServingPlateBlockEntity> {
     /** 접시 바닥 윗면 높이 (픽셀). */
     private static final float PLATE_TOP = 1.0F;
-    /** FIXED로 그린 평면 아이템은 16픽셀 크기에 두께 1픽셀이다. 접시(12픽셀) 안에 들게 9.6픽셀로 줄인다. */
-    private static final float SCALE = 0.6F;
+    /** 음식 크기 (픽셀): 접시(12픽셀) 안에 든다. */
+    private static final float SIZE = 9.6F;
+    /** 평면 아이템은 그림 한 픽셀만큼 두껍다. */
+    private static final float THICKNESS = SIZE / 16.0F;
     /** 쌓인 순서마다 {x, z 어긋남(픽셀), 돌림 각도}. */
     private static final float[][] LAYERS = {{0, 0, 0}, {0.6F, -0.4F, 24}, {-0.5F, 0.5F, -18}, {0.3F, 0.6F, 47}};
 
@@ -42,10 +44,10 @@ public class ServingPlateRenderer implements BlockEntityRenderer<ServingPlateBlo
         for (int i = 0; i < Math.min(food.getCount(), LAYERS.length); i++) {
             float[] layer = LAYERS[i];
             poseStack.pushPose();
-            poseStack.translate(layer[0] / 16.0F, (PLATE_TOP + (i + 0.5F) * SCALE + 0.02F) / 16.0F, layer[1] / 16.0F);
+            poseStack.translate(layer[0] / 16.0F, (PLATE_TOP + (i + 0.5F) * THICKNESS + 0.02F) / 16.0F, layer[1] / 16.0F);
             poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(layer[2]));
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, food, itemRenderer, poseStack);
             itemRenderer.renderStatic(food, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, plate.getLevel(), seed);
             poseStack.popPose();

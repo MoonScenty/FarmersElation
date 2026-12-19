@@ -21,8 +21,8 @@ public class ProduceBasketRenderer implements BlockEntityRenderer<ProduceBasketB
     /** 바닥 높이와 찬 칸 하나마다 올라가는 높이 (픽셀). */
     private static final float BOTTOM = 2.0F;
     private static final float RISE = 0.5F;
-    /** FIXED로 그린 아이템은 8픽셀 크기다. */
-    private static final float SCALE = 0.65F;
+    /** 아이템 크기 (픽셀). */
+    private static final float SIZE = 5.2F;
 
     private final ItemRenderer itemRenderer;
 
@@ -58,7 +58,7 @@ public class ProduceBasketRenderer implements BlockEntityRenderer<ProduceBasketB
             poseStack.translate((slot % COLUMNS - 1) * STEP_X / 16.0F, slot * 5 % 9 * 0.12F / 16.0F, (slot / COLUMNS - 1) * STEP_Z / 16.0F);
             poseStack.mulPose(Axis.YP.rotationDegrees(slot * 67.0F % 90.0F - 45.0F));
             poseStack.mulPose(Axis.XP.rotationDegrees(65.0F));
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, basket.getLevel(), seed + slot);
             poseStack.popPose();

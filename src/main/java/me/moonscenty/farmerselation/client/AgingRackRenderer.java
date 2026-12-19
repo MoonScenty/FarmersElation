@@ -28,7 +28,8 @@ public class AgingRackRenderer implements BlockEntityRenderer<AgingRackBlockEnti
     private static final float DEPTH = 7.5F;
     /** 블록 모델은 16픽셀 크기라 0.55배(치즈 덩이 지름 6.6픽셀)로 줄인다. */
     private static final float BLOCK_SCALE = 0.55F;
-    private static final float ITEM_SCALE = 0.5F;
+    /** 세워 그리는 아이템 크기 (픽셀): 선반 윗면에 닿고 칸(너비 6.8, 높이 7)에 들게 한다. */
+    private static final float ITEM_SIZE = 6.0F;
 
     private final BlockRenderDispatcher blockRenderer;
     private final ItemRenderer itemRenderer;
@@ -67,9 +68,9 @@ public class AgingRackRenderer implements BlockEntityRenderer<AgingRackBlockEnti
                 blockRenderer.renderSingleBlock(blockItem.getBlock().defaultBlockState(), poseStack, bufferSource,
                         packedLight, packedOverlay, ModelData.EMPTY, null);
             } else {
-                poseStack.translate(spot[0] / 16.0F, (spot[1] + 3.0F) / 16.0F, DEPTH / 16.0F);
+                poseStack.translate(spot[0] / 16.0F, (spot[1] + ITEM_SIZE / 2.0F) / 16.0F, DEPTH / 16.0F);
                 poseStack.mulPose(Axis.YP.rotationDegrees(180.0F)); // 앞(북쪽)에서 앞면이 보이게
-                poseStack.scale(ITEM_SCALE, ITEM_SCALE, ITEM_SCALE);
+                ItemSize.scaleTo(ITEM_SIZE, stack, itemRenderer, poseStack);
                 itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                         bufferSource, rack.getLevel(), seed + slot);
             }

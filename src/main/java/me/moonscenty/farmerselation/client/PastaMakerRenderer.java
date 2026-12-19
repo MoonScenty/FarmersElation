@@ -31,6 +31,9 @@ public class PastaMakerRenderer implements BlockEntityRenderer<PastaMakerBlockEn
     /** 손잡이 축 중심 (모델 좌표, 동쪽 판 가운데 축 구멍). */
     private static final float PIVOT_Y = 7.5F / 16.0F;
     private static final float PIVOT_Z = 8.0F / 16.0F;
+    /** 아이템 크기 (픽셀): 반죽은 몸통 윗면(깊이 6)에, 면은 앞 받이(깊이 3)에 맞춘다. */
+    private static final float DOUGH_SIZE = 5.0F;
+    private static final float NOODLE_SIZE = 3.2F;
 
     private final BlockRenderDispatcher blockRenderer;
     private final ItemRenderer itemRenderer;
@@ -68,12 +71,12 @@ public class PastaMakerRenderer implements BlockEntityRenderer<PastaMakerBlockEn
         poseStack.popPose();
 
         // 롤러 위에 넣은 반죽, 앞 받이에 나온 면 (둘 다 눕힌다).
-        flat(maker.getInput(), 8.0F, 11.1F, 8.0F, 0.4F, poseStack, bufferSource, packedLight, packedOverlay, maker, seed);
-        flat(maker.getOutput(), 8.0F, 2.6F, 2.6F, 0.4F, poseStack, bufferSource, packedLight, packedOverlay, maker, seed + 1);
+        flat(maker.getInput(), 8.0F, 11.2F, 8.0F, DOUGH_SIZE, poseStack, bufferSource, packedLight, packedOverlay, maker, seed);
+        flat(maker.getOutput(), 8.0F, 2.65F, 2.5F, NOODLE_SIZE, poseStack, bufferSource, packedLight, packedOverlay, maker, seed + 1);
         poseStack.popPose();
     }
 
-    private void flat(ItemStack stack, float x, float y, float z, float scale, PoseStack poseStack,
+    private void flat(ItemStack stack, float x, float y, float z, float size, PoseStack poseStack,
                       MultiBufferSource bufferSource, int packedLight, int packedOverlay, PastaMakerBlockEntity maker,
                       int seed) {
         if (stack.isEmpty()) {
@@ -82,7 +85,7 @@ public class PastaMakerRenderer implements BlockEntityRenderer<PastaMakerBlockEn
         poseStack.pushPose();
         poseStack.translate(x / 16.0F, y / 16.0F, z / 16.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-        poseStack.scale(scale, scale, scale);
+        ItemSize.scaleTo(size, stack, itemRenderer, poseStack);
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                 bufferSource, maker.getLevel(), seed);
         poseStack.popPose();

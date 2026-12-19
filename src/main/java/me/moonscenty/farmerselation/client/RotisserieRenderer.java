@@ -21,8 +21,8 @@ public class RotisserieRenderer implements BlockEntityRenderer<RotisserieBlockEn
     private static final float[] SPOTS = {4.75F, 11.25F};
     /** 꼬챙이 높이 (픽셀). */
     private static final float SPIT = 8.0F;
-    /** FIXED로 그린 아이템은 8픽셀 크기다. */
-    private static final float SCALE = 0.85F;
+    /** 아이템 크기 (픽셀): 칸 사이(6.5픽셀)를 거의 채운다. */
+    private static final float SIZE = 6.5F;
     /** 한 바퀴 도는 틱 수 (6초). */
     private static final int TURN = 120;
 
@@ -57,7 +57,7 @@ public class RotisserieRenderer implements BlockEntityRenderer<RotisserieBlockEn
                 poseStack.pushPose();
                 poseStack.translate(SPOTS[slot] / 16.0F - 0.5F, 0.0F, 0.0F);
                 poseStack.mulPose(Axis.XP.rotationDegrees(side * 90.0F));
-                poseStack.scale(SCALE, SCALE, SCALE);
+                ItemSize.scaleTo(SIZE, shown, itemRenderer, poseStack);
                 itemRenderer.renderStatic(shown, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                         bufferSource, rotisserie.getLevel(), seed + slot);
                 poseStack.popPose();

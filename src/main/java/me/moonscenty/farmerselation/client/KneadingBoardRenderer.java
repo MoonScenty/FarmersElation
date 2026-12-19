@@ -28,9 +28,9 @@ public class KneadingBoardRenderer implements BlockEntityRenderer<KneadingBoardB
     };
     /** 결과는 밀대 남동쪽에 조금 크게. */
     private static final float[] OUTPUT_SPOT = {11.8F, 11.3F, -15.0F};
-    /** FIXED로 그린 아이템은 8픽셀 크기다. 재료 3.2픽셀, 결과 4.4픽셀. */
-    private static final float INGREDIENT_SCALE = 0.4F;
-    private static final float OUTPUT_SCALE = 0.55F;
+    /** 아이템 크기 (픽셀). */
+    private static final float INGREDIENT_SIZE = 3.2F;
+    private static final float OUTPUT_SIZE = 4.4F;
 
     private final ItemRenderer itemRenderer;
 
@@ -62,25 +62,25 @@ public class KneadingBoardRenderer implements BlockEntityRenderer<KneadingBoardB
                 int copies = stack.getCount() > 1 ? 2 : 1; // 여러 개면 두 겹으로 쌓아 보인다
                 for (int i = 0; i < copies; i++) {
                     drawFlat(stack, spot[0] + i * 0.6F, spot[1] - i * 0.4F, spot[2] + i * 25.0F, i,
-                            INGREDIENT_SCALE, poseStack, bufferSource, packedLight, packedOverlay, seed + slot);
+                            INGREDIENT_SIZE, poseStack, bufferSource, packedLight, packedOverlay, seed + slot);
                 }
             }
         }
         ItemStack output = board.getOutput();
         if (!output.isEmpty()) {
             drawFlat(output, OUTPUT_SPOT[0], OUTPUT_SPOT[1], OUTPUT_SPOT[2], 0,
-                    OUTPUT_SCALE, poseStack, bufferSource, packedLight, packedOverlay, seed + 7);
+                    OUTPUT_SIZE, poseStack, bufferSource, packedLight, packedOverlay, seed + 7);
         }
         poseStack.popPose();
     }
 
-    private void drawFlat(ItemStack stack, float x, float z, float angle, int layer, float scale,
+    private void drawFlat(ItemStack stack, float x, float z, float angle, int layer, float size,
                           PoseStack poseStack, MultiBufferSource bufferSource, int light, int overlay, int seed) {
         poseStack.pushPose();
         poseStack.translate(x / 16.0F, (BOARD_TOP + 0.3F + layer * 0.35F) / 16.0F, z / 16.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
-        poseStack.scale(scale, scale, scale);
+        ItemSize.scaleTo(size, stack, itemRenderer, poseStack);
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, poseStack, bufferSource,
                 null, seed);
         poseStack.popPose();

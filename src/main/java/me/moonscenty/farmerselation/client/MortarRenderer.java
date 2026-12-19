@@ -23,8 +23,8 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity> {
     /** {x, z, 돌림 각도}. */
     private static final float[] INPUT_SPOT = {9.8F, 6.5F, 25.0F};
     private static final float[] OUTPUT_SPOT = {9.8F, 9.5F, -20.0F};
-    /** FIXED로 그린 아이템은 8픽셀 크기다. 2.6픽셀로 줄여 그릇 안에 들어가게 한다. */
-    private static final float SCALE = 0.33F;
+    /** 아이템 크기 (픽셀): 그릇 안에 들어가게 한다. */
+    private static final float SIZE = 2.6F;
 
     private final ItemRenderer itemRenderer;
 
@@ -62,7 +62,7 @@ public class MortarRenderer implements BlockEntityRenderer<MortarBlockEntity> {
         poseStack.translate(spot[0] / 16.0F, (FLOOR + 0.3F) / 16.0F, spot[1] / 16.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(spot[2]));
-        poseStack.scale(SCALE, SCALE, SCALE);
+        ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
         itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, poseStack, bufferSource, null, seed);
         poseStack.popPose();
     }

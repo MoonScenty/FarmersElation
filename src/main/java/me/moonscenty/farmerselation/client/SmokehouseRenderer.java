@@ -27,8 +27,8 @@ public class SmokehouseRenderer implements BlockEntityRenderer<SmokehouseBlockEn
             {5.0F, 10.5F, -4.0F},
             {11.0F, 10.5F, 7.0F},
     };
-    /** FIXED로 그린 아이템은 8픽셀 크기다. 5.6픽셀로 줄인다. */
-    private static final float SCALE = 0.7F;
+    /** 아이템 크기 (픽셀). */
+    private static final float SIZE = 5.6F;
 
     private final ItemRenderer itemRenderer;
 
@@ -61,9 +61,9 @@ public class SmokehouseRenderer implements BlockEntityRenderer<SmokehouseBlockEn
             // 갈고리 끝을 축으로 기울인 뒤, 아이템 가운데가 갈고리 아래 반 크기만큼 내려오게 둔다.
             poseStack.translate(hook[0] / 16.0F, HOOK_BOTTOM / 16.0F, hook[1] / 16.0F);
             poseStack.mulPose(Axis.ZP.rotationDegrees(hook[2]));
-            poseStack.translate(0.0F, -SCALE * 0.25F, 0.0F);
+            poseStack.translate(0.0F, -SIZE / 2.0F / 16.0F, 0.0F);
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F)); // 앞(북쪽)에서 앞면이 보이게
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, smokehouse.getLevel(), seed + slot);
             poseStack.popPose();

@@ -22,7 +22,8 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity> {
             {5.0F, 11.0F, -5.0F},
             {11.0F, 11.0F, 20.0F},
     };
-    private static final float SCALE = 0.7F;
+    /** 아이템 크기 (픽셀): 칸 하나(6픽셀)에 맞춘다. */
+    private static final float SIZE = 5.6F;
 
     private final ItemRenderer itemRenderer;
 
@@ -47,7 +48,7 @@ public class GrillRenderer implements BlockEntityRenderer<GrillBlockEntity> {
             poseStack.translate(spot[0] / 16.0F, (GRATE_TOP + 0.3F) / 16.0F, spot[1] / 16.0F);
             poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(spot[2]));
-            poseStack.scale(SCALE, SCALE, SCALE);
+            ItemSize.scaleTo(SIZE, stack, itemRenderer, poseStack);
             itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack,
                     bufferSource, grill.getLevel(), seed + slot);
             poseStack.popPose();
