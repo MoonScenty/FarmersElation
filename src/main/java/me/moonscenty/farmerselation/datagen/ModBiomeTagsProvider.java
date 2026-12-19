@@ -60,6 +60,8 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("ginger")).addTag(BiomeTags.IS_JUNGLE);
         // 오이는 물을 좋아하는 덩굴이라 늪.
         tag(patch("cucumber")).addTag(Tags.Biomes.IS_SWAMP);
+        // 홉은 서늘한 산자락과 숲 가장자리의 덩굴이라 자작나무 숲과 타이가.
+        tag(patch("hops")).addTag(Tags.Biomes.IS_BIRCH_FOREST).addTag(BiomeTags.IS_TAIGA);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

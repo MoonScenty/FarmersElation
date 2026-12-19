@@ -310,7 +310,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "Fresh from the Field", "Harvest a new crop",
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
-                    "every_field", "Every Field", "Harvest all eleven new Overworld crops",
+                    "every_field", "Every Field", "Harvest all twelve new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
                     "desert_drink", "A Cool Sip", "Obtain aloe juice, dragon fruit juice or a dragon fruit smoothie",
@@ -374,6 +374,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CUCUMBER.get(), "Cucumber");
             add(ModItems.CUCUMBER_SEEDS.get(), "Cucumber Seeds");
             add(ModBlocks.CUCUMBER_CROP.get(), "Cucumber Crop");
+            add(ModItems.HOPS.get(), "Hops");
+            add(ModItems.HOP_SEEDS.get(), "Hop Seeds");
+            add(ModBlocks.HOPS_CROP.get(), "Hop Bine");
             add(ModItems.DATE.get(), "Date");
             add(ModItems.DATE_PIT.get(), "Date Pit");
             add(ModBlocks.DATE_CROP.get(), "Date Crop");
@@ -403,6 +406,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ALOE_CHICKEN_SOUP.get(), "Aloe Chicken Soup");
             add(ModItems.DRIED_FRUIT_PILAF.get(), "Dried Fruit Pilaf");
             add(ModBlocks.WILD_CUCUMBER.get(), "Wild Cucumber");
+            add(ModBlocks.WILD_HOPS.get(), "Wild Hops");
 
             add(ModItems.CORN.get(), "Corn");
             add(ModItems.CORN_KERNELS.get(), "Corn Kernels");
@@ -418,6 +422,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_BREAD.get(), "Barley Bread");
             add(ModItems.BARLEY_RICE.get(), "Barley Rice");
             add(ModItems.BEEF_BARLEY_SOUP.get(), "Beef Barley Soup");
+            add(ModItems.WORT.get(), "Wort");
+            add(ModItems.DARK_WORT.get(), "Dark Wort");
+            add(ModItems.BEER.get(), "Beer");
+            add(ModItems.DARK_BEER.get(), "Dark Beer");
             add(ModItems.ONIGIRI.get(), "Onigiri");
             add(ModItems.UDON.get(), "Udon");
             add(ModItems.RAMEN.get(), "Ramen");
@@ -712,6 +720,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GREEN_ONION_CRATE.get(), "Green Onion Crate");
             add(ModBlocks.GINGER_CRATE.get(), "Ginger Crate");
             add(ModBlocks.CUCUMBER_CRATE.get(), "Cucumber Crate");
+            add(ModBlocks.HOPS_CRATE.get(), "Hops Crate");
             add(ModBlocks.DATE_CRATE.get(), "Date Crate");
             add(ModBlocks.DRAGON_FRUIT_CRATE.get(), "Dragon Fruit Crate");
             add(ModBlocks.FIG_CRATE.get(), "Fig Crate");
@@ -1044,7 +1053,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "new_crops", "갓 거둔 것", "새 작물을 거둔다",
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
-                    "every_field", "온 들판의 농부", "오버월드 새 작물 열한 가지를 모두 거둔다",
+                    "every_field", "온 들판의 농부", "오버월드 새 작물 열두 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
                     "desert_drink", "시원한 한 모금", "알로에 주스, 용과 주스, 용과 스무디 중 하나를 얻는다",
@@ -1108,6 +1117,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CUCUMBER.get(), "오이");
             add(ModItems.CUCUMBER_SEEDS.get(), "오이씨");
             add(ModBlocks.CUCUMBER_CROP.get(), "오이 작물");
+            add(ModItems.HOPS.get(), "홉");
+            add(ModItems.HOP_SEEDS.get(), "홉 씨앗");
+            add(ModBlocks.HOPS_CROP.get(), "홉 작물");
             add(ModItems.DATE.get(), "대추야자");
             add(ModItems.DATE_PIT.get(), "대추야자 씨");
             add(ModBlocks.DATE_CROP.get(), "대추야자 작물");
@@ -1137,6 +1149,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.ALOE_CHICKEN_SOUP.get(), "알로에 닭고기 수프");
             add(ModItems.DRIED_FRUIT_PILAF.get(), "말린 과일 필라프");
             add(ModBlocks.WILD_CUCUMBER.get(), "야생 오이");
+            add(ModBlocks.WILD_HOPS.get(), "야생 홉");
 
             add(ModItems.CORN.get(), "옥수수");
             add(ModItems.CORN_KERNELS.get(), "옥수수 알");
@@ -1152,6 +1165,10 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.BARLEY_BREAD.get(), "보리빵");
             add(ModItems.BARLEY_RICE.get(), "보리밥");
             add(ModItems.BEEF_BARLEY_SOUP.get(), "소고기 보리 수프");
+            add(ModItems.WORT.get(), "맥즙");
+            add(ModItems.DARK_WORT.get(), "흑맥즙");
+            add(ModItems.BEER.get(), "맥주");
+            add(ModItems.DARK_BEER.get(), "흑맥주");
             add(ModItems.ONIGIRI.get(), "주먹밥");
             add(ModItems.UDON.get(), "우동");
             add(ModItems.RAMEN.get(), "라멘");
@@ -1445,6 +1462,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.GREEN_ONION_CRATE.get(), "대파 상자");
             add(ModBlocks.GINGER_CRATE.get(), "생강 상자");
             add(ModBlocks.CUCUMBER_CRATE.get(), "오이 상자");
+            add(ModBlocks.HOPS_CRATE.get(), "홉 상자");
             add(ModBlocks.DATE_CRATE.get(), "대추야자 상자");
             add(ModBlocks.DRAGON_FRUIT_CRATE.get(), "용과 상자");
             add(ModBlocks.FIG_CRATE.get(), "무화과 상자");

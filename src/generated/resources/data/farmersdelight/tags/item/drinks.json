@@ -1,6 +1,10 @@
 {
   "values": [
     "farmerselation:barley_tea",
+    "farmerselation:wort",
+    "farmerselation:dark_wort",
+    "farmerselation:beer",
+    "farmerselation:dark_beer",
     "farmerselation:dragon_fruit_juice",
     "farmerselation:aloe_juice",
     "farmerselation:dragon_fruit_smoothie",

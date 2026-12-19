@@ -8,6 +8,7 @@ import me.moonscenty.farmerselation.block.FermentationVatBlock;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.recipe.FermentingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
+import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,6 +52,11 @@ public class FermentationVatBlockEntity extends BlockEntity {
     private static final int SYNC_INTERVAL = 40;
     /** 발효 레시피 재료가 아닌 액체(다 된 와인 등)의 기본 색. */
     private static final int DEFAULT_COLOR = 0x8A5A3A;
+    /** 맥주 쪽 액체 색: 뿌연 맥즙은 맑은 황금빛으로, 흑맥즙은 거의 검은 갈색으로 익는다. */
+    private static final int WORT_COLOR = 0xC9A664;
+    private static final int BEER_COLOR = 0xE8A82A;
+    private static final int DARK_WORT_COLOR = 0x6A3E1E;
+    private static final int DARK_BEER_COLOR = 0x2E1810;
 
     private final RecipeManager.CachedCheck<SingleRecipeInput, FermentingRecipe> recipeCheck =
             RecipeManager.createCheck(ModRecipes.FERMENTING.get());
@@ -197,6 +203,15 @@ public class FermentationVatBlockEntity extends BlockEntity {
     }
 
     private static int colorOf(ItemStack stack) {
+        if (stack.is(ModItems.WORT.get())) {
+            return WORT_COLOR;
+        } else if (stack.is(ModItems.DARK_WORT.get())) {
+            return DARK_WORT_COLOR;
+        } else if (stack.is(ModItems.BEER.get())) {
+            return BEER_COLOR;
+        } else if (stack.is(ModItems.DARK_BEER.get())) {
+            return DARK_BEER_COLOR;
+        }
         Integer color = GrapeDrinkItem.colorOf(stack);
         return color == null ? DEFAULT_COLOR : color;
     }

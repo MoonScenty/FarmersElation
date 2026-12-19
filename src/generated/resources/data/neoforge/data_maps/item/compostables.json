@@ -153,6 +153,12 @@
     "farmerselation:green_onion_seeds": {
       "chance": 0.3
     },
+    "farmerselation:hop_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:hops": {
+      "chance": 0.65
+    },
     "farmerselation:infernal_date": {
       "chance": 0.65
     },
@@ -400,6 +406,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_green_onion": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_hops": {
       "chance": 0.65
     },
     "farmerselation:wild_infernal_date": {

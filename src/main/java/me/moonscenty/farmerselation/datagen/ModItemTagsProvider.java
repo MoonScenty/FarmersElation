@@ -155,7 +155,8 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FOODS_BREAD).add(ModItems.BARLEY_BREAD.get());
         tag(Tags.Items.FOODS_SOUP).add(ModItems.BEEF_BARLEY_SOUP.get());
         tag(ModTags.Items.MEALS).add(ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get());
-        tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.BARLEY_TEA.get(), ModItems.WORT.get(), ModItems.DARK_WORT.get(),
+                ModItems.BEER.get(), ModItems.DARK_BEER.get());
         // 일본 요리: 우동과 라멘은 수프. 주먹밥과 덴푸라는 FD 간식, 나머지는 FD 식사.
         tag(Tags.Items.FOODS_SOUP).add(ModItems.UDON.get(), ModItems.RAMEN.get());
         tag(ModTags.Items.MEALS).add(ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get());

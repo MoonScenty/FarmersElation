@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_hops",
+  "features": "farmerselation:patch_wild_hops",
+  "step": "vegetal_decoration"
+}

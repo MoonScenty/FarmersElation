@@ -78,6 +78,10 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.BEEF_BARLEY_SOUP)) {
             basicItem(item.get());
         }
+        // 맥주.
+        for (var item : java.util.List.of(ModItems.WORT, ModItems.DARK_WORT, ModItems.BEER, ModItems.DARK_BEER)) {
+            basicItem(item.get());
+        }
         // 일본 요리.
         for (var item : java.util.List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.BATTERED_PORK, ModItems.TONKATSU,
                 ModItems.KATSUDON, ModItems.BATTERED_TEMPURA, ModItems.TEMPURA)) {

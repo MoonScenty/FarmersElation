@@ -80,6 +80,7 @@ final class ModRecipeProvider extends RecipeProvider {
         desertCropFoods(output);
         wildCropCutting(output);
         barleyFoods(output);
+        beers(output);
         japaneseFoods(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
@@ -1541,6 +1542,31 @@ final class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(result), SmokehouseRecipe.DEFAULT_PROCESSING_TIME), null);
     }
 
+    /**
+     * 맥주 (설계 문서 5.6): 보리(또는 볶은 보리) 둘과 홉을 요리 냄비에 끓여 맥즙을 병에 담고, 발효통에서 효모로 띄운다.
+     * 효모는 와인과 똑같이 세 가지를 다 받고 시간도 같다.
+     */
+    private void beers(RecipeOutput output) {
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.WORT.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(BARLEY)
+                .addIngredient(BARLEY)
+                .addIngredient(ModItems.HOPS.get())
+                .unlockedByAnyIngredient(ModItems.HOPS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/wort"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DARK_WORT.get(), 1, 200, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.ROASTED_BARLEY.get(), 2)
+                .addIngredient(ModItems.HOPS.get())
+                .unlockedByAnyIngredient(ModItems.HOPS.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/dark_wort"));
+        Ingredient yeast = Ingredient.of(ModItems.YEAST.get(), ModItems.SOUL_YEAST.get(), ModItems.VOID_YEAST.get());
+        output.accept(FarmersElation.id("fermenting/beer"), new FermentingRecipe(Ingredient.of(ModItems.WORT.get()), yeast,
+                new ItemStack(ModItems.BEER.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("fermenting/dark_beer"), new FermentingRecipe(Ingredient.of(ModItems.DARK_WORT.get()), yeast,
+                new ItemStack(ModItems.DARK_BEER.get()), FermentingRecipe.DEFAULT_PROCESSING_TIME), null);
+    }
+
     /** 보리 음식 (설계 문서 4.1): 볶은 보리와 보리차, 보리빵, 보리밥, 소고기 보리 수프. 보리는 공용 태그로 받는다. */
     private void barleyFoods(RecipeOutput output) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(BARLEY), RecipeCategory.MISC, ModItems.ROASTED_BARLEY.get(), 0.1F, 200)
@@ -1747,7 +1773,7 @@ final class ModRecipeProvider extends RecipeProvider {
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
             Map.entry(DyeColor.YELLOW, List.of("corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("soybean", "white_grape")),
+            Map.entry(DyeColor.LIME, List.of("soybean", "hops", "white_grape")),
             Map.entry(DyeColor.GREEN, List.of("aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
@@ -1865,6 +1891,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("radish", 1),
                 Map.entry("green_onion", 2),
                 Map.entry("cucumber", 2),
+                Map.entry("hops", 2),
                 Map.entry("date", 1),
                 Map.entry("dragon_fruit", 2),
                 Map.entry("fig", 2));

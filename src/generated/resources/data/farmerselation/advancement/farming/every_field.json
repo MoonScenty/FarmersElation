@@ -71,6 +71,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "hops": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:hops"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "napa_cabbage": {
       "conditions": {
         "items": [
@@ -158,6 +168,9 @@
     ],
     [
       "cucumber"
+    ],
+    [
+      "hops"
     ]
   ],
   "rewards": {

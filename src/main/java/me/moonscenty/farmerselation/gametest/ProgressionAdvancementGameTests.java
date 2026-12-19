@@ -29,7 +29,7 @@ public final class ProgressionAdvancementGameTests {
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
             ModItems.BARLEY.get(), ModItems.SOYBEAN.get(), ModItems.STRAWBERRY.get(), ModItems.NAPA_CABBAGE.get(), ModItems.RADISH.get(),
-            ModItems.GREEN_ONION.get(), ModItems.GINGER.get(), ModItems.CUCUMBER.get());
+            ModItems.GREEN_ONION.get(), ModItems.GINGER.get(), ModItems.CUCUMBER.get(), ModItems.HOPS.get());
 
     private ProgressionAdvancementGameTests() {
     }
@@ -90,7 +90,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 새 작물 하나로 첫 과제를 받고, 열한 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
+    /** 새 작물 하나로 첫 과제를 받고, 열두 가지를 모두 거둬야 도전 과제가 끝나며 경험치 50을 준다. */
     @GameTest(template = "empty_5x4x5")
     public static void everyFieldNeedsAllElevenCrops(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -104,7 +104,7 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, every), "열 가지로는 아직");
         int xp = player.totalExperience;
         obtain(player, new ItemStack(OVERWORLD_CROPS.get(OVERWORLD_CROPS.size() - 1)));
-        helper.assertTrue(done(player, every), "열한 가지를 모두");
+        helper.assertTrue(done(player, every), "열두 가지를 모두");
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50");
         helper.succeed();
     }

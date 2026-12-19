@@ -169,7 +169,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 오버월드 새 작물 (설계 문서 4장). 모두 모으는 도전 과제에도 쓴다. */
     static List<Supplier<? extends ItemLike>> overworldCrops() {
         return List.of(ModItems.GARLIC, ModItems.CHILI_PEPPER, ModItems.CORN, ModItems.BARLEY, ModItems.SOYBEAN, ModItems.STRAWBERRY,
-                ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER);
+                ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER, ModItems.HOPS);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */

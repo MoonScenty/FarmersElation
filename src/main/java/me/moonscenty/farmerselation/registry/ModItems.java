@@ -94,6 +94,11 @@ public final class ModItems {
     public static final DeferredItem<ItemNameBlockItem> CUCUMBER_SEEDS = seed("cucumber_seeds", () -> ModBlocks.CUCUMBER_CROP.get());
     public static final DeferredItem<BlockItem> WILD_CUCUMBER = blockItem("wild_cucumber", () -> ModBlocks.WILD_CUCUMBER.get());
 
+    // 홉: 맥주에 쓴맛과 향을 내는 덩굴 열매. 그대로는 먹지 않는다.
+    public static final DeferredItem<Item> HOPS = ITEMS.registerSimpleItem("hops");
+    public static final DeferredItem<ItemNameBlockItem> HOP_SEEDS = seed("hop_seeds", () -> ModBlocks.HOPS_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_HOPS = blockItem("wild_hops", () -> ModBlocks.WILD_HOPS.get());
+
     // 사막 작물 (설계 문서 4.3). 알로에는 잎을 그대로 심는다.
     /** 대추야자: 작지만 달고 속이 꽉 차 포만감이 크다. */
     public static final DeferredItem<Item> DATE = ITEMS.registerSimpleItem("date",
@@ -195,6 +200,28 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+
+    // 맥주 (설계 문서 5.6). 요리 냄비에 끓인 맥즙을 발효통에서 효모로 띄운다. 숙성은 하지 않는다.
+    /** 맥즙: 보리 둘과 홉을 끓인 달고 쌉싸름한 물. 그냥 마셔도 되고 발효통에 부으면 맥주가 된다. */
+    public static final DeferredItem<DrinkableItem> WORT = ITEMS.register("wort",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 흑맥즙: 보리 대신 볶은 보리 둘로 끓인 짙은 맥즙. 흑맥주가 된다. */
+    public static final DeferredItem<DrinkableItem> DARK_WORT = ITEMS.register("dark_wort",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build())));
+    /** 맥주: 발효통에서 띄운 맥즙. 일할 기운이 나 성급함 2분. 술이라 잠깐 어지럽다. */
+    public static final DeferredItem<DrinkableItem> BEER = ITEMS.register("beer",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
+    /** 흑맥주: 흑맥즙을 띄운 든든한 맥주. 저항 2분. 술이라 잠깐 어지럽다. */
+    public static final DeferredItem<DrinkableItem> DARK_BEER = ITEMS.register("dark_beer",
+            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
+                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
     // 일본 요리 (설계 문서 11.1). 초밥은 FD 대구·연어 초밥을 그대로 쓴다.
     /** 주먹밥: 쌀밥에 익힌 생선을 넣고 김(말린 다시마)으로 싸서 둘. 빨리 먹는 휴대 음식. */
@@ -1052,6 +1079,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GREEN_ONION_CRATE = blockItem("green_onion_crate", () -> ModBlocks.GREEN_ONION_CRATE.get());
     public static final DeferredItem<BlockItem> GINGER_CRATE = blockItem("ginger_crate", () -> ModBlocks.GINGER_CRATE.get());
     public static final DeferredItem<BlockItem> CUCUMBER_CRATE = blockItem("cucumber_crate", () -> ModBlocks.CUCUMBER_CRATE.get());
+    public static final DeferredItem<BlockItem> HOPS_CRATE = blockItem("hops_crate", () -> ModBlocks.HOPS_CRATE.get());
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());
