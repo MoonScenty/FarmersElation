@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:garlic_braid"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:garlic"
+  }
+}

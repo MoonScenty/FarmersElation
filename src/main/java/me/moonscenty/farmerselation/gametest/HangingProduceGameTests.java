@@ -1,0 +1,101 @@
+package me.moonscenty.farmerselation.gametest;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
+
+import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.registry.ModBlocks;
+import me.moonscenty.farmerselation.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** 오버월드 작물 장식 (설계 문서 4.1): 마늘 타래·고추 줄은 이어 달고, 옥수수 다발은 하나씩 매단다. 셋 다 실로 묶고 다시 풀 수 있다. */
+@GameTestHolder(FarmersElation.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class HangingProduceGameTests {
+    private HangingProduceGameTests() {
+    }
+
+    private static boolean survives(GameTestHelper helper, Block block, BlockPos pos) {
+        return block.defaultBlockState().canSurvive(helper.getLevel(), helper.absolutePos(pos));
+    }
+
+    private static ItemStack craft(ServerLevel level, int width, int height, ItemLike... items) {
+        List<ItemStack> grid = Stream.concat(Arrays.stream(items).map(ItemStack::new),
+                Stream.generate(() -> ItemStack.EMPTY).limit((long) width * height - items.length)).toList();
+        CraftingInput input = CraftingInput.of(width, height, grid);
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    private static void assertStack(GameTestHelper helper, ItemStack stack, Item item, int count) {
+        helper.assertTrue(stack.is(item) && stack.getCount() == count, item + " " + count + "개여야 하는데 " + stack);
+    }
+
+    /** 마늘 타래와 고추 줄은 저마다 같은 장식 아래에 이어 달리지만 서로는 잇지 못하고, 옥수수 다발은 잇지 못한다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void braidsChainButCornBunchDoesNot(GameTestHelper helper) {
+        Block garlic = ModBlocks.GARLIC_BRAID.get();
+        Block chili = ModBlocks.CHILI_PEPPER_STRING.get();
+        Block corn = ModBlocks.CORN_BUNCH.get();
+        Block[] hanging = {garlic, chili, corn};
+        for (int i = 0; i < hanging.length; i++) {
+            BlockPos pos = new BlockPos(1 + i, 2, 2);
+            helper.assertFalse(survives(helper, hanging[i], pos), "위가 비면 매달 수 없다: " + hanging[i]);
+            helper.setBlock(pos.above(), Blocks.OAK_PLANKS);
+            helper.assertTrue(survives(helper, hanging[i], pos), "천장에 매달린다: " + hanging[i]);
+            helper.setBlock(pos, hanging[i]);
+        }
+        helper.assertTrue(survives(helper, garlic, new BlockPos(1, 1, 2)), "마늘 타래를 잇는다");
+        helper.assertTrue(survives(helper, chili, new BlockPos(2, 1, 2)), "고추 줄을 잇는다");
+        helper.assertFalse(survives(helper, garlic, new BlockPos(2, 1, 2)), "고추 줄 아래에 마늘 타래는 못 단다");
+        helper.assertFalse(survives(helper, corn, new BlockPos(3, 1, 2)), "옥수수 다발은 잇지 못한다");
+        helper.succeed();
+    }
+
+    /** 이어 단 고추 줄은 천장을 치우면 위에서부터 모두 떨어져 줄 둘이 그대로 나온다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void chainedStringsFallTogether(GameTestHelper helper) {
+        BlockState string = ModBlocks.CHILI_PEPPER_STRING.get().defaultBlockState();
+        BlockPos ceiling = new BlockPos(2, 3, 2);
+        helper.setBlock(ceiling, Blocks.STONE);
+        helper.setBlock(ceiling.below(), string);
+        helper.setBlock(ceiling.below(2), string);
+        helper.setBlock(ceiling, Blocks.AIR);
+        helper.succeedWhen(() -> {
+            helper.assertBlockNotPresent(ModBlocks.CHILI_PEPPER_STRING.get(), ceiling.below());
+            helper.assertBlockNotPresent(ModBlocks.CHILI_PEPPER_STRING.get(), ceiling.below(2));
+            helper.assertItemEntityCountIs(ModItems.CHILI_PEPPER_STRING.get(), ceiling.below(2), 2.0, 2);
+        });
+    }
+
+    /** 실 위에 작물 둘이면 타래·줄 둘, 실과 옥수수 셋이면 다발 하나. 풀면 넣은 만큼 작물이 돌아온다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void hangingProduceRecipesReverse(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Item garlic = ModItems.GARLIC.get();
+        Item chili = ModItems.CHILI_PEPPER.get();
+        Item corn = ModItems.CORN.get();
+        assertStack(helper, craft(level, 1, 3, Items.STRING, garlic, garlic), ModItems.GARLIC_BRAID.get(), 2);
+        assertStack(helper, craft(level, 1, 3, Items.STRING, chili, chili), ModItems.CHILI_PEPPER_STRING.get(), 2);
+        assertStack(helper, craft(level, 2, 2, Items.STRING, corn, corn, corn), ModItems.CORN_BUNCH.get(), 1);
+        assertStack(helper, craft(level, 1, 1, ModItems.GARLIC_BRAID.get()), garlic, 1);
+        assertStack(helper, craft(level, 1, 1, ModItems.CHILI_PEPPER_STRING.get()), chili, 1);
+        assertStack(helper, craft(level, 1, 1, ModItems.CORN_BUNCH.get()), corn, 3);
+        helper.succeed();
+    }
+}

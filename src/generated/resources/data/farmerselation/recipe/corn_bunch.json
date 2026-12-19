@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "farmerselation:corn"
+    },
+    {
+      "item": "farmerselation:corn"
+    },
+    {
+      "item": "farmerselation:corn"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:corn_bunch"
+  }
+}

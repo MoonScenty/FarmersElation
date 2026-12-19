@@ -391,9 +391,12 @@ final class ModBlockStateProvider extends BlockStateProvider {
             simpleBlockItem(block, model);
         }
 
-        // 사막 작물 장식: 매다는 송이·줄은 cross 모델, 알로에 화분은 바닐라 화분 틀에 다 자란 알로에.
+        // 작물 장식: 매다는 송이·줄·타래는 cross 모델, 알로에 화분은 바닐라 화분 틀에 다 자란 알로에.
         hangingProduce(ModBlocks.DATE_BUNCH.get());
         hangingProduce(ModBlocks.DRIED_FIG_STRING.get());
+        hangingProduce(ModBlocks.GARLIC_BRAID.get());
+        hangingProduce(ModBlocks.CHILI_PEPPER_STRING.get());
+        hangingProduce(ModBlocks.CORN_BUNCH.get());
         simpleBlock(ModBlocks.POTTED_ALOE.get(), models().withExistingParent("potted_aloe", mcLoc("block/flower_pot_cross"))
                 .texture("plant", modLoc("block/aloe_crop_stage3")).renderType("cutout"));
 

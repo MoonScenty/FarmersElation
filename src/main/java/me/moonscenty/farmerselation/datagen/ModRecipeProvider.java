@@ -1234,6 +1234,40 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.DRIED_FIG_STRING.get())
                 .unlockedBy("has_dried_fig_string", has(ModItems.DRIED_FIG_STRING.get()))
                 .save(output, FarmersElation.id("dried_fig_from_string"));
+        // 오버월드 작물 장식: 무화과 줄처럼 꿴 마늘 타래와 고추 줄, 실에 옥수수 셋을 묶은 다발. 다시 풀면 작물만 돌아온다.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GARLIC_BRAID.get(), 2)
+                .pattern("S")
+                .pattern("P")
+                .pattern("P")
+                .define('S', Items.STRING)
+                .define('P', ModItems.GARLIC.get())
+                .unlockedBy("has_garlic", has(ModItems.GARLIC.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.GARLIC.get())
+                .requires(ModItems.GARLIC_BRAID.get())
+                .unlockedBy("has_garlic_braid", has(ModItems.GARLIC_BRAID.get()))
+                .save(output, FarmersElation.id("garlic_from_braid"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CHILI_PEPPER_STRING.get(), 2)
+                .pattern("S")
+                .pattern("P")
+                .pattern("P")
+                .define('S', Items.STRING)
+                .define('P', ModItems.CHILI_PEPPER.get())
+                .unlockedBy("has_chili_pepper", has(ModItems.CHILI_PEPPER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHILI_PEPPER.get())
+                .requires(ModItems.CHILI_PEPPER_STRING.get())
+                .unlockedBy("has_chili_pepper_string", has(ModItems.CHILI_PEPPER_STRING.get()))
+                .save(output, FarmersElation.id("chili_pepper_from_string"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.CORN_BUNCH.get())
+                .requires(Items.STRING)
+                .requires(ModItems.CORN.get(), 3)
+                .unlockedBy("has_corn", has(ModItems.CORN.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CORN.get(), 3)
+                .requires(ModItems.CORN_BUNCH.get())
+                .unlockedBy("has_corn_bunch", has(ModItems.CORN_BUNCH.get()))
+                .save(output, FarmersElation.id("corn_from_bunch"));
         // 과일 수확기: 막대기 둘이 긴 자루, 실 둘이 바구니, 철 주괴가 갈퀴 (오른쪽 위로 뻗는다).
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FRUIT_PICKER.get())
                 .pattern(" TI")

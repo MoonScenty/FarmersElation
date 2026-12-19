@@ -698,6 +698,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.ALOE_CRATE.get(), "Aloe Crate");
             add(ModBlocks.DATE_BUNCH.get(), "Date Bunch");
             add(ModBlocks.DRIED_FIG_STRING.get(), "Dried Fig String");
+            add(ModBlocks.GARLIC_BRAID.get(), "Garlic Braid");
+            add(ModBlocks.CHILI_PEPPER_STRING.get(), "Chili Pepper String");
+            add(ModBlocks.CORN_BUNCH.get(), "Corn Bunch");
             add(ModBlocks.POTTED_ALOE.get(), "Potted Aloe");
             add(ModBlocks.PEACH_CRATE.get(), "Peach Crate");
             add(ModBlocks.PEAR_CRATE.get(), "Pear Crate");
@@ -1402,6 +1405,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.ALOE_CRATE.get(), "알로에 상자");
             add(ModBlocks.DATE_BUNCH.get(), "대추야자 송이");
             add(ModBlocks.DRIED_FIG_STRING.get(), "말린 무화과 줄");
+            add(ModBlocks.GARLIC_BRAID.get(), "마늘 타래");
+            add(ModBlocks.CHILI_PEPPER_STRING.get(), "고추 줄");
+            add(ModBlocks.CORN_BUNCH.get(), "옥수수 다발");
             add(ModBlocks.POTTED_ALOE.get(), "알로에 화분");
             add(ModBlocks.PEACH_CRATE.get(), "복숭아 상자");
             add(ModBlocks.PEAR_CRATE.get(), "배 상자");

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_corn_bunch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:corn_bunch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:corn_from_bunch"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_corn_bunch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:corn_from_bunch"
+    ]
+  }
+}

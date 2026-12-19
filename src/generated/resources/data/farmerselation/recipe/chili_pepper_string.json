@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "farmerselation:chili_pepper"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "S",
+    "P",
+    "P"
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:chili_pepper_string"
+  }
+}

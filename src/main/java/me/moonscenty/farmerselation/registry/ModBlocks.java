@@ -792,6 +792,13 @@ public final class ModBlocks {
             () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.COLOR_BROWN)));
     public static final DeferredBlock<HangingProduceBlock> DRIED_FIG_STRING = BLOCKS.register("dried_fig_string",
             () -> new HangingProduceBlock(Block.box(5, 0, 5, 11, 16, 11), true, hangingProduce(MapColor.COLOR_PURPLE)));
+    // 오버월드 작물 장식 (설계 문서 4.1): 마늘 타래와 고추 줄은 이어 달고, 옥수수 다발은 하나씩 매단다.
+    public static final DeferredBlock<HangingProduceBlock> GARLIC_BRAID = BLOCKS.register("garlic_braid",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.QUARTZ)));
+    public static final DeferredBlock<HangingProduceBlock> CHILI_PEPPER_STRING = BLOCKS.register("chili_pepper_string",
+            () -> new HangingProduceBlock(Block.box(3, 0, 3, 13, 16, 13), true, hangingProduce(MapColor.COLOR_RED)));
+    public static final DeferredBlock<HangingProduceBlock> CORN_BUNCH = BLOCKS.register("corn_bunch",
+            () -> new HangingProduceBlock(Block.box(3, 1, 3, 13, 16, 13), false, hangingProduce(MapColor.COLOR_YELLOW)));
     public static final DeferredBlock<net.minecraft.world.level.block.FlowerPotBlock> POTTED_ALOE = BLOCKS.register("potted_aloe",
             () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
                     ALOE_CROP, Block.Properties.ofFullCopy(Blocks.POTTED_CACTUS)));
