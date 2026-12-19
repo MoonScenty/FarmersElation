@@ -1,0 +1,86 @@
+{
+  "parent": "farmerselation:cooking/barley_food",
+  "criteria": {
+    "barley_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "barley_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "barley_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "beef_barley_soup": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:beef_barley_soup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "roasted_barley": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:roasted_barley"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.barley_kitchen.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:beef_barley_soup"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.barley_kitchen.title"
+    }
+  },
+  "requirements": [
+    [
+      "roasted_barley"
+    ],
+    [
+      "barley_tea"
+    ],
+    [
+      "barley_bread"
+    ],
+    [
+      "barley_rice"
+    ],
+    [
+      "beef_barley_soup"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

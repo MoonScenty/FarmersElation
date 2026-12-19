@@ -128,6 +128,25 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return builder.save(saver, FarmersElation.id(branch + "/" + name), fileHelper);
     }
 
+    /** 모두 얻어야 받는 발전과제. 조건 이름은 아이템 이름. */
+    private static AdvancementHolder obtainAll(AdvancementHolder parent, String branch, String name, ItemLike icon, AdvancementType type,
+                                               int xp, Consumer<AdvancementHolder> saver, ExistingFileHelper fileHelper,
+                                               List<Supplier<? extends ItemLike>> all) {
+        var builder = net.minecraft.advancements.Advancement.Builder.advancement()
+                .parent(parent)
+                .display(icon, Component.translatable(titleKey(name)), Component.translatable(descriptionKey(name)), null, type,
+                        true, true, false)
+                .requirements(AdvancementRequirements.Strategy.AND);
+        for (Supplier<? extends ItemLike> item : all) {
+            builder.addCriterion(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.get().asItem()).getPath(),
+                    InventoryChangeTrigger.TriggerInstance.hasItems(item.get()));
+        }
+        if (xp > 0) {
+            builder.rewards(AdvancementRewards.Builder.experience(xp));
+        }
+        return builder.save(saver, FarmersElation.id(branch + "/" + name), fileHelper);
+    }
+
     private static ItemPredicate.Builder anyOf(ItemLike... items) {
         return ItemPredicate.Builder.item().of(items);
     }
@@ -158,6 +177,17 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.DATE, ModItems.DRAGON_FRUIT, ModItems.FIG, ModItems.ALOE);
     }
 
+    /** 보리 음식 (설계 문서 4.1). 하나면 과제, 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> barleyFoods() {
+        return List.of(ModItems.ROASTED_BARLEY, ModItems.BARLEY_TEA, ModItems.BARLEY_BREAD, ModItems.BARLEY_RICE,
+                ModItems.BEEF_BARLEY_SOUP);
+    }
+
+    /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> japaneseDishes() {
+        return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
+    }
+
     /**
      * 농사·요리 진행 발전과제 (설계 문서 12.4, 2장 진행 단계를 따른다). 갈래마다 뿌리에서 뻗는다.
      * 대부분 아이템을 얻으면 받고, 와인 등급은 {@link WineGradePredicate}로 잰다.
@@ -173,17 +203,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(items(ModItems.ORANGE, ModItems.OLIVE, ModItems.LEMON, ModItems.PEACH, ModItems.PEAR, ModItems.CHERRY)));
         obtain(crops, "farming", "sickle", ModItems.IRON_SICKLE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.IRON_SICKLE, ModItems.GOLDEN_SICKLE, ModItems.DIAMOND_SICKLE, ModItems.NETHERITE_SICKLE)));
-        var everyField = net.minecraft.advancements.Advancement.Builder.advancement()
-                .parent(crops)
-                .display(ModItems.BARLEY_BAG.get(), Component.translatable(titleKey("every_field")),
-                        Component.translatable(descriptionKey("every_field")), null, challenge, true, true, false)
-                .rewards(AdvancementRewards.Builder.experience(50))
-                .requirements(AdvancementRequirements.Strategy.AND);
-        for (Supplier<? extends ItemLike> crop : overworldCrops()) {
-            everyField.addCriterion(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(crop.get().asItem()).getPath(),
-                    InventoryChangeTrigger.TriggerInstance.hasItems(crop.get()));
-        }
-        everyField.save(saver, FarmersElation.id("farming/every_field"), fh);
+        obtainAll(crops, "farming", "every_field", ModItems.BARLEY_BAG.get(), challenge, 50, saver, fh, overworldCrops());
 
         // 사막: 사막 작물 하나로 시작해, 말린 과일·사막 음료와 네 가지를 모두 거두는 목표로 뻗는다.
         AdvancementHolder desertCrops = obtain(root, "desert", "desert_crops", ModItems.DATE.get(), task, 0, saver, fh,
@@ -192,16 +212,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(items(ModItems.DRIED_DATE, ModItems.DRIED_FIG)));
         obtain(desertCrops, "desert", "desert_drink", ModItems.ALOE_JUICE.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.ALOE_JUICE, ModItems.DRAGON_FRUIT_JUICE, ModItems.DRAGON_FRUIT_SMOOTHIE)));
-        var desertFarmer = net.minecraft.advancements.Advancement.Builder.advancement()
-                .parent(desertCrops)
-                .display(ModItems.DRAGON_FRUIT.get(), Component.translatable(titleKey("desert_farmer")),
-                        Component.translatable(descriptionKey("desert_farmer")), null, goal, true, true, false)
-                .requirements(AdvancementRequirements.Strategy.AND);
-        for (Supplier<? extends ItemLike> crop : desertCrops()) {
-            desertFarmer.addCriterion(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(crop.get().asItem()).getPath(),
-                    InventoryChangeTrigger.TriggerInstance.hasItems(crop.get()));
-        }
-        desertFarmer.save(saver, FarmersElation.id("desert/desert_farmer"), fh);
+        obtainAll(desertCrops, "desert", "desert_farmer", ModItems.DRAGON_FRUIT.get(), goal, 0, saver, fh, desertCrops());
 
         // 요리
         AdvancementHolder flour = obtain(root, "cooking", "flour", ModItems.WHEAT_FLOUR.get(), task, 0, saver, fh,
@@ -218,6 +229,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(ModItems.AGED_CHEESE_WHEEL.get()));
         obtain(cheese, "cooking", "feast", ModItems.CHEESE_PLATTER.get(), goal, 0, saver, fh,
                 anyOf(items(ModItems.WINE_BRAISED_BEEF, ModItems.CHEESE_PLATTER, ModItems.SEAFOOD_PLATTER)));
+        // 보리 음식은 새 작물에서, 일본 요리는 간장이 드는 발효에서 뻗는다.
+        AdvancementHolder barley = obtain(crops, "cooking", "barley_food", ModItems.BARLEY_BREAD.get(), task, 0, saver, fh,
+                anyOf(barleyFoods().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(barley, "cooking", "barley_kitchen", ModItems.BEEF_BARLEY_SOUP.get(), goal, 0, saver, fh, barleyFoods());
+        AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
+                anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
 
         // 양조
         AdvancementHolder grapes = obtain(root, "brewing", "grapes", ModItems.BLACK_GRAPE.get(), task, 0, saver, fh,

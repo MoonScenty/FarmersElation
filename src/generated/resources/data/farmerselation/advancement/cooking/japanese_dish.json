@@ -1,0 +1,40 @@
+{
+  "parent": "farmerselation:cooking/fermented",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:onigiri",
+              "farmerselation:udon",
+              "farmerselation:ramen",
+              "farmerselation:tonkatsu",
+              "farmerselation:katsudon",
+              "farmerselation:tempura"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.japanese_dish.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:onigiri"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.japanese_dish.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

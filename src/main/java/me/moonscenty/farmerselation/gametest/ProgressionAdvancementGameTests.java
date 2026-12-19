@@ -23,6 +23,7 @@ public final class ProgressionAdvancementGameTests {
     private static final List<String> IDS = List.of("farming/new_crops", "farming/fruit", "farming/sickle", "farming/every_field",
             "desert/desert_crops", "desert/sun_dried_fruit", "desert/desert_drink", "desert/desert_farmer",
             "cooking/flour", "cooking/pizza", "cooking/fried", "cooking/fermented", "cooking/aged_cheese", "cooking/feast",
+            "cooking/barley_food", "cooking/barley_kitchen", "cooking/japanese_dish", "cooking/japanese_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
@@ -73,7 +74,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 스물여섯 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 서른 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -127,6 +128,29 @@ public final class ProgressionAdvancementGameTests {
         obtain(player, new ItemStack(ModItems.ALOE_JUICE.get()));
         helper.assertTrue(done(player, dried) && done(player, drink), "말린 무화과, 알로에 주스");
         helper.succeed();
+    }
+
+    /** 보리 음식·일본 요리 하나로 첫 과제를 받고, 마지막 하나까지 모두 얻어야 목표가 끝난다. 보리 자체는 보리 음식이 아니다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void barleyAndJapaneseGoalsNeedEveryDish(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        obtain(player, new ItemStack(ModItems.BARLEY.get()));
+        helper.assertFalse(done(player, advancement(helper, "cooking/barley_food")), "보리는 보리 음식이 아니다");
+        needsEvery(helper, player, "cooking/barley_food", "cooking/barley_kitchen", List.of(ModItems.ROASTED_BARLEY.get(),
+                ModItems.BARLEY_TEA.get(), ModItems.BARLEY_BREAD.get(), ModItems.BARLEY_RICE.get(), ModItems.BEEF_BARLEY_SOUP.get()));
+        helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
+        needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
+                ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get()));
+        helper.succeed();
+    }
+
+    private static void needsEvery(GameTestHelper helper, ServerPlayer player, String first, String all, List<ItemLike> dishes) {
+        for (int i = 0; i < dishes.size(); i++) {
+            helper.assertFalse(done(player, advancement(helper, all)), i + "가지로는 아직: " + all);
+            obtain(player, new ItemStack(dishes.get(i)));
+            helper.assertTrue(done(player, advancement(helper, first)), "하나로 첫 과제: " + first);
+        }
+        helper.assertTrue(done(player, advancement(helper, all)), "모두 얻으면: " + all);
     }
 
     /** 고급 와인으로는 빈티지를 못 받고, 빈티지 와인은 빈티지만, 전설 와인은 전설까지 받는다 (경험치 100). */

@@ -1,0 +1,39 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:roasted_barley",
+              "farmerselation:barley_tea",
+              "farmerselation:barley_bread",
+              "farmerselation:barley_rice",
+              "farmerselation:beef_barley_soup"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.barley_food.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:barley_bread"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.barley_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

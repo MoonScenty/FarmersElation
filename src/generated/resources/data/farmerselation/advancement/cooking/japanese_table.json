@@ -1,0 +1,99 @@
+{
+  "parent": "farmerselation:cooking/japanese_dish",
+  "criteria": {
+    "katsudon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:katsudon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "onigiri": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:onigiri"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ramen": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:ramen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tempura": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:tempura"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tonkatsu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:tonkatsu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "udon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:udon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.japanese_table.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:ramen"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.japanese_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "onigiri"
+    ],
+    [
+      "udon"
+    ],
+    [
+      "ramen"
+    ],
+    [
+      "tonkatsu"
+    ],
+    [
+      "katsudon"
+    ],
+    [
+      "tempura"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
