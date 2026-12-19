@@ -39,7 +39,7 @@ public class FertilizerSpreaderBlockEntity extends BlockEntity {
     /** 가운데에서 바깥까지 칸 수 (9×9). */
     public static final int RADIUS = 4;
 
-    private final ItemStackHandler contents = new ItemStackHandler(1) {
+    private final ItemStackHandler contents = new FixedItemHandler(1) {
         @Override
         public int getSlotLimit(int slot) {
             return CAPACITY;

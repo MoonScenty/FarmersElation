@@ -44,7 +44,7 @@ public class SteamerBlockEntity extends BlockEntity implements HeatableBlockEnti
     /** 물병 하나는 양동이의 1/4. */
     public static final int BOTTLE_WATER = 2;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == INPUT && isSteamable(stack);

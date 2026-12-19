@@ -14,7 +14,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -234,8 +233,7 @@ public class AgingBarrelBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         bottles = tag.getInt("bottles");
-        grape = bottles > 0 && tag.contains("grape")
-                ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(tag.getString("grape"))) : null;
+        grape = bottles > 0 ? SavedItem.read(tag, "grape") : null;
         if (grape == null) {
             bottles = 0;
         }

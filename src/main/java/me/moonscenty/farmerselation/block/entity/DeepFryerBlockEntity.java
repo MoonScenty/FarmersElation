@@ -57,7 +57,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements HeatableBlockEn
     /** 바구니가 한 틱에 움직이는 거리 (픽셀). */
     private static final float BASKET_SPEED = 0.75F;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(2) {
+    private final ItemStackHandler inventory = new FixedItemHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return slot == INPUT && isFryable(stack);

@@ -43,7 +43,7 @@ public class CheeseStationBlockEntity extends BlockEntity {
     /** 응고제를 넣고 엉기기까지 (2분). */
     public static final int CURDLE_TIME = 2400;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(4) {
+    private final ItemStackHandler inventory = new FixedItemHandler(4) {
         @Override
         public int getSlotLimit(int slot) {
             return slot == CHEESE ? 1 : MAX_STACK;

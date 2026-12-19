@@ -31,7 +31,7 @@ public class SeasoningShelfBlockEntity extends BlockEntity {
     public static final int COLUMNS = 3;
     public static final int SLOTS = COLUMNS * 2;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return accepts(stack);

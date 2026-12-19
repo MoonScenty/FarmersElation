@@ -45,7 +45,7 @@ public class GrillBlockEntity extends BlockEntity {
     public static final int BURN_TIME = 1600;
     public static final int CAMPFIRE_SPEEDUP = 2;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOTS + 1) {
+    private final ItemStackHandler inventory = new FixedItemHandler(SLOTS + 1) {
         @Override
         public int getSlotLimit(int slot) {
             return slot == FUEL ? MAX_FUEL : 1;
