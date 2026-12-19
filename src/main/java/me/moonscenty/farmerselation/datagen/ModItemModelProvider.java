@@ -131,6 +131,15 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.BLUEBERRY_JAM, ModItems.RAW_BLUEBERRY_MUFFIN, ModItems.BLUEBERRY_MUFFIN)) {
             basicItem(item.get());
         }
+        // 향신료로 만드는 것.
+        for (var item : java.util.List.of(ModItems.BLACK_PEPPER, ModItems.CURRY_POWDER, ModItems.MUSTARD, ModItems.PESTO,
+                ModItems.RICE_FLOUR, ModItems.RICE_NOODLES, ModItems.CURRY_RICE, ModItems.KATSU_CURRY,
+                ModItems.CARBONARA, ModItems.PESTO_PASTA, ModItems.PHO, ModItems.HONEY_MUSTARD_CHICKEN,
+                ModItems.BANH_MI, ModItems.RAW_MARGHERITA_PIZZA, ModItems.MARGHERITA_PIZZA_SLICE, ModItems.MINT_CHOCOLATE_ICE_CREAM,
+                ModItems.MINT_TEA)) {
+            basicItem(item.get());
+        }
+        basicItem(ModItems.MARGHERITA_PIZZA.get());
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

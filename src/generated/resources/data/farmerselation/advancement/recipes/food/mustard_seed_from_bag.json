@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mustard_seed_bag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mustard_seed_bag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:mustard_seed_from_bag"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mustard_seed_bag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:mustard_seed_from_bag"
+    ]
+  }
+}

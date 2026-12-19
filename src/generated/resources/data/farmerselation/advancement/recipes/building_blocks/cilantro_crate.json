@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cilantro": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cilantro"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:cilantro_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cilantro"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:cilantro_crate"
+    ]
+  }
+}

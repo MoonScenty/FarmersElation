@@ -24,7 +24,12 @@
               "farmerselation:eggplant",
               "farmerselation:peanut",
               "farmerselation:sesame",
-              "farmerselation:blueberry"
+              "farmerselation:blueberry",
+              "farmerselation:peppercorn",
+              "farmerselation:mustard_seed",
+              "farmerselation:basil",
+              "farmerselation:mint",
+              "farmerselation:cilantro"
             ]
           }
         ]

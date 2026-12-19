@@ -133,6 +133,12 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> PEANUT_CROP = crop("peanut_crop", () -> ModItems.PEANUT.get());
     public static final DeferredBlock<FourStageCropBlock> SESAME_CROP = crop("sesame_crop", () -> ModItems.SESAME.get());
     public static final DeferredBlock<FourStageCropBlock> BLUEBERRY_CROP = crop("blueberry_crop", () -> ModItems.BLUEBERRY.get());
+    // 향신료: 통후추, 겨자씨, 민트는 거둔 것을 그대로 심고, 바질과 고수는 씨앗을 심는다.
+    public static final DeferredBlock<FourStageCropBlock> PEPPERCORN_CROP = crop("peppercorn_crop", () -> ModItems.PEPPERCORN.get());
+    public static final DeferredBlock<FourStageCropBlock> MUSTARD_SEED_CROP = crop("mustard_seed_crop", () -> ModItems.MUSTARD_SEED.get());
+    public static final DeferredBlock<FourStageCropBlock> BASIL_CROP = crop("basil_crop", () -> ModItems.BASIL_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> MINT_CROP = crop("mint_crop", () -> ModItems.MINT.get());
+    public static final DeferredBlock<FourStageCropBlock> CILANTRO_CROP = crop("cilantro_crop", () -> ModItems.CILANTRO_SEEDS.get());
     /** 홉: 장대를 타고 오르는 덩굴이라 옥수수처럼 2칸으로 자란다. 맥주 재료. */
     public static final DeferredBlock<TallCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new TallCropBlock(() -> ModItems.HOP_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -158,6 +164,11 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_PEANUT = wildCrop("wild_peanut", MobEffects.DIG_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_SESAME = wildCrop("wild_sesame", MobEffects.MOVEMENT_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_BLUEBERRY = wildCrop("wild_blueberry", MobEffects.REGENERATION, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_PEPPERCORN = wildCrop("wild_peppercorn", MobEffects.DAMAGE_BOOST, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_MUSTARD_SEED = wildCrop("wild_mustard_seed", MobEffects.FIRE_RESISTANCE, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_BASIL = wildCrop("wild_basil", MobEffects.REGENERATION, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_MINT = wildCrop("wild_mint", MobEffects.MOVEMENT_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_CILANTRO = wildCrop("wild_cilantro", MobEffects.NIGHT_VISION, 6);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -820,6 +831,14 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> EGGPLANT_CRATE = crate("eggplant_crate");
     public static final DeferredBlock<Block> PEANUT_CRATE = crate("peanut_crate");
     public static final DeferredBlock<Block> BLUEBERRY_CRATE = crate("blueberry_crate");
+    public static final DeferredBlock<Block> BASIL_CRATE = crate("basil_crate");
+    public static final DeferredBlock<Block> MINT_CRATE = crate("mint_crate");
+    public static final DeferredBlock<Block> CILANTRO_CRATE = crate("cilantro_crate");
+    /** 통후추 자루와 겨자씨 자루: 보리 자루와 같다. */
+    public static final DeferredBlock<Block> PEPPERCORN_BAG = BLOCKS.register("peppercorn_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<Block> MUSTARD_SEED_BAG = BLOCKS.register("mustard_seed_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
     /** 참깨 자루: 보리 자루와 같다. */
     public static final DeferredBlock<Block> SESAME_BAG = BLOCKS.register("sesame_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
@@ -1032,6 +1051,9 @@ public final class ModBlocks {
     public static final DeferredBlock<PizzaBlock> SMOKED_MEAT_PIZZA = BLOCKS.register("smoked_meat_pizza",
             () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
                     ModItems.SMOKED_MEAT_PIZZA_SLICE));
+    public static final DeferredBlock<PizzaBlock> MARGHERITA_PIZZA = BLOCKS.register("margherita_pizza",
+            () -> new PizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE).mapColor(MapColor.TERRACOTTA_ORANGE),
+                    ModItems.MARGHERITA_PIZZA_SLICE));
 
     /** 화산 토양 작물: 화염고추와 같은 규칙 ({@link SoilBoundCropBlock}). 모양·소리는 바탕 바닐라 작물을 따른다. */
     private static net.minecraft.resources.ResourceKey<Block> blockKey(String name) {

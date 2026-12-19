@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:mustard_seed"
+    },
+    {
+      "item": "farmerselation:mustard_seed"
+    },
+    {
+      "item": "farmerselation:mustard_seed"
+    },
+    {
+      "item": "farmerselation:lemon"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:mustard"
+  }
+}

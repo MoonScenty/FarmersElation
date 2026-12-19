@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:basil"
+    },
+    {
+      "item": "farmerselation:basil"
+    },
+    {
+      "item": "farmerselation:basil"
+    },
+    {
+      "item": "farmerselation:olive_oil"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:pesto"
+  }
+}

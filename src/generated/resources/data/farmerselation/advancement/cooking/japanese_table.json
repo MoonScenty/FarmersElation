@@ -1,6 +1,26 @@
 {
   "parent": "farmerselation:cooking/japanese_dish",
   "criteria": {
+    "curry_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:curry_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "katsu_curry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:katsu_curry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "katsudon": {
       "conditions": {
         "items": [
@@ -132,6 +152,12 @@
     ],
     [
       "omurice"
+    ],
+    [
+      "curry_rice"
+    ],
+    [
+      "katsu_curry"
     ]
   ],
   "sends_telemetry_event": true

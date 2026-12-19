@@ -35,7 +35,12 @@ record CropSet(String name, Supplier<? extends Block> crop, Supplier<? extends I
             new CropSet("eggplant", ModBlocks.EGGPLANT_CROP, ModItems.EGGPLANT, ModItems.EGGPLANT_SEEDS, ModBlocks.WILD_EGGPLANT),
             new CropSet("peanut", ModBlocks.PEANUT_CROP, ModItems.PEANUT, ModItems.PEANUT, ModBlocks.WILD_PEANUT),
             new CropSet("sesame", ModBlocks.SESAME_CROP, ModItems.SESAME, ModItems.SESAME, ModBlocks.WILD_SESAME),
-            new CropSet("blueberry", ModBlocks.BLUEBERRY_CROP, ModItems.BLUEBERRY, ModItems.BLUEBERRY, ModBlocks.WILD_BLUEBERRY)
+            new CropSet("blueberry", ModBlocks.BLUEBERRY_CROP, ModItems.BLUEBERRY, ModItems.BLUEBERRY, ModBlocks.WILD_BLUEBERRY),
+            new CropSet("peppercorn", ModBlocks.PEPPERCORN_CROP, ModItems.PEPPERCORN, ModItems.PEPPERCORN, ModBlocks.WILD_PEPPERCORN),
+            new CropSet("mustard_seed", ModBlocks.MUSTARD_SEED_CROP, ModItems.MUSTARD_SEED, ModItems.MUSTARD_SEED, ModBlocks.WILD_MUSTARD_SEED),
+            new CropSet("basil", ModBlocks.BASIL_CROP, ModItems.BASIL, ModItems.BASIL_SEEDS, ModBlocks.WILD_BASIL),
+            new CropSet("mint", ModBlocks.MINT_CROP, ModItems.MINT, ModItems.MINT, ModBlocks.WILD_MINT),
+            new CropSet("cilantro", ModBlocks.CILANTRO_CROP, ModItems.CILANTRO, ModItems.CILANTRO_SEEDS, ModBlocks.WILD_CILANTRO)
     );
 
     /**

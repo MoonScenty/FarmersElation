@@ -262,6 +262,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.MEALS).add(ModItems.JAPCHAE.get(), ModItems.YUXIANG_EGGPLANT.get(), ModItems.DANDAN_NOODLES.get());
         tag(ModTags.Items.SNACKS).add(ModItems.PEANUT_BUTTER_SANDWICH.get());
         tag(ModTags.Items.SWEETS).add(ModItems.CANDIED_SWEET_POTATO.get(), ModItems.BLUEBERRY_MUFFIN.get());
+        // 향신료 요리 (설계 문서 11.1).
+        tag(ModTags.Items.MEALS).add(ModItems.CURRY_RICE.get(), ModItems.KATSU_CURRY.get(), ModItems.CARBONARA.get(), ModItems.PESTO_PASTA.get(), ModItems.PHO.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.HONEY_MUSTARD_CHICKEN.get(), ModItems.BANH_MI.get(), ModItems.MARGHERITA_PIZZA_SLICE.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.MINT_CHOCOLATE_ICE_CREAM.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.MINT_TEA.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

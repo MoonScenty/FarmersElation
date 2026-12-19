@@ -27,6 +27,12 @@
     "farmerselation:barley_seeds": {
       "chance": 0.3
     },
+    "farmerselation:basil": {
+      "chance": 0.65
+    },
+    "farmerselation:basil_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:blaze_corn": {
       "chance": 0.65
     },
@@ -64,6 +70,12 @@
       "chance": 0.65
     },
     "farmerselation:chorus_tomato_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:cilantro": {
+      "chance": 0.65
+    },
+    "farmerselation:cilantro_seeds": {
       "chance": 0.3
     },
     "farmerselation:coffee_cherries": {
@@ -210,10 +222,16 @@
     "farmerselation:magma_tomato_seeds": {
       "chance": 0.3
     },
+    "farmerselation:mint": {
+      "chance": 0.65
+    },
     "farmerselation:moonlight_berry": {
       "chance": 0.65
     },
     "farmerselation:moonlight_carrot": {
+      "chance": 0.65
+    },
+    "farmerselation:mustard_seed": {
       "chance": 0.65
     },
     "farmerselation:napa_cabbage": {
@@ -260,6 +278,9 @@
     },
     "farmerselation:pear_sapling": {
       "chance": 0.3
+    },
+    "farmerselation:peppercorn": {
+      "chance": 0.65
     },
     "farmerselation:radish": {
       "chance": 0.65
@@ -375,6 +396,9 @@
     "farmerselation:wild_barley": {
       "chance": 0.65
     },
+    "farmerselation:wild_basil": {
+      "chance": 0.65
+    },
     "farmerselation:wild_blaze_corn": {
       "chance": 0.65
     },
@@ -391,6 +415,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_chorus_tomato": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_cilantro": {
       "chance": 0.65
     },
     "farmerselation:wild_coffee": {
@@ -456,16 +483,25 @@
     "farmerselation:wild_magma_tomato": {
       "chance": 0.65
     },
+    "farmerselation:wild_mint": {
+      "chance": 0.65
+    },
     "farmerselation:wild_moonlight_berry": {
       "chance": 0.65
     },
     "farmerselation:wild_moonlight_carrot": {
       "chance": 0.65
     },
+    "farmerselation:wild_mustard_seed": {
+      "chance": 0.65
+    },
     "farmerselation:wild_napa_cabbage": {
       "chance": 0.65
     },
     "farmerselation:wild_peanut": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_peppercorn": {
       "chance": 0.65
     },
     "farmerselation:wild_radish": {

@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/pizza",
   "criteria": {
+    "carbonara": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:carbonara"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cheese_omelette": {
       "conditions": {
         "items": [
@@ -71,6 +81,26 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "margherita_pizza": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:margherita_pizza"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pesto_pasta": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pesto_pasta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "potato_gratin": {
       "conditions": {
         "items": [
@@ -132,6 +162,15 @@
     ],
     [
       "potato_salad"
+    ],
+    [
+      "margherita_pizza"
+    ],
+    [
+      "carbonara"
+    ],
+    [
+      "pesto_pasta"
     ]
   ],
   "sends_telemetry_event": true

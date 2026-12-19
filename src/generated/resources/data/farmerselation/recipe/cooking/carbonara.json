@@ -1,0 +1,30 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_noodles"
+    },
+    {
+      "item": "farmersdelight:bacon"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "farmerselation:black_pepper"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:carbonara"
+  }
+}

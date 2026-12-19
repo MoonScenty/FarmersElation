@@ -319,7 +319,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "Fruit Picking", "Pick fruit from a fruit tree",
                     "sickle", "Sweeping Harvest", "Obtain a sickle",
                     "farm_tools", "Well-Kept Field", "Obtain a sprinkler, a scarecrow and a seed pouch",
-                    "every_field", "Every Field", "Harvest all nineteen new Overworld crops",
+                    "every_field", "Every Field", "Harvest all twenty-four new Overworld crops",
                     "desert_crops", "Grown in Sand", "Harvest a desert crop: date, dragon fruit, fig or aloe",
                     "sun_dried_fruit", "Sweetly Shriveled", "Dry dates or figs on a drying rack",
                     "desert_drink", "A Cool Sip", "Obtain aloe juice, dragon fruit juice or a dragon fruit smoothie",
@@ -334,12 +334,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "Toasty and Nutty", "Obtain a barley food",
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
-                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon, omurice and tempura",
+                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon, omurice, tempura, curry rice and katsu curry",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
                     "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake, a macaron, a cream puff, tiramisu, strawberry shortcake and a blueberry muffin",
                     "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee, a cafe latte or a cafe mocha",
-                    "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee, a cafe latte and a cafe mocha",
-                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog and potato salad",
+                    "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee, a cafe latte, a cafe mocha and mint tea",
+                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog, potato salad, a margherita pizza, carbonara and pesto pasta",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice, jajangmyeon, Yuxiang eggplant and dandan noodles",
                     "jang", "Crocks in the Sun", "Obtain doenjang, gochujang and soy sauce",
@@ -560,6 +560,46 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BLUEBERRY_CROP.get(), "Blueberry Bush");
             add(ModBlocks.WILD_BLUEBERRY.get(), "Wild Blueberry");
             add(ModBlocks.BLUEBERRY_CRATE.get(), "Blueberry Crate");
+            add(ModItems.PEPPERCORN.get(), "Peppercorns");
+            add(ModItems.MUSTARD_SEED.get(), "Mustard Seeds");
+            add(ModItems.BASIL.get(), "Basil");
+            add(ModItems.MINT.get(), "Mint");
+            add(ModItems.CILANTRO.get(), "Cilantro");
+            add(ModItems.BASIL_SEEDS.get(), "Basil Seeds");
+            add(ModItems.CILANTRO_SEEDS.get(), "Cilantro Seeds");
+            add(ModItems.BLACK_PEPPER.get(), "Black Pepper");
+            add(ModItems.CURRY_POWDER.get(), "Curry Powder");
+            add(ModItems.MUSTARD.get(), "Mustard");
+            add(ModItems.PESTO.get(), "Basil Pesto");
+            add(ModItems.RICE_FLOUR.get(), "Rice Flour");
+            add(ModItems.RICE_NOODLES.get(), "Rice Noodles");
+            add(ModItems.CURRY_RICE.get(), "Curry Rice");
+            add(ModItems.KATSU_CURRY.get(), "Katsu Curry");
+            add(ModItems.CARBONARA.get(), "Carbonara");
+            add(ModItems.PESTO_PASTA.get(), "Pesto Pasta");
+            add(ModItems.PHO.get(), "Pho");
+            add(ModItems.HONEY_MUSTARD_CHICKEN.get(), "Honey Mustard Chicken");
+            add(ModItems.BANH_MI.get(), "Banh Mi");
+            add(ModItems.RAW_MARGHERITA_PIZZA.get(), "Raw Margherita Pizza");
+            add(ModItems.MARGHERITA_PIZZA_SLICE.get(), "Margherita Pizza Slice");
+            add(ModItems.MINT_CHOCOLATE_ICE_CREAM.get(), "Mint Chocolate Ice Cream");
+            add(ModItems.MINT_TEA.get(), "Mint Tea");
+            add(ModBlocks.MARGHERITA_PIZZA.get(), "Margherita Pizza");
+            add(ModBlocks.PEPPERCORN_CROP.get(), "Pepper Vine");
+            add(ModBlocks.WILD_PEPPERCORN.get(), "Wild Pepper");
+            add(ModBlocks.PEPPERCORN_BAG.get(), "Peppercorns Bag");
+            add(ModBlocks.MUSTARD_SEED_CROP.get(), "Mustard Plant");
+            add(ModBlocks.WILD_MUSTARD_SEED.get(), "Wild Mustard");
+            add(ModBlocks.MUSTARD_SEED_BAG.get(), "Mustard Seeds Bag");
+            add(ModBlocks.BASIL_CROP.get(), "Basil Plant");
+            add(ModBlocks.WILD_BASIL.get(), "Wild Basil");
+            add(ModBlocks.BASIL_CRATE.get(), "Basil Crate");
+            add(ModBlocks.MINT_CROP.get(), "Mint Plant");
+            add(ModBlocks.WILD_MINT.get(), "Wild Mint");
+            add(ModBlocks.MINT_CRATE.get(), "Mint Crate");
+            add(ModBlocks.CILANTRO_CROP.get(), "Cilantro Plant");
+            add(ModBlocks.WILD_CILANTRO.get(), "Wild Cilantro");
+            add(ModBlocks.CILANTRO_CRATE.get(), "Cilantro Crate");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1235,7 +1275,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "fruit", "열매 따기", "과일나무에서 열매를 딴다",
                     "sickle", "한 번에 쓱", "낫을 얻는다",
                     "farm_tools", "잘 돌본 밭", "스프링클러, 허수아비, 종자 주머니를 모두 얻는다",
-                    "every_field", "온 들판의 농부", "오버월드 새 작물 열아홉 가지를 모두 거둔다",
+                    "every_field", "온 들판의 농부", "오버월드 새 작물 스물네 가지를 모두 거둔다",
                     "desert_crops", "모래에서 거둔 것", "사막 작물(대추야자, 용과, 무화과, 알로에)을 하나 거둔다",
                     "sun_dried_fruit", "달콤하게 쪼그라든", "건조대에서 대추야자나 무화과를 말린다",
                     "desert_drink", "시원한 한 모금", "알로에 주스, 용과 주스, 용과 스무디 중 하나를 얻는다",
@@ -1250,12 +1290,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "구수한 냄새", "보리 음식을 하나 얻는다",
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
-                    "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 오므라이스, 덴푸라를 모두 얻는다",
+                    "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 오므라이스, 덴푸라, 카레라이스, 돈가스 카레를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
                     "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱, 슈크림, 티라미수, 딸기 생크림 케이크, 블루베리 머핀을 모두 얻는다",
                     "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카 중 하나를 우린다",
-                    "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카를 모두 얻는다",
-                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드를 모두 얻는다",
+                    "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카, 민트차를 모두 얻는다",
+                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드, 마르게리타 피자, 카르보나라, 페스토 파스타를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면, 어향가지, 탄탄면을 모두 얻는다",
                     "jang", "장 담그는 날", "된장, 고추장, 간장을 모두 얻는다",
@@ -1476,6 +1516,46 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.BLUEBERRY_CROP.get(), "블루베리");
             add(ModBlocks.WILD_BLUEBERRY.get(), "야생 블루베리");
             add(ModBlocks.BLUEBERRY_CRATE.get(), "블루베리 상자");
+            add(ModItems.PEPPERCORN.get(), "통후추");
+            add(ModItems.MUSTARD_SEED.get(), "겨자씨");
+            add(ModItems.BASIL.get(), "바질");
+            add(ModItems.MINT.get(), "민트");
+            add(ModItems.CILANTRO.get(), "고수");
+            add(ModItems.BASIL_SEEDS.get(), "바질 씨앗");
+            add(ModItems.CILANTRO_SEEDS.get(), "고수 씨앗");
+            add(ModItems.BLACK_PEPPER.get(), "후춧가루");
+            add(ModItems.CURRY_POWDER.get(), "카레 가루");
+            add(ModItems.MUSTARD.get(), "머스터드");
+            add(ModItems.PESTO.get(), "바질 페스토");
+            add(ModItems.RICE_FLOUR.get(), "쌀가루");
+            add(ModItems.RICE_NOODLES.get(), "쌀국수 면");
+            add(ModItems.CURRY_RICE.get(), "카레라이스");
+            add(ModItems.KATSU_CURRY.get(), "돈가스 카레");
+            add(ModItems.CARBONARA.get(), "카르보나라");
+            add(ModItems.PESTO_PASTA.get(), "페스토 파스타");
+            add(ModItems.PHO.get(), "쌀국수");
+            add(ModItems.HONEY_MUSTARD_CHICKEN.get(), "허니 머스터드 치킨");
+            add(ModItems.BANH_MI.get(), "반미");
+            add(ModItems.RAW_MARGHERITA_PIZZA.get(), "날 마르게리타 피자");
+            add(ModItems.MARGHERITA_PIZZA_SLICE.get(), "마르게리타 피자 조각");
+            add(ModItems.MINT_CHOCOLATE_ICE_CREAM.get(), "민트 초콜릿 아이스크림");
+            add(ModItems.MINT_TEA.get(), "민트차");
+            add(ModBlocks.MARGHERITA_PIZZA.get(), "마르게리타 피자");
+            add(ModBlocks.PEPPERCORN_CROP.get(), "후추");
+            add(ModBlocks.WILD_PEPPERCORN.get(), "야생 후추");
+            add(ModBlocks.PEPPERCORN_BAG.get(), "통후추 자루");
+            add(ModBlocks.MUSTARD_SEED_CROP.get(), "겨자");
+            add(ModBlocks.WILD_MUSTARD_SEED.get(), "야생 겨자");
+            add(ModBlocks.MUSTARD_SEED_BAG.get(), "겨자씨 자루");
+            add(ModBlocks.BASIL_CROP.get(), "바질");
+            add(ModBlocks.WILD_BASIL.get(), "야생 바질");
+            add(ModBlocks.BASIL_CRATE.get(), "바질 상자");
+            add(ModBlocks.MINT_CROP.get(), "민트");
+            add(ModBlocks.WILD_MINT.get(), "야생 민트");
+            add(ModBlocks.MINT_CRATE.get(), "민트 상자");
+            add(ModBlocks.CILANTRO_CROP.get(), "고수");
+            add(ModBlocks.WILD_CILANTRO.get(), "야생 고수");
+            add(ModBlocks.CILANTRO_CRATE.get(), "고수 상자");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

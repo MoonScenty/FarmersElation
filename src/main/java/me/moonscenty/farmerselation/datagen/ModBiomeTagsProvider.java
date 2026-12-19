@@ -74,6 +74,12 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(patch("peanut")).addTag(Tags.Biomes.IS_SAVANNA);
         tag(patch("sesame")).addTag(Tags.Biomes.IS_PLAINS);
         tag(patch("blueberry")).addTag(BiomeTags.IS_TAIGA).addTag(Tags.Biomes.IS_BIRCH_FOREST);
+        // 향신료: 후추는 정글 덩굴, 겨자는 초원과 해바라기 평원의 노란 꽃, 바질은 꽃 숲과 벚나무 숲, 민트는 강가, 고수는 늪.
+        tag(patch("peppercorn")).addTag(BiomeTags.IS_JUNGLE);
+        tag(patch("mustard_seed")).add(Biomes.MEADOW, Biomes.SUNFLOWER_PLAINS);
+        tag(patch("basil")).add(Biomes.FLOWER_FOREST, Biomes.CHERRY_GROVE);
+        tag(patch("mint")).addTag(BiomeTags.IS_RIVER);
+        tag(patch("cilantro")).addTag(Tags.Biomes.IS_SWAMP);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:black_pepper"
+    },
+    {
+      "item": "farmerselation:chili_powder"
+    },
+    {
+      "item": "farmerselation:ginger"
+    },
+    {
+      "item": "farmerselation:mustard_seed"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:curry_powder"
+  }
+}

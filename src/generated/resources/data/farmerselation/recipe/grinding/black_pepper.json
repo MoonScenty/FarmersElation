@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:grinding",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:peppercorn"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:black_pepper"
+  }
+}

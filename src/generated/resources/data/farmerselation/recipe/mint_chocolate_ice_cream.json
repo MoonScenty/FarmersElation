@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:whipped_cream"
+    },
+    {
+      "item": "farmerselation:chocolate"
+    },
+    {
+      "item": "farmerselation:mint"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:mint_chocolate_ice_cream"
+  }
+}

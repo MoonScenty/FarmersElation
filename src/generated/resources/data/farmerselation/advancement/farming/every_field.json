@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "basil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:basil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blueberry": {
       "conditions": {
         "items": [
@@ -26,6 +36,16 @@
         "items": [
           {
             "items": "farmerselation:chili_pepper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cilantro": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cilantro"
           }
         ]
       },
@@ -111,6 +131,26 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "mint": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mint"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "mustard_seed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mustard_seed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "napa_cabbage": {
       "conditions": {
         "items": [
@@ -126,6 +166,16 @@
         "items": [
           {
             "items": "farmerselation:peanut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "peppercorn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peppercorn"
           }
         ]
       },
@@ -262,6 +312,21 @@
     ],
     [
       "blueberry"
+    ],
+    [
+      "peppercorn"
+    ],
+    [
+      "mustard_seed"
+    ],
+    [
+      "basil"
+    ],
+    [
+      "mint"
+    ],
+    [
+      "cilantro"
     ]
   ],
   "rewards": {

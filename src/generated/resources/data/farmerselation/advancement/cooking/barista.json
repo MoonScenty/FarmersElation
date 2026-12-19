@@ -60,6 +60,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "mint_tea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mint_tea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -93,6 +103,9 @@
     ],
     [
       "cafe_mocha"
+    ],
+    [
+      "mint_tea"
     ]
   ],
   "sends_telemetry_event": true

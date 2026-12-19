@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:raw_cheese_pizza"
+    },
+    {
+      "item": "farmerselation:basil"
+    },
+    {
+      "item": "farmerselation:basil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_margherita_pizza"
+  }
+}

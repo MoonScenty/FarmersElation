@@ -384,6 +384,7 @@ final class ModBlockStateProvider extends BlockStateProvider {
         // 피자 한 판도 같은 방식이다.
         slicedFood(ModBlocks.CHEESE_PIZZA.get(), "cheese_pizza");
         slicedFood(ModBlocks.MUSHROOM_PIZZA.get(), "mushroom_pizza");
+        slicedFood(ModBlocks.MARGHERITA_PIZZA.get(), "margherita_pizza");
         slicedFood(ModBlocks.SMOKED_MEAT_PIZZA.get(), "smoked_meat_pizza");
 
         // 농산물 상자는 FD 상자처럼 윗면·옆면에 농산물, 밑면은 FD 상자 밑판. 보리 자루는 FD 쌀 자루의 옆·밑·매듭에 보리 윗면.

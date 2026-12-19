@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_basil",
+  "features": "farmerselation:patch_wild_basil",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmerselation:block/margherita_pizza_top",
+    "top": "farmerselation:block/margherita_pizza_top",
+    "side": "farmerselation:block/pizza_side",
+    "inner": "farmerselation:block/pizza_inner",
+    "bottom": "farmerselation:block/pizza_bottom"
+  },
+  "elements": [
+    {
+      "name": "피자",
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        8,
+        2,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#inner"
+        }
+      }
+    },
+    {
+      "name": "피자",
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        2,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "피자",
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        8,
+        2,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "피자",
+      "from": [
+        4,
+        0,
+        1
+      ],
+      "to": [
+        8,
+        2,
+        2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#inner"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

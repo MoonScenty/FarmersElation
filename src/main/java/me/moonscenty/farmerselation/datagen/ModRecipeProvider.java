@@ -92,6 +92,7 @@ final class ModRecipeProvider extends RecipeProvider {
         roastPig(output);
         teaAndCoffee(output);
         newCropFoods(output);
+        spiceFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -757,6 +758,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         for (var pizza : List.of(List.of(ModItems.RAW_CHEESE_PIZZA, ModItems.CHEESE_PIZZA),
                 List.of(ModItems.RAW_MUSHROOM_PIZZA, ModItems.MUSHROOM_PIZZA),
+                List.of(ModItems.RAW_MARGHERITA_PIZZA, ModItems.MARGHERITA_PIZZA),
                 List.of(ModItems.RAW_SMOKED_MEAT_PIZZA, ModItems.SMOKED_MEAT_PIZZA))) {
             output.accept(FarmersElation.id("baking/" + pizza.get(1).getId().getPath()),
                     new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(pizza.get(0).get()),
@@ -2299,6 +2301,118 @@ final class ModRecipeProvider extends RecipeProvider {
                 null);
     }
 
+    /** 향신료 (설계 문서 4.1): 후추, 겨자, 바질, 민트, 고수로 만드는 재료와 요리. */
+    private void spiceFoods(RecipeOutput output) {
+        output.accept(FarmersElation.id("grinding/black_pepper"),
+                new GrindingRecipe(SizedIngredient.of(ModItems.PEPPERCORN.get(), 1),
+                        new ItemStack(ModItems.BLACK_PEPPER.get(), 2), GrindingRecipe.DEFAULT_POUNDS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CURRY_POWDER.get(), 2)
+                .requires(ModItems.BLACK_PEPPER.get())
+                .requires(ModItems.CHILI_POWDER.get())
+                .requires(ModItems.GINGER.get())
+                .requires(ModItems.MUSTARD_SEED.get())
+                .unlockedBy("has_black_pepper", has(ModItems.BLACK_PEPPER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MUSTARD.get())
+                .requires(ModItems.MUSTARD_SEED.get(), 3)
+                .requires(ModItems.LEMON.get())
+                .requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_mustard_seed", has(ModItems.MUSTARD_SEED.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PESTO.get())
+                .requires(ModItems.BASIL.get(), 3)
+                .requires(ModItems.OLIVE_OIL.get())
+                .requires(ModItems.GARLIC.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_basil", has(ModItems.BASIL.get()))
+                .save(output);
+        // 쌀국수 면: 쌀을 맷돌에 갈아 물에 반죽해 뽑는다 (당면과 같다).
+        milling(output, "rice_flour", SizedIngredient.of(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), 2), ModItems.RICE_FLOUR.get(), 2);
+        output.accept(FarmersElation.id("kneading/rice_noodles"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.RICE_FLOUR.get(), 2), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
+                        new ItemStack(ModItems.RICE_NOODLES.get(), 2), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CURRY_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(CommonTags.Items.FOODS_RAW_BEEF)
+                .addIngredient(Items.POTATO)
+                .addIngredient(Items.CARROT)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.CURRY_POWDER.get())
+                .unlockedByAnyIngredient(ModItems.CURRY_POWDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/curry_rice"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KATSU_CURRY.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.TONKATSU.get())
+                .addIngredient(Items.POTATO)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.CURRY_POWDER.get())
+                .unlockedByAnyIngredient(ModItems.CURRY_POWDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/katsu_curry"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CARBONARA.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.BACON.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .addIngredient(ModItems.BLACK_PEPPER.get())
+                .unlockedByAnyIngredient(ModItems.BLACK_PEPPER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/carbonara"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PESTO_PASTA.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.PESTO.get())
+                .addIngredient(ModItems.CHEESE_SLICE.get())
+                .unlockedByAnyIngredient(ModItems.PESTO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pesto_pasta"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.PHO.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RICE_NOODLES.get())
+                .addIngredient(CommonTags.Items.FOODS_RAW_BEEF)
+                .addIngredient(ModItems.CILANTRO.get())
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.BLACK_PEPPER.get())
+                .unlockedByAnyIngredient(ModItems.RICE_NOODLES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pho"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MINT_TEA.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ModItems.MINT.get(), 2)
+                .unlockedByAnyIngredient(ModItems.MINT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output, FarmersElation.id("cooking/mint_tea"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_MUSTARD_CHICKEN.get(), 2)
+                .requires(ModItems.FRIED_CHICKEN.get(), 2)
+                .requires(ModItems.MUSTARD.get())
+                .requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_mustard", has(ModItems.MUSTARD.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BANH_MI.get(), 2)
+                .requires(ModItems.BAGUETTE.get())
+                .requires(CommonTags.Items.FOODS_COOKED_PORK)
+                .requires(ModItems.CILANTRO.get())
+                .requires(ModItems.CUCUMBER.get())
+                .requires(ModItems.MAYONNAISE.get())
+                .unlockedBy("has_cilantro", has(ModItems.CILANTRO.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_MARGHERITA_PIZZA.get())
+                .requires(ModItems.RAW_CHEESE_PIZZA.get())
+                .requires(ModItems.BASIL.get(), 2)
+                .unlockedBy("has_basil", has(ModItems.BASIL.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MINT_CHOCOLATE_ICE_CREAM.get())
+                .requires(ModItems.WHIPPED_CREAM.get())
+                .requires(ModItems.CHOCOLATE.get())
+                .requires(ModItems.MINT.get())
+                .requires(Items.ICE)
+                .requires(Items.BOWL)
+                .unlockedBy("has_mint", has(ModItems.MINT.get()))
+                .save(output);
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2505,17 +2619,17 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /** 야생 작물과 야생 포도 덤불을 썰 때 나오는 염료: 꽃이나 열매 색을 따른다. */
     private static final Map<DyeColor, List<String>> WILD_CROP_DYES = Map.ofEntries(
-            Map.entry(DyeColor.WHITE, List.of("tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
+            Map.entry(DyeColor.WHITE, List.of("cilantro", "tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
-            Map.entry(DyeColor.BLACK, List.of("black_grape")),
+            Map.entry(DyeColor.BLACK, List.of("peppercorn", "black_grape")),
             Map.entry(DyeColor.BROWN, List.of("date", "coffee")),
             Map.entry(DyeColor.RED, List.of("chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
-            Map.entry(DyeColor.YELLOW, List.of("peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+            Map.entry(DyeColor.YELLOW, List.of("mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("aloe", "ender_pepper")),
+            Map.entry(DyeColor.LIME, List.of("mint", "soybean", "hops", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
@@ -2636,6 +2750,8 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),
+                Map.entry("basil", 2),
+                Map.entry("cilantro", 2),
                 Map.entry("date", 1),
                 Map.entry("dragon_fruit", 2),
                 Map.entry("fig", 2));
