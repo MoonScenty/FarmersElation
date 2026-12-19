@@ -1,0 +1,73 @@
+{
+  "parent": "farmerselation:cooking/korean_dish",
+  "criteria": {
+    "kimchi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimchi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kimchi_fried_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimchi_fried_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kimchi_jjigae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimchi_jjigae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kkakdugi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kkakdugi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.kimchi_kitchen.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:kimchi_fried_rice"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.kimchi_kitchen.title"
+    }
+  },
+  "requirements": [
+    [
+      "kimchi"
+    ],
+    [
+      "kkakdugi"
+    ],
+    [
+      "kimchi_jjigae"
+    ],
+    [
+      "kimchi_fried_rice"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

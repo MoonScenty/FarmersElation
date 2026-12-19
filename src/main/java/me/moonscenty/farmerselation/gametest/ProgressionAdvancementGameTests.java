@@ -24,6 +24,7 @@ public final class ProgressionAdvancementGameTests {
             "desert/desert_crops", "desert/sun_dried_fruit", "desert/desert_drink", "desert/desert_farmer",
             "cooking/flour", "cooking/pizza", "cooking/fried", "cooking/fermented", "cooking/aged_cheese", "cooking/feast",
             "cooking/barley_food", "cooking/barley_kitchen", "cooking/japanese_dish", "cooking/japanese_table",
+            "cooking/jang", "cooking/korean_dish", "cooking/kimchi_kitchen", "cooking/rainy_day", "cooking/korean_table",
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
@@ -77,7 +78,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 서른여덟 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 마흔셋 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -144,6 +145,38 @@ public final class ProgressionAdvancementGameTests {
         helper.assertFalse(done(player, advancement(helper, "cooking/japanese_dish")), "보리 음식은 일본 요리가 아니다");
         needsEvery(helper, player, "cooking/japanese_dish", "cooking/japanese_table", List.of(ModItems.ONIGIRI.get(),
                 ModItems.UDON.get(), ModItems.RAMEN.get(), ModItems.TONKATSU.get(), ModItems.KATSUDON.get(), ModItems.TEMPURA.get()));
+        helper.succeed();
+    }
+
+    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 열다섯 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void koreanTableNeedsEveryDish(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemLike other : List.of(ModItems.KIMCHI.get(), ModItems.GOCHUJANG.get(), ModItems.UDON.get(), ModItems.PAJEON_BATTER.get(),
+                ModItems.MARINATED_PORK.get())) {
+            obtain(player, new ItemStack(other));
+            helper.assertFalse(done(player, advancement(helper, "cooking/korean_dish")), "한국 요리가 아니다: " + other);
+        }
+        int xp = player.totalExperience;
+        needsEvery(helper, player, "cooking/korean_dish", "cooking/korean_table", List.of(ModItems.BIBIMBAP.get(), ModItems.BULGOGI.get(),
+                ModItems.JEYUK.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(),
+                ModItems.CHEESE_TTEOKBOKKI.get(), ModItems.KIMCHI_FRIED_RICE.get(), ModItems.SOY_SAUCE_EGG_RICE.get(),
+                ModItems.BARLEY_RICE.get(), ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.PAJEON.get(),
+                ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get()));
+        helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
+        helper.succeed();
+    }
+
+    /** 장은 셋 다, 김치는 김치 요리까지 넷 다, "비 오는 날엔"은 파전과 막걸리를 함께 얻어야 받는다. 하나씩 빠지면 못 받는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void jangKimchiAndRainyDayNeedWholeSets(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        needsEvery(helper, player, "cooking/fermented", "cooking/jang",
+                List.of(ModItems.DOENJANG.get(), ModItems.GOCHUJANG.get(), ModItems.SOY_SAUCE.get()));
+        needsEvery(helper, player, "cooking/fermented", "cooking/kimchi_kitchen", List.of(ModItems.KIMCHI.get(), ModItems.KKAKDUGI.get(),
+                ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get()));
+        obtain(player, new ItemStack(ModItems.CHEONGJU.get()));
+        needsEvery(helper, player, "cooking/korean_dish", "cooking/rainy_day", List.of(ModItems.PAJEON.get(), ModItems.MAKGEOLLI.get()));
         helper.succeed();
     }
 

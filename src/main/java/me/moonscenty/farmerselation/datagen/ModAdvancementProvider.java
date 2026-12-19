@@ -195,6 +195,23 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA);
     }
 
+    /** 한국 요리 (설계 문서 11.1). 하나면 과제, 모두면 도전. */
+    static List<Supplier<? extends ItemLike>> koreanDishes() {
+        return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
+                ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
+                ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR);
+    }
+
+    /** 장 (설계 문서 11.1). 셋 다면 목표. */
+    static List<Supplier<? extends ItemLike>> jang() {
+        return List.of(ModItems.DOENJANG, ModItems.GOCHUJANG, ModItems.SOY_SAUCE);
+    }
+
+    /** 김치와 김치로 만든 요리. 모두면 목표. */
+    static List<Supplier<? extends ItemLike>> kimchiFoods() {
+        return List.of(ModItems.KIMCHI, ModItems.KKAKDUGI, ModItems.KIMCHI_JJIGAE, ModItems.KIMCHI_FRIED_RICE);
+    }
+
     /** 맥주 (설계 문서 5.6). 하나면 과제, 모두면 목표. 맥즙은 아직 술이 아니라 치지 않는다. */
     static List<Supplier<? extends ItemLike>> beers() {
         return List.of(ModItems.BEER, ModItems.WHEAT_BEER, ModItems.DARK_BEER);
@@ -258,6 +275,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
         AdvancementHolder japanese = obtain(fermented, "cooking", "japanese_dish", ModItems.ONIGIRI.get(), task, 0, saver, fh,
                 anyOf(japaneseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
         obtainAll(japanese, "cooking", "japanese_table", ModItems.RAMEN.get(), goal, 0, saver, fh, japaneseDishes());
+        // 한국 요리도 장과 김치가 드는 발효에서 뻗는다. 김치, 비 오는 날 파전과 막걸리를 거쳐 한식 한 상으로 모인다.
+        obtainAll(fermented, "cooking", "jang", ModItems.DOENJANG.get(), goal, 0, saver, fh, jang());
+        AdvancementHolder korean = obtain(fermented, "cooking", "korean_dish", ModItems.KIMCHI_JJIGAE.get(), task, 0, saver, fh,
+                anyOf(koreanDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));
+        obtainAll(korean, "cooking", "kimchi_kitchen", ModItems.KIMCHI_FRIED_RICE.get(), goal, 0, saver, fh, kimchiFoods());
+        obtainAll(korean, "cooking", "rainy_day", ModItems.PAJEON.get(), task, 0, saver, fh, List.of(ModItems.PAJEON, ModItems.MAKGEOLLI));
+        obtainAll(korean, "cooking", "korean_table", ModItems.BIBIMBAP.get(), challenge, 50, saver, fh, koreanDishes());
 
         // 양조
         AdvancementHolder grapes = obtain(root, "brewing", "grapes", ModItems.BLACK_GRAPE.get(), task, 0, saver, fh,

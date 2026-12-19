@@ -1,0 +1,60 @@
+{
+  "parent": "farmerselation:cooking/fermented",
+  "criteria": {
+    "doenjang": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:doenjang"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gochujang": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:gochujang"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "soy_sauce": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:soy_sauce"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.jang.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:doenjang"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.jang.title"
+    }
+  },
+  "requirements": [
+    [
+      "doenjang"
+    ],
+    [
+      "gochujang"
+    ],
+    [
+      "soy_sauce"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

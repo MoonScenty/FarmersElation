@@ -1,0 +1,46 @@
+{
+  "parent": "farmerselation:cooking/korean_dish",
+  "criteria": {
+    "makgeolli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:makgeolli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pajeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pajeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.rainy_day.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:pajeon"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.rainy_day.title"
+    }
+  },
+  "requirements": [
+    [
+      "pajeon"
+    ],
+    [
+      "makgeolli"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

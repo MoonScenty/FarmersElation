@@ -1,0 +1,219 @@
+{
+  "parent": "farmerselation:cooking/korean_dish",
+  "criteria": {
+    "barley_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:barley_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bibim_guksu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bibim_guksu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bibimbap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bibimbap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "bulgogi": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:bulgogi"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cheese_tteokbokki": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheese_tteokbokki"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "doenjang_jjigae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:doenjang_jjigae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jeyuk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:jeyuk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kalguksu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kalguksu"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kimchi_fried_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimchi_fried_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kimchi_jjigae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:kimchi_jjigae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pajeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pajeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "rice_cake": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rice_cake"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "soy_sauce_egg_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:soy_sauce_egg_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "steamed_pear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:steamed_pear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tteokbokki": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:tteokbokki"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.korean_table.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:bibimbap"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.korean_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "bibimbap"
+    ],
+    [
+      "bulgogi"
+    ],
+    [
+      "jeyuk"
+    ],
+    [
+      "kimchi_jjigae"
+    ],
+    [
+      "doenjang_jjigae"
+    ],
+    [
+      "tteokbokki"
+    ],
+    [
+      "cheese_tteokbokki"
+    ],
+    [
+      "kimchi_fried_rice"
+    ],
+    [
+      "soy_sauce_egg_rice"
+    ],
+    [
+      "barley_rice"
+    ],
+    [
+      "kalguksu"
+    ],
+    [
+      "bibim_guksu"
+    ],
+    [
+      "pajeon"
+    ],
+    [
+      "rice_cake"
+    ],
+    [
+      "steamed_pear"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

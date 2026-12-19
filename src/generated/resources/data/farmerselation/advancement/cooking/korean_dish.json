@@ -1,0 +1,49 @@
+{
+  "parent": "farmerselation:cooking/fermented",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:bibimbap",
+              "farmerselation:bulgogi",
+              "farmerselation:jeyuk",
+              "farmerselation:kimchi_jjigae",
+              "farmerselation:doenjang_jjigae",
+              "farmerselation:tteokbokki",
+              "farmerselation:cheese_tteokbokki",
+              "farmerselation:kimchi_fried_rice",
+              "farmerselation:soy_sauce_egg_rice",
+              "farmerselation:barley_rice",
+              "farmerselation:kalguksu",
+              "farmerselation:bibim_guksu",
+              "farmerselation:pajeon",
+              "farmerselation:rice_cake",
+              "farmerselation:steamed_pear"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.korean_dish.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:kimchi_jjigae"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.korean_dish.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
