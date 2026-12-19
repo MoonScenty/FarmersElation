@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/every_bread",
   "criteria": {
+    "almond_cookie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:almond_cookie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blackberry_cobbler": {
       "conditions": {
         "items": [
@@ -46,6 +56,16 @@
         "items": [
           {
             "items": "farmerselation:cherry_pie_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cranberry_scone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cranberry_scone"
           }
         ]
       },
@@ -160,6 +180,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "walnut_pastry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:walnut_pastry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -223,6 +253,15 @@
     ],
     [
       "lavender_shortbread"
+    ],
+    [
+      "cranberry_scone"
+    ],
+    [
+      "almond_cookie"
+    ],
+    [
+      "walnut_pastry"
     ]
   ],
   "sends_telemetry_event": true

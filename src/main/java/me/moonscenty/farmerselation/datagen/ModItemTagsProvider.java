@@ -187,7 +187,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
 
         // 주스: 공용 음료 태그 c:drinks/juice (NeoForge가 c:drinks에 넣는다).
         tag(Tags.Items.DRINKS_JUICE).add(ModItems.ORANGE_JUICE.get(), ModItems.APPLE_JUICE.get(), ModItems.GRAPE_JUICE.get(),
-                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.POMEGRANATE_JUICE.get(), ModItems.CRANBERRY_JUICE.get());
+                ModItems.LEMON_JUICE.get(), ModItems.PEACH_JUICE.get(), ModItems.PEAR_JUICE.get(), ModItems.BERRY_JUICE.get(), ModItems.PINEAPPLE_JUICE.get(), ModItems.POMEGRANATE_JUICE.get(), ModItems.CRANBERRY_JUICE.get(), ModItems.MANGO_JUICE.get());
         tag(Tags.Items.FOODS_PIE).add(ModItems.CHERRY_PIE.get(), ModItems.CHERRY_PIE_SLICE.get(),
                 ModItems.SOUL_BERRY_PIE.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(),
                 ModItems.CRIMSON_APPLE_PIE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
@@ -297,6 +297,13 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.SNACKS).add(ModItems.LOTUS_ROOT_CHIPS.get());
         tag(ModTags.Items.SWEETS).add(ModItems.CRANBERRY_SCONE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.CRANBERRY_JUICE.get());
+        // 망고, 견과류와 그 음식 (설계 문서 11.1). 견과류는 공용 태그 c:nuts로도 받는다.
+        tag(Tags.Items.FOODS_FRUIT).add(ModItems.MANGO.get());
+        tag(common("nuts")).add(ModItems.ALMOND.get(), ModItems.WALNUT.get(), ModItems.CHESTNUT.get(), ModItems.PEANUT.get());
+        tag(ModTags.Items.MEALS).add(ModItems.CHESTNUT_RICE.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.ROASTED_CHESTNUTS.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.MANGO_STICKY_RICE.get(), ModItems.ALMOND_COOKIE.get(), ModItems.WALNUT_PASTRY.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.MANGO_JUICE.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),

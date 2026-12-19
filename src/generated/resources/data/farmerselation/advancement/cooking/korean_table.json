@@ -71,6 +71,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "chestnut_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:chestnut_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "chicken_mayo_rice": {
       "conditions": {
         "items": [
@@ -327,6 +337,9 @@
     ],
     [
       "braised_lotus_root"
+    ],
+    [
+      "chestnut_rice"
     ]
   ],
   "rewards": {

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 
-/** 라임, 자두, 감, 석류로 만드는 음식. 나무는 {@link FruitTreeGameTests}에서 본다. */
+/** 라임, 자두, 감, 석류, 망고, 아몬드, 호두, 밤으로 만드는 음식. 나무는 {@link FruitTreeGameTests}에서 본다. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class NewOrchardFoodGameTests {
@@ -84,6 +84,40 @@ public final class NewOrchardFoodGameTests {
         cooks(helper, ModItems.POMEGRANATE_CHICKEN.get(), 1, Items.CHICKEN, ModItems.POMEGRANATE.get(), ModItems.POMEGRANATE.get(), onion, ModItems.BLACK_PEPPER.get());
         for (Item dish : List.of(ModItems.CEVICHE.get(), ModItems.PAD_THAI.get(), ModItems.POMEGRANATE_CHICKEN.get())) {
             helper.assertTrue(new ItemStack(dish).getCraftingRemainingItem().is(Items.BOWL) && new ItemStack(dish).has(DataComponents.FOOD), "그릇: " + dish);
+        }
+        helper.succeed();
+    }
+
+    /** 망고는 주스와 망고 찹쌀밥, 밤은 군밤과 밤밥이 된다. 밥은 그릇이 남는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void mangoAndChestnutFoods(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        is(helper, level.getRecipeManager().byKey(FarmersElation.id("pressing/mango_juice")).orElseThrow().value().getResultItem(level.registryAccess()), ModItems.MANGO_JUICE.get(), 1);
+        ItemStack chestnut = new ItemStack(ModItems.CHESTNUT.get());
+        for (RecipeType<? extends Recipe<SingleRecipeInput>> type : List.<RecipeType<? extends Recipe<SingleRecipeInput>>>of(RecipeType.SMELTING, RecipeType.SMOKING,
+                RecipeType.CAMPFIRE_COOKING, ModRecipes.GRILLING.get())) {
+            is(helper, process(level, type, chestnut), ModItems.ROASTED_CHESTNUTS.get(), 1);
+        }
+        Item rice = vectorwing.farmersdelight.common.registry.ModItems.RICE.get();
+        cooks(helper, ModItems.MANGO_STICKY_RICE.get(), 1, rice, ModItems.MANGO.get(), vectorwing.farmersdelight.common.registry.ModItems.MILK_BOTTLE.get(), Items.SUGAR);
+        cooks(helper, ModItems.CHESTNUT_RICE.get(), 1, rice, ModItems.CHESTNUT.get(), ModItems.CHESTNUT.get());
+        for (Item dish : List.of(ModItems.MANGO_STICKY_RICE.get(), ModItems.CHESTNUT_RICE.get())) {
+            helper.assertTrue(new ItemStack(dish).getCraftingRemainingItem().is(Items.BOWL) && new ItemStack(dish).has(DataComponents.FOOD), "그릇: " + dish);
+        }
+        helper.succeed();
+    }
+
+    /** 아몬드 쿠키와 호두과자는 빚어 화덕에 굽는다. 견과류는 공용 태그에 든다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void nutPastriesBake(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        crafts(helper, ModItems.RAW_ALMOND_COOKIE.get(), 4, 0, ModItems.ALMOND.get(), ModItems.ALMOND.get(), ModItems.WHEAT_FLOUR.get(), ModItems.BUTTER.get(), Items.SUGAR);
+        is(helper, process(level, ModRecipes.BAKING.get(), new ItemStack(ModItems.RAW_ALMOND_COOKIE.get())), ModItems.ALMOND_COOKIE.get(), 1);
+        crafts(helper, ModItems.RAW_WALNUT_PASTRY.get(), 3, 0, ModItems.WALNUT.get(), ModItems.WHEAT_FLOUR.get(), Items.EGG, ModItems.RED_BEAN_PASTE.get());
+        is(helper, process(level, ModRecipes.BAKING.get(), new ItemStack(ModItems.RAW_WALNUT_PASTRY.get())), ModItems.WALNUT_PASTRY.get(), 1);
+        var nuts = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "nuts"));
+        for (Item nut : List.<Item>of(ModItems.ALMOND.get(), ModItems.WALNUT.get(), ModItems.CHESTNUT.get(), ModItems.PEANUT.get())) {
+            helper.assertTrue(new ItemStack(nut).is(nuts), "견과류: " + nut);
         }
         helper.succeed();
     }

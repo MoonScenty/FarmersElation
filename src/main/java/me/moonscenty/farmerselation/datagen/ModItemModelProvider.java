@@ -179,6 +179,12 @@ final class ModItemModelProvider extends ItemModelProvider {
                 ModItems.RAW_CRANBERRY_SCONE, ModItems.CRANBERRY_SCONE, ModItems.CRANBERRY_CHICKEN)) {
             basicItem(item.get());
         }
+        // 망고, 아몬드, 호두, 밤과 그것으로 만드는 것.
+        for (var item : java.util.List.of(ModItems.MANGO, ModItems.ALMOND, ModItems.WALNUT, ModItems.CHESTNUT,
+                ModItems.MANGO_JUICE, ModItems.MANGO_STICKY_RICE, ModItems.RAW_ALMOND_COOKIE, ModItems.ALMOND_COOKIE,
+                ModItems.RAW_WALNUT_PASTRY, ModItems.WALNUT_PASTRY, ModItems.ROASTED_CHESTNUTS, ModItems.CHESTNUT_RICE)) {
+            basicItem(item.get());
+        }
         // 사막 작물 요리.
         for (var item : java.util.List.of(ModItems.DRIED_DATE, ModItems.DRIED_FIG, ModItems.DRAGON_FRUIT_JUICE, ModItems.ALOE_JUICE,
                 ModItems.FIG_JAM, ModItems.DESERT_FRUIT_SALAD, ModItems.RAW_FIG_TART, ModItems.FIG_TART, ModItems.DATE_HONEY_BAR,

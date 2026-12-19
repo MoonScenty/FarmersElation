@@ -84,7 +84,10 @@ public final class VillagerTradeGameTests {
             helper.assertTrue(sells(apprentice, seeds), "견습: " + seeds);
         }
         helper.assertTrue(buys(offers(helper, farmer.get(3)), ModItems.PEACH.get(), 12), "숙련: 복숭아");
-        for (Item fruit : List.<Item>of(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get())) {
+        for (Item nut : List.<Item>of(ModItems.ALMOND.get(), ModItems.WALNUT.get(), ModItems.CHESTNUT.get())) {
+            helper.assertTrue(buys(offers(helper, farmer.get(3)), nut, 20), "숙련: " + nut);
+        }
+        for (Item fruit : List.<Item>of(ModItems.LIME.get(), ModItems.PLUM.get(), ModItems.PERSIMMON.get(), ModItems.POMEGRANATE.get(), ModItems.MANGO.get())) {
             helper.assertTrue(buys(offers(helper, farmer.get(3)), fruit, 12), "숙련: " + fruit);
         }
         helper.assertTrue(sells(offers(helper, farmer.get(3)), ModItems.SAFFRON_BULB.get()) && buys(offers(helper, farmer.get(4)), ModItems.SAFFRON.get(), 8), "사프란: 숙련이 알뿌리를 팔고 전문가가 꽃술을 산다");
@@ -131,6 +134,8 @@ public final class VillagerTradeGameTests {
         helper.assertTrue(sells(generic, ModItems.PEACH_SAPLING.get()) && sells(generic, ModItems.OLIVE_SAPLING.get()), "흔한: 묘목");
         helper.assertTrue(sells(generic, ModItems.LIME_SAPLING.get()) && sells(generic, ModItems.PLUM_SAPLING.get())
                 && sells(generic, ModItems.PERSIMMON_SAPLING.get()) && sells(generic, ModItems.POMEGRANATE_SAPLING.get()), "흔한: 새 과일나무 묘목");
+        helper.assertTrue(sells(generic, ModItems.MANGO_SAPLING.get()) && sells(generic, ModItems.ALMOND_SAPLING.get())
+                && sells(generic, ModItems.WALNUT_SAPLING.get()) && sells(generic, ModItems.CHESTNUT_SAPLING.get()), "흔한: 망고와 견과류 묘목");
         helper.assertTrue(sellsCutting(generic, ModItems.FROST_GRAPE.get()), "흔한: 서리포도 삽목");
         helper.assertTrue(sells(generic, ModItems.DATE_PIT.get()) && sells(generic, ModItems.FIG_SEEDS.get())
                 && sells(generic, ModItems.DRAGON_FRUIT_SEEDS.get()) && sells(generic, ModItems.ALOE.get()), "흔한: 사막 작물 씨앗");

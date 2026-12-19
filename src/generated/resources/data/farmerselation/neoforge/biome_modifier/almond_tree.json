@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_almond_tree",
+  "features": "farmerselation:almond_tree",
+  "step": "vegetal_decoration"
+}

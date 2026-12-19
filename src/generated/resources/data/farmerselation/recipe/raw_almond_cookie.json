@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:almond"
+    },
+    {
+      "item": "farmerselation:almond"
+    },
+    {
+      "item": "farmerselation:wheat_flour"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "farmerselation:raw_almond_cookie"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_chestnut_tree",
+  "features": "farmerselation:chestnut_tree",
+  "step": "vegetal_decoration"
+}

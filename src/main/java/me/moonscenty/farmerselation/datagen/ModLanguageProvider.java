@@ -336,7 +336,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon, omurice, tempura, curry rice and katsu curry",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel, a bagel, a red bean bun and rye bread",
-                    "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake, a macaron, a cream puff, tiramisu, strawberry shortcake, a blueberry muffin, bungeoppang, patbingsu, an oatmeal cookie, a raspberry tart, a blackberry cobbler and lavender shortbread",
+                    "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake, a macaron, a cream puff, tiramisu, strawberry shortcake, a blueberry muffin, bungeoppang, patbingsu, an oatmeal cookie, a raspberry tart, a blackberry cobbler, lavender shortbread, a cranberry scone, an almond cookie and a walnut pastry",
                     "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee, a cafe latte or a cafe mocha",
                     "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee, a cafe latte, a cafe mocha, mint tea and lavender tea",
                     "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog, potato salad, a margherita pizza, carbonara, pesto pasta, pea soup, caesar salad, a stuffed bell pepper, broccoli cheese soup, a hawaiian pizza, pot-au-feu, minestrone, cauliflower gratin, a pastrami sandwich, rosemary lamb chops, cream of mushroom soup, aglio e olio, a greek salad and paella",
@@ -346,7 +346,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "Have You Eaten?", "Obtain a Korean dish",
                     "kimchi_kitchen", "Never Without Kimchi", "Obtain kimchi, kkakdugi, kimchi jjigae and kimchi fried rice",
                     "rainy_day", "When It Rains", "Obtain pajeon and makgeolli",
-                    "korean_table", "A Korean Table", "Obtain all twenty-four Korean dishes, from bibimbap to honey steamed pear",
+                    "korean_table", "A Korean Table", "Obtain all twenty-five Korean dishes, from bibimbap to honey steamed pear",
                     "tavern_dish", "Something to Go with It", "Obtain a dish made with beer, fruit wine, rice wine, mead or berry wine",
                     "tavern_table", "The Tavern Table", "Obtain all ten dishes made with a brewed drink, from beer-battered fish to berry wine lamb",
                     "grapes", "Grape Harvest", "Pick grapes",
@@ -789,6 +789,30 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CRANBERRY_CROP.get(), "Cranberry Bush");
             add(ModBlocks.WILD_CRANBERRY.get(), "Wild Cranberry");
             add(ModBlocks.CRANBERRY_CRATE.get(), "Cranberry Crate");
+            add(ModItems.MANGO.get(), "Mango");
+            add(ModItems.ALMOND.get(), "Almond");
+            add(ModItems.WALNUT.get(), "Walnut");
+            add(ModItems.CHESTNUT.get(), "Chestnut");
+            add(ModItems.MANGO_JUICE.get(), "Mango Juice");
+            add(ModItems.MANGO_STICKY_RICE.get(), "Mango Sticky Rice");
+            add(ModItems.RAW_ALMOND_COOKIE.get(), "Raw Almond Cookie");
+            add(ModItems.ALMOND_COOKIE.get(), "Almond Cookie");
+            add(ModItems.RAW_WALNUT_PASTRY.get(), "Raw Walnut Pastry");
+            add(ModItems.WALNUT_PASTRY.get(), "Walnut Pastry");
+            add(ModItems.ROASTED_CHESTNUTS.get(), "Roasted Chestnuts");
+            add(ModItems.CHESTNUT_RICE.get(), "Chestnut Rice");
+            add(ModBlocks.MANGO_LEAVES.get(), "Mango Leaves");
+            add(ModBlocks.MANGO_SAPLING.get(), "Mango Sapling");
+            add(ModBlocks.MANGO_CRATE.get(), "Mango Crate");
+            add(ModBlocks.ALMOND_LEAVES.get(), "Almond Leaves");
+            add(ModBlocks.ALMOND_SAPLING.get(), "Almond Sapling");
+            add(ModBlocks.ALMOND_CRATE.get(), "Almond Crate");
+            add(ModBlocks.WALNUT_LEAVES.get(), "Walnut Leaves");
+            add(ModBlocks.WALNUT_SAPLING.get(), "Walnut Sapling");
+            add(ModBlocks.WALNUT_CRATE.get(), "Walnut Crate");
+            add(ModBlocks.CHESTNUT_LEAVES.get(), "Chestnut Leaves");
+            add(ModBlocks.CHESTNUT_SAPLING.get(), "Chestnut Sapling");
+            add(ModBlocks.CHESTNUT_CRATE.get(), "Chestnut Crate");
             add(ModItems.TOFU.get(), "Tofu");
             add(ModItems.MAPO_TOFU.get(), "Mapo Tofu");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "Sweet and Sour Pork");
@@ -1481,7 +1505,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 오므라이스, 덴푸라, 카레라이스, 돈가스 카레를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글, 단팥빵, 호밀빵을 모두 얻는다",
-                    "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱, 슈크림, 티라미수, 딸기 생크림 케이크, 블루베리 머핀, 붕어빵, 팥빙수, 귀리 쿠키, 라즈베리 타르트, 블랙베리 코블러, 라벤더 쇼트브레드를 모두 얻는다",
+                    "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱, 슈크림, 티라미수, 딸기 생크림 케이크, 블루베리 머핀, 붕어빵, 팥빙수, 귀리 쿠키, 라즈베리 타르트, 블랙베리 코블러, 라벤더 쇼트브레드, 크랜베리 스콘, 아몬드 쿠키, 호두과자를 모두 얻는다",
                     "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카 중 하나를 우린다",
                     "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼, 카페모카, 민트차, 라벤더차를 모두 얻는다",
                     "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드, 마르게리타 피자, 카르보나라, 페스토 파스타, 완두콩 수프, 시저 샐러드, 속 채운 파프리카, 브로콜리 치즈 수프, 하와이안 피자, 포토푀, 미네스트로네, 콜리플라워 그라탱, 파스트라미 샌드위치, 로즈마리 양갈비, 크림 버섯 수프, 알리오 올리오, 그릭 샐러드, 파에야를 모두 얻는다",
@@ -1491,7 +1515,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "korean_dish", "밥은 먹었어?", "한국 요리를 하나 얻는다",
                     "kimchi_kitchen", "김치 없이는 못 살아", "김치, 깍두기, 김치찌개, 김치볶음밥을 모두 얻는다",
                     "rainy_day", "비 오는 날엔", "파전과 막걸리를 모두 얻는다",
-                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 스물네 가지를 모두 얻는다",
+                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 스물다섯 가지를 모두 얻는다",
                     "tavern_dish", "술에는 안주", "맥주, 과일주, 쌀 술, 벌꿀주, 베리 와인을 넣은 안주 요리를 하나 얻는다",
                     "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김부터 베리 와인 양고기 조림까지 안주 요리 열 가지를 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
@@ -1934,6 +1958,30 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModBlocks.CRANBERRY_CROP.get(), "크랜베리");
             add(ModBlocks.WILD_CRANBERRY.get(), "야생 크랜베리");
             add(ModBlocks.CRANBERRY_CRATE.get(), "크랜베리 상자");
+            add(ModItems.MANGO.get(), "망고");
+            add(ModItems.ALMOND.get(), "아몬드");
+            add(ModItems.WALNUT.get(), "호두");
+            add(ModItems.CHESTNUT.get(), "밤");
+            add(ModItems.MANGO_JUICE.get(), "망고 주스");
+            add(ModItems.MANGO_STICKY_RICE.get(), "망고 찹쌀밥");
+            add(ModItems.RAW_ALMOND_COOKIE.get(), "날 아몬드 쿠키");
+            add(ModItems.ALMOND_COOKIE.get(), "아몬드 쿠키");
+            add(ModItems.RAW_WALNUT_PASTRY.get(), "날 호두과자");
+            add(ModItems.WALNUT_PASTRY.get(), "호두과자");
+            add(ModItems.ROASTED_CHESTNUTS.get(), "군밤");
+            add(ModItems.CHESTNUT_RICE.get(), "밤밥");
+            add(ModBlocks.MANGO_LEAVES.get(), "망고나무 잎");
+            add(ModBlocks.MANGO_SAPLING.get(), "망고나무 묘목");
+            add(ModBlocks.MANGO_CRATE.get(), "망고 상자");
+            add(ModBlocks.ALMOND_LEAVES.get(), "아몬드나무 잎");
+            add(ModBlocks.ALMOND_SAPLING.get(), "아몬드나무 묘목");
+            add(ModBlocks.ALMOND_CRATE.get(), "아몬드 상자");
+            add(ModBlocks.WALNUT_LEAVES.get(), "호두나무 잎");
+            add(ModBlocks.WALNUT_SAPLING.get(), "호두나무 묘목");
+            add(ModBlocks.WALNUT_CRATE.get(), "호두 상자");
+            add(ModBlocks.CHESTNUT_LEAVES.get(), "밤나무 잎");
+            add(ModBlocks.CHESTNUT_SAPLING.get(), "밤나무 묘목");
+            add(ModBlocks.CHESTNUT_CRATE.get(), "밤 상자");
             add(ModItems.TOFU.get(), "두부");
             add(ModItems.MAPO_TOFU.get(), "마파두부");
             add(ModItems.SWEET_AND_SOUR_PORK.get(), "탕수육");

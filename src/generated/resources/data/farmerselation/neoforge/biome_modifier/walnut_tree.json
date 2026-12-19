@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_walnut_tree",
+  "features": "farmerselation:walnut_tree",
+  "step": "vegetal_decoration"
+}

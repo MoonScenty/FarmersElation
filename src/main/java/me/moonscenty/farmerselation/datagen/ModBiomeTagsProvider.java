@@ -189,6 +189,11 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(tree("plum")).addTag(Tags.Biomes.IS_BIRCH_FOREST);
         tag(tree("persimmon")).add(Biomes.FLOWER_FOREST, Biomes.MEADOW);
         tag(tree("pomegranate")).add(Biomes.SAVANNA_PLATEAU, Biomes.WOODED_BADLANDS);
+        // 망고는 듬성한 정글과 대나무 정글, 아몬드는 해바라기 평원과 벚나무 숲, 호두는 어두운 숲, 밤은 숲과 바람 부는 숲.
+        tag(tree("mango")).add(Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE);
+        tag(tree("almond")).add(Biomes.SUNFLOWER_PLAINS, Biomes.CHERRY_GROVE);
+        tag(tree("walnut")).add(Biomes.DARK_FOREST);
+        tag(tree("chestnut")).add(Biomes.FOREST, Biomes.WINDSWEPT_FOREST);
         // 엔드 과일나무: 공허사과나무는 엔드 중부, 별빛사과나무는 엔드 고지.
         tag(tree("void_apple")).add(Biomes.END_MIDLANDS);
         tag(tree("starlight_apple")).add(Biomes.END_HIGHLANDS);

@@ -170,7 +170,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 빵 일곱, 디저트 열여섯을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
+    /** 빵 일곱, 디저트 열아홉을 모두 얻어야 하고, 굽지 않은 것은 치지 않는다. */
     @GameTest(template = "empty_5x4x5")
     public static void breadAndDessertGoalsNeedWholeSets(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -179,7 +179,8 @@ public final class ProgressionAdvancementGameTests {
                 "cooking/dessert_table", List.<ItemLike>of(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(), ModItems.CUSTARD_PUDDING.get(),
                         ModItems.CHEESECAKE.get(), ModItems.MACARON.get(), ModItems.CREAM_PUFF.get(), ModItems.TIRAMISU.get(),
                         ModItems.STRAWBERRY_SHORTCAKE.get(), ModItems.BLUEBERRY_MUFFIN.get(), ModItems.BUNGEOPPANG.get(), ModItems.PATBINGSU.get(),
-                        ModItems.OATMEAL_COOKIE.get(), ModItems.RASPBERRY_TART.get(), ModItems.BLACKBERRY_COBBLER.get(), ModItems.LAVENDER_SHORTBREAD.get()));
+                        ModItems.OATMEAL_COOKIE.get(), ModItems.RASPBERRY_TART.get(), ModItems.BLACKBERRY_COBBLER.get(), ModItems.LAVENDER_SHORTBREAD.get(),
+                        ModItems.CRANBERRY_SCONE.get(), ModItems.ALMOND_COOKIE.get(), ModItems.WALNUT_PASTRY.get()));
         for (ItemLike raw : List.of(ModItems.RAW_BAGUETTE.get(), ModItems.RAW_MACARON.get(), ModItems.RAW_CHEESECAKE.get())) {
             obtain(player, new ItemStack(raw));
         }
@@ -229,7 +230,7 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 스물네 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
+    /** 김치나 장, 일본 요리는 한국 요리가 아니고, 하나로 첫 과제를, 스물다섯 가지를 모두 얻어야 "한식 한 상"과 경험치 50을 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void koreanTableNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
@@ -245,7 +246,8 @@ public final class ProgressionAdvancementGameTests {
                 ModItems.BARLEY_RICE.get(), ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.PAJEON.get(),
                 ModItems.RICE_CAKE.get(), ModItems.STEAMED_PEAR.get(), ModItems.KIMBAP.get(),
                 ModItems.CHICKEN_MAYO_RICE.get(), ModItems.BUDAE_JJIGAE.get(), ModItems.JAPCHAE.get(),
-                ModItems.SPINACH_SOUP.get(), ModItems.ZUCCHINI_JEON.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PORK_SSAM.get(), ModItems.BRAISED_LOTUS_ROOT.get()));
+                ModItems.SPINACH_SOUP.get(), ModItems.ZUCCHINI_JEON.get(), ModItems.RED_BEAN_PORRIDGE.get(), ModItems.PORK_SSAM.get(), ModItems.BRAISED_LOTUS_ROOT.get(),
+                ModItems.CHESTNUT_RICE.get()));
         helper.assertTrue(player.totalExperience >= xp + 50, "경험치 50: " + xp + " → " + player.totalExperience);
         helper.succeed();
     }

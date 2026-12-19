@@ -99,6 +99,7 @@ final class ModRecipeProvider extends RecipeProvider {
         herbFoods(output);
         newOrchardFoods(output);
         wetlandFoods(output);
+        mangoAndNutFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -2818,6 +2819,55 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.CRANBERRY.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/cranberry_chicken"));
+    }
+
+    /** 망고, 아몬드, 호두, 밤 (설계 문서 4.2)으로 만드는 음식. */
+    private void mangoAndNutFoods(RecipeOutput output) {
+        pressing(output, "mango_juice", ModItems.MANGO.get(), ModItems.MANGO_JUICE.get());
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.CHESTNUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_CHESTNUTS.get(), 0.35F, 200)
+                .unlockedBy("has_chestnut", has(ModItems.CHESTNUT.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.CHESTNUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_CHESTNUTS.get(), 0.35F, 100)
+                .unlockedBy("has_chestnut", has(ModItems.CHESTNUT.get()))
+                .save(output, FarmersElation.id("roasted_chestnuts_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.CHESTNUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_CHESTNUTS.get(), 0.35F, 600)
+                .unlockedBy("has_chestnut", has(ModItems.CHESTNUT.get()))
+                .save(output, FarmersElation.id("roasted_chestnuts_from_campfire_cooking"));
+        grilling(output, "roasted_chestnuts", ModItems.CHESTNUT.get(), ModItems.ROASTED_CHESTNUTS.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_ALMOND_COOKIE.get(), 4)
+                .requires(ModItems.ALMOND.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.BUTTER.get())
+                .requires(Items.SUGAR)
+                .unlockedBy("has_almond", has(ModItems.ALMOND.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_WALNUT_PASTRY.get(), 3)
+                .requires(ModItems.WALNUT.get())
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Tags.Items.EGGS)
+                .requires(ModItems.RED_BEAN_PASTE.get())
+                .unlockedBy("has_walnut", has(ModItems.WALNUT.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_ALMOND_COOKIE, ModItems.ALMOND_COOKIE), List.of(ModItems.RAW_WALNUT_PASTRY, ModItems.WALNUT_PASTRY))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MANGO_STICKY_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.MANGO.get())
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(ModItems.MANGO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/mango_sticky_rice"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHESTNUT_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.CHESTNUT.get(), 2)
+                .unlockedByAnyIngredient(ModItems.CHESTNUT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/chestnut_rice"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

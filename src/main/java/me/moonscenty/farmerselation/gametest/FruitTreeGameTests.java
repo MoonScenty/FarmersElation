@@ -205,6 +205,30 @@ public final class FruitTreeGameTests {
                 Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
     }
 
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void mangoSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.MANGO_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.MANGO_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void almondSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.ALMOND_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.ALMOND_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void walnutSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.WALNUT_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.WALNUT_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
+    @GameTest(template = "empty_13x3x13", skyAccess = true)
+    public static void chestnutSaplingGrowsOakShapedTree(GameTestHelper helper) {
+        assertGrowsInto(helper, ModBlocks.CHESTNUT_SAPLING.get(), Blocks.OAK_LOG, ModBlocks.CHESTNUT_LEAVES.get(),
+                Blocks.OAK_LEAVES, Blocks.CHERRY_LEAVES);
+    }
+
     /** 체리 묘목은 벚나무 원목에 분홍 벚나무 잎과 체리 열매 잎이 섞인 나무로 자란다. */
     @GameTest(template = "empty_13x3x13", skyAccess = true)
     public static void cherrySaplingGrowsCherryShapedTree(GameTestHelper helper) {
@@ -212,7 +236,7 @@ public final class FruitTreeGameTests {
                 Blocks.CHERRY_LEAVES, Blocks.OAK_LEAVES);
     }
 
-    /** 익은 체리 잎은 한 번에 체리 2~3개, 레몬·복숭아·배·라임·자두·감·석류는 1~2개 (행운 없이). */
+    /** 익은 체리 잎은 한 번에 체리 2~3개, 아몬드·호두·밤도 2~3개, 레몬·복숭아·배·라임·자두·감·석류·망고는 1~2개 (행운 없이). */
     @GameTest(template = "empty_5x4x5")
     public static void newFruitHarvestCounts(GameTestHelper helper) {
         record Case(FruitLeavesBlock leaves, net.minecraft.world.item.Item fruit, int min, int max) {
@@ -224,7 +248,11 @@ public final class FruitTreeGameTests {
                 new Case(ModBlocks.LIME_LEAVES.get(), ModItems.LIME.get(), 1, 2),
                 new Case(ModBlocks.PLUM_LEAVES.get(), ModItems.PLUM.get(), 1, 2),
                 new Case(ModBlocks.PERSIMMON_LEAVES.get(), ModItems.PERSIMMON.get(), 1, 2),
-                new Case(ModBlocks.POMEGRANATE_LEAVES.get(), ModItems.POMEGRANATE.get(), 1, 2))) {
+                new Case(ModBlocks.POMEGRANATE_LEAVES.get(), ModItems.POMEGRANATE.get(), 1, 2),
+                new Case(ModBlocks.MANGO_LEAVES.get(), ModItems.MANGO.get(), 1, 2),
+                new Case(ModBlocks.ALMOND_LEAVES.get(), ModItems.ALMOND.get(), 2, 3),
+                new Case(ModBlocks.WALNUT_LEAVES.get(), ModItems.WALNUT.get(), 2, 3),
+                new Case(ModBlocks.CHESTNUT_LEAVES.get(), ModItems.CHESTNUT.get(), 2, 3))) {
             helper.setBlock(POS, leaves(c.leaves(), FruitLeavesBlock.MAX_AGE, true));
             helper.useBlock(POS, helper.makeMockPlayer(GameType.SURVIVAL));
             helper.assertBlockProperty(POS, FruitLeavesBlock.AGE, 0);
@@ -256,6 +284,21 @@ public final class FruitTreeGameTests {
                 "plum_tree", java.util.List.of(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST),
                 "persimmon_tree", java.util.List.of(Biomes.FLOWER_FOREST, Biomes.MEADOW),
                 "pomegranate_tree", java.util.List.of(Biomes.SAVANNA_PLATEAU, Biomes.WOODED_BADLANDS)).forEach((tree, biomes) -> {
+            for (ResourceKey<Biome> biome : biomes) {
+                helper.assertTrue(hasFeature(helper, biome, tree), biome.location() + "에 없다: " + tree);
+            }
+            helper.assertFalse(hasFeature(helper, Biomes.PLAINS, tree), "평원에 있으면 안 된다: " + tree);
+        });
+        helper.succeed();
+    }
+
+    /** 망고는 듬성한 정글과 대나무 정글, 아몬드는 해바라기 평원과 벚나무 숲, 호두는 어두운 숲, 밤은 숲과 바람 부는 숲. 평원에는 하나도 없다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void mangoAndNutTreesHaveTheirBiomes(GameTestHelper helper) {
+        java.util.Map.<String, java.util.List<ResourceKey<Biome>>>of("mango_tree", java.util.List.of(Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE),
+                "almond_tree", java.util.List.of(Biomes.SUNFLOWER_PLAINS, Biomes.CHERRY_GROVE),
+                "walnut_tree", java.util.List.of(Biomes.DARK_FOREST),
+                "chestnut_tree", java.util.List.of(Biomes.FOREST, Biomes.WINDSWEPT_FOREST)).forEach((tree, biomes) -> {
             for (ResourceKey<Biome> biome : biomes) {
                 helper.assertTrue(hasFeature(helper, biome, tree), biome.location() + "에 없다: " + tree);
             }

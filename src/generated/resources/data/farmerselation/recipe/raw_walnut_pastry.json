@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:walnut"
+    },
+    {
+      "item": "farmerselation:wheat_flour"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "farmerselation:red_bean_paste"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "farmerselation:raw_walnut_pastry"
+  }
+}

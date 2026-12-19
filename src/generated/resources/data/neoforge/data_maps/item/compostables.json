@@ -1,5 +1,14 @@
 {
   "values": {
+    "farmerselation:almond": {
+      "chance": 0.65
+    },
+    "farmerselation:almond_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:almond_sapling": {
+      "chance": 0.3
+    },
     "farmerselation:aloe": {
       "chance": 0.65
     },
@@ -91,6 +100,15 @@
       "chance": 0.3
     },
     "farmerselation:cherry_sapling": {
+      "chance": 0.3
+    },
+    "farmerselation:chestnut": {
+      "chance": 0.65
+    },
+    "farmerselation:chestnut_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:chestnut_sapling": {
       "chance": 0.3
     },
     "farmerselation:chili_pepper": {
@@ -277,6 +295,15 @@
       "chance": 0.65
     },
     "farmerselation:magma_tomato_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:mango": {
+      "chance": 0.65
+    },
+    "farmerselation:mango_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:mango_sapling": {
       "chance": 0.3
     },
     "farmerselation:mint": {
@@ -509,6 +536,15 @@
     },
     "farmerselation:void_rice": {
       "chance": 0.65
+    },
+    "farmerselation:walnut": {
+      "chance": 0.65
+    },
+    "farmerselation:walnut_leaves": {
+      "chance": 0.3
+    },
+    "farmerselation:walnut_sapling": {
+      "chance": 0.3
     },
     "farmerselation:warped_cabbage": {
       "chance": 0.65

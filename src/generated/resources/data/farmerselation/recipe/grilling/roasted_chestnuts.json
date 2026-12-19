@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:chestnut"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:roasted_chestnuts"
+  }
+}
