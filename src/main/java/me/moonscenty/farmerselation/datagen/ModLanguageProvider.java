@@ -333,19 +333,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "Toasty and Nutty", "Obtain a barley food",
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
-                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon and tempura",
+                    "japanese_table", "A Japanese Table", "Obtain onigiri, udon, soba, ramen, tonkatsu, katsudon, oyakodon, omurice and tempura",
                     "every_bread", "Fresh from the Bakery", "Obtain barley bread, a baguette, milk bread, a pretzel and a bagel",
                     "dessert_table", "Room for Dessert", "Obtain a donut, a slice of cherry pie, peach compote, custard pudding, cheesecake and a macaron",
                     "tea_time", "Tea Time", "Brew green tea, black tea, milk tea, coffee or a cafe latte",
                     "barista", "Barista", "Obtain green tea, black tea, milk tea, coffee and a cafe latte",
-                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin and a garlic butter steak",
+                    "western_table", "A Western Table", "Obtain a cheese pizza, cream pasta, a cheese omelette, a grilled cheese sandwich, lasagna, potato gratin, a garlic butter steak, a hot dog and potato salad",
                     "chinese_dish", "Wok's Cooking?", "Obtain a Chinese dish",
                     "chinese_table", "A Chinese Table", "Obtain steamed dumplings, steamed buns, mapo tofu, sweet and sour pork, malatang, Yangzhou fried rice and jajangmyeon",
                     "jang", "Crocks in the Sun", "Obtain doenjang, gochujang and soy sauce",
                     "korean_dish", "Have You Eaten?", "Obtain a Korean dish",
                     "kimchi_kitchen", "Never Without Kimchi", "Obtain kimchi, kkakdugi, kimchi jjigae and kimchi fried rice",
                     "rainy_day", "When It Rains", "Obtain pajeon and makgeolli",
-                    "korean_table", "A Korean Table", "Obtain all sixteen Korean dishes, from bibimbap to honey steamed pear",
+                    "korean_table", "A Korean Table", "Obtain all eighteen Korean dishes, from bibimbap to honey steamed pear",
                     "tavern_dish", "Something to Go with It", "Obtain a dish made with beer, fruit wine, rice wine, mead or berry wine",
                     "tavern_table", "The Tavern Table", "Obtain all ten dishes made with a brewed drink, from beer-battered fish to berry wine lamb",
                     "grapes", "Grape Harvest", "Pick grapes",
@@ -566,6 +566,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "Marinated Beef");
             add(ModItems.MARINATED_PORK.get(), "Gochujang Marinated Pork");
             add(ModItems.BULGOGI.get(), "Bulgogi");
+            add(ModItems.KETCHUP.get(), "Ketchup");
+            add(ModItems.MAYONNAISE.get(), "Mayonnaise");
+            add(ModItems.RAW_SAUSAGE.get(), "Raw Sausage");
+            add(ModItems.SAUSAGE.get(), "Sausage");
+            add(ModItems.HOT_DOG.get(), "Hot Dog");
+            add(ModItems.BATTERED_SAUSAGE.get(), "Battered Sausage");
+            add(ModItems.CORN_DOG.get(), "Corn Dog");
+            add(ModItems.POTATO_SALAD.get(), "Potato Salad");
+            add(ModItems.OMURICE.get(), "Omurice");
+            add(ModItems.CHICKEN_MAYO_RICE.get(), "Chicken Mayo Rice");
+            add(ModItems.BUDAE_JJIGAE.get(), "Army Stew");
             add(ModItems.SEASONED_STEAK.get(), "Seasoned Steak");
             add(ModItems.GARLIC_BUTTER_STEAK.get(), "Garlic Butter Steak");
             add(ModItems.BATTERED_CHEESE.get(), "Battered Cheese");
@@ -1183,19 +1194,19 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_food", "구수한 냄새", "보리 음식을 하나 얻는다",
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
-                    "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 덴푸라를 모두 얻는다",
+                    "japanese_table", "일식 한 상", "주먹밥, 우동, 소바, 라멘, 돈카츠, 가츠동, 오야코동, 오므라이스, 덴푸라를 모두 얻는다",
                     "every_bread", "빵 굽는 아침", "보리빵, 바게트, 우유 식빵, 프레첼, 베이글을 모두 얻는다",
                     "dessert_table", "디저트 배는 따로", "도넛, 체리 파이 조각, 복숭아 콤포트, 커스터드 푸딩, 치즈케이크, 마카롱을 모두 얻는다",
                     "tea_time", "차 한잔할까", "녹차, 홍차, 밀크티, 커피, 카페라떼 중 하나를 우린다",
                     "barista", "동네 찻집 주인", "녹차, 홍차, 밀크티, 커피, 카페라떼를 모두 얻는다",
-                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크를 모두 얻는다",
+                    "western_table", "양식 한 상", "치즈 피자, 크림 파스타, 치즈 오믈렛, 치즈 샌드위치 구이, 라자냐, 감자 그라탱, 마늘 버터 스테이크, 핫도그, 감자 샐러드를 모두 얻는다",
                     "chinese_dish", "오늘은 중식이다", "중국 요리를 하나 얻는다",
                     "chinese_table", "중식 한 상", "찐만두, 찐빵, 마파두부, 탕수육, 마라탕, 양저우 볶음밥, 짜장면을 모두 얻는다",
                     "jang", "장 담그는 날", "된장, 고추장, 간장을 모두 얻는다",
                     "korean_dish", "밥은 먹었어?", "한국 요리를 하나 얻는다",
                     "kimchi_kitchen", "김치 없이는 못 살아", "김치, 깍두기, 김치찌개, 김치볶음밥을 모두 얻는다",
                     "rainy_day", "비 오는 날엔", "파전과 막걸리를 모두 얻는다",
-                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 열여섯 가지를 모두 얻는다",
+                    "korean_table", "한식 한 상", "비빔밥부터 배숙까지 한국 요리 열여덟 가지를 모두 얻는다",
                     "tavern_dish", "술에는 안주", "맥주, 과일주, 쌀 술, 벌꿀주, 베리 와인을 넣은 안주 요리를 하나 얻는다",
                     "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김부터 베리 와인 양고기 조림까지 안주 요리 열 가지를 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
@@ -1416,6 +1427,17 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.MARINATED_BEEF.get(), "간장 양념 소고기");
             add(ModItems.MARINATED_PORK.get(), "고추장 양념 돼지고기");
             add(ModItems.BULGOGI.get(), "불고기");
+            add(ModItems.KETCHUP.get(), "케첩");
+            add(ModItems.MAYONNAISE.get(), "마요네즈");
+            add(ModItems.RAW_SAUSAGE.get(), "생소시지");
+            add(ModItems.SAUSAGE.get(), "구운 소시지");
+            add(ModItems.HOT_DOG.get(), "핫도그");
+            add(ModItems.BATTERED_SAUSAGE.get(), "튀김옷 입힌 소시지");
+            add(ModItems.CORN_DOG.get(), "콘도그");
+            add(ModItems.POTATO_SALAD.get(), "감자 샐러드");
+            add(ModItems.OMURICE.get(), "오므라이스");
+            add(ModItems.CHICKEN_MAYO_RICE.get(), "치킨마요 덮밥");
+            add(ModItems.BUDAE_JJIGAE.get(), "부대찌개");
             add(ModItems.SEASONED_STEAK.get(), "마늘 버터 바른 소고기");
             add(ModItems.GARLIC_BUTTER_STEAK.get(), "마늘 버터 스테이크");
             add(ModItems.BATTERED_CHEESE.get(), "튀김옷 입힌 치즈");

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "farmerselation:cooking_oils"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "farmerselation:lemon"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:mayonnaise"
+  }
+}

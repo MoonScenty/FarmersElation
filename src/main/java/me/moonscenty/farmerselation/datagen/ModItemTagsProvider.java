@@ -133,10 +133,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.SOUL_MUSHROOM_STEW.get(), ModItems.INFERNAL_PUMPKIN_SOUP.get(),
                 ModItems.VOID_MUSHROOM_STEW.get(), ModItems.GRAVITY_PUMPKIN_SOUP.get(), ModItems.ENDER_PEPPER_FRIED_RICE.get(),
                 ModItems.END_SPECIAL_MEAL.get(), ModItems.CHORUS_TOMATO_PASTA.get(), ModItems.GALAXY_MUSHROOM_RISOTTO.get(),
-                ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get());
+                ModItems.WINE_BRAISED_BEEF.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.DOENJANG_JJIGAE.get(), ModItems.BUDAE_JJIGAE.get());
         // 양념 고기와 구운 고기: 공용 날고기·익힌 고기 태그 (FD 태그와 같다).
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.SEASONED_STEAK.get(), ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
-        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/raw_meat"))).add(ModItems.RAW_SAUSAGE.get(), ModItems.SEASONED_STEAK.get(), ModItems.MARINATED_BEEF.get(), ModItems.MARINATED_PORK.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_meat"))).add(ModItems.SAUSAGE.get(), ModItems.GARLIC_BUTTER_STEAK.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.SMOKED_CHICKEN.get(), ModItems.SMOKED_BEEF.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cooked_fish"))).add(ModItems.SMOKED_SALMON.get());
         // 치즈 제조대 응고제: 레몬즙 (다른 모드가 식초 등을 더할 수 있다).
@@ -238,8 +238,9 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(), ModItems.CHEESE_TTEOKBOKKI.get(),
                 ModItems.BIBIMBAP.get(), ModItems.SOY_SAUCE_EGG_RICE.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
                 ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get(),
-                ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get(), ModItems.GARLIC_BUTTER_STEAK.get());
-        tag(ModTags.Items.SNACKS).add(ModItems.CHEESE_STICKS.get(), ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
+                ModItems.LASAGNA.get(), ModItems.POTATO_GRATIN.get(), ModItems.GARLIC_BUTTER_STEAK.get(),
+                ModItems.POTATO_SALAD.get(), ModItems.OMURICE.get(), ModItems.CHICKEN_MAYO_RICE.get(), ModItems.BUDAE_JJIGAE.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.HOT_DOG.get(), ModItems.CORN_DOG.get(), ModItems.CHEESE_STICKS.get(), ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
                 ModItems.POPCORN.get(), ModItems.STEAMED_DUMPLING.get(), ModItems.STEAMED_BUN.get(), ModItems.STEAMED_CORN.get(),
                 ModItems.RICE_CAKE.get(), ModItems.JERKY.get(), ModItems.CHEESE_SANDWICH.get(),
                 ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.JAM_TOAST.get(), ModItems.BUTTER_POTATO.get(),

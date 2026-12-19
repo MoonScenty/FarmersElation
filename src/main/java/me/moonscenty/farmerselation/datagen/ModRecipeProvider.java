@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
 import me.moonscenty.farmerselation.recipe.FermentingRecipe;
@@ -90,6 +91,7 @@ final class ModRecipeProvider extends RecipeProvider {
         breadsAndDesserts(output);
         roastPig(output);
         teaAndCoffee(output);
+        sausageAndSauces(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -1989,6 +1991,90 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.GROUND_COFFEE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(output, FarmersElation.id("cooking/cafe_latte"));
+    }
+
+    /** 소시지와 소스 (설계 문서 10장), 그것을 쓰는 요리 여섯. 케첩은 냄비에 졸이고, 마요네즈는 식용유와 달걀, 레몬을 섞는다. */
+    private void sausageAndSauces(RecipeOutput output) {
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.KETCHUP.get(), 1, 100, 0.35F, Items.GLASS_BOTTLE)
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/tomato")))
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "crops/tomato")))
+                .addIngredient(Items.SUGAR)
+                .unlockedByAnyIngredient(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/ketchup"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MAYONNAISE.get())
+                .requires(DeepFryerBlockEntity.COOKING_OILS)
+                .requires(Tags.Items.EGGS)
+                .requires(ModItems.LEMON.get())
+                .requires(Items.GLASS_BOTTLE)
+                .unlockedBy("has_cooking_oil", has(DeepFryerBlockEntity.COOKING_OILS))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_SAUSAGE.get(), 2)
+                .requires(CommonTags.Items.FOODS_RAW_PORK)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.MINCED_BEEF.get())
+                .requires(ModItems.GARLIC.get())
+                .unlockedBy("has_minced_beef", has(vectorwing.farmersdelight.common.registry.ModItems.MINCED_BEEF.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_SAUSAGE.get()), RecipeCategory.FOOD, ModItems.SAUSAGE.get(), 0.35F, 200)
+                .unlockedBy("has_raw_sausage", has(ModItems.RAW_SAUSAGE.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_SAUSAGE.get()), RecipeCategory.FOOD, ModItems.SAUSAGE.get(), 0.35F, 100)
+                .unlockedBy("has_raw_sausage", has(ModItems.RAW_SAUSAGE.get()))
+                .save(output, FarmersElation.id("sausage_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_SAUSAGE.get()), RecipeCategory.FOOD, ModItems.SAUSAGE.get(), 0.35F, 600)
+                .unlockedBy("has_raw_sausage", has(ModItems.RAW_SAUSAGE.get()))
+                .save(output, FarmersElation.id("sausage_from_campfire_cooking"));
+        grilling(output, "sausage", ModItems.RAW_SAUSAGE.get(), ModItems.SAUSAGE.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HOT_DOG.get(), 2)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(ModItems.SAUSAGE.get(), 2)
+                .requires(ModItems.KETCHUP.get())
+                .unlockedBy("has_sausage", has(ModItems.SAUSAGE.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BATTERED_SAUSAGE.get())
+                .requires(ModItems.SAUSAGE.get())
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Items.STICK)
+                .unlockedBy("has_sausage", has(ModItems.SAUSAGE.get()))
+                .save(output);
+        frying(output, "corn_dog", SizedIngredient.of(ModItems.BATTERED_SAUSAGE.get(), 1), ModItems.CORN_DOG.get(),
+                FryingRecipe.DEFAULT_PROCESSING_TIME);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.POTATO_SALAD.get())
+                .requires(Items.BAKED_POTATO, 2)
+                .requires(Items.CARROT)
+                .requires(ModItems.CUCUMBER.get())
+                .requires(ModItems.MAYONNAISE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_mayonnaise", has(ModItems.MAYONNAISE.get()))
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.OMURICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.KETCHUP.get())
+                .unlockedByAnyIngredient(ModItems.KETCHUP.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/omurice"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHICKEN_MAYO_RICE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(RICE)
+                .addIngredient(ModItems.FRIED_CHICKEN.get())
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(ModItems.MAYONNAISE.get())
+                .unlockedByAnyIngredient(ModItems.MAYONNAISE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/chicken_mayo_rice"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BUDAE_JJIGAE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.SAUSAGE.get(), 2)
+                .addIngredient(ModItems.KIMCHI.get())
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(ModItems.TOFU.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.SAUSAGE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/budae_jjigae"));
     }
 
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */

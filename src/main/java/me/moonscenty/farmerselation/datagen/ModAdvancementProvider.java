@@ -195,7 +195,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 일본 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. */
     static List<Supplier<? extends ItemLike>> japaneseDishes() {
         return List.of(ModItems.ONIGIRI, ModItems.UDON, ModItems.RAMEN, ModItems.TONKATSU, ModItems.KATSUDON, ModItems.TEMPURA,
-                ModItems.OYAKODON, ModItems.SOBA);
+                ModItems.OYAKODON, ModItems.SOBA, ModItems.OMURICE);
     }
 
     /** 오버월드 재료로 굽는 빵 (설계 문서 11.1). 모두면 목표. */
@@ -219,7 +219,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
-                ModItems.KIMBAP);
+                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */
@@ -290,7 +290,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
                 anyOf(items(ModItems.CHEESE_PIZZA, ModItems.MUSHROOM_PIZZA, ModItems.SMOKED_MEAT_PIZZA)));
         obtain(flour, "cooking", "fried", ModItems.FRIED_CHICKEN.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.FRENCH_FRIES, ModItems.FRIED_CHICKEN, ModItems.TONKATSU, ModItems.TEMPURA, ModItems.FRIED_FISH,
-                        ModItems.ONION_RINGS, ModItems.DONUT, ModItems.POPCORN, ModItems.CHEESE_STICKS)));
+                        ModItems.ONION_RINGS, ModItems.DONUT, ModItems.POPCORN, ModItems.CHEESE_STICKS, ModItems.CORN_DOG)));
         AdvancementHolder fermented = obtain(root, "cooking", "fermented", ModItems.KIMCHI.get(), task, 0, saver, fh,
                 anyOf(items(ModItems.KIMCHI, ModItems.KKAKDUGI, ModItems.PICKLE, ModItems.DOENJANG, ModItems.GOCHUJANG,
                         ModItems.SOY_SAUCE)));
@@ -316,7 +316,8 @@ final class ModAdvancementProvider extends AdvancementProvider {
         obtainAll(breads, "cooking", "dessert_table", ModItems.CUSTARD_PUDDING.get(), goal, 0, saver, fh, desserts());
         // 서양 요리는 화덕에 굽는 피자에서 뻗는다.
         obtainAll(pizza, "cooking", "western_table", ModItems.LASAGNA.get(), goal, 0, saver, fh, List.of(ModItems.CHEESE_PIZZA, ModItems.CREAM_PASTA,
-                ModItems.CHEESE_OMELETTE, ModItems.GRILLED_CHEESE_SANDWICH, ModItems.LASAGNA, ModItems.POTATO_GRATIN, ModItems.GARLIC_BUTTER_STEAK));
+                ModItems.CHEESE_OMELETTE, ModItems.GRILLED_CHEESE_SANDWICH, ModItems.LASAGNA, ModItems.POTATO_GRATIN, ModItems.GARLIC_BUTTER_STEAK,
+                ModItems.HOT_DOG, ModItems.POTATO_SALAD));
         // 중국 요리는 만두피와 빵 반죽이 드는 밀가루에서 뻗는다.
         AdvancementHolder chinese = obtain(flour, "cooking", "chinese_dish", ModItems.STEAMED_DUMPLING.get(), task, 0, saver, fh,
                 anyOf(chineseDishes().stream().map(Supplier::get).toArray(ItemLike[]::new)));

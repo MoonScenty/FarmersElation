@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "omurice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:omurice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "onigiri": {
       "conditions": {
         "items": [
@@ -119,6 +129,9 @@
     ],
     [
       "soba"
+    ],
+    [
+      "omurice"
     ]
   ],
   "sends_telemetry_event": true

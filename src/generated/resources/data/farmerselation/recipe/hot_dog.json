@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "farmerselation:sausage"
+    },
+    {
+      "item": "farmerselation:sausage"
+    },
+    {
+      "item": "farmerselation:ketchup"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:hot_dog"
+  }
+}

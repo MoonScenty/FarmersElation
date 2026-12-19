@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:frying",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "farmerselation:battered_sausage"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:corn_dog"
+  }
+}

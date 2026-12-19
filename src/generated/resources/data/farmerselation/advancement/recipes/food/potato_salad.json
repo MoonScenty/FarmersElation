@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mayonnaise": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:mayonnaise"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:potato_salad"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mayonnaise"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:potato_salad"
+    ]
+  }
+}

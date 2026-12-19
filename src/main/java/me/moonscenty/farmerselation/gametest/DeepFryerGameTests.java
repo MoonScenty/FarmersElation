@@ -215,12 +215,13 @@ public final class DeepFryerGameTests {
         helper.succeed();
     }
 
-    /** 튀김옷 입힌 닭고기 -> 프라이드치킨, 양파 -> 양파링, 치즈 -> 치즈스틱, FD 밀가루 반죽 -> 도넛, 옥수수 알 둘 -> 팝콘. 모두 먹을 수 있다. */
+    /** 튀김옷 입힌 닭고기 -> 프라이드치킨, 양파 -> 양파링, 치즈 -> 치즈스틱, 소시지 -> 콘도그, FD 밀가루 반죽 -> 도넛, 옥수수 알 둘 -> 팝콘. 모두 먹을 수 있다. */
     @GameTest(template = "empty_5x4x5")
     public static void friedFoodsHaveFryingRecipes(GameTestHelper helper) {
         assertFries(helper, new ItemStack(ModItems.BATTERED_CHICKEN.get()), ModItems.FRIED_CHICKEN.get());
         assertFries(helper, new ItemStack(ModItems.BATTERED_ONION.get()), ModItems.ONION_RINGS.get());
         assertFries(helper, new ItemStack(ModItems.BATTERED_CHEESE.get()), ModItems.CHEESE_STICKS.get());
+        assertFries(helper, new ItemStack(ModItems.BATTERED_SAUSAGE.get()), ModItems.CORN_DOG.get());
         assertFries(helper, new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.WHEAT_DOUGH.get()),
                 ModItems.DONUT.get());
         assertFries(helper, new ItemStack(ModItems.CORN_KERNELS.get(), 2), ModItems.POPCORN.get());

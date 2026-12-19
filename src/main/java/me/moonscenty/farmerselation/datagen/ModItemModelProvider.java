@@ -160,6 +160,17 @@ final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.MARINATED_BEEF.get());
         basicItem(ModItems.MARINATED_PORK.get());
         basicItem(ModItems.BULGOGI.get());
+        basicItem(ModItems.KETCHUP.get());
+        basicItem(ModItems.MAYONNAISE.get());
+        basicItem(ModItems.RAW_SAUSAGE.get());
+        basicItem(ModItems.SAUSAGE.get());
+        basicItem(ModItems.HOT_DOG.get());
+        basicItem(ModItems.BATTERED_SAUSAGE.get());
+        basicItem(ModItems.CORN_DOG.get());
+        basicItem(ModItems.POTATO_SALAD.get());
+        basicItem(ModItems.OMURICE.get());
+        basicItem(ModItems.CHICKEN_MAYO_RICE.get());
+        basicItem(ModItems.BUDAE_JJIGAE.get());
         basicItem(ModItems.SEASONED_STEAK.get());
         basicItem(ModItems.GARLIC_BUTTER_STEAK.get());
         basicItem(ModItems.BATTERED_CHEESE.get());

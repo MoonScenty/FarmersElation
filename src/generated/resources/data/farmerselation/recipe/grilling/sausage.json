@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:raw_sausage"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:sausage"
+  }
+}

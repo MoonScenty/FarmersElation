@@ -51,6 +51,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "hot_dog": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:hot_dog"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "lasagna": {
       "conditions": {
         "items": [
@@ -66,6 +76,16 @@
         "items": [
           {
             "items": "farmerselation:potato_gratin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "potato_salad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:potato_salad"
           }
         ]
       },
@@ -106,6 +126,12 @@
     ],
     [
       "garlic_butter_steak"
+    ],
+    [
+      "hot_dog"
+    ],
+    [
+      "potato_salad"
     ]
   ],
   "sends_telemetry_event": true

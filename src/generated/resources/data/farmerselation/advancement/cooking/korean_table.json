@@ -31,6 +31,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "budae_jjigae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:budae_jjigae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "bulgogi": {
       "conditions": {
         "items": [
@@ -46,6 +56,16 @@
         "items": [
           {
             "items": "farmerselation:cheese_tteokbokki"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chicken_mayo_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:chicken_mayo_rice"
           }
         ]
       },
@@ -223,6 +243,12 @@
     ],
     [
       "kimbap"
+    ],
+    [
+      "chicken_mayo_rice"
+    ],
+    [
+      "budae_jjigae"
     ]
   ],
   "rewards": {

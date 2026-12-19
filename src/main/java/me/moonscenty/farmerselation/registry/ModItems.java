@@ -1463,6 +1463,43 @@ public final class ModItems {
     public static final DeferredItem<ConsumableItem> GARLIC_BUTTER_STEAK = ITEMS.register("garlic_butter_steak",
             () -> new ConsumableItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.9F)
                     .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F).build()), true));
+    // 소시지와 소스 (설계 문서 10장), 그것을 쓰는 요리. 소스는 병에 들어 쓰고 나면 빈 병이 남는다.
+    public static final DeferredItem<Item> KETCHUP = ITEMS.registerSimpleItem("ketchup",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> MAYONNAISE = ITEMS.registerSimpleItem("mayonnaise",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> RAW_SAUSAGE = ITEMS.registerSimpleItem("raw_sausage",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build()));
+    public static final DeferredItem<Item> SAUSAGE = ITEMS.registerSimpleItem("sausage",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build()));
+    public static final DeferredItem<Item> HOT_DOG = ITEMS.registerSimpleItem("hot_dog",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build()));
+    /** 콘도그: 소시지를 막대에 꽂아 튀겼다. 먹고 나면 막대기가 남는다. */
+    public static final DeferredItem<Item> BATTERED_SAUSAGE = ITEMS.registerSimpleItem("battered_sausage");
+    public static final DeferredItem<Item> CORN_DOG = ITEMS.registerSimpleItem("corn_dog",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).usingConvertsTo(Items.STICK).build()));
+    /** 감자 샐러드: 냄비 없이 버무린다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> POTATO_SALAD = ITEMS.register("potato_salad",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F).build()), true));
+    /** 오므라이스: 볶은 밥을 달걀로 덮고 케첩을 뿌렸다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> OMURICE = ITEMS.register("omurice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 치킨마요 덮밥: 프라이드치킨과 달걀에 마요네즈. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CHICKEN_MAYO_RICE = ITEMS.register("chicken_mayo_rice",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 부대찌개: 김치찌개보다 건더기가 많아 편안함이 5분 간다. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> BUDAE_JJIGAE = ITEMS.register("budae_jjigae",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(15).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.LONG_DURATION), 1.0F)
+                            .build()), true));
     // 훈연실: 모닥불 연기로 천천히 익혀, 그냥 구운 것보다 조금 더 든든하다.
     public static final DeferredItem<BlockItem> SMOKEHOUSE = blockItem("smokehouse", () -> ModBlocks.SMOKEHOUSE.get());
     public static final DeferredItem<Item> SMOKED_SALMON = ITEMS.registerSimpleItem("smoked_salmon",
