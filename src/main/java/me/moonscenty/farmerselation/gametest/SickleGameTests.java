@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.gametest;
 import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.FourStageCropBlock;
 import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.item.SickleItem;
 import me.moonscenty.farmerselation.registry.ModBlocks;
@@ -180,6 +181,75 @@ public final class SickleGameTests {
         helper.assertTrue(helper.getBlockState(wart).is(Blocks.NETHER_WART)
                 && helper.getBlockState(wart).getValue(NetherWartBlock.AGE) == 0, "네더 사마귀를 다시 심었다");
         helper.assertTrue(dropped(helper, ModItems.CORN.get()) > 0, "옥수수가 나왔다");
+        helper.succeed();
+    }
+
+    private static List<FourStageCropBlock> desertCrops() {
+        return List.of(ModBlocks.DATE_CROP.get(), ModBlocks.DRAGON_FRUIT_CROP.get(), ModBlocks.FIG_CROP.get(), ModBlocks.ALOE_CROP.get());
+    }
+
+    /** {@link #desertCrops()}와 같은 차례의 수확물. */
+    private static List<Item> desertProducts() {
+        return List.of(ModItems.DATE.get(), ModItems.DRAGON_FRUIT.get(), ModItems.FIG.get(), ModItems.ALOE.get());
+    }
+
+    /** 모래에 심은 사막 작물 넷도 밀처럼 3×3을 한꺼번에 거둬 모래 위에 다시 심는다. 덜 자란 것과 바깥은 그대로, 거둔 만큼 닳는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void sickleHarvestsDesertCropsOnSand(GameTestHelper helper) {
+        for (int i = 0; i < 4; i++) {
+            FourStageCropBlock crop = desertCrops().get(i);
+            Item product = desertProducts().get(i);
+            BlockPos young = CENTER.east();
+            for (int x = 0; x < 5; x++) {
+                for (int z = 0; z < 5; z++) {
+                    helper.setBlock(new BlockPos(x, CROP_Y, z), Blocks.AIR);
+                    helper.setBlock(new BlockPos(x, SOIL_Y, z), z < 2 ? Blocks.RED_SAND : Blocks.SAND);
+                    helper.setBlock(new BlockPos(x, CROP_Y, z), crop.getStateForAge(FourStageCropBlock.MAX_AGE));
+                }
+            }
+            helper.setBlock(young, crop.getStateForAge(FourStageCropBlock.MAX_AGE - 1));
+            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.IRON_SICKLE.get()));
+            helper.useBlock(CENTER, player);
+
+            for (int x = 0; x < 5; x++) {
+                for (int z = 0; z < 5; z++) {
+                    BlockPos pos = new BlockPos(x, CROP_Y, z);
+                    boolean inside = Math.abs(x - 2) <= 1 && Math.abs(z - 2) <= 1;
+                    int expected = pos.equals(young) ? FourStageCropBlock.MAX_AGE - 1 : inside ? 0 : FourStageCropBlock.MAX_AGE;
+                    helper.assertBlockPresent(crop, pos);
+                    helper.assertTrue(helper.getBlockState(pos).getValue(FourStageCropBlock.AGE) == expected,
+                            crop + " " + pos + " 단계 " + expected + ": " + helper.getBlockState(pos));
+                }
+            }
+            int count = dropped(helper, product);
+            helper.assertTrue(count >= 8, product + " 여덟 이상: " + count);
+            helper.assertTrue(player.getMainHandItem().getDamageValue() == 8, "여덟 번 닳았다: " + player.getMainHandItem().getDamageValue());
+            helper.getEntities(EntityType.ITEM, CENTER, 8.0).forEach(e -> e.discard());
+        }
+        helper.succeed();
+    }
+
+    /** 사막 작물을 섞어 심은 모래밭도 한 번에 거두고, 칸마다 원래 있던 작물을 다시 심는다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void sickleReplantsMixedDesertField(GameTestHelper helper) {
+        List<FourStageCropBlock> crops = desertCrops();
+        for (int i = 0; i < 9; i++) {
+            BlockPos pos = new BlockPos(1 + i % 3, CROP_Y, 1 + i / 3);
+            helper.setBlock(pos.below(), Blocks.SAND);
+            helper.setBlock(pos, crops.get(i % 4).getStateForAge(FourStageCropBlock.MAX_AGE));
+        }
+        int harvested = SickleItem.harvestArea(helper.getLevel(), helper.absolutePos(CENTER), new ItemStack(ModItems.IRON_SICKLE.get()),
+                null, EquipmentSlot.MAINHAND, fixed(0.99F));
+        helper.assertTrue(harvested == 9, "아홉 포기: " + harvested);
+        for (int i = 0; i < 9; i++) {
+            BlockPos pos = new BlockPos(1 + i % 3, CROP_Y, 1 + i / 3);
+            helper.assertBlockPresent(crops.get(i % 4), pos);
+            helper.assertTrue(helper.getBlockState(pos).getValue(FourStageCropBlock.AGE) == 0, "다시 심었다: " + pos);
+        }
+        for (Item product : desertProducts()) {
+            helper.assertTrue(dropped(helper, product) > 0, "수확물: " + product);
+        }
         helper.succeed();
     }
 
