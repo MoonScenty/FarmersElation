@@ -1,0 +1,47 @@
+{
+  "parent": "farmerselation:brewing/first_rice_wine",
+  "criteria": {
+    "cheongju": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheongju"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "makgeolli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:makgeolli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.every_rice_wine.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:cheongju"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.every_rice_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "makgeolli"
+    ],
+    [
+      "cheongju"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

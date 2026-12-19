@@ -246,7 +246,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.END_GREENHOUSE_GLASS.get(), 2, 6, 3))));
     }
 
-    /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크, 홉과 맥주, 드물게 과일주. */
+    /** 와인 양조장: 병입 와인 1~3병 (보통 등급이 흔하고 숙성 등급이 가끔, 고급은 드묾), 양조 재료와 병·코르크, 홉과 맥주, 드물게 과일주와 쌀 술. */
     private void winery(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         output.accept(WINERY, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(1, 3))
@@ -272,7 +272,9 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.WHEAT_BEER.get(), 1, 2, 3))
                         .add(count(ModItems.APPLE_CIDER.get(), 1, 2, 2))
                         .add(count(ModItems.PEAR_WINE.get(), 1, 1, 1))
-                        .add(count(ModItems.PEACH_WINE.get(), 1, 1, 1))));
+                        .add(count(ModItems.PEACH_WINE.get(), 1, 1, 1))
+                        .add(count(ModItems.MAKGEOLLI.get(), 1, 2, 2))
+                        .add(count(ModItems.CHEONGJU.get(), 1, 1, 2))));
     }
 
     /** 그 품종·등급의 병입 와인 한 병 (숙성 틱은 그 등급이 되는 최솟값, 오크 숙성으로 친다). */

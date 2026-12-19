@@ -1619,6 +1619,30 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.PEACH_WINE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/peach_wine_salmon"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHEONGJU_COD.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(CommonTags.Items.FOODS_RAW_COD)
+                .addIngredient(ModItems.RADISH.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .addIngredient(ModItems.CHEONGJU.get())
+                .unlockedByAnyIngredient(ModItems.CHEONGJU.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/cheongju_cod"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PAJEON_BATTER.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Tags.Items.EGGS)
+                .requires(ModItems.GREEN_ONION.get(), 2)
+                .requires(ModItems.MAKGEOLLI.get())
+                .unlockedBy("has_makgeolli", has(ModItems.MAKGEOLLI.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.PAJEON_BATTER.get()), RecipeCategory.FOOD, ModItems.PAJEON.get(), 0.35F, 200)
+                .unlockedBy("has_pajeon_batter", has(ModItems.PAJEON_BATTER.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.PAJEON_BATTER.get()), RecipeCategory.FOOD, ModItems.PAJEON.get(), 0.35F, 100)
+                .unlockedBy("has_pajeon_batter", has(ModItems.PAJEON_BATTER.get()))
+                .save(output, FarmersElation.id("pajeon_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.PAJEON_BATTER.get()), RecipeCategory.FOOD, ModItems.PAJEON.get(), 0.35F, 600)
+                .unlockedBy("has_pajeon_batter", has(ModItems.PAJEON_BATTER.get()))
+                .save(output, FarmersElation.id("pajeon_from_campfire_cooking"));
         CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BEER_CHEESE_SOUP.get(), 1, 200, 1.0F, Items.BOWL)
                 .addIngredient(ModItems.CHEESE_SLICE.get())
                 .addIngredient(ModItems.BUTTER.get())

@@ -305,6 +305,17 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
+    /** 청주 대구찜: 대구와 무를 청주에 찐다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> CHEONGJU_COD = ITEMS.register("cheongju_cod",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 파전 반죽: 밀가루, 달걀, 대파를 막걸리로 갰다. 화로나 훈연기, 모닥불(FD 프라이팬)에 부친다. */
+    public static final DeferredItem<Item> PAJEON_BATTER = ITEMS.registerSimpleItem("pajeon_batter");
+    /** 파전: 막걸리 반죽으로 바삭하게 부친 대파 부침개. */
+    public static final DeferredItem<Item> PAJEON = ITEMS.registerSimpleItem("pajeon",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).build()));
     /** 밀맥주 치즈 수프: 치즈와 버터를 밀맥주에 녹인다. 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> BEER_CHEESE_SOUP = ITEMS.register("beer_cheese_soup",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

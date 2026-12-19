@@ -1,0 +1,36 @@
+{
+  "parent": "farmerselation:farming/new_crops",
+  "criteria": {
+    "has_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmerselation:makgeolli",
+              "farmerselation:cheongju"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.farmerselation.first_rice_wine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "farmerselation:makgeolli"
+    },
+    "title": {
+      "translate": "advancements.farmerselation.first_rice_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

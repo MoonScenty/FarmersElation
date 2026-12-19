@@ -88,7 +88,7 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.FLAME_PEPPER_SEEDS, null, 10, 2), new Sell(1, ModItems.MAGMA_TOMATO_SEEDS, null, 10, 2),
             new Sell(1, ModItems.STARLIGHT_WHEAT_SEEDS, null, 12, 2), new Sell(1, ModItems.CHORUS_TOMATO_SEEDS, null, 12, 2));
 
-    /** 와인 양조사 (설계 문서 12.7): 포도와 홉을 사들이고, 코르크·병·효모·포도즙에서 시작해 맥주 셋과 과일주 셋, 단계가 오를수록 더 오래 묵은 와인을 판다. */
+    /** 와인 양조사 (설계 문서 12.7): 포도와 홉을 사들이고, 코르크·병·효모·포도즙에서 시작해 맥주 셋, 과일주 셋, 쌀 술 둘, 단계가 오를수록 더 오래 묵은 와인을 판다. */
     public static final List<Buy> VINTNER_BUYS = List.of(
             new Buy(1, ModItems.RED_GRAPE, 20), new Buy(1, ModItems.WHITE_GRAPE, 20),
             new Buy(1, ModItems.HOPS, 20),
@@ -99,6 +99,7 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.CORK, null, 1, 6), new Sell(1, ModItems.EMPTY_WINE_BOTTLE, null, 1, 3),
             new Sell(2, ModItems.YEAST, null, 2, 4), new Sell(2, ModItems.GRAPE_JUICE, ModItems.WHITE_GRAPE, 1, 1),
             new Sell(2, ModItems.BEER, null, 1, 1), new Sell(2, ModItems.WHEAT_BEER, null, 1, 1),
+            new Sell(2, ModItems.MAKGEOLLI, null, 1, 1), new Sell(3, ModItems.CHEONGJU, null, 2, 1),
             new Sell(3, ModItems.DARK_BEER, null, 2, 1), new Sell(3, ModItems.APPLE_CIDER, null, 2, 1),
             new Sell(4, ModItems.PEAR_WINE, null, 2, 1), new Sell(4, ModItems.PEACH_WINE, null, 2, 1),
             new Sell(3, ModItems.WINE_GLASS, null, 1, 2), Sell.wine(3, ModItems.RED_GRAPE, WineGrade.COMMON, 5),
@@ -120,6 +121,7 @@ public final class ModVillagerTrades {
             new Sell(3, ModItems.CHEESE_PIZZA, null, 3, 1), new Sell(3, ModItems.FRIED_CHICKEN, null, 2, 1),
             new Sell(3, ModItems.UDON, null, 2, 1), new Sell(3, ModItems.TONKATSU, null, 2, 1), new Sell(3, ModItems.TEMPURA, null, 3, 2),
             new Sell(3, ModItems.FRIED_FISH, null, 3, 2), new Sell(3, ModItems.BEER_CHEESE_SOUP, null, 2, 1),
+            new Sell(3, ModItems.PAJEON, null, 3, 2), new Sell(4, ModItems.CHEONGJU_COD, null, 4, 1),
             new Sell(4, ModItems.BULGOGI, null, 4, 1), new Sell(4, ModItems.CHERRY_PIE, null, 5, 1),
             new Sell(4, ModItems.RAMEN, null, 3, 1), new Sell(4, ModItems.KATSUDON, null, 4, 1), new Sell(4, ModItems.BEEF_BARLEY_SOUP, null, 3, 1),
             new Sell(4, ModItems.DARK_BEER_BEEF_STEW, null, 4, 1), new Sell(4, ModItems.CIDER_BRAISED_PORK, null, 4, 1),

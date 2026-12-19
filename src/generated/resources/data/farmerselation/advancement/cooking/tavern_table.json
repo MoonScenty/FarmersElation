@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cheongju_cod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cheongju_cod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cider_braised_pork": {
       "conditions": {
         "items": [
@@ -36,6 +46,16 @@
         "items": [
           {
             "items": "farmerselation:fried_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pajeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pajeon"
           }
         ]
       },
@@ -93,6 +113,12 @@
     ],
     [
       "beer_cheese_soup"
+    ],
+    [
+      "cheongju_cod"
+    ],
+    [
+      "pajeon"
     ]
   ],
   "sends_telemetry_event": true

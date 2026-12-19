@@ -27,6 +27,7 @@ public final class ProgressionAdvancementGameTests {
             "cooking/tavern_dish", "cooking/tavern_table",
             "brewing/grapes", "brewing/bottled_wine", "brewing/vintage_wine", "brewing/legendary_wine",
             "brewing/first_beer", "brewing/every_beer", "brewing/first_fruit_wine", "brewing/every_fruit_wine",
+            "brewing/first_rice_wine", "brewing/every_rice_wine",
             "nether/volcanic_soil", "nether/nether_crops", "nether/nether_greenhouse",
             "end/end_soil", "end/end_crops", "end/end_special_meal", "end/end_greenhouse", "end/two_greenhouses");
     private static final List<ItemLike> OVERWORLD_CROPS = List.of(ModItems.GARLIC.get(), ModItems.CHILI_PEPPER.get(), ModItems.CORN.get(),
@@ -76,7 +77,7 @@ public final class ProgressionAdvancementGameTests {
         return bottle;
     }
 
-    /** 서른여섯 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
+    /** 서른여덟 발전과제가 모두 있고 부모를 따라가면 탭의 뿌리에 닿는다. */
     @GameTest(template = "empty_5x4x5")
     public static void progressionAdvancementsAreLoaded(GameTestHelper helper) {
         ResourceLocation root = FarmersElation.id("root");
@@ -177,17 +178,31 @@ public final class ProgressionAdvancementGameTests {
         helper.succeed();
     }
 
-    /** 술 자체나 덴푸라, 반죽만 입힌 생선은 안주 요리가 아니고, 하나로 첫 과제를, 여섯 가지를 모두 얻어야 목표를 받는다. */
+    /** 술 자체나 덴푸라, 반죽만 입힌 생선은 안주 요리가 아니고, 하나로 첫 과제를, 여덟 가지를 모두 얻어야 목표를 받는다. */
     @GameTest(template = "empty_5x4x5")
     public static void tavernGoalNeedsEveryDish(GameTestHelper helper) {
         ServerPlayer player = player(helper);
-        for (ItemLike other : List.of(ModItems.BEER.get(), ModItems.PEAR_WINE.get(), ModItems.BATTERED_FISH.get(), ModItems.TEMPURA.get())) {
+        for (ItemLike other : List.of(ModItems.BEER.get(), ModItems.PEAR_WINE.get(), ModItems.BATTERED_FISH.get(), ModItems.PAJEON_BATTER.get(),
+                ModItems.TEMPURA.get())) {
             obtain(player, new ItemStack(other));
             helper.assertFalse(done(player, advancement(helper, "cooking/tavern_dish")), "안주 요리가 아니다: " + other);
         }
         needsEvery(helper, player, "cooking/tavern_dish", "cooking/tavern_table", List.of(ModItems.FRIED_FISH.get(),
                 ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(), ModItems.PEAR_WINE_CHICKEN.get(),
-                ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get()));
+                ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get(), ModItems.CHEONGJU_COD.get(), ModItems.PAJEON.get()));
+        helper.succeed();
+    }
+
+    /** 술밑은 아직 술이 아니고, 막걸리 하나로 첫 과제를, 청주까지 얻어야 목표를 받는다. 맥주와 과일주는 쌀 술이 아니다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void riceWineGoalNeedsBoth(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        for (ItemLike other : List.of(ModItems.RICE_MASH.get(), ModItems.CLEAR_RICE_MASH.get(), ModItems.BEER.get(), ModItems.PEAR_WINE.get())) {
+            obtain(player, new ItemStack(other));
+            helper.assertFalse(done(player, advancement(helper, "brewing/first_rice_wine")), "쌀 술이 아니다: " + other);
+        }
+        needsEvery(helper, player, "brewing/first_rice_wine", "brewing/every_rice_wine",
+                List.of(ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get()));
         helper.succeed();
     }
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_makgeolli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:makgeolli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:pajeon_batter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_makgeolli"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:pajeon_batter"
+    ]
+  }
+}

@@ -96,9 +96,9 @@ public final class VintnerGameTests {
         helper.succeed();
     }
 
-    /** 신참은 홉 20개를 사고, 견습은 맥주·밀맥주를 에메랄드 하나에, 숙련은 흑맥주·사과주를, 전문가는 배주·복숭아주를 둘에 판다. */
+    /** 신참은 홉 20개를 사고, 견습은 맥주·밀맥주·막걸리를 에메랄드 하나에, 숙련은 흑맥주·사과주·청주를, 전문가는 배주·복숭아주를 둘에 판다. */
     @GameTest(template = "empty_5x4x5")
-    public static void vintnerTradesHopsBeerAndFruitWine(GameTestHelper helper) {
+    public static void vintnerTradesHopsBeerFruitAndRiceWine(GameTestHelper helper) {
         var trades = VillagerTrades.TRADES.get(ModVillagers.VINTNER.get());
         helper.assertTrue(offers(helper, trades.get(1)).stream().anyMatch(o -> o.getCostA().is(ModItems.HOPS.get())
                 && o.getCostA().getCount() == 20 && o.getResult().is(Items.EMERALD)), "신참: 홉 20");
@@ -106,6 +106,8 @@ public final class VintnerGameTests {
         helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.DARK_BEER.get(), 2), "숙련: 흑맥주");
         helper.assertTrue(sellsDrink(offers(helper, trades.get(2)), ModItems.WHEAT_BEER.get(), 1), "견습: 밀맥주");
         helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.APPLE_CIDER.get(), 2), "숙련: 사과주");
+        helper.assertTrue(sellsDrink(offers(helper, trades.get(2)), ModItems.MAKGEOLLI.get(), 1), "견습: 막걸리");
+        helper.assertTrue(sellsDrink(offers(helper, trades.get(3)), ModItems.CHEONGJU.get(), 2), "숙련: 청주");
         List<MerchantOffer> expert = offers(helper, trades.get(4));
         helper.assertTrue(sellsDrink(expert, ModItems.PEAR_WINE.get(), 2) && sellsDrink(expert, ModItems.PEACH_WINE.get(), 2), "전문가: 배주·복숭아주");
         helper.succeed();

@@ -325,8 +325,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "The Barley Kitchen", "Obtain roasted barley, barley tea, barley bread, barley rice and beef barley soup",
                     "japanese_dish", "Itadakimasu", "Obtain a Japanese dish",
                     "japanese_table", "A Japanese Table", "Obtain onigiri, udon, ramen, tonkatsu, katsudon and tempura",
-                    "tavern_dish", "Something to Go with It", "Obtain a dish made with beer or fruit wine",
-                    "tavern_table", "The Tavern Table", "Obtain beer-battered fish, dark beer beef stew, cider-braised pork, pear wine chicken, peach wine salmon and beer cheese soup",
+                    "tavern_dish", "Something to Go with It", "Obtain a dish made with beer, fruit wine or rice wine",
+                    "tavern_table", "The Tavern Table", "Obtain beer-battered fish, dark beer beef stew, cider-braised pork, pear wine chicken, peach wine salmon, beer cheese soup, cheongju-steamed cod and pajeon",
                     "grapes", "Grape Harvest", "Pick grapes",
                     "bottled_wine", "First Bottling", "Bottle a wine",
                     "vintage_wine", "Vintage", "Obtain a vintage wine (aged 30 days)",
@@ -335,6 +335,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "every_beer", "Light and Dark", "Obtain beer, wheat beer and dark beer",
                     "first_fruit_wine", "Orchard in a Glass", "Ferment fruit juice into apple cider, pear wine or peach wine",
                     "every_fruit_wine", "The Orchard Cellar", "Obtain apple cider, pear wine and peach wine",
+                    "first_rice_wine", "Rice in a Bowl, Rice in a Cup", "Ferment rice mash into makgeolli or cheongju",
+                    "every_rice_wine", "Cloudy Cup, Clear Cup", "Obtain makgeolli and cheongju",
                     "volcanic_soil", "Burning Ground", "Obtain volcanic soil",
                     "nether_crops", "Fields of Fire", "Harvest a Nether crop",
                     "nether_greenhouse", "Glass Against the Heat", "Obtain Nether greenhouse glass",
@@ -448,6 +450,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.PEAR_WINE_CHICKEN.get(), "Pear Wine Chicken");
             add(ModItems.PEACH_WINE_SALMON.get(), "Peach Wine Salmon");
             add(ModItems.BEER_CHEESE_SOUP.get(), "Beer Cheese Soup");
+            add(ModItems.CHEONGJU_COD.get(), "Cheongju-Steamed Cod");
+            add(ModItems.PAJEON_BATTER.get(), "Pajeon Batter");
+            add(ModItems.PAJEON.get(), "Pajeon");
             add(ModItems.ONIGIRI.get(), "Onigiri");
             add(ModItems.UDON.get(), "Udon");
             add(ModItems.RAMEN.get(), "Ramen");
@@ -1091,8 +1096,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "barley_kitchen", "보리밭 부엌", "볶은 보리, 보리차, 보리빵, 보리밥, 소고기 보리 수프를 모두 얻는다",
                     "japanese_dish", "잘 먹겠습니다", "일본 요리를 하나 얻는다",
                     "japanese_table", "일식 한 상", "주먹밥, 우동, 라멘, 돈카츠, 가츠동, 덴푸라를 모두 얻는다",
-                    "tavern_dish", "술에는 안주", "맥주나 과일주를 넣은 안주 요리를 하나 얻는다",
-                    "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프를 모두 얻는다",
+                    "tavern_dish", "술에는 안주", "맥주, 과일주, 쌀 술을 넣은 안주 요리를 하나 얻는다",
+                    "tavern_table", "선술집 한 상", "맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프, 청주 대구찜, 파전을 모두 얻는다",
                     "grapes", "포도 수확", "포도를 딴다",
                     "bottled_wine", "첫 병입", "와인을 병에 담는다",
                     "vintage_wine", "빈티지", "빈티지 와인(30일 숙성)을 얻는다",
@@ -1101,6 +1106,8 @@ abstract class ModLanguageProvider extends LanguageProvider {
                     "every_beer", "밝은 잔, 어두운 잔", "맥주, 밀맥주, 흑맥주를 모두 얻는다",
                     "first_fruit_wine", "한 잔의 과수원", "과일 주스를 발효시켜 사과주, 배주, 복숭아주 중 하나를 빚는다",
                     "every_fruit_wine", "과수원 술 창고", "사과주, 배주, 복숭아주를 모두 얻는다",
+                    "first_rice_wine", "쌀로 빚은 한 사발", "술밑을 발효시켜 막걸리나 청주를 빚는다",
+                    "every_rice_wine", "흐린 술, 맑은 술", "막걸리와 청주를 모두 얻는다",
                     "volcanic_soil", "타오르는 땅", "화산 토양을 얻는다",
                     "nether_crops", "불의 밭", "네더 작물을 거둔다",
                     "nether_greenhouse", "열기를 막는 유리", "네더 온실 유리를 얻는다",
@@ -1214,6 +1221,9 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.PEAR_WINE_CHICKEN.get(), "배주 닭고기 조림");
             add(ModItems.PEACH_WINE_SALMON.get(), "복숭아주 연어 조림");
             add(ModItems.BEER_CHEESE_SOUP.get(), "밀맥주 치즈 수프");
+            add(ModItems.CHEONGJU_COD.get(), "청주 대구찜");
+            add(ModItems.PAJEON_BATTER.get(), "파전 반죽");
+            add(ModItems.PAJEON.get(), "파전");
             add(ModItems.ONIGIRI.get(), "주먹밥");
             add(ModItems.UDON.get(), "우동");
             add(ModItems.RAMEN.get(), "라멘");

@@ -18,8 +18,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -28,7 +30,7 @@ import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 
-/** 안주 요리: 맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프. */
+/** 안주 요리: 맥주 반죽 생선튀김, 흑맥주 소고기 스튜, 사과주 돼지고기 조림, 배주 닭고기 조림, 복숭아주 연어 조림, 밀맥주 치즈 수프, 청주 대구찜, 파전. */
 @GameTestHolder(FarmersElation.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class TavernFoodGameTests {
@@ -80,7 +82,7 @@ public final class TavernFoodGameTests {
         helper.succeed();
     }
 
-    /** 냄비에서 술을 넣은 요리 다섯을 끓인다. 술이 없으면 안 되고, 그릇이 남으며, 효과는 있지만 어지럽지 않다. */
+    /** 냄비에서 술을 넣은 요리 여섯을 끓인다. 술이 없으면 안 되고, 그릇이 남으며, 효과는 있지만 어지럽지 않다. */
     @GameTest(template = "empty_5x4x5")
     public static void tavernPotDishes(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -95,15 +97,38 @@ public final class TavernFoodGameTests {
                 ModItems.PEACH_WINE_SALMON.get(), 1);
         assertStack(helper, cook(level, of(ModItems.CHEESE_SLICE.get()), of(ModItems.BUTTER.get()), onion.copy(), of(ModItems.WHEAT_BEER.get())),
                 ModItems.BEER_CHEESE_SOUP.get(), 1);
+        assertStack(helper, cook(level, of(Items.COD), of(ModItems.RADISH.get()), of(ModItems.GREEN_ONION.get()), of(ModItems.CHEONGJU.get())),
+                ModItems.CHEONGJU_COD.get(), 1);
         helper.assertFalse(cook(level, of(Items.BEEF), of(Items.CARROT), of(Items.POTATO), onion.copy())
                 .is(ModItems.DARK_BEER_BEEF_STEW.get()), "흑맥주가 있어야 한다");
         for (Item dish : List.of(ModItems.DARK_BEER_BEEF_STEW.get(), ModItems.CIDER_BRAISED_PORK.get(),
-                ModItems.PEAR_WINE_CHICKEN.get(), ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get())) {
+                ModItems.PEAR_WINE_CHICKEN.get(), ModItems.PEACH_WINE_SALMON.get(), ModItems.BEER_CHEESE_SOUP.get(),
+                ModItems.CHEONGJU_COD.get())) {
             helper.assertTrue(of(dish).getCraftingRemainingItem().is(Items.BOWL), "그릇이 남는다: " + dish);
             var effects = food(dish).effects();
             helper.assertTrue(effects.stream().anyMatch(e -> e.effect().is(dish == ModItems.BEER_CHEESE_SOUP.get()
                     ? ModEffects.COMFORT : ModEffects.NOURISHMENT)), "효과: " + dish);
             helper.assertFalse(effects.stream().anyMatch(e -> e.effect().is(MobEffects.CONFUSION)), "어지럽지 않다: " + dish);
+        }
+        helper.succeed();
+    }
+
+    /** 밀가루, 달걀, 대파 둘을 막걸리로 개면 파전 반죽 둘과 빈 병이 나오고, 화로·훈연기·모닥불에서 파전이 된다. 청주로는 안 된다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void makgeolliBatterFriesIntoPajeon(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack flour = of(ModItems.WHEAT_FLOUR.get()), egg = of(Items.EGG), onion = of(ModItems.GREEN_ONION.get());
+        CraftingInput batter = CraftingInput.of(3, 2, List.of(flour, egg, onion, onion.copy(), of(ModItems.MAKGEOLLI.get()), ItemStack.EMPTY));
+        assertStack(helper, craft(level, batter), ModItems.PAJEON_BATTER.get(), 2);
+        helper.assertTrue(level.getRecipeManager().getRemainingItemsFor(RecipeType.CRAFTING, batter, level).stream()
+                .filter(s -> s.is(Items.GLASS_BOTTLE)).count() == 1, "막걸리 빈 병이 남는다");
+        helper.assertTrue(craft(level, CraftingInput.of(3, 2, List.of(flour, egg, onion, onion.copy(), of(ModItems.CHEONGJU.get()),
+                ItemStack.EMPTY))).isEmpty(), "청주로는 반죽하지 않는다");
+        SingleRecipeInput raw = new SingleRecipeInput(of(ModItems.PAJEON_BATTER.get()));
+        for (RecipeType<? extends AbstractCookingRecipe> type : List.of(RecipeType.SMELTING, RecipeType.SMOKING, RecipeType.CAMPFIRE_COOKING)) {
+            ItemStack cooked = level.getRecipeManager().getRecipeFor(type, raw, level)
+                    .map(r -> r.value().assemble(raw, level.registryAccess())).orElse(ItemStack.EMPTY);
+            assertStack(helper, cooked, ModItems.PAJEON.get(), 1);
         }
         helper.succeed();
     }
