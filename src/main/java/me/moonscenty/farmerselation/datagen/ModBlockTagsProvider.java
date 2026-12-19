@@ -48,6 +48,12 @@ final class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.SMALL_FLOWERS).add(set.bush().get());
         }
 
+        // 통파이와 연회 요리: FD 파이·연회 블록 태그 (아이템 태그와 같다).
+        tag(ModTags.Blocks.PIES).add(ModBlocks.CHERRY_PIE.get(), ModBlocks.SOUL_BERRY_PIE.get(), ModBlocks.CRIMSON_APPLE_PIE.get(),
+                ModBlocks.STARLIGHT_BERRY_PIE.get());
+        tag(ModTags.Blocks.FEASTS).add(ModBlocks.WINE_BRAISED_BEEF_BLOCK.get(), ModBlocks.CHEESE_PLATTER_BLOCK.get(),
+                ModBlocks.SEAFOOD_PLATTER_BLOCK.get());
+
         // 과일나무: 열매 잎은 잎(괭이로 빨리 캐고, 나무가 자랄 때 덮어쓴다), 묘목은 묘목.
         for (FruitTreeSet tree : FruitTreeSet.ALL) {
             tag(BlockTags.LEAVES).add(tree.leaves().get());

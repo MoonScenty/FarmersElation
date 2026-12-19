@@ -2,6 +2,20 @@
   "values": [
     "farmerselation:desert_fruit_salad",
     "farmerselation:fig_tart",
-    "farmerselation:date_honey_bar"
+    "farmerselation:date_honey_bar",
+    "farmerselation:donut",
+    "farmerselation:cherry_pie_slice",
+    "farmerselation:peach_compote",
+    "farmerselation:steamed_pear",
+    "farmerselation:soul_berry_pie_slice",
+    "farmerselation:crimson_apple_pie_slice",
+    "farmerselation:starlight_berry_pie_slice",
+    "farmerselation:galaxy_cake",
+    "farmerselation:galaxy_cake_slice",
+    "farmerselation:dragon_berry_tart",
+    "farmerselation:starlight_ice_cream",
+    "farmerselation:void_ice_cream",
+    "farmerselation:chorus_jelly",
+    "farmerselation:chorus_fruit_salad"
   ]
 }

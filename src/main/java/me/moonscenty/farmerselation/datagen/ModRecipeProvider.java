@@ -44,6 +44,8 @@ import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.ItemStack;
@@ -76,6 +78,7 @@ final class ModRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         desertCropFoods(output);
+        wildCropCutting(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
         milling(output, "wheat_flour", SizedIngredient.of(Items.WHEAT, 2), ModItems.WHEAT_FLOUR.get(), 2);
 
@@ -249,6 +252,10 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.INFERNAL_PUMPKIN.get()), Ingredient.of(KNIVES),
                         ModItems.INFERNAL_PUMPKIN_SLICE.get(), 4)
                 .build(output, FarmersElation.id("cutting/infernal_pumpkin"));
+        // 멜론은 FD가 바닐라 수박을 썰듯 조각 아홉.
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.LAVA_MELON.get()), Ingredient.of(KNIVES),
+                        ModItems.LAVA_MELON_SLICE.get(), 9)
+                .build(output, FarmersElation.id("cutting/lava_melon"));
         // 엔드 줄기 작물: 네더와 같다. 중력호박 하나에 씨앗 넷·조각 넷, 별빛멜론 조각 하나에 씨앗 하나, 조각 아홉이면 별빛멜론.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.GRAVITY_PUMPKIN_SEEDS.get(), 4)
                 .requires(ModItems.GRAVITY_PUMPKIN.get())
@@ -266,6 +273,9 @@ final class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.GRAVITY_PUMPKIN.get()), Ingredient.of(KNIVES),
                         ModItems.GRAVITY_PUMPKIN_SLICE.get(), 4)
                 .build(output, FarmersElation.id("cutting/gravity_pumpkin"));
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.STARLIGHT_MELON.get()), Ingredient.of(KNIVES),
+                        ModItems.STARLIGHT_MELON_SLICE.get(), 9)
+                .build(output, FarmersElation.id("cutting/starlight_melon"));
         // 구운 잿빛 버섯: 구운 잿빛 감자처럼 화로·훈연기·모닥불에서.
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.ASH_MUSHROOM.get()), RecipeCategory.FOOD,
                         ModItems.ROASTED_ASH_MUSHROOM.get(), 0.35F, 200)
@@ -1591,12 +1601,44 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.DRIED_DATE.get(), ModItems.DRIED_FIG.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/dried_fruit_pilaf"));
-        // FD 도마: 야생 사막 작물을 FD 야생 작물처럼 썰면 심을 것과 염료가 나온다.
-        cutWildCrop(output, "wild_date", ModItems.WILD_DATE.get(), ModItems.DATE_PIT.get(), ModItems.DATE.get(), Items.BROWN_DYE);
-        cutWildCrop(output, "wild_dragon_fruit", ModItems.WILD_DRAGON_FRUIT.get(), ModItems.DRAGON_FRUIT_SEEDS.get(),
-                ModItems.DRAGON_FRUIT.get(), Items.MAGENTA_DYE);
-        cutWildCrop(output, "wild_fig", ModItems.WILD_FIG.get(), ModItems.FIG_SEEDS.get(), ModItems.FIG.get(), Items.PURPLE_DYE);
-        cutWildCrop(output, "wild_aloe", ModItems.WILD_ALOE.get(), ModItems.ALOE.get(), ModItems.ALOE.get(), Items.GREEN_DYE);
+    }
+
+    /** 야생 작물과 야생 포도 덤불을 썰 때 나오는 염료: 꽃이나 열매 색을 따른다. */
+    private static final Map<DyeColor, List<String>> WILD_CROP_DYES = Map.ofEntries(
+            Map.entry(DyeColor.WHITE, List.of("garlic", "green_onion", "starlight_wheat")),
+            Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
+            Map.entry(DyeColor.BLACK, List.of("black_grape")),
+            Map.entry(DyeColor.BROWN, List.of("date")),
+            Map.entry(DyeColor.RED, List.of("chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
+                    "crimson_grape")),
+            Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
+            Map.entry(DyeColor.YELLOW, List.of("corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+                    "starflower_herb", "muscat_grape")),
+            Map.entry(DyeColor.LIME, List.of("soybean", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("aloe", "ender_pepper")),
+            Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
+            Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
+                    "crystal_lotus_root", "frost_grape")),
+            Map.entry(DyeColor.BLUE, List.of("blue_flame_pepper", "void_mushroom", "starlight_grape")),
+            Map.entry(DyeColor.PURPLE, List.of("fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
+                    "void_grape")),
+            Map.entry(DyeColor.MAGENTA, List.of("radish", "dragon_fruit", "galaxy_mushroom")),
+            Map.entry(DyeColor.PINK, List.of("starlight_strawberry", "dragon_berry", "pink_grape")));
+
+    /** FD 도마: 모든 야생 작물과 포도 덤불을 FD 야생 작물처럼 썬다. 염료를 정하지 않은 작물이 있으면 데이터 생성이 멈춘다. */
+    private static void wildCropCutting(RecipeOutput output) {
+        for (CropSet set : CropSet.ALL) {
+            cutWildCrop(output, "wild_" + set.name(), set.wild().get(), set.seed().get(), set.product().get(), wildCropDye(set.name()));
+        }
+        for (GrapeBushSet set : GrapeBushSet.ALL) {
+            cutWildCrop(output, set.name() + "_bush", set.bush().get(), set.grape().get(), set.grape().get(), wildCropDye(set.name()));
+        }
+    }
+
+    private static Item wildCropDye(String crop) {
+        return WILD_CROP_DYES.entrySet().stream().filter(e -> e.getValue().contains(crop)).findFirst()
+                .map(e -> (Item) DyeItem.byColor(e.getKey()))
+                .orElseThrow(() -> new IllegalStateException("야생 작물 염료가 없음: " + crop));
     }
 
     /** 야생 작물 하나를 칼로 썰어 심을 것 1, 20%로 수확물 1 (FD 야생 토마토와 같다), 염료 1. */

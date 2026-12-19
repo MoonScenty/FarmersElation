@@ -1,0 +1,24 @@
+{
+  "values": [
+    "farmerselation:french_fries",
+    "farmerselation:fried_chicken",
+    "farmerselation:onion_rings",
+    "farmerselation:popcorn",
+    "farmerselation:steamed_dumpling",
+    "farmerselation:steamed_bun",
+    "farmerselation:steamed_corn",
+    "farmerselation:rice_cake",
+    "farmerselation:jerky",
+    "farmerselation:cheese_sandwich",
+    "farmerselation:grilled_cheese_sandwich",
+    "farmerselation:jam_toast",
+    "farmerselation:butter_potato",
+    "farmerselation:cheese_pizza_slice",
+    "farmerselation:mushroom_pizza_slice",
+    "farmerselation:smoked_meat_pizza_slice",
+    "farmerselation:flame_pepper_fritters",
+    "farmerselation:blaze_popcorn",
+    "farmerselation:void_potato_fries",
+    "farmerselation:starlight_croissant"
+  ]
+}

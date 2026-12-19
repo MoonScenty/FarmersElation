@@ -2,6 +2,18 @@
   "values": [
     "farmerselation:dragon_fruit_juice",
     "farmerselation:aloe_juice",
-    "farmerselation:dragon_fruit_smoothie"
+    "farmerselation:dragon_fruit_smoothie",
+    "farmerselation:apple_juice",
+    "farmerselation:orange_juice",
+    "farmerselation:peach_juice",
+    "farmerselation:lemon_juice",
+    "farmerselation:grape_juice",
+    "farmerselation:lemon_tea",
+    "farmerselation:lava_melon_juice",
+    "farmerselation:dragon_juice",
+    "farmerselation:young_wine",
+    "farmerselation:aged_wine",
+    "farmerselation:bottled_wine",
+    "farmerselation:glass_of_wine"
   ]
 }

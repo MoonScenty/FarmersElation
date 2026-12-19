@@ -196,6 +196,39 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.Items.DRINKS).add(ModItems.DRAGON_FRUIT_JUICE.get(), ModItems.ALOE_JUICE.get(), ModItems.DRAGON_FRUIT_SMOOTHIE.get());
         tag(ModTags.Items.SWEETS).add(ModItems.DESERT_FRUIT_SALAD.get(), ModItems.FIG_TART.get(), ModItems.DATE_HONEY_BAR.get());
         tag(Tags.Items.FOODS_SOUP).add(ModItems.DATE_MUTTON_STEW.get(), ModItems.ALOE_CHICKEN_SOUP.get());
+        // 나머지 요리의 FD 음식 분류. 그릇 요리와 고기 요리는 식사, 손에 들고 먹는 것은 간식, 과일 디저트와 과자는 단것.
+        // 절임·김치(반찬)와 말린 과일, 날것과 그대로 구운 작물·고기는 FD처럼 넣지 않는다.
+        tag(ModTags.Items.MEALS).add(ModItems.FLAME_PEPPER_STEW.get(), ModItems.MAGMA_TOMATO_PASTA.get(),
+                ModItems.INFERNAL_SPICY_STEW.get(), ModItems.BLUE_FLAME_PEPPER_NOODLES.get(), ModItems.SOUL_MUSHROOM_STEW.get(),
+                ModItems.INFERNAL_PUMPKIN_SOUP.get(), ModItems.WARPED_SALAD.get(), ModItems.HOGLIN_BARBECUE.get(),
+                ModItems.VOID_POTATO_SOUP.get(), ModItems.VOID_MUSHROOM_STEW.get(), ModItems.GRAVITY_PUMPKIN_SOUP.get(),
+                ModItems.ENDER_PEPPER_FRIED_RICE.get(), ModItems.CHORUS_TOMATO_PASTA.get(),
+                ModItems.GALAXY_MUSHROOM_RISOTTO.get(), ModItems.END_SPECIAL_MEAL.get());
+        tag(ModTags.Items.MEALS).add(ModItems.WINE_BRAISED_BEEF.get(), ModItems.CHEESE_PLATTER.get(),
+                ModItems.SEAFOOD_PLATTER.get(), ModItems.KIMCHI_JJIGAE.get(), ModItems.KIMCHI_FRIED_RICE.get(),
+                ModItems.DOENJANG_JJIGAE.get(), ModItems.TTEOKBOKKI.get(), ModItems.CHEESE_TTEOKBOKKI.get(),
+                ModItems.BIBIMBAP.get(), ModItems.SOY_SAUCE_EGG_RICE.get(), ModItems.BULGOGI.get(), ModItems.JEYUK.get(),
+                ModItems.KALGUKSU.get(), ModItems.BIBIM_GUKSU.get(), ModItems.CREAM_PASTA.get(), ModItems.CHEESE_OMELETTE.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.FRENCH_FRIES.get(), ModItems.FRIED_CHICKEN.get(), ModItems.ONION_RINGS.get(),
+                ModItems.POPCORN.get(), ModItems.STEAMED_DUMPLING.get(), ModItems.STEAMED_BUN.get(), ModItems.STEAMED_CORN.get(),
+                ModItems.RICE_CAKE.get(), ModItems.JERKY.get(), ModItems.CHEESE_SANDWICH.get(),
+                ModItems.GRILLED_CHEESE_SANDWICH.get(), ModItems.JAM_TOAST.get(), ModItems.BUTTER_POTATO.get(),
+                ModItems.CHEESE_PIZZA_SLICE.get(), ModItems.MUSHROOM_PIZZA_SLICE.get(), ModItems.SMOKED_MEAT_PIZZA_SLICE.get(),
+                ModItems.FLAME_PEPPER_FRITTERS.get(), ModItems.BLAZE_POPCORN.get(), ModItems.VOID_POTATO_FRIES.get(),
+                ModItems.STARLIGHT_CROISSANT.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.DONUT.get(), ModItems.CHERRY_PIE_SLICE.get(), ModItems.PEACH_COMPOTE.get(),
+                ModItems.STEAMED_PEAR.get(), ModItems.SOUL_BERRY_PIE_SLICE.get(), ModItems.CRIMSON_APPLE_PIE_SLICE.get(),
+                ModItems.STARLIGHT_BERRY_PIE_SLICE.get(), ModItems.GALAXY_CAKE.get(), ModItems.GALAXY_CAKE_SLICE.get(),
+                ModItems.DRAGON_BERRY_TART.get(), ModItems.STARLIGHT_ICE_CREAM.get(), ModItems.VOID_ICE_CREAM.get(),
+                ModItems.CHORUS_JELLY.get(), ModItems.CHORUS_FRUIT_SALAD.get());
+        tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
+                ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
+                ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),
+                ModItems.AGED_WINE.get(), ModItems.BOTTLED_WINE.get(), ModItems.GLASS_OF_WINE.get());
+        tag(ModTags.Items.PIES).add(ModItems.CHERRY_PIE.get(), ModItems.SOUL_BERRY_PIE.get(), ModItems.CRIMSON_APPLE_PIE.get(),
+                ModItems.STARLIGHT_BERRY_PIE.get());
+        tag(ModTags.Items.FEASTS).add(ModItems.WINE_BRAISED_BEEF_BLOCK.get(), ModItems.CHEESE_PLATTER_BLOCK.get(),
+                ModItems.SEAFOOD_PLATTER_BLOCK.get());
 
         // 튀김솥에 부을 수 있는 식용유.
         tag(DeepFryerBlockEntity.COOKING_OILS).add(ModItems.OLIVE_OIL.get(), ModItems.NETHER_COOKING_OIL.get(),

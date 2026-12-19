@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "farmerselation:starlight_melon"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 9,
+        "id": "farmerselation:starlight_melon_slice"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  }
+}
