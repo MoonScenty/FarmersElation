@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blueberry_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:blueberry_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:blueberry_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blueberry_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:blueberry_from_crate"
+    ]
+  }
+}

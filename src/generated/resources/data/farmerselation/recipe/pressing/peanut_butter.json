@@ -1,0 +1,16 @@
+{
+  "type": "farmerselation:pressing",
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "farmerselation:roasted_peanuts"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:peanut_butter"
+  }
+}

@@ -13,6 +13,11 @@
     "farmerselation:cucumber_seeds",
     "farmerselation:hop_seeds",
     "farmerselation:tea_seeds",
-    "farmerselation:green_coffee_beans"
+    "farmerselation:green_coffee_beans",
+    "farmerselation:sweet_potato",
+    "farmerselation:eggplant_seeds",
+    "farmerselation:peanut",
+    "farmerselation:sesame",
+    "farmerselation:blueberry"
   ]
 }

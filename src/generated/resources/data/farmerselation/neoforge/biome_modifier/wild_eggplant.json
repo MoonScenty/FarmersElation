@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_eggplant",
+  "features": "farmerselation:patch_wild_eggplant",
+  "step": "vegetal_decoration"
+}

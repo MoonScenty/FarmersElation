@@ -11,6 +11,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "blueberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:blueberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "chili_pepper": {
       "conditions": {
         "items": [
@@ -46,6 +56,16 @@
         "items": [
           {
             "items": "farmerselation:cucumber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "eggplant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:eggplant"
           }
         ]
       },
@@ -101,11 +121,31 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "peanut": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:peanut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "radish": {
       "conditions": {
         "items": [
           {
             "items": "farmerselation:radish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sesame": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sesame"
           }
         ]
       },
@@ -126,6 +166,16 @@
         "items": [
           {
             "items": "farmerselation:strawberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sweet_potato": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sweet_potato"
           }
         ]
       },
@@ -197,6 +247,21 @@
     ],
     [
       "coffee_cherries"
+    ],
+    [
+      "sweet_potato"
+    ],
+    [
+      "eggplant"
+    ],
+    [
+      "peanut"
+    ],
+    [
+      "sesame"
+    ],
+    [
+      "blueberry"
     ]
   ],
   "rewards": {

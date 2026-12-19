@@ -1,5 +1,11 @@
 {
   "variants": {
+    "contents=blueberry_jam": {
+      "model": "farmerselation:block/preserving_jar_blueberry_jam"
+    },
+    "contents=blueberry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_blueberry_jam_raw"
+    },
     "contents=cherry_jam": {
       "model": "farmerselation:block/preserving_jar_cherry_jam"
     },

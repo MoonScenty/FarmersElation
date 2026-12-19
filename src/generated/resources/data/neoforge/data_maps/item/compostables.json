@@ -42,6 +42,9 @@
     "farmerselation:blue_flame_pepper_seeds": {
       "chance": 0.3
     },
+    "farmerselation:blueberry": {
+      "chance": 0.65
+    },
     "farmerselation:cherry": {
       "chance": 0.65
     },
@@ -103,6 +106,12 @@
       "chance": 0.65
     },
     "farmerselation:dragon_fruit_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:eggplant": {
+      "chance": 0.65
+    },
+    "farmerselation:eggplant_seeds": {
       "chance": 0.3
     },
     "farmerselation:ender_pepper": {
@@ -240,6 +249,9 @@
     "farmerselation:peach_sapling": {
       "chance": 0.3
     },
+    "farmerselation:peanut": {
+      "chance": 0.65
+    },
     "farmerselation:pear": {
       "chance": 0.65
     },
@@ -254,6 +266,9 @@
     },
     "farmerselation:radish_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:sesame": {
+      "chance": 0.65
     },
     "farmerselation:soul_berry": {
       "chance": 0.65
@@ -302,6 +317,9 @@
     },
     "farmerselation:strawberry_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:sweet_potato": {
+      "chance": 0.65
     },
     "farmerselation:tea_leaves": {
       "chance": 0.65
@@ -366,6 +384,9 @@
     "farmerselation:wild_blue_flame_pepper": {
       "chance": 0.65
     },
+    "farmerselation:wild_blueberry": {
+      "chance": 0.65
+    },
     "farmerselation:wild_chili_pepper": {
       "chance": 0.65
     },
@@ -394,6 +415,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_dragon_fruit": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_eggplant": {
       "chance": 0.65
     },
     "farmerselation:wild_ender_pepper": {
@@ -441,7 +465,13 @@
     "farmerselation:wild_napa_cabbage": {
       "chance": 0.65
     },
+    "farmerselation:wild_peanut": {
+      "chance": 0.65
+    },
     "farmerselation:wild_radish": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_sesame": {
       "chance": 0.65
     },
     "farmerselation:wild_soul_berry": {
@@ -463,6 +493,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_strawberry": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_sweet_potato": {
       "chance": 0.65
     },
     "farmerselation:wild_tea": {

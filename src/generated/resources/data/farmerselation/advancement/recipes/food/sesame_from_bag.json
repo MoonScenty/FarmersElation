@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sesame_bag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:sesame_bag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:sesame_from_bag"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sesame_bag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:sesame_from_bag"
+    ]
+  }
+}

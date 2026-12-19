@@ -160,6 +160,11 @@ final class ModWorldgenProvider extends DatapackBuiltinEntriesProvider {
             new WildPatch("hops", ModBlocks.WILD_HOPS, Blocks.FERN),
             new WildPatch("tea", ModBlocks.WILD_TEA, Blocks.FERN),
             new WildPatch("coffee", ModBlocks.WILD_COFFEE, Blocks.SHORT_GRASS),
+            new WildPatch("sweet_potato", ModBlocks.WILD_SWEET_POTATO, Blocks.SHORT_GRASS),
+            new WildPatch("eggplant", ModBlocks.WILD_EGGPLANT, Blocks.SHORT_GRASS),
+            new WildPatch("peanut", ModBlocks.WILD_PEANUT, Blocks.SHORT_GRASS),
+            new WildPatch("sesame", ModBlocks.WILD_SESAME, Blocks.SHORT_GRASS),
+            new WildPatch("blueberry", ModBlocks.WILD_BLUEBERRY, Blocks.FERN),
             // 사막 작물: 모래 위에, 마른 덤불과 함께.
             new WildPatch("date", ModBlocks.WILD_DATE, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),
             new WildPatch("dragon_fruit", ModBlocks.WILD_DRAGON_FRUIT, Blocks.DEAD_BUSH, RARITY, BlockTags.SAND, false),

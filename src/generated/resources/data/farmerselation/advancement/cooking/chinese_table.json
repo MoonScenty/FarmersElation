@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/chinese_dish",
   "criteria": {
+    "dandan_noodles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:dandan_noodles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "jajangmyeon": {
       "conditions": {
         "items": [
@@ -70,6 +80,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "yuxiang_eggplant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:yuxiang_eggplant"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -106,6 +126,12 @@
     ],
     [
       "jajangmyeon"
+    ],
+    [
+      "yuxiang_eggplant"
+    ],
+    [
+      "dandan_noodles"
     ]
   ],
   "sends_telemetry_event": true

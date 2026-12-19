@@ -171,7 +171,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
     static List<Supplier<? extends ItemLike>> overworldCrops() {
         return List.of(ModItems.GARLIC, ModItems.CHILI_PEPPER, ModItems.CORN, ModItems.BARLEY, ModItems.SOYBEAN, ModItems.STRAWBERRY,
                 ModItems.NAPA_CABBAGE, ModItems.RADISH, ModItems.GREEN_ONION, ModItems.GINGER, ModItems.CUCUMBER, ModItems.HOPS,
-                ModItems.TEA_LEAVES, ModItems.COFFEE_CHERRIES);
+                ModItems.TEA_LEAVES, ModItems.COFFEE_CHERRIES, ModItems.SWEET_POTATO, ModItems.EGGPLANT, ModItems.PEANUT, ModItems.SESAME, ModItems.BLUEBERRY);
     }
 
     /** 사막 작물 (설계 문서 4장): 모래 밭에서 자라는 넷. 모두 모으는 목표에도 쓴다. */
@@ -206,13 +206,13 @@ final class ModAdvancementProvider extends AdvancementProvider {
     /** 디저트 (설계 문서 11.1). 모두면 목표. */
     static List<Supplier<? extends ItemLike>> desserts() {
         return List.of(ModItems.DONUT, ModItems.CHERRY_PIE_SLICE, ModItems.PEACH_COMPOTE, ModItems.CUSTARD_PUDDING, ModItems.CHEESECAKE, ModItems.MACARON,
-                ModItems.CREAM_PUFF, ModItems.TIRAMISU, ModItems.STRAWBERRY_SHORTCAKE);
+                ModItems.CREAM_PUFF, ModItems.TIRAMISU, ModItems.STRAWBERRY_SHORTCAKE, ModItems.BLUEBERRY_MUFFIN);
     }
 
     /** 중국 요리 (설계 문서 11.1). 하나면 과제, 모두면 목표. 두부는 재료라 치지 않는다. */
     static List<Supplier<? extends ItemLike>> chineseDishes() {
         return List.of(ModItems.STEAMED_DUMPLING, ModItems.STEAMED_BUN, ModItems.MAPO_TOFU, ModItems.SWEET_AND_SOUR_PORK, ModItems.MALATANG,
-                ModItems.YANGZHOU_FRIED_RICE, ModItems.JAJANGMYEON);
+                ModItems.YANGZHOU_FRIED_RICE, ModItems.JAJANGMYEON, ModItems.YUXIANG_EGGPLANT, ModItems.DANDAN_NOODLES);
     }
 
     /** 한국 요리 (설계 문서 11.1). 하나면 과제, 모두면 도전. */
@@ -220,7 +220,7 @@ final class ModAdvancementProvider extends AdvancementProvider {
         return List.of(ModItems.BIBIMBAP, ModItems.BULGOGI, ModItems.JEYUK, ModItems.KIMCHI_JJIGAE, ModItems.DOENJANG_JJIGAE,
                 ModItems.TTEOKBOKKI, ModItems.CHEESE_TTEOKBOKKI, ModItems.KIMCHI_FRIED_RICE, ModItems.SOY_SAUCE_EGG_RICE,
                 ModItems.BARLEY_RICE, ModItems.KALGUKSU, ModItems.BIBIM_GUKSU, ModItems.PAJEON, ModItems.RICE_CAKE, ModItems.STEAMED_PEAR,
-                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE);
+                ModItems.KIMBAP, ModItems.CHICKEN_MAYO_RICE, ModItems.BUDAE_JJIGAE, ModItems.JAPCHAE);
     }
 
     /** 장 (설계 문서 11.1). 셋 다면 목표. */

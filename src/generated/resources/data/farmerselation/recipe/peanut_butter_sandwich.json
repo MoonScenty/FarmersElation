@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "item": "farmerselation:peanut_butter"
+    },
+    {
+      "tag": "farmerselation:jams"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:peanut_butter_sandwich"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_sesame",
+  "features": "farmerselation:patch_wild_sesame",
+  "step": "vegetal_decoration"
+}

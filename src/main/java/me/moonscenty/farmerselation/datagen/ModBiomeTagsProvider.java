@@ -68,6 +68,12 @@ final class ModBiomeTagsProvider extends BiomeTagsProvider {
         // 찻잎은 비가 잦은 정글과 벚나무 숲 비탈, 커피는 덥고 볕이 드는 정글과 사바나.
         tag(patch("tea")).addTag(BiomeTags.IS_JUNGLE).add(Biomes.CHERRY_GROVE);
         tag(patch("coffee")).addTag(BiomeTags.IS_JUNGLE).addTag(Tags.Biomes.IS_SAVANNA);
+        // 고구마는 평원과 바람 부는 언덕, 가지는 강가와 초원, 땅콩은 사바나, 참깨는 평원, 블루베리는 서늘한 타이가와 자작나무 숲.
+        tag(patch("sweet_potato")).addTag(Tags.Biomes.IS_PLAINS).addTag(BiomeTags.IS_HILL);
+        tag(patch("eggplant")).addTag(BiomeTags.IS_RIVER).add(Biomes.MEADOW);
+        tag(patch("peanut")).addTag(Tags.Biomes.IS_SAVANNA);
+        tag(patch("sesame")).addTag(Tags.Biomes.IS_PLAINS);
+        tag(patch("blueberry")).addTag(BiomeTags.IS_TAIGA).addTag(Tags.Biomes.IS_BIRCH_FOREST);
         tag(patch("date")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("dragon_fruit")).addTag(Tags.Biomes.IS_DESERT);
         tag(patch("fig")).addTag(Tags.Biomes.IS_DESERT);

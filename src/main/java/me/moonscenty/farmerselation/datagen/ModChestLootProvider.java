@@ -149,6 +149,7 @@ record ModChestLootProvider(HolderLookup.Provider registries) implements LootTab
                         .add(count(ModItems.PRETZEL.get(), 2, 4, 4))
                         .add(count(ModItems.BAGEL.get(), 2, 4, 4))
                         .add(count(ModItems.MACARON.get(), 2, 5, 2))
+                        .add(count(ModItems.BLUEBERRY_MUFFIN.get(), 1, 3, 3))
                         .add(count(ModItems.CREAM_PUFF.get(), 1, 3, 3))
                         .add(count(ModItems.CHOCOLATE.get(), 1, 3, 3))
                         .add(count(Items.PUMPKIN_PIE, 1, 2, 3))));

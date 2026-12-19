@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmerselation:eggplant"
+    },
+    {
+      "item": "farmerselation:eggplant"
+    },
+    {
+      "tag": "c:foods/raw_pork"
+    },
+    {
+      "item": "farmerselation:gochujang"
+    },
+    {
+      "item": "farmerselation:garlic"
+    },
+    {
+      "item": "farmerselation:green_onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmerselation:yuxiang_eggplant"
+  }
+}

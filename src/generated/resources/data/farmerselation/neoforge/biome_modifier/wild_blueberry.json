@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_blueberry",
+  "features": "farmerselation:patch_wild_blueberry",
+  "step": "vegetal_decoration"
+}

@@ -19,7 +19,12 @@
               "farmerselation:cucumber",
               "farmerselation:hops",
               "farmerselation:tea_leaves",
-              "farmerselation:coffee_cherries"
+              "farmerselation:coffee_cherries",
+              "farmerselation:sweet_potato",
+              "farmerselation:eggplant",
+              "farmerselation:peanut",
+              "farmerselation:sesame",
+              "farmerselation:blueberry"
             ]
           }
         ]

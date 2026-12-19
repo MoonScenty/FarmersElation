@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:milling",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:sweet_potato"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:sweet_potato_starch"
+  }
+}

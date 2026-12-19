@@ -91,6 +91,7 @@ final class ModRecipeProvider extends RecipeProvider {
         breadsAndDesserts(output);
         roastPig(output);
         teaAndCoffee(output);
+        newCropFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -1905,7 +1906,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .requires(Items.SUGAR)
                 .requires(Tags.Items.EGGS)
-                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get()))
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get()))
                 .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
                 .save(output);
         for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
@@ -2165,6 +2166,110 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/cafe_mocha"));
     }
 
+    /** 고구마, 가지, 땅콩, 참깨, 블루베리 (설계 문서 4.1)로 만드는 재료와 요리. */
+    private void newCropFoods(RecipeOutput output) {
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.SWEET_POTATO.get()), RecipeCategory.FOOD, ModItems.BAKED_SWEET_POTATO.get(), 0.35F, 200)
+                .unlockedBy("has_sweet_potato", has(ModItems.SWEET_POTATO.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.SWEET_POTATO.get()), RecipeCategory.FOOD, ModItems.BAKED_SWEET_POTATO.get(), 0.35F, 100)
+                .unlockedBy("has_sweet_potato", has(ModItems.SWEET_POTATO.get()))
+                .save(output, FarmersElation.id("baked_sweet_potato_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.SWEET_POTATO.get()), RecipeCategory.FOOD, ModItems.BAKED_SWEET_POTATO.get(), 0.35F, 600)
+                .unlockedBy("has_sweet_potato", has(ModItems.SWEET_POTATO.get()))
+                .save(output, FarmersElation.id("baked_sweet_potato_from_campfire_cooking"));
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.EGGPLANT.get()), RecipeCategory.FOOD, ModItems.GRILLED_EGGPLANT.get(), 0.35F, 200)
+                .unlockedBy("has_eggplant", has(ModItems.EGGPLANT.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.EGGPLANT.get()), RecipeCategory.FOOD, ModItems.GRILLED_EGGPLANT.get(), 0.35F, 100)
+                .unlockedBy("has_eggplant", has(ModItems.EGGPLANT.get()))
+                .save(output, FarmersElation.id("grilled_eggplant_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.EGGPLANT.get()), RecipeCategory.FOOD, ModItems.GRILLED_EGGPLANT.get(), 0.35F, 600)
+                .unlockedBy("has_eggplant", has(ModItems.EGGPLANT.get()))
+                .save(output, FarmersElation.id("grilled_eggplant_from_campfire_cooking"));
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.PEANUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_PEANUTS.get(), 0.35F, 200)
+                .unlockedBy("has_peanut", has(ModItems.PEANUT.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.PEANUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_PEANUTS.get(), 0.35F, 100)
+                .unlockedBy("has_peanut", has(ModItems.PEANUT.get()))
+                .save(output, FarmersElation.id("roasted_peanuts_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.PEANUT.get()), RecipeCategory.FOOD, ModItems.ROASTED_PEANUTS.get(), 0.35F, 600)
+                .unlockedBy("has_peanut", has(ModItems.PEANUT.get()))
+                .save(output, FarmersElation.id("roasted_peanuts_from_campfire_cooking"));
+        grilling(output, "baked_sweet_potato", ModItems.SWEET_POTATO.get(), ModItems.BAKED_SWEET_POTATO.get());
+        grilling(output, "grilled_eggplant", ModItems.EGGPLANT.get(), ModItems.GRILLED_EGGPLANT.get());
+        // 당면: 고구마를 맷돌에 갈아 전분을 내고, 물에 반죽해 뽑는다.
+        milling(output, "sweet_potato_starch", SizedIngredient.of(ModItems.SWEET_POTATO.get(), 2), ModItems.SWEET_POTATO_STARCH.get(), 2);
+        output.accept(FarmersElation.id("kneading/glass_noodles"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.SWEET_POTATO_STARCH.get(), 2), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1)),
+                        new ItemStack(ModItems.GLASS_NOODLES.get(), 2), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        output.accept(FarmersElation.id("pressing/sesame_oil"),
+                new PressingRecipe(SizedIngredient.of(ModItems.SESAME.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.SESAME_OIL.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
+        output.accept(FarmersElation.id("pressing/peanut_butter"),
+                new PressingRecipe(SizedIngredient.of(ModItems.ROASTED_PEANUTS.get(), 4), Ingredient.of(Items.GLASS_BOTTLE),
+                        new ItemStack(ModItems.PEANUT_BUTTER.get()), PressingRecipe.DEFAULT_TURNS),
+                null);
+        preserving(output, "blueberry_jam", Ingredient.of(ModItems.BLUEBERRY.get()), ModItems.BLUEBERRY_JAM.get());
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CANDIED_SWEET_POTATO.get(), 2, 200, 1.0F)
+                .addIngredient(ModItems.SWEET_POTATO.get(), 2)
+                .addIngredient(DeepFryerBlockEntity.COOKING_OILS)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(ModItems.SESAME.get())
+                .unlockedByAnyIngredient(ModItems.SWEET_POTATO.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+                .save(output, FarmersElation.id("cooking/candied_sweet_potato"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.JAPCHAE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.GLASS_NOODLES.get())
+                .addIngredient(CommonTags.Items.FOODS_RAW_BEEF)
+                .addIngredient(Items.CARROT)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(ModItems.SOY_SAUCE.get())
+                .addIngredient(ModItems.SESAME_OIL.get())
+                .unlockedByAnyIngredient(ModItems.GLASS_NOODLES.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/japchae"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.YUXIANG_EGGPLANT.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.EGGPLANT.get(), 2)
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ModItems.GOCHUJANG.get())
+                .addIngredient(ModItems.GARLIC.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.EGGPLANT.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/yuxiang_eggplant"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DANDAN_NOODLES.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.RAW_NOODLES.get())
+                .addIngredient(CommonTags.Items.FOODS_RAW_PORK)
+                .addIngredient(ModItems.CHILI_POWDER.get())
+                .addIngredient(ModItems.SESAME.get())
+                .addIngredient(ModItems.ROASTED_PEANUTS.get())
+                .addIngredient(ModItems.GREEN_ONION.get())
+                .unlockedByAnyIngredient(ModItems.SESAME.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/dandan_noodles"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PEANUT_BUTTER_SANDWICH.get(), 2)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(Tags.Items.FOODS_BREAD)
+                .requires(ModItems.PEANUT_BUTTER.get())
+                .requires(ItemTags.create(FarmersElation.id("jams")))
+                .unlockedBy("has_peanut_butter", has(ModItems.PEANUT_BUTTER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_BLUEBERRY_MUFFIN.get(), 2)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(Tags.Items.EGGS)
+                .requires(Items.SUGAR)
+                .requires(ModItems.BLUEBERRY.get(), 2)
+                .unlockedBy("has_blueberry", has(ModItems.BLUEBERRY.get()))
+                .save(output);
+        output.accept(FarmersElation.id("baking/blueberry_muffin"),
+                new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(ModItems.RAW_BLUEBERRY_MUFFIN.get()),
+                        new ItemStack(ModItems.BLUEBERRY_MUFFIN.get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                null);
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2371,24 +2476,24 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /** 야생 작물과 야생 포도 덤불을 썰 때 나오는 염료: 꽃이나 열매 색을 따른다. */
     private static final Map<DyeColor, List<String>> WILD_CROP_DYES = Map.ofEntries(
-            Map.entry(DyeColor.WHITE, List.of("tea", "garlic", "green_onion", "starlight_wheat")),
+            Map.entry(DyeColor.WHITE, List.of("tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
             Map.entry(DyeColor.BLACK, List.of("black_grape")),
             Map.entry(DyeColor.BROWN, List.of("date", "coffee")),
             Map.entry(DyeColor.RED, List.of("chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
-            Map.entry(DyeColor.YELLOW, List.of("corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
+            Map.entry(DyeColor.YELLOW, List.of("peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
             Map.entry(DyeColor.LIME, List.of("soybean", "hops", "white_grape")),
             Map.entry(DyeColor.GREEN, List.of("aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
-            Map.entry(DyeColor.BLUE, List.of("blue_flame_pepper", "void_mushroom", "starlight_grape")),
-            Map.entry(DyeColor.PURPLE, List.of("fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
+            Map.entry(DyeColor.BLUE, List.of("blueberry", "blue_flame_pepper", "void_mushroom", "starlight_grape")),
+            Map.entry(DyeColor.PURPLE, List.of("eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
                     "void_grape")),
-            Map.entry(DyeColor.MAGENTA, List.of("radish", "dragon_fruit", "galaxy_mushroom")),
+            Map.entry(DyeColor.MAGENTA, List.of("sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
             Map.entry(DyeColor.PINK, List.of("starlight_strawberry", "dragon_berry", "pink_grape")));
 
     /** FD 도마: 모든 야생 작물과 포도 덤불을 FD 야생 작물처럼 썬다. 염료를 정하지 않은 작물이 있으면 데이터 생성이 멈춘다. */
@@ -2501,6 +2606,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("hops", 2),
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
+                Map.entry("eggplant", 2),
                 Map.entry("date", 1),
                 Map.entry("dragon_fruit", 2),
                 Map.entry("fig", 2));

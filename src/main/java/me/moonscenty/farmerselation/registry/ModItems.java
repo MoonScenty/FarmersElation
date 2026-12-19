@@ -110,6 +110,67 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WILD_COFFEE = blockItem("wild_coffee", () -> ModBlocks.WILD_COFFEE.get());
     public static final DeferredItem<Item> COFFEE_BEANS = ITEMS.registerSimpleItem("coffee_beans");
     public static final DeferredItem<Item> GROUND_COFFEE = ITEMS.registerSimpleItem("ground_coffee");
+
+    // 고구마, 가지, 땅콩, 참깨, 블루베리 (설계 문서 4.1). 날고구마는 감자처럼 조금 배부르고, 블루베리는 달콤한 열매와 같다.
+    public static final DeferredItem<ItemNameBlockItem> SWEET_POTATO = ITEMS.register("sweet_potato",
+            () -> new ItemNameBlockItem(ModBlocks.SWEET_POTATO_CROP.get(), new Item.Properties().food(Foods.POTATO)));
+    public static final DeferredItem<BlockItem> WILD_SWEET_POTATO = blockItem("wild_sweet_potato", () -> ModBlocks.WILD_SWEET_POTATO.get());
+    public static final DeferredItem<Item> EGGPLANT = ITEMS.registerSimpleItem("eggplant");
+    public static final DeferredItem<ItemNameBlockItem> EGGPLANT_SEEDS = seed("eggplant_seeds", () -> ModBlocks.EGGPLANT_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_EGGPLANT = blockItem("wild_eggplant", () -> ModBlocks.WILD_EGGPLANT.get());
+    public static final DeferredItem<ItemNameBlockItem> PEANUT = ITEMS.register("peanut",
+            () -> new ItemNameBlockItem(ModBlocks.PEANUT_CROP.get(), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
+    public static final DeferredItem<BlockItem> WILD_PEANUT = blockItem("wild_peanut", () -> ModBlocks.WILD_PEANUT.get());
+    public static final DeferredItem<ItemNameBlockItem> SESAME = seed("sesame", () -> ModBlocks.SESAME_CROP.get());
+    public static final DeferredItem<BlockItem> WILD_SESAME = blockItem("wild_sesame", () -> ModBlocks.WILD_SESAME.get());
+    public static final DeferredItem<ItemNameBlockItem> BLUEBERRY = ITEMS.register("blueberry",
+            () -> new ItemNameBlockItem(ModBlocks.BLUEBERRY_CROP.get(), new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final DeferredItem<BlockItem> WILD_BLUEBERRY = blockItem("wild_blueberry", () -> ModBlocks.WILD_BLUEBERRY.get());
+
+    // 그 작물로 만드는 재료와 요리 (설계 문서 10장, 11.1).
+    /** 군고구마: 구운 감자보다 조금 더 달고 든든하다. */
+    public static final DeferredItem<Item> BAKED_SWEET_POTATO = ITEMS.registerSimpleItem("baked_sweet_potato",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
+    /** 고구마 맛탕: 기름과 설탕에 조려 참깨를 뿌렸다. */
+    public static final DeferredItem<Item> CANDIED_SWEET_POTATO = ITEMS.registerSimpleItem("candied_sweet_potato",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5F).build()));
+    public static final DeferredItem<Item> SWEET_POTATO_STARCH = ITEMS.registerSimpleItem("sweet_potato_starch");
+    /** 당면: 고구마 전분을 반죽해 뽑은 국수. 잡채에 쓴다. */
+    public static final DeferredItem<Item> GLASS_NOODLES = ITEMS.registerSimpleItem("glass_noodles");
+    /** 잡채: 당면을 쇠고기, 채소와 함께 간장, 참기름에 볶았다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> JAPCHAE = ITEMS.register("japchae",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> GRILLED_EGGPLANT = ITEMS.registerSimpleItem("grilled_eggplant",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()));
+    /** 어향가지: 가지와 돼지고기를 고추장, 마늘에 볶았다. 영양 공급 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> YUXIANG_EGGPLANT = ITEMS.register("yuxiang_eggplant",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    public static final DeferredItem<Item> ROASTED_PEANUTS = ITEMS.registerSimpleItem("roasted_peanuts",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).fast().build()));
+    public static final DeferredItem<Item> PEANUT_BUTTER = ITEMS.registerSimpleItem("peanut_butter",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> PEANUT_BUTTER_SANDWICH = ITEMS.registerSimpleItem("peanut_butter_sandwich",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.7F).build()));
+    /** 탄탄면: 고춧가루와 참깨 국물에 비빈 국수. 땅콩과 다진 고기를 얹었다. 편안함 3분. 그릇이 남는다. */
+    public static final DeferredItem<ConsumableItem> DANDAN_NOODLES = ITEMS.register("dandan_noodles",
+            () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
+                    new FoodProperties.Builder().nutrition(13).saturationModifier(0.75F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
+    /** 참기름: 압착기로 짠다. 향을 내는 기름이라 튀김솥에는 붓지 않는다. */
+    public static final DeferredItem<Item> SESAME_OIL = ITEMS.registerSimpleItem("sesame_oil",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> BLUEBERRY_JAM = ITEMS.registerSimpleItem("blueberry_jam",
+            new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final DeferredItem<Item> RAW_BLUEBERRY_MUFFIN = ITEMS.registerSimpleItem("raw_blueberry_muffin");
+    public static final DeferredItem<Item> BLUEBERRY_MUFFIN = ITEMS.registerSimpleItem("blueberry_muffin",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).build()));
     /** 녹차: 편안함 3분. 빈 병이 남는다. */
     public static final DeferredItem<DrinkableItem> GREEN_TEA = ITEMS.register("green_tea",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
@@ -1393,6 +1454,11 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> HOPS_CRATE = blockItem("hops_crate", () -> ModBlocks.HOPS_CRATE.get());
     public static final DeferredItem<BlockItem> TEA_LEAVES_CRATE = blockItem("tea_leaves_crate", () -> ModBlocks.TEA_LEAVES_CRATE.get());
     public static final DeferredItem<BlockItem> COFFEE_CHERRIES_CRATE = blockItem("coffee_cherries_crate", () -> ModBlocks.COFFEE_CHERRIES_CRATE.get());
+    public static final DeferredItem<BlockItem> SWEET_POTATO_CRATE = blockItem("sweet_potato_crate", () -> ModBlocks.SWEET_POTATO_CRATE.get());
+    public static final DeferredItem<BlockItem> EGGPLANT_CRATE = blockItem("eggplant_crate", () -> ModBlocks.EGGPLANT_CRATE.get());
+    public static final DeferredItem<BlockItem> PEANUT_CRATE = blockItem("peanut_crate", () -> ModBlocks.PEANUT_CRATE.get());
+    public static final DeferredItem<BlockItem> SESAME_BAG = blockItem("sesame_bag", () -> ModBlocks.SESAME_BAG.get());
+    public static final DeferredItem<BlockItem> BLUEBERRY_CRATE = blockItem("blueberry_crate", () -> ModBlocks.BLUEBERRY_CRATE.get());
     public static final DeferredItem<BlockItem> MAGMA_TOMATO_CRATE = blockItem("magma_tomato_crate", () -> ModBlocks.MAGMA_TOMATO_CRATE.get());
     public static final DeferredItem<BlockItem> ASH_POTATO_CRATE = blockItem("ash_potato_crate", () -> ModBlocks.ASH_POTATO_CRATE.get());
     public static final DeferredItem<BlockItem> GOLDEN_ROOT_CRATE = blockItem("golden_root_crate", () -> ModBlocks.GOLDEN_ROOT_CRATE.get());

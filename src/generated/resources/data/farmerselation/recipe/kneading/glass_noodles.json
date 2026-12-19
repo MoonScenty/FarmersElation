@@ -1,0 +1,17 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "farmerselation:sweet_potato_starch"
+    },
+    {
+      "count": 1,
+      "tag": "c:buckets/water"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:glass_noodles"
+  }
+}

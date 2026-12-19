@@ -147,7 +147,7 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.MAGMA_SYRUP.get(), ModItems.CRIMSON_JAM.get(),
                 ModItems.CHORUS_SYRUP.get(), ModItems.MOONLIGHT_JAM.get());
         tag(ItemTags.create(FarmersElation.id("jams"))).add(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(),
-                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get());
+                ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.ORANGE_MARMALADE.get(), ModItems.BLUEBERRY_JAM.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/cheese"))).add(ModItems.CHEESE_SLICE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/butter"))).add(ModItems.BUTTER.get());
         // 김치 재료: 배추·무는 공용 채소 태그 (다른 모드 샐러드·수프가 받는다).
@@ -258,6 +258,10 @@ final class ModItemTagsProvider extends ItemTagsProvider {
                 ModItems.DRAGON_BERRY_TART.get(), ModItems.STARLIGHT_ICE_CREAM.get(), ModItems.VOID_ICE_CREAM.get(),
                 ModItems.CHORUS_JELLY.get(), ModItems.CHORUS_FRUIT_SALAD.get());
         tag(ModTags.Items.DRINKS).add(ModItems.GREEN_TEA.get(), ModItems.BLACK_TEA.get(), ModItems.MILK_TEA.get(), ModItems.COFFEE.get(), ModItems.CAFE_LATTE.get(), ModItems.CAFE_MOCHA.get());
+        // 새 작물 요리 (설계 문서 11.1). 군고구마, 구운 가지, 볶은 땅콩은 그대로 구운 작물이라 넣지 않는다.
+        tag(ModTags.Items.MEALS).add(ModItems.JAPCHAE.get(), ModItems.YUXIANG_EGGPLANT.get(), ModItems.DANDAN_NOODLES.get());
+        tag(ModTags.Items.SNACKS).add(ModItems.PEANUT_BUTTER_SANDWICH.get());
+        tag(ModTags.Items.SWEETS).add(ModItems.CANDIED_SWEET_POTATO.get(), ModItems.BLUEBERRY_MUFFIN.get());
         tag(ModTags.Items.DRINKS).add(ModItems.APPLE_JUICE.get(), ModItems.ORANGE_JUICE.get(), ModItems.PEACH_JUICE.get(),
                 ModItems.LEMON_JUICE.get(), ModItems.GRAPE_JUICE.get(), ModItems.LEMON_TEA.get(),
                 ModItems.LAVA_MELON_JUICE.get(), ModItems.DRAGON_JUICE.get(), ModItems.YOUNG_WINE.get(),
@@ -276,11 +280,11 @@ final class ModItemTagsProvider extends ItemTagsProvider {
         tag(BeerMugBlockEntity.MUG_DRINKS).addTag(BeerMugBlockEntity.FOAMY_DRINKS).add(ModItems.APPLE_CIDER.get(), ModItems.PEAR_WINE.get(),
                 ModItems.PEACH_WINE.get(), ModItems.MAKGEOLLI.get(), ModItems.CHEONGJU.get(), ModItems.MEAD.get(), ModItems.BERRY_WINE.get());
 
-        // 딸기는 열매 음식(c:foods/berry)으로도 받는다.
-        tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get());
+        // 딸기와 블루베리는 열매 음식(c:foods/berry)으로도 받는다.
+        tag(Tags.Items.FOODS_BERRY).add(ModItems.STRAWBERRY.get(), ModItems.BLUEBERRY.get());
         // 베리 주스를 짤 수 있는 베리. 드래곤베리는 드래곤 과즙이 따로 있어 뺀다.
         tag(JUICE_BERRIES).add(net.minecraft.world.item.Items.SWEET_BERRIES, net.minecraft.world.item.Items.GLOW_BERRIES, ModItems.STRAWBERRY.get(), ModItems.SOUL_BERRY.get(),
-                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get());
+                ModItems.MOONLIGHT_BERRY.get(), ModItems.VOID_BERRY.get(), ModItems.STARLIGHT_STRAWBERRY.get(), ModItems.BLUEBERRY.get());
     }
 
     private static TagKey<Item> common(String path) {

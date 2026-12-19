@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:sweet_potato"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:baked_sweet_potato"
+  }
+}

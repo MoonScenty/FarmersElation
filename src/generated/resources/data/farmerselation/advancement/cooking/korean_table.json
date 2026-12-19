@@ -81,6 +81,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "japchae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:japchae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "jeyuk": {
       "conditions": {
         "items": [
@@ -249,6 +259,9 @@
     ],
     [
       "budae_jjigae"
+    ],
+    [
+      "japchae"
     ]
   ],
   "rewards": {

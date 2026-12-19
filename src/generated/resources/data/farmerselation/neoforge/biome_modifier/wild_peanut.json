@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_peanut",
+  "features": "farmerselation:patch_wild_peanut",
+  "step": "vegetal_decoration"
+}
