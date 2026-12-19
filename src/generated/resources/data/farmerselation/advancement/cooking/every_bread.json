@@ -60,6 +60,16 @@
         ]
       },
       "trigger": "minecraft:inventory_changed"
+    },
+    "rye_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rye_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -93,6 +103,9 @@
     ],
     [
       "red_bean_bun"
+    ],
+    [
+      "rye_bread"
     ]
   ],
   "sends_telemetry_event": true

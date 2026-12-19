@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "farmerselation:raw_bacon_wrapped_asparagus"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:bacon_wrapped_asparagus"
+  }
+}

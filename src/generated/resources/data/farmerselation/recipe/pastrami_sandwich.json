@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:rye_bread"
+    },
+    {
+      "item": "farmerselation:rye_bread"
+    },
+    {
+      "item": "farmerselation:smoked_beef"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "farmerselation:mustard"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:pastrami_sandwich"
+  }
+}

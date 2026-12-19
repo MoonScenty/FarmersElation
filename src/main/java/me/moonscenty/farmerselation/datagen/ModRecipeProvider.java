@@ -95,6 +95,7 @@ final class ModRecipeProvider extends RecipeProvider {
         spiceFoods(output);
         vegetableAndBeanFoods(output);
         saladsAndFruitFoods(output);
+        rootAndRyeFoods(output);
         sausageAndSauces(output);
         creamAndChocolate(output);
         // 설계 문서 3.4: 맷돌 - 밀 2개 -> 밀가루 2개
@@ -1940,7 +1941,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.WHEAT_FLOUR.get())
                 .requires(Items.SUGAR)
                 .requires(Tags.Items.EGGS)
-                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get()))
+                .requires(Ingredient.of(ModItems.STRAWBERRY_JAM.get(), ModItems.CHERRY_JAM.get(), ModItems.PEACH_JAM.get(), ModItems.GRAPE_JAM.get(), ModItems.BLUEBERRY_JAM.get(), ModItems.RASPBERRY_JAM.get(), ModItems.BLACKBERRY_JAM.get()))
                 .unlockedBy("has_wheat_flour", has(ModItems.WHEAT_FLOUR.get()))
                 .save(output);
         for (var bake : List.of(List.of(ModItems.RAW_BAGUETTE, ModItems.BAGUETTE), List.of(ModItems.RAW_MILK_BREAD, ModItems.MILK_BREAD),
@@ -2597,6 +2598,81 @@ final class ModRecipeProvider extends RecipeProvider {
                 .save(output, FarmersElation.id("cooking/pineapple_fried_rice"));
     }
 
+    /** 순무, 콜리플라워, 아스파라거스, 셀러리, 호밀, 블랙베리 (설계 문서 4.1)로 만드는 요리. */
+    private void rootAndRyeFoods(RecipeOutput output) {
+        milling(output, "rye_flour", SizedIngredient.of(ModItems.RYE.get(), 2), ModItems.RYE_FLOUR.get(), 2);
+        output.accept(FarmersElation.id("kneading/raw_rye_bread"),
+                new KneadingRecipe(
+                        List.of(SizedIngredient.of(ModItems.RYE_FLOUR.get(), 3), SizedIngredient.of(Tags.Items.BUCKETS_WATER, 1), SizedIngredient.of(ModItems.YEAST.get(), 1)),
+                        new ItemStack(ModItems.RAW_RYE_BREAD.get(), 2), KneadingRecipe.DEFAULT_KNEADS),
+                null);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.PASTRAMI_SANDWICH.get(), 2)
+                .requires(ModItems.RYE_BREAD.get(), 2)
+                .requires(ModItems.SMOKED_BEEF.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(ModItems.MUSTARD.get())
+                .unlockedBy("has_rye_bread", has(ModItems.RYE_BREAD.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_CAULIFLOWER_GRATIN.get())
+                .requires(ModItems.CAULIFLOWER.get(), 2)
+                .requires(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "drinks/milk")))
+                .requires(ModItems.BUTTER.get())
+                .requires(ModItems.CHEESE_SLICE.get())
+                .requires(Items.BOWL)
+                .unlockedBy("has_cauliflower", has(ModItems.CAULIFLOWER.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get(), 2)
+                .requires(ModItems.ASPARAGUS.get(), 2)
+                .requires(vectorwing.farmersdelight.common.registry.ModItems.BACON.get())
+                .unlockedBy("has_asparagus", has(ModItems.ASPARAGUS.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()), RecipeCategory.FOOD, ModItems.BACON_WRAPPED_ASPARAGUS.get(), 0.35F, 200)
+                .unlockedBy("has_raw_bacon_wrapped_asparagus", has(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()))
+                .save(output);
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()), RecipeCategory.FOOD, ModItems.BACON_WRAPPED_ASPARAGUS.get(), 0.35F, 100)
+                .unlockedBy("has_raw_bacon_wrapped_asparagus", has(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()))
+                .save(output, FarmersElation.id("bacon_wrapped_asparagus_from_smoking"));
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()), RecipeCategory.FOOD, ModItems.BACON_WRAPPED_ASPARAGUS.get(), 0.35F, 600)
+                .unlockedBy("has_raw_bacon_wrapped_asparagus", has(ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get()))
+                .save(output, FarmersElation.id("bacon_wrapped_asparagus_from_campfire_cooking"));
+        grilling(output, "bacon_wrapped_asparagus", ModItems.RAW_BACON_WRAPPED_ASPARAGUS.get(), ModItems.BACON_WRAPPED_ASPARAGUS.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.RAW_BLACKBERRY_COBBLER.get(), 2)
+                .requires(ModItems.BLACKBERRY.get(), 3)
+                .requires(ModItems.WHEAT_FLOUR.get())
+                .requires(ModItems.BUTTER.get())
+                .requires(Items.SUGAR)
+                .unlockedBy("has_blackberry", has(ModItems.BLACKBERRY.get()))
+                .save(output);
+        for (var bake : List.of(List.of(ModItems.RAW_RYE_BREAD, ModItems.RYE_BREAD), List.of(ModItems.RAW_CAULIFLOWER_GRATIN, ModItems.CAULIFLOWER_GRATIN),
+                List.of(ModItems.RAW_BLACKBERRY_COBBLER, ModItems.BLACKBERRY_COBBLER))) {
+            output.accept(FarmersElation.id("baking/" + bake.get(1).getId().getPath()),
+                    new BakingRecipe("", CookingBookCategory.FOOD, Ingredient.of(bake.get(0).get()),
+                            new ItemStack(bake.get(1).get()), 0.35F, BakingRecipe.DEFAULT_COOKING_TIME),
+                    null);
+        }
+        preserving(output, "blackberry_jam", Ingredient.of(ModItems.BLACKBERRY.get()), ModItems.BLACKBERRY_JAM.get());
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.POT_AU_FEU.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(CommonTags.Items.FOODS_RAW_BEEF)
+                .addIngredient(ModItems.TURNIP.get())
+                .addIngredient(ModItems.CELERY.get())
+                .addIngredient(Items.CARROT)
+                .addIngredient(Items.POTATO)
+                .addIngredient(ONIONS)
+                .unlockedByAnyIngredient(ModItems.TURNIP.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/pot_au_feu"));
+        CookingPotRecipeBuilder.cookingPotRecipe(ModItems.MINESTRONE.get(), 1, 200, 1.0F, Items.BOWL)
+                .addIngredient(ModItems.CELERY.get())
+                .addIngredient(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get())
+                .addIngredient(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/pasta")))
+                .addIngredient(Items.CARROT)
+                .addIngredient(ONIONS)
+                .addIngredient(ModItems.GARLIC.get())
+                .unlockedByAnyIngredient(ModItems.CELERY.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output, FarmersElation.id("cooking/minestrone"));
+    }
+
     /** 중국 요리 (설계 문서 11.1): 콩으로 두부를 만들고, 냄비에 마파두부, 탕수육, 마라탕을 끓인다. */
     private void chineseFoods(RecipeOutput output) {
         // 두부: 물 양동이는 빈 양동이로 돌아온다.
@@ -2803,22 +2879,22 @@ final class ModRecipeProvider extends RecipeProvider {
 
     /** 야생 작물과 야생 포도 덤불을 썰 때 나오는 염료: 꽃이나 열매 색을 따른다. */
     private static final Map<DyeColor, List<String>> WILD_CROP_DYES = Map.ofEntries(
-            Map.entry(DyeColor.WHITE, List.of("cilantro", "tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
+            Map.entry(DyeColor.WHITE, List.of("cauliflower", "cilantro", "tea", "sesame", "garlic", "green_onion", "starlight_wheat")),
             Map.entry(DyeColor.LIGHT_GRAY, List.of("ash_wheat", "ash_mushroom", "ghost_mushroom")),
-            Map.entry(DyeColor.BLACK, List.of("peppercorn", "black_grape")),
-            Map.entry(DyeColor.BROWN, List.of("oats", "date", "coffee")),
+            Map.entry(DyeColor.BLACK, List.of("blackberry", "peppercorn", "black_grape")),
+            Map.entry(DyeColor.BROWN, List.of("rye", "oats", "date", "coffee")),
             Map.entry(DyeColor.RED, List.of("bell_pepper", "red_bean", "chili_pepper", "strawberry", "ginger", "crimson_apple", "blood_onion", "red_grape",
                     "crimson_grape")),
             Map.entry(DyeColor.ORANGE, List.of("flame_pepper", "magma_tomato", "ash_potato", "infernal_date", "golden_grape")),
             Map.entry(DyeColor.YELLOW, List.of("pineapple", "zucchini", "mustard_seed", "peanut", "corn", "barley", "napa_cabbage", "cucumber", "golden_root", "blaze_corn",
                     "starflower_herb", "muscat_grape")),
-            Map.entry(DyeColor.LIME, List.of("lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
-            Map.entry(DyeColor.GREEN, List.of("broccoli", "spinach", "basil", "aloe", "ender_pepper")),
+            Map.entry(DyeColor.LIME, List.of("celery", "lettuce", "peas", "mint", "soybean", "hops", "white_grape")),
+            Map.entry(DyeColor.GREEN, List.of("asparagus", "broccoli", "spinach", "basil", "aloe", "ender_pepper")),
             Map.entry(DyeColor.CYAN, List.of("warped_cucumber", "warped_cabbage", "soul_grape")),
             Map.entry(DyeColor.LIGHT_BLUE, List.of("soul_carrot", "soul_berry", "moonlight_carrot", "moonlight_berry",
                     "crystal_lotus_root", "frost_grape")),
             Map.entry(DyeColor.BLUE, List.of("blueberry", "blue_flame_pepper", "void_mushroom", "starlight_grape")),
-            Map.entry(DyeColor.PURPLE, List.of("eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
+            Map.entry(DyeColor.PURPLE, List.of("turnip", "eggplant", "fig", "void_potato", "chorus_tomato", "void_rice", "void_berry", "wild_grape",
                     "void_grape")),
             Map.entry(DyeColor.MAGENTA, List.of("sweet_potato", "radish", "dragon_fruit", "galaxy_mushroom")),
             Map.entry(DyeColor.PINK, List.of("raspberry", "starlight_strawberry", "dragon_berry", "pink_grape")));
@@ -2934,6 +3010,10 @@ final class ModRecipeProvider extends RecipeProvider {
                 Map.entry("tea", 2),
                 Map.entry("coffee", 2),
                 Map.entry("eggplant", 2),
+                Map.entry("turnip", 2),
+                Map.entry("cauliflower", 2),
+                Map.entry("asparagus", 2),
+                Map.entry("celery", 2),
                 Map.entry("lettuce", 2),
                 Map.entry("bell_pepper", 2),
                 Map.entry("broccoli", 2),

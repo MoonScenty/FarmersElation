@@ -151,6 +151,13 @@ public final class ModBlocks {
     public static final DeferredBlock<FourStageCropBlock> OATS_CROP = crop("oats_crop", () -> ModItems.OATS.get());
     public static final DeferredBlock<FourStageCropBlock> PINEAPPLE_CROP = crop("pineapple_crop", () -> ModItems.PINEAPPLE.get());
     public static final DeferredBlock<FourStageCropBlock> RASPBERRY_CROP = crop("raspberry_crop", () -> ModItems.RASPBERRY.get());
+    // 호밀과 블랙베리는 거둔 것을 그대로 심고, 순무, 콜리플라워, 아스파라거스, 셀러리는 씨앗을 심는다.
+    public static final DeferredBlock<FourStageCropBlock> TURNIP_CROP = crop("turnip_crop", () -> ModItems.TURNIP_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> CAULIFLOWER_CROP = crop("cauliflower_crop", () -> ModItems.CAULIFLOWER_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> ASPARAGUS_CROP = crop("asparagus_crop", () -> ModItems.ASPARAGUS_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> CELERY_CROP = crop("celery_crop", () -> ModItems.CELERY_SEEDS.get());
+    public static final DeferredBlock<FourStageCropBlock> RYE_CROP = crop("rye_crop", () -> ModItems.RYE.get());
+    public static final DeferredBlock<FourStageCropBlock> BLACKBERRY_CROP = crop("blackberry_crop", () -> ModItems.BLACKBERRY.get());
     /** 홉: 장대를 타고 오르는 덩굴이라 옥수수처럼 2칸으로 자란다. 맥주 재료. */
     public static final DeferredBlock<TallCropBlock> HOPS_CROP = BLOCKS.register("hops_crop",
             () -> new TallCropBlock(() -> ModItems.HOP_SEEDS.get(), Block.Properties.ofFullCopy(Blocks.WHEAT)));
@@ -191,6 +198,12 @@ public final class ModBlocks {
     public static final DeferredBlock<WildCropBlock> WILD_OATS = wildCrop("wild_oats", MobEffects.MOVEMENT_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_PINEAPPLE = wildCrop("wild_pineapple", MobEffects.DIG_SPEED, 6);
     public static final DeferredBlock<WildCropBlock> WILD_RASPBERRY = wildCrop("wild_raspberry", MobEffects.REGENERATION, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_TURNIP = wildCrop("wild_turnip", MobEffects.DAMAGE_RESISTANCE, 5);
+    public static final DeferredBlock<WildCropBlock> WILD_CAULIFLOWER = wildCrop("wild_cauliflower", MobEffects.ABSORPTION, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_ASPARAGUS = wildCrop("wild_asparagus", MobEffects.MOVEMENT_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_CELERY = wildCrop("wild_celery", MobEffects.WATER_BREATHING, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_RYE = wildCrop("wild_rye", MobEffects.DIG_SPEED, 6);
+    public static final DeferredBlock<WildCropBlock> WILD_BLACKBERRY = wildCrop("wild_blackberry", MobEffects.NIGHT_VISION, 6);
 
     // 사막 작물 (설계 문서 4.3): 모래에 바로 심고 물 없이 자란다. 야생 작물은 사막(알로에는 악지도)의 모래 위에 난다.
     public static final DeferredBlock<SandCropBlock> DATE_CROP = sandCrop("date_crop", () -> ModItems.DATE_PIT.get());
@@ -864,7 +877,14 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> BROCCOLI_CRATE = crate("broccoli_crate");
     public static final DeferredBlock<Block> PINEAPPLE_CRATE = crate("pineapple_crate");
     public static final DeferredBlock<Block> RASPBERRY_CRATE = crate("raspberry_crate");
-    /** 귀리 자루: 보리 자루와 같다. */
+    public static final DeferredBlock<Block> TURNIP_CRATE = crate("turnip_crate");
+    public static final DeferredBlock<Block> CAULIFLOWER_CRATE = crate("cauliflower_crate");
+    public static final DeferredBlock<Block> ASPARAGUS_CRATE = crate("asparagus_crate");
+    public static final DeferredBlock<Block> CELERY_CRATE = crate("celery_crate");
+    public static final DeferredBlock<Block> BLACKBERRY_CRATE = crate("blackberry_crate");
+    /** 호밀 자루와 귀리 자루: 보리 자루와 같다. */
+    public static final DeferredBlock<Block> RYE_BAG = BLOCKS.register("rye_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
     public static final DeferredBlock<Block> OATS_BAG = BLOCKS.register("oats_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL).mapColor(MapColor.SAND)));
     /** 팥, 통후추, 겨자씨 자루: 보리 자루와 같다. */

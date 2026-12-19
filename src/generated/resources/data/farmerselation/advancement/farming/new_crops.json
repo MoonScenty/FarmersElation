@@ -39,7 +39,13 @@
               "farmerselation:broccoli",
               "farmerselation:oats",
               "farmerselation:pineapple",
-              "farmerselation:raspberry"
+              "farmerselation:raspberry",
+              "farmerselation:turnip",
+              "farmerselation:cauliflower",
+              "farmerselation:asparagus",
+              "farmerselation:celery",
+              "farmerselation:rye",
+              "farmerselation:blackberry"
             ]
           }
         ]

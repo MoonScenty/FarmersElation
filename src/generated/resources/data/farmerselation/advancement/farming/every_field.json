@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:farming/new_crops",
   "criteria": {
+    "asparagus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:asparagus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "barley": {
       "conditions": {
         "items": [
@@ -31,6 +41,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "blackberry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:blackberry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blueberry": {
       "conditions": {
         "items": [
@@ -46,6 +66,26 @@
         "items": [
           {
             "items": "farmerselation:broccoli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cauliflower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cauliflower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "celery": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:celery"
           }
         ]
       },
@@ -271,6 +311,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "rye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:rye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "sesame": {
       "conditions": {
         "items": [
@@ -326,6 +376,16 @@
         "items": [
           {
             "items": "farmerselation:tea_leaves"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "turnip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:turnip"
           }
         ]
       },
@@ -457,6 +517,24 @@
     ],
     [
       "raspberry"
+    ],
+    [
+      "turnip"
+    ],
+    [
+      "cauliflower"
+    ],
+    [
+      "asparagus"
+    ],
+    [
+      "celery"
+    ],
+    [
+      "rye"
+    ],
+    [
+      "blackberry"
     ]
   ],
   "rewards": {

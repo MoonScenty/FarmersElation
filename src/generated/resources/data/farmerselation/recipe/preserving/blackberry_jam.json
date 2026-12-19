@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:preserving",
+  "fruit": {
+    "item": "farmerselation:blackberry"
+  },
+  "result": {
+    "count": 4,
+    "id": "farmerselation:blackberry_jam"
+  }
+}

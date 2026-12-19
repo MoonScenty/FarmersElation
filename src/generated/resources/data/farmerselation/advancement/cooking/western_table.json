@@ -31,6 +31,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "cauliflower_gratin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:cauliflower_gratin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "cheese_omelette": {
       "conditions": {
         "items": [
@@ -121,6 +131,26 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "minestrone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:minestrone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pastrami_sandwich": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pastrami_sandwich"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "pea_soup": {
       "conditions": {
         "items": [
@@ -136,6 +166,16 @@
         "items": [
           {
             "items": "farmerselation:pesto_pasta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "pot_au_feu": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:pot_au_feu"
           }
         ]
       },
@@ -236,6 +276,18 @@
     ],
     [
       "hawaiian_pizza"
+    ],
+    [
+      "pot_au_feu"
+    ],
+    [
+      "minestrone"
+    ],
+    [
+      "cauliflower_gratin"
+    ],
+    [
+      "pastrami_sandwich"
     ]
   ],
   "sends_telemetry_event": true

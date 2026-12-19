@@ -1,0 +1,10 @@
+{
+  "type": "farmerselation:grilling",
+  "ingredient": {
+    "item": "farmerselation:raw_bacon_wrapped_asparagus"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:bacon_wrapped_asparagus"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmerselation:spawns_wild_rye",
+  "features": "farmerselation:patch_wild_rye",
+  "step": "vegetal_decoration"
+}

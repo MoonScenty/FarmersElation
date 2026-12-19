@@ -21,6 +21,12 @@
     "farmerselation:ash_wheat_seeds": {
       "chance": 0.3
     },
+    "farmerselation:asparagus": {
+      "chance": 0.65
+    },
+    "farmerselation:asparagus_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:barley": {
       "chance": 0.65
     },
@@ -38,6 +44,9 @@
     },
     "farmerselation:bell_pepper_seeds": {
       "chance": 0.3
+    },
+    "farmerselation:blackberry": {
+      "chance": 0.65
     },
     "farmerselation:blaze_corn": {
       "chance": 0.65
@@ -61,6 +70,18 @@
       "chance": 0.65
     },
     "farmerselation:broccoli_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:cauliflower": {
+      "chance": 0.65
+    },
+    "farmerselation:cauliflower_seeds": {
+      "chance": 0.3
+    },
+    "farmerselation:celery": {
+      "chance": 0.65
+    },
+    "farmerselation:celery_seeds": {
       "chance": 0.3
     },
     "farmerselation:cherry": {
@@ -321,6 +342,9 @@
     "farmerselation:red_bean": {
       "chance": 0.65
     },
+    "farmerselation:rye": {
+      "chance": 0.65
+    },
     "farmerselation:sesame": {
       "chance": 0.65
     },
@@ -387,6 +411,12 @@
     "farmerselation:tea_seeds": {
       "chance": 0.3
     },
+    "farmerselation:turnip": {
+      "chance": 0.65
+    },
+    "farmerselation:turnip_seeds": {
+      "chance": 0.3
+    },
     "farmerselation:void_apple": {
       "chance": 0.65
     },
@@ -432,6 +462,9 @@
     "farmerselation:wild_ash_wheat": {
       "chance": 0.65
     },
+    "farmerselation:wild_asparagus": {
+      "chance": 0.65
+    },
     "farmerselation:wild_barley": {
       "chance": 0.65
     },
@@ -439,6 +472,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_bell_pepper": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_blackberry": {
       "chance": 0.65
     },
     "farmerselation:wild_blaze_corn": {
@@ -454,6 +490,12 @@
       "chance": 0.65
     },
     "farmerselation:wild_broccoli": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_cauliflower": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_celery": {
       "chance": 0.65
     },
     "farmerselation:wild_chili_pepper": {
@@ -570,6 +612,9 @@
     "farmerselation:wild_red_bean": {
       "chance": 0.65
     },
+    "farmerselation:wild_rye": {
+      "chance": 0.65
+    },
     "farmerselation:wild_sesame": {
       "chance": 0.65
     },
@@ -601,6 +646,9 @@
       "chance": 0.65
     },
     "farmerselation:wild_tea": {
+      "chance": 0.65
+    },
+    "farmerselation:wild_turnip": {
       "chance": 0.65
     },
     "farmerselation:wild_void_berry": {

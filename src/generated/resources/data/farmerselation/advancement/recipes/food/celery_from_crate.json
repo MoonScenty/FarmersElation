@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_celery_crate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:celery_crate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "farmerselation:celery_from_crate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_celery_crate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmerselation:celery_from_crate"
+    ]
+  }
+}

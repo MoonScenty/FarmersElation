@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:asparagus"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:asparagus_seeds"
+  }
+}

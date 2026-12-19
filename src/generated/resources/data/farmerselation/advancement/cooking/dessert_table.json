@@ -1,6 +1,16 @@
 {
   "parent": "farmerselation:cooking/every_bread",
   "criteria": {
+    "blackberry_cobbler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmerselation:blackberry_cobbler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "blueberry_muffin": {
       "conditions": {
         "items": [
@@ -197,6 +207,9 @@
     ],
     [
       "raspberry_tart"
+    ],
+    [
+      "blackberry_cobbler"
     ]
   ],
   "sends_telemetry_event": true

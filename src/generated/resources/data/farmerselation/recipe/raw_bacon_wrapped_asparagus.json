@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:asparagus"
+    },
+    {
+      "item": "farmerselation:asparagus"
+    },
+    {
+      "item": "farmersdelight:bacon"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:raw_bacon_wrapped_asparagus"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "farmerselation:kneading",
+  "ingredients": [
+    {
+      "count": 3,
+      "item": "farmerselation:rye_flour"
+    },
+    {
+      "count": 1,
+      "tag": "c:buckets/water"
+    },
+    {
+      "count": 1,
+      "item": "farmerselation:yeast"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmerselation:raw_rye_bread"
+  }
+}

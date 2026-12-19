@@ -33,6 +33,12 @@
     "farmerselation:broccoli_seeds",
     "farmerselation:oats",
     "farmerselation:pineapple",
-    "farmerselation:raspberry"
+    "farmerselation:raspberry",
+    "farmerselation:turnip_seeds",
+    "farmerselation:cauliflower_seeds",
+    "farmerselation:asparagus_seeds",
+    "farmerselation:celery_seeds",
+    "farmerselation:rye",
+    "farmerselation:blackberry"
   ]
 }

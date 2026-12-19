@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmerselation:cauliflower"
+    },
+    {
+      "item": "farmerselation:cauliflower"
+    },
+    {
+      "tag": "c:drinks/milk"
+    },
+    {
+      "item": "farmerselation:butter"
+    },
+    {
+      "item": "farmerselation:cheese_slice"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmerselation:raw_cauliflower_gratin"
+  }
+}

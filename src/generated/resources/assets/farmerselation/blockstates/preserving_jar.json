@@ -1,5 +1,11 @@
 {
   "variants": {
+    "contents=blackberry_jam": {
+      "model": "farmerselation:block/preserving_jar_blackberry_jam"
+    },
+    "contents=blackberry_jam_raw": {
+      "model": "farmerselation:block/preserving_jar_blackberry_jam_raw"
+    },
     "contents=blueberry_jam": {
       "model": "farmerselation:block/preserving_jar_blueberry_jam"
     },
