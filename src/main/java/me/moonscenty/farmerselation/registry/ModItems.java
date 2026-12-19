@@ -802,11 +802,11 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
-    /** 흑맥주: 흑맥즙을 띄운 든든한 맥주. 저항 2분. 술이라 잠깐 어지럽다. */
+    /** 흑맥주: 흑맥즙을 띄운 든든한 맥주. 저항 45초. 술이라 잠깐 어지럽다. */
     public static final DeferredItem<DrinkableItem> DARK_BEER = ITEMS.register("dark_beer",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).alwaysEdible()
-                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 45 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
     /** 밀맥즙: 보리 대신 밀 둘로 끓인 뿌연 맥즙. 밀맥주가 된다. */
     public static final DeferredItem<DrinkableItem> WHEAT_WORT = ITEMS.register("wheat_wort",
@@ -832,11 +832,11 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
                             .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 2 * 60 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
-    /** 복숭아주: 복숭아 주스를 띄운 술. 흡수 2분. */
+    /** 복숭아주: 복숭아 주스를 띄운 술. 흡수 30초 (황금 사과나 빈티지 와인보다 짧다). */
     public static final DeferredItem<DrinkableItem> PEACH_WINE = ITEMS.register("peach_wine",
             () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).alwaysEdible()
-                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2 * 60 * 20), 1.0F)
+                            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 30 * 20), 1.0F)
                             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 5 * 20), 1.0F).build())));
 
     // 벌꿀주와 베리 와인 (설계 문서 5.6). 꿀병이나 베리 주스를 발효통에서 효모로 띄운다.
@@ -1416,11 +1416,11 @@ public final class ModItems {
     /** 효모: 발효통에서 발효를 시작하는 재료. 한 통에 하나. */
     public static final DeferredItem<Item> YEAST = ITEMS.registerSimpleItem("yeast");
 
-    /** 건조대에서 말린 것. 건포도는 어느 품종 포도를 말려도 같고, 육포는 날고기를 말린다. */
+    /** 건조대에서 말린 것. 건포도는 어느 품종 포도를 말려도 같고, 육포는 날고기를 말린다. 둘 다 빨리 먹는다. */
     public static final DeferredItem<Item> RAISINS = ITEMS.registerSimpleItem("raisins",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).fast().build()));
     public static final DeferredItem<Item> JERKY = ITEMS.registerSimpleItem("jerky",
-            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build()));
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).fast().build()));
 
     // 네더 농업
     public static final DeferredItem<BlockItem> VOLCANIC_SOIL = blockItem("volcanic_soil", () -> ModBlocks.VOLCANIC_SOIL.get());
@@ -1698,7 +1698,7 @@ public final class ModItems {
     /** 드래곤베리 타르트: FD 파이 껍질에 드래곤베리 둘과 공허 설탕. 흡수 1분. */
     public static final DeferredItem<Item> DRAGON_BERRY_TART = ITEMS.registerSimpleItem("dragon_berry_tart",
             new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)
-                    .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F)
+                    .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F)
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, FoodValues.SHORT_DURATION), 1.0F).build()));
     /** 별빛 아이스크림: 그릇에 별빛 크림, 별빛딸기, 얼음. FD 편안함 1분. */
     public static final DeferredItem<ConsumableItem> STARLIGHT_ICE_CREAM = ITEMS.register("starlight_ice_cream",
@@ -2147,20 +2147,24 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
-    /** 떡볶이: 떡이 든든하다. 그릇이 남는다. */
+    /** 떡볶이: 떡이 든든하고 FD 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> TTEOKBOKKI = ITEMS.register("tteokbokki",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
-                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F).build()), true));
+                    new FoodProperties.Builder().nutrition(10).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 비빔밥: 여러 나물·고기·달걀을 고루 먹어 FD 영양 효과가 오래 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> BIBIMBAP = ITEMS.register("bibimbap",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
                     new FoodProperties.Builder().nutrition(14).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION), 1.0F)
                             .build()), true));
-    /** 간장계란밥: 간단한 한 그릇. 그릇이 남는다. */
+    /** 간장계란밥: 간단한 한 그릇. FD 편안함 1분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> SOY_SAUCE_EGG_RICE = ITEMS.register("soy_sauce_egg_rice",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
-                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()), true));
+                    new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.SHORT_DURATION), 1.0F)
+                            .build()), true));
     /** 김밥: 쌀밥에 달걀부침, 당근, 오이를 넣고 김(말린 다시마)으로 만 휴대 음식. 빨리 먹는다. */
     public static final DeferredItem<Item> KIMBAP = ITEMS.registerSimpleItem("kimbap",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.7F).fast().build()));
@@ -2265,10 +2269,12 @@ public final class ModItems {
                     new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
                             .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
                             .build()), true));
-    /** 비빔국수: 그릇이 남는다. */
+    /** 비빔국수: FD 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> BIBIM_GUKSU = ITEMS.register("bibim_guksu",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
-                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F).build()), true));
+                    new FoodProperties.Builder().nutrition(11).saturationModifier(0.7F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 크림 파스타: FD 미트볼 파스타처럼 든든해 FD 영양 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> CREAM_PASTA = ITEMS.register("cream_pasta",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
@@ -2332,10 +2338,12 @@ public final class ModItems {
     /** 치즈 오믈렛: FD 조리 냄비에서 달걀 둘에 치즈와 버터를 넣어 부친다. */
     public static final DeferredItem<Item> CHEESE_OMELETTE = ITEMS.registerSimpleItem("cheese_omelette",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()));
-    /** 치즈 떡볶이: 떡볶이에 치즈를 얹어 조금 더 든든하다. 그릇이 남는다. */
+    /** 치즈 떡볶이: 떡볶이에 치즈를 얹어 조금 더 든든하다. FD 편안함 3분. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> CHEESE_TTEOKBOKKI = ITEMS.register("cheese_tteokbokki",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(
-                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F).build()), true));
+                    new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F)
+                            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION), 1.0F)
+                            .build()), true));
     /** 김치찌개: FD 소고기 스튜만큼 든든하고, 몸을 덥혀 FD 편안함 효과가 간다. 그릇이 남는다. */
     public static final DeferredItem<ConsumableItem> KIMCHI_JJIGAE = ITEMS.register("kimchi_jjigae",
             () -> new ConsumableItem(vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem(

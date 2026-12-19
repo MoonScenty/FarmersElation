@@ -122,7 +122,7 @@ public final class ModVillagerTrades {
             new Buy(1, ModItems.RED_GRAPE, 20), new Buy(1, ModItems.WHITE_GRAPE, 20),
             new Buy(1, ModItems.HOPS, 20),
             new Buy(2, ModItems.BLACK_GRAPE, 16), new Buy(2, ModItems.PINK_GRAPE, 16),
-            new Buy(3, ModItems.MUSCAT_GRAPE, 12), new Buy(4, ModItems.RAISINS, 16));
+            new Buy(3, ModItems.MUSCAT_GRAPE, 12), new Buy(4, ModItems.RAISINS, 10));
 
     public static final List<Sell> VINTNER_SELLS = List.of(
             new Sell(1, ModItems.CORK, null, 1, 6), new Sell(1, ModItems.EMPTY_WINE_BOTTLE, null, 1, 3),
@@ -142,7 +142,7 @@ public final class ModVillagerTrades {
     public static final List<Buy> CHEF_BUYS = List.of(
             new Buy(1, ModItems.WHEAT_FLOUR, 12), new Buy(1, () -> net.minecraft.world.item.Items.EGG, 16),
             new Buy(1, ModItems.ROASTED_BARLEY, 16),
-            new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 8),
+            new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 24),
             new Buy(3, ModItems.KIMCHI, 4), new Buy(4, ModItems.AGED_CHEESE_WHEEL, 1));
 
     public static final List<Sell> CHEF_SELLS = List.of(

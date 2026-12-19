@@ -259,11 +259,11 @@ public final class BeerGameTests {
             helper.assertTrue(stack.get(DataComponents.FOOD).canAlwaysEat(), "배불러도 마신다: " + stack);
         }
         assertDrunk(helper, ModItems.BEER.get(), MobEffects.DIG_SPEED);
-        assertDrunk(helper, ModItems.DARK_BEER.get(), MobEffects.DAMAGE_RESISTANCE);
+        assertDrunk(helper, ModItems.DARK_BEER.get(), MobEffects.DAMAGE_RESISTANCE, 45);
         assertDrunk(helper, ModItems.WHEAT_BEER.get(), MobEffects.JUMP);
         assertDrunk(helper, ModItems.APPLE_CIDER.get(), MobEffects.MOVEMENT_SPEED);
         assertDrunk(helper, ModItems.PEAR_WINE.get(), MobEffects.FIRE_RESISTANCE);
-        assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION);
+        assertDrunk(helper, ModItems.PEACH_WINE.get(), MobEffects.ABSORPTION, 30);
         assertDrunk(helper, ModItems.BERRY_WINE.get(), MobEffects.LUCK);
         assertDrunk(helper, ModItems.GREEN_PLUM_WINE.get(), vectorwing.farmersdelight.common.registry.ModEffects.NOURISHMENT);
         assertDrunk(helper, ModItems.SPARKLING_WINE.get(), MobEffects.SLOW_FALLING);
@@ -286,8 +286,12 @@ public final class BeerGameTests {
     }
 
     private static void assertDrunk(GameTestHelper helper, Item item, Holder<MobEffect> effect) {
+        assertDrunk(helper, item, effect, 120);
+    }
+
+    private static void assertDrunk(GameTestHelper helper, Item item, Holder<MobEffect> effect, int seconds) {
         Player player = drink(helper, item);
-        helper.assertTrue(player.hasEffect(effect) && player.getEffect(effect).getDuration() == 2400, "효과 2분: " + item);
+        helper.assertTrue(player.hasEffect(effect) && player.getEffect(effect).getDuration() == seconds * 20, "효과 " + seconds + "초: " + item);
         helper.assertTrue(player.hasEffect(MobEffects.CONFUSION) && player.getEffect(MobEffects.CONFUSION).getDuration() == 100,
                 "잠깐 어지럽다: " + item);
     }
