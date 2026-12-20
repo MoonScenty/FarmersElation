@@ -125,7 +125,7 @@ public class WineCoolerBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (WineCoolerBlockEntity.accepts(stack) || WineCoolerBlockEntity.iceValue(stack) > 0) {
+        if (cooler.accepts(stack) || WineCoolerBlockEntity.iceValue(stack) > 0) {
             // 가득 찼을 때 병이나 얼음을 든 채 누르면 빈손 동작(병 꺼내기)으로 넘기지 않는다.
             return ItemInteractionResult.CONSUME;
         }

@@ -1,0 +1,5 @@
+{
+  "type": "farmerselation:wine_aging",
+  "grade": "aged",
+  "processing_time": 96000
+}

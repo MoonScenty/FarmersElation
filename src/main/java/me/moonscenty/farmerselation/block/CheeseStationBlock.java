@@ -19,8 +19,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -108,25 +106,17 @@ public class CheeseStationBlock extends HorizontalDirectionalBlock implements En
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof CheeseStationBlockEntity station) || stack.isEmpty()
-                || !(stack.is(Items.MILK_BUCKET) || stack.is(CheeseStationBlockEntity.COAGULANTS))) {
+        if (!(level.getBlockEntity(pos) instanceof CheeseStationBlockEntity station) || !station.isIngredient(stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!station.accepts(stack)) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
-            if (stack.is(Items.MILK_BUCKET)) {
-                station.pourMilk();
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
-                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            } else {
-                station.addCoagulant();
-                ItemStack container = stack.getCraftingRemainingItem();
-                player.setItemInHand(hand, container.isEmpty() ? stack.consumeAndReturn(1, player)
-                        : ItemUtils.createFilledResult(stack, player, container));
-                level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            }
+            boolean milk = station.contents() == Contents.EMPTY;
+            station.add(stack);
+            HeldItem.useOne(player, hand, stack);
+            level.playSound(null, pos, milk ? SoundEvents.BUCKET_EMPTY : SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

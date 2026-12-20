@@ -4,6 +4,7 @@ import java.util.List;
 
 import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.entity.YeastCultivatorBlockEntity;
+import me.moonscenty.farmerselation.recipe.CulturingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -32,7 +33,7 @@ public final class YeastCultivatorGameTests {
     /** 다음 효모 직전까지 진행률을 당긴다. */
     private static void almostDone(GameTestHelper helper, YeastCultivatorBlockEntity cultivator) {
         CompoundTag tag = cultivator.saveWithoutMetadata(helper.getLevel().registryAccess());
-        tag.putInt("progress", YeastCultivatorBlockEntity.TICKS_PER_YEAST - 2);
+        tag.putInt("progress", CulturingRecipe.DEFAULT_PROCESSING_TIME - 2);
         cultivator.loadWithComponents(tag, helper.getLevel().registryAccess());
     }
 
@@ -73,11 +74,11 @@ public final class YeastCultivatorGameTests {
     public static void stopsWhenFull(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.YEAST_CULTIVATOR.get());
         YeastCultivatorBlockEntity cultivator = helper.getBlockEntity(POS);
-        cultivator.seed();
+        cultivator.seed(new ItemStack(ModItems.YEAST.get()));
+        cultivator.feed(new ItemStack(Items.SUGAR, 3));
         CompoundTag tag = cultivator.saveWithoutMetadata(helper.getLevel().registryAccess());
-        tag.putInt("yeast", YeastCultivatorBlockEntity.MAX);
-        tag.putInt("sugar", 3);
-        tag.putInt("progress", YeastCultivatorBlockEntity.TICKS_PER_YEAST - 1);
+        tag.put("product", new ItemStack(ModItems.YEAST.get(), YeastCultivatorBlockEntity.MAX).save(helper.getLevel().registryAccess()));
+        tag.putInt("progress", CulturingRecipe.DEFAULT_PROCESSING_TIME - 1);
         cultivator.loadWithComponents(tag, helper.getLevel().registryAccess());
         helper.runAfterDelay(5, () -> {
             helper.assertTrue(!cultivator.isGrowing(), "가득 차면 멈춘다");
@@ -92,10 +93,10 @@ public final class YeastCultivatorGameTests {
     public static void breakingReturnsContents(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.YEAST_CULTIVATOR.get());
         YeastCultivatorBlockEntity cultivator = helper.getBlockEntity(POS);
-        cultivator.seed();
-        cultivator.feed(5);
+        cultivator.seed(new ItemStack(Items.BROWN_MUSHROOM));
+        cultivator.feed(new ItemStack(Items.SUGAR, 5));
         CompoundTag tag = cultivator.saveWithoutMetadata(helper.getLevel().registryAccess());
-        tag.putInt("yeast", 2);
+        tag.put("product", new ItemStack(ModItems.YEAST.get(), 2).save(helper.getLevel().registryAccess()));
         cultivator.loadWithComponents(tag, helper.getLevel().registryAccess());
 
         helper.getLevel().destroyBlock(helper.absolutePos(POS), true);

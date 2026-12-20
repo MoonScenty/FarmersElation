@@ -86,7 +86,7 @@ public final class EnderHiveGameTests {
         BlockPos abs = helper.absolutePos(POS);
         helper.setBlock(POS, hive(0, 0, 0));
         helper.assertTrue(level.getBlockTicks().hasScheduledTick(abs, ModBlocks.ENDER_HIVE.get()), "생산 틱이 잡혀야 한다");
-        helper.assertTrue(EnderHiveBlock.PRODUCTION_TICKS == 6000, "5분");
+        helper.assertTrue(EnderHiveBlock.productionTicks(level) == 6000, "5분");
         for (int i = 1; i <= 5; i++) {
             level.getBlockState(abs).tick(level, abs, level.random);
             helper.assertBlockProperty(POS, EnderHiveBlock.HONEY, Math.min(i, EnderHiveBlock.MAX));

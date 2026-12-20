@@ -43,9 +43,9 @@ NeoForge를 설치하신 뒤 Farmer's Delight와 이 모드의 jar를 `mods` 폴
 | 파일 | 항목 |
 |---|---|
 | `config/farmerselation-common.toml` | 야생 작물 생성 여부와 빈도, 차원 경작지가 밟혀 되돌아가는지, 스트라이더·호글린 추가 드롭 |
-| `<월드>/serverconfig/farmerselation-server.toml` | 차원 작물에 온실 유리가 필요한지, 숙성통의 와인이 익는 속도 |
+| `<월드>/serverconfig/farmerselation-server.toml` | 차원 작물에 온실 유리가 필요한지 |
 
-발효, 치즈 숙성, 건조 같은 가공 시간은 레시피의 `processing_time`으로 정해져 있어, 데이터팩이나 KubeJS로 바꾸실 수 있습니다.
+발효, 와인 숙성, 치즈 만들기, 건조 같은 가공 시간은 모두 레시피의 `processing_time`(화덕은 `cookingtime`)으로 정해져 있어, 데이터팩이나 KubeJS로 바꾸실 수 있습니다.
 
 자세한 설계는 [Farmers_Elation_Design.md](Farmers_Elation_Design.md)에서 보실 수 있습니다.
 

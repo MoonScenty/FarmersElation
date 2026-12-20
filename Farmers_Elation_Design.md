@@ -8,7 +8,7 @@
 | 한글 명칭 | 파머스 일레이션 |
 | 약칭 | FE |
 | 슬로건 | Beyond Delight, Beyond Dimensions. (즐거움을 넘어, 차원을 넘어.) |
-| 문서 버전 | v0.1.9 |
+| 문서 버전 | v0.1.10 |
 | 최종 수정일 | 2026-12-20 |
 | 문서 상태 | 설계안 (구현 반영 중) |
 | 장르 | 농업 · 요리 · 식재료 가공 · 양조 · 차원 탐험 |
@@ -488,7 +488,7 @@ flowchart LR
 - 숙성 계산은 장비 로드 또는 접근 시 지연 계산하여 매 틱 모든 숙성통을 갱신하지 않는다.
 - 숙성통을 부수면 와인은 숙성 상태 그대로 병째 떨어지고, 통은 빈 채로 떨어진다.
 - 효과는 품종·숙성통 나무·등급·냉각에 따라 달라지고, 차원은 고향 차원 숙성통의 숙성 속도만 바꾼다. 효과는 전설 등급에서 더 오르지 않는다.
-- 와인 숙성은 레시피가 아니라 흐른 시간으로 계산하므로, 속도는 서버 설정 `wineAgingSpeed`(17.2)로 조절한다. 등급별 누적 숙성 틱은 고정값이다.
+- 한 등급에서 다음 등급까지 걸리는 시간은 `wine_aging` 레시피(15.5)가 등급마다 정한다 (오크통 기준 틱). 숙성통 나무의 속도는 여기에 곱한다. 레시피를 바꾸면 통에 담긴 와인은 마지막으로 채운 때부터 새 시간으로 다시 계산하고, 병에 담은 와인은 바뀌지 않는다. 어떤 등급의 레시피를 지우면 와인은 그 아래 등급에서 멈춘다.
 
 ### 5.6 기타 양조 음료
 
@@ -1785,7 +1785,7 @@ src/generated/resources/            datagen 출력
 - 숙성 차원은 저장하지 않는다. 고향 차원 보너스는 숙성통이 숙성하는 동안에만 적용된다.
 - 동일 데이터의 아이템만 스택된다. 개별 배치 ID나 병입 일자는 두지 않는다.
 
-### 15.5 레시피 타입 (구현 16종)
+### 15.5 레시피 타입 (구현 24종)
 
 | ID (namespace: `farmerselation`) | 장비 |
 |---|---|
@@ -1805,11 +1805,36 @@ src/generated/resources/            datagen 출력
 | `pressing` | 압착기 |
 | `frying` | 튀김솥 |
 | `fermenting` | 발효통 (와인, 맥주, 과일주, 쌀 술, 벌꿀주, 베리 와인, 매실주, 스파클링 와인) |
+| `churning` | 버터 제조기 |
+| `cheese_making` | 치즈 제조대 |
+| `culturing` | 효모 배양통 |
+| `composting` | 퇴비 상자 |
+| `honey_making` | 엔더 벌통 |
+| `wine_aging` | 숙성통 (등급마다 하나) |
+| `bottling` | 병입기 |
+| `chilling` | 와인 냉각통 |
+
+**원칙:** 장비의 가공 시간과 횟수는 코드나 설정이 아니라 모두 레시피에 둔다. 모드팩 제작자는 데이터팩이나 KubeJS로 레시피를 바꿔 조절한다.
+
+아래 여덟 타입의 값은 다음과 같다. 기본값인 항목은 생략할 수 있다.
+
+| 타입 | 재료 | 시간·횟수 (기본값) | 결과 |
+|---|---|---|---|
+| `churning` | `ingredient` | `churns` (8) | `result` |
+| `cheese_making` | `ingredient`, `coagulant` | `processing_time` (2400) | `result` |
+| `culturing` | `starter`(줄지 않음), `ingredient` | `processing_time` (2400) | `result` |
+| `composting` | 없음. 바닐라 퇴비통 값(`neoforge:compostables`)으로 채운다 | `processing_time` (6000) | `result` |
+| `honey_making` | 없음. 선반의 유리병에 담긴다 | `processing_time` (6000) | `result` (한 병) |
+| `wine_aging` | 바로 아래 등급의 와인 | `processing_time` (필수) | `grade` |
+| `bottling` | `ingredient`, `bottle`, `cork` | `servings` (2) | `result`. 품종·등급·나무가 이어진다 |
+| `chilling` | `ingredient`, `ice`(얼음 칸, 1) | `processing_time` (1200) | 재료가 그대로 차가워진다 |
+
+- `composting`과 `honey_making`은 재료를 고르지 않으므로 하나만 쓴다. 여러 개면 이름 순으로 첫 번째를 쓴다.
+- 레시피를 지우면 장비는 멈추기만 하고, 든 재료는 남는다.
 
 - 레시피 타입마다 JEI 분류가 있다.
-- 버터 제조기, 치즈 제조대, 병입기, 와인 냉각통, 효모 배양통, 숙성통은 레시피 타입 없이 코드로 처리한다. 와인 숙성은 `aging` 레시피가 아니라 숙성통 코드가 한다.
 - FD 조리 냄비·도마 레시피와 바닐라 화로·훈연기·모닥불·대장장이 작업대 레시피도 함께 쓴다.
-- 처음 후보 중 `roasting`은 `spit_roasting`(회전식 구이대)으로 구현했다. `churning`, `cheese_making`, `bottling`은 버터 제조기, 치즈 제조대, 병입기가 코드로 처리하고, 와인 냉각도 와인 냉각통 코드가 한다.
+- 처음 후보 중 `roasting`은 `spit_roasting`(회전식 구이대)으로 구현했다.
 - 기존 Farmer's Delight 레시피는 별도로 복제하지 않고 호환되는 재료와 신규 레시피만 추가한다.
 
 ### 15.6 태그 및 명명 규칙
@@ -1853,7 +1878,7 @@ src/generated/resources/            datagen 출력
 | Farmer's Delight | 필수 (1.3.4 이상) | 기존 아이템, 효과, 도마, 냄비 레시피, 퇴비 및 태그 활용 | 구현됨 |
 | 바닐라 호퍼 | 높음 | 가공 장비 자동화 (16장) | 구현됨 |
 | 바닐라 발사기 | 높음 | 차원 비료 4종 뿌리기, 수정나무 보트 띄우기 (가공 장비에는 넣지 않음) | 구현됨 |
-| JEI | 높음 | 레시피 타입 16종 분류와 촉매, 포도 품종별 하위 종류, 버터·생치즈 정보 | 구현됨 |
+| JEI | 높음 | 레시피 타입 24종 분류와 촉매, 포도 품종별 하위 종류, 버터·생치즈 정보 | 구현됨 |
 | Jade | 중간 | 장비 33종의 내용물·진행률·숙성 등급·부족 조건, 차원 작물의 땅의 기운·온실·결정 조건 표시 | 구현됨 |
 | 토지 보호 및 권한 모드 | 중간 | 낫·과일 수확기가 블록마다 상호작용 권한과 블록 부수기 이벤트로 확인 | 구현됨 |
 
@@ -1882,14 +1907,11 @@ enableOptionalMobDrops = true
 ```toml
 [farming]
 dimensionalCropsNeedGreenhouse = true
-
-[brewing]
-wineAgingSpeed = 1.0   # 0.1~100.0
 ```
 
-`enableOptionalMobDrops`는 스트라이더·호글린 추가 드롭(6.4)을 켠다. `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 온실 유리 없이 모든 차원에서 자란다. `wineAgingSpeed`는 숙성통의 와인이 익는 속도다. 숙성통 나무의 속도와 곱하고, 이미 담긴 와인에는 마지막으로 채운 때부터 새 속도로 다시 계산한다. 병에 담은 와인은 바뀌지 않는다.
+`enableOptionalMobDrops`는 스트라이더·호글린 추가 드롭(6.4)을 켠다. `dimensionalCropsNeedGreenhouse`(기본값 켜짐)를 끄면 차원 작물이 온실 유리 없이 모든 차원에서 자란다.
 
-통 발효, 항아리 발효, 치즈 숙성, 건조, 훈연처럼 레시피 타입이 있는 가공은 레시피마다 `processing_time`이 있어 설정을 두지 않는다. 모드팩 제작자가 데이터팩이나 KubeJS로 레시피를 바꿔 조절한다. 추후 후보는 `cropGrowthMultiplier`, `allowCrossDimensionGrowing`, `netherHeatRange`·`endEnergyRange`(지금은 가로 4칸·위 1칸 고정), `enableWineFoodEffects`, `enableFruitTrees`, `enableStructures`이다. 언로드된 청크에서의 숙성(진행)과 서버가 꺼진 동안의 숙성(진행 안 함)은 설정 없이 고정이다. 이미 저장된 아이템과 블록을 제거하는 방식의 비활성화는 피하고, 레시피 및 생성 여부를 조절하는 설정을 우선한다.
+가공 시간과 횟수는 와인 숙성까지 모두 레시피에 있으므로(15.5) 설정을 두지 않는다. 추후 후보는 `cropGrowthMultiplier`, `allowCrossDimensionGrowing`, `netherHeatRange`·`endEnergyRange`(지금은 가로 4칸·위 1칸 고정), `enableWineFoodEffects`, `enableFruitTrees`, `enableStructures`이다. 언로드된 청크에서의 숙성(진행)과 서버가 꺼진 동안의 숙성(진행 안 함)은 설정 없이 고정이다. 이미 저장된 아이템과 블록을 제거하는 방식의 비활성화는 피하고, 레시피 및 생성 여부를 조절하는 설정을 우선한다.
 
 ## 18. 개발 로드맵
 
@@ -1967,7 +1989,7 @@ MVP에서 데이터 구조와 저장·로드 방식을 검증한 뒤 데이터 �
 | T-21 | 성능 | 대표 대형 농장, 와인 저장고에서 기준 월드 대비 부하 측정 |
 | T-22 | 선택 모드 | 선택 의존성 설치 및 미설치 환경 모두 정상 실행 |
 
-검증은 NeoForge 게임 테스트로 한다. 창 없이 전용 서버(`runGameTestServer`)에서 돌리며, 현재 694개가 통과한다. T-02(리소스 누락)는 `ResourceGameTests`가 모든 블록·아이템의 블록 상태·모델·텍스처·한영 이름을 확인한다. T-15(자동화)는 호퍼 테스트가, T-12·T-16(저장·파괴)은 장비별 테스트가 다룬다. T-19(같이 쓰기)와 T-20(깨진 저장값·레시피, 레시피 재로드)은 `StabilityGameTests`가 모든 장비와 레시피 종류를 등록 목록에서 찾아 확인한다. T-21(부하)은 `LoadGameTests`가 재서 로그에 `[부하]`로 남긴다. T-22(선택 모드)는 JEI·Jade 없이 `gradlew runGameTestServer -PwithoutOptionalMods`로 같은 테스트를 돌려 확인한다.
+검증은 NeoForge 게임 테스트로 한다. 창 없이 전용 서버(`runGameTestServer`)에서 돌리며, 현재 699개가 통과한다. T-02(리소스 누락)는 `ResourceGameTests`가 모든 블록·아이템의 블록 상태·모델·텍스처·한영 이름을 확인한다. T-15(자동화)는 호퍼 테스트가, T-12·T-16(저장·파괴)은 장비별 테스트가 다룬다. T-19(같이 쓰기)와 T-20(깨진 저장값·레시피, 레시피 재로드)은 `StabilityGameTests`가 모든 장비와 레시피 종류를 등록 목록에서 찾아 확인한다. T-21(부하)은 `LoadGameTests`가 재서 로그에 `[부하]`로 남긴다. T-22(선택 모드)는 JEI·Jade 없이 `gradlew runGameTestServer -PwithoutOptionalMods`로 같은 테스트를 돌려 확인한다.
 
 성능 테스트는 초기 기준으로 일반 작물 1,024개, 차원 작물 1,024개, 숙성통 256개 등의 시나리오를 사용한다. 실제 테스트 서버 사양, 비교 월드, 평균 및 상위 백분위 MSPT, 활성 청크 수 등을 함께 기록하고 합격 기준은 프로토타입 성능 측정 후 확정한다.
 
@@ -2048,5 +2070,6 @@ MVP에서 데이터 구조와 저장·로드 방식을 검증한 뒤 데이터 �
 | v0.1.7 | 2026-12-20 | 남은 중간 식재료 23종과 그것을 쓰는 요리 8종 구현 (10.2 추가) |
 | v0.1.8 | 2026-12-20 | 겹치는 장비 후보 4종 삭제, 병입 와인은 더 숙성되지 않는 규칙과 온실 유리 판정 확정, 품종 교배를 제외 범위에 넣음 |
 | v0.1.9 | 2026-12-20 | 와인 숙성 속도 설정 추가, 레시피 타입이 있는 가공은 설정 없이 레시피로 조절하는 원칙 확정, REI·EMI 연동 제외 |
+| v0.1.10 | 2026-12-20 | 코드와 설정에 있던 가공 시간·횟수를 레시피 타입 8종으로 옮김 (`churning`, `cheese_making`, `culturing`, `composting`, `honey_making`, `wine_aging`, `bottling`, `chilling`). 와인 숙성 속도 설정 삭제 |
 
 **최종 목표:** 오버월드의 작은 농장에서 시작하여 과수원, 주방, 양조장, 네더 및 엔드 농장으로 발전하고, 모든 차원의 특산품을 생산하고 수집할 수 있는 바닐라 친화적인 농업·요리 애드온을 완성한다.

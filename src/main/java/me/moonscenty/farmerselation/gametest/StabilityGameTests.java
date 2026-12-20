@@ -66,10 +66,11 @@ public final class StabilityGameTests {
             "cheese_station", "compost_bin");
     /** 포도 종류를 이름으로 저장하는 장비. */
     private static final Set<String> GRAPE_HOLDERS = Set.of("oak_aging_barrel", "bottling_station", "grape_basket");
-    private static final Set<String> REQUIRED = Set.of("ingredient", "ingredients", "fruit", "cutter", "result");
+    private static final Set<String> REQUIRED = Set.of("ingredient", "ingredients", "fruit", "cutter", "result", "coagulant", "bottle", "cork", "grade");
     private static final Map<String, List<String>> NUMBERS = Map.of(
             "kneading", List.of("kneads"), "pressing", List.of("turns"), "grinding", List.of("pounds"),
-            "pasta_making", List.of("cranks"), "frying", List.of("processing_time", "oil"));
+            "pasta_making", List.of("cranks"), "frying", List.of("processing_time", "oil"),
+            "churning", List.of("churns"), "bottling", List.of("servings"), "chilling", List.of("processing_time", "ice"));
 
     private StabilityGameTests() {
     }
@@ -324,7 +325,7 @@ public final class StabilityGameTests {
                 samples.putIfAbsent(serializer.getPath(), holder.value());
             }
         }
-        helper.assertTrue(samples.size() >= 16, "레시피 종류: " + samples.keySet());
+        helper.assertTrue(samples.size() >= 24, "레시피 종류: " + samples.keySet());
         samples.forEach((type, recipe) -> {
             JsonObject good = Recipe.CODEC.encodeStart(ops, recipe).getOrThrow().getAsJsonObject();
             reject(problems, ops, type + " 그대로", good, false);
@@ -349,11 +350,13 @@ public final class StabilityGameTests {
                 empty.add("ingredients", new JsonArray());
                 reject(problems, ops, type + " 빈 ingredients", empty, true);
             }
-            JsonObject result = good.deepCopy();
-            JsonObject gone = new JsonObject();
-            gone.addProperty("id", "removed_mod:gone");
-            result.add("result", gone);
-            reject(problems, ops, type + " result 모르는 아이템", result, true);
+            if (good.has("result")) {
+                JsonObject result = good.deepCopy();
+                JsonObject gone = new JsonObject();
+                gone.addProperty("id", "removed_mod:gone");
+                result.add("result", gone);
+                reject(problems, ops, type + " result 모르는 아이템", result, true);
+            }
             for (String field : type.equals("baking") ? List.<String>of() : NUMBERS.getOrDefault(type, List.of("processing_time"))) {
                 for (JsonPrimitive value : List.of(new JsonPrimitive(0), new JsonPrimitive(-1), new JsonPrimitive("x"))) {
                     JsonObject number = good.deepCopy();

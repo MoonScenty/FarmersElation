@@ -14,7 +14,6 @@ import me.moonscenty.farmerselation.compat.info.MachineInfo.Stopped;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.recipe.PreservingRecipe;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
-import me.moonscenty.farmerselation.registry.ModItems;
 import me.moonscenty.farmerselation.item.WineGrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -104,14 +103,11 @@ public final class MachineInfos {
                         .detail(Detail.CUTTER, Component.translatable("jei.farmerselation.pasta_making.cutter."
                                 + m.getBlockState().getValue(PastaMakerBlock.CUTTER).getSerializedName())));
         add("butter_churn", ButterChurnBlock.class, ButterChurnBlockEntity.class, (info, m, level, pos) ->
-                info.steps(m.hasMilk() ? List.of(new ItemStack(Items.MILK_BUCKET)) : List.of(), m.getButter(),
-                        m.getChurns(), m.hasMilk() ? ButterChurnBlockEntity.CHURNS : 0)
+                info.steps(List.of(m.getMilk()), m.getButter(), m.getChurns(), m.getRequiredChurns())
                         .leftover(m.getBuckets(), ButterChurnBlockEntity.MAX_STACK));
         add("cheese_station", CheeseStationBlock.class, CheeseStationBlockEntity.class, (info, m, level, pos) -> {
             boolean milk = m.contents() == CheeseStationBlock.Contents.MILK;
-            info.process(milk ? List.of(new ItemStack(Items.MILK_BUCKET)) : List.of(),
-                    m.contents() == CheeseStationBlock.Contents.CURD ? new ItemStack(ModItems.FRESH_CHEESE_WHEEL.get()) : ItemStack.EMPTY,
-                    m.getProgressRatio(), milk)
+            info.process(List.of(m.getMilk()), m.getCheese(), m.getProgressRatio(), milk)
                     .leftover(m.getBuckets(), CheeseStationBlockEntity.MAX_STACK)
                     .leftover(m.getEmptyBottles(), CheeseStationBlockEntity.MAX_STACK)
                     .stoppedIf(milk && !m.isCoagulated(), Stopped.NO_COAGULANT);
@@ -160,8 +156,7 @@ public final class MachineInfos {
         });
         add("yeast_cultivator", YeastCultivatorBlock.class, YeastCultivatorBlockEntity.class, (info, m, level, pos) -> {
             if (m.isSeeded()) {
-                info.process(List.of(new ItemStack(Items.SUGAR, m.getSugar())), new ItemStack(ModItems.YEAST.get(), m.getYeast()),
-                                m.getProgress() / (float) YeastCultivatorBlockEntity.TICKS_PER_YEAST, m.getYeast() < YeastCultivatorBlockEntity.MAX)
+                info.process(List.of(m.getSugarStack()), m.getYeastStack(), m.getProgressRatio(), m.getYeast() < YeastCultivatorBlockEntity.MAX)
                         .stoppedIf(m.getSugar() == 0 && m.getYeast() < YeastCultivatorBlockEntity.MAX, Stopped.NO_SUGAR);
             }
             info.gauge(Label.YEAST, m.getYeast(), YeastCultivatorBlockEntity.MAX)
@@ -174,7 +169,7 @@ public final class MachineInfos {
         });
         ALL.add(new Entry("ender_hive", EnderHiveBlock.class, null, (info, level, pos, state, entity) ->
                 info.process(List.of(new ItemStack(Items.GLASS_BOTTLE, state.getValue(EnderHiveBlock.BOTTLES))),
-                                new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), state.getValue(EnderHiveBlock.FILLED)), 0.0F, false)
+                                EnderHiveBlock.honeyBottles(level, state.getValue(EnderHiveBlock.FILLED)), 0.0F, false)
                         .notEmptyIf(EnderHiveBlock.stored(state) > 0)
                         .gauge(Label.HONEY, EnderHiveBlock.stored(state), EnderHiveBlock.MAX)
                         .stoppedIf(state.getValue(EnderHiveBlock.HONEY) > 0, Stopped.NO_GLASS_BOTTLE)));
@@ -200,7 +195,7 @@ public final class MachineInfos {
         });
         add("wine_cooler", WineCoolerBlock.class, WineCoolerBlockEntity.class, (info, m, level, pos) -> {
             boolean warm = cooking(info, WineCoolerBlockEntity.SLOTS, m::getBottle, slot -> AgedWineItem.isChilled(m.getBottle(slot)),
-                    slot -> m.getProgress(slot) / (float) WineCoolerBlockEntity.CHILL_TICKS);
+                    m::getProgressRatio);
             info.gauge(Label.ICE, m.getIce(), WineCoolerBlockEntity.MAX_ICE).stoppedIf(warm && m.getIce() <= 0, Stopped.NO_ICE);
         });
 
@@ -208,7 +203,7 @@ public final class MachineInfos {
         add("aging_barrel", AgingBarrelBlock.class, AgingBarrelBlockEntity.class, (info, m, level, pos) -> {
             if (m.getBottles() > 0) {
                 WineGrade grade = m.getGrade();
-                WineGrade next = grade.next();
+                WineGrade next = m.nextGrade();
                 info.held(m.bottleNow(1));
                 if (next != null) {
                     float ratio = (m.getAge() - grade.ticks()) / (float) (next.ticks() - grade.ticks());
@@ -224,19 +219,14 @@ public final class MachineInfos {
         add("bottling_station", BottlingStationBlock.class, BottlingStationBlockEntity.class, (info, m, level, pos) -> {
             boolean finished = m.hasFinishedBottle();
             boolean started = !finished && (m.hasEmptyBottle() || m.getServings() > 0);
-            ItemStack wine = m.getServings() > 0 ? new ItemStack(ModItems.AGED_WINE.get(), m.getServings()) : ItemStack.EMPTY;
-            if (!wine.isEmpty()) {
-                wine.set(ModDataComponents.GRAPE.get(), m.getGrape());
-                wine.set(ModDataComponents.WINE_AGE.get(), m.getWineAge());
-            }
-            info.process(finished ? List.of() : List.of(m.getBottle(), wine), finished ? m.getBottle() : ItemStack.EMPTY, 0.0F, false);
+            info.process(finished ? List.of() : List.of(m.getBottle(), m.pouredWine()), finished ? m.getBottle() : ItemStack.EMPTY, 0.0F, false);
             if (m.getServings() > 0) {
                 info.detail(Detail.GRADE, WineGrade.of(m.getWineAge()).displayName());
             }
-            info.gauge(Label.WINE, m.getServings(), BottlingStationBlockEntity.SERVINGS)
+            info.gauge(Label.WINE, m.getServings(), m.getRequiredServings())
                     .gauge(Label.CORKS, m.getCorks(), BottlingStationBlockEntity.MAX_CORKS)
                     .stoppedIf(started && !m.hasEmptyBottle(), Stopped.NO_WINE_BOTTLE)
-                    .stoppedIf(started && m.getServings() < BottlingStationBlockEntity.SERVINGS, Stopped.NO_AGED_WINE)
+                    .stoppedIf(started && m.getServings() < m.getRequiredServings(), Stopped.NO_AGED_WINE)
                     .stoppedIf(started && m.getCorks() <= 0, Stopped.NO_CORK);
         });
         add("wine_glass", WineGlassBlock.class, WineGlassBlockEntity.class, (info, m, level, pos) -> {

@@ -6,6 +6,7 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.CompostBinBlock;
 import me.moonscenty.farmerselation.block.CompostBinBlock.Contents;
 import me.moonscenty.farmerselation.block.entity.CompostBinBlockEntity;
+import me.moonscenty.farmerselation.recipe.CompostingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -71,7 +72,7 @@ public final class CompostBinGameTests {
         helper.useBlock(BIN, player);
         helper.assertTrue(player.getMainHandItem().getCount() == 30 - CROPS, "가득 차면 받지 않는다: " + player.getMainHandItem());
 
-        rot(helper, bin, CompostBinBlockEntity.ROTTING_TIME - 1);
+        rot(helper, bin, CompostingRecipe.DEFAULT_PROCESSING_TIME - 1);
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         helper.useBlock(BIN, player);
         helper.assertTrue(player.getInventory().countItem(compost()) == 0, "덜 삭은 것은 꺼낼 수 없다");
@@ -111,7 +112,7 @@ public final class CompostBinGameTests {
         helper.assertTrue(top.insertItem(CompostBinBlockEntity.INPUT, crops, false).getCount() == 64 - CROPS, "25개만 받는다");
         helper.assertBlockProperty(BIN, CompostBinBlock.CONTENTS, Contents.FULL);
         helper.assertTrue(bottom.extractItem(CompostBinBlockEntity.OUTPUT, 1, false).isEmpty(), "덜 삭으면 안 나온다");
-        rot(helper, bin, CompostBinBlockEntity.ROTTING_TIME);
+        rot(helper, bin, CompostingRecipe.DEFAULT_PROCESSING_TIME);
         helper.assertTrue(bottom.extractItem(CompostBinBlockEntity.OUTPUT, 1, true).is(compost()) && bin.getAmount() > 0, "흉내로는 남는다");
         helper.assertTrue(top.extractItem(CompostBinBlockEntity.OUTPUT, 1, false).isEmpty(), "위로는 안 나온다");
         ItemStack out = bottom.extractItem(CompostBinBlockEntity.OUTPUT, 64, false);
@@ -129,7 +130,7 @@ public final class CompostBinGameTests {
         helper.assertTrue(helper.getBlockState(BIN).getAnalogOutputSignal(level, pos) == 0, "빈 상자 0");
         bin.add(new ItemStack(ModItems.GARLIC.get()), CROPS);
         helper.assertTrue(helper.getBlockState(BIN).getAnalogOutputSignal(level, pos) == 12, "가득 12");
-        rot(helper, bin, CompostBinBlockEntity.ROTTING_TIME);
+        rot(helper, bin, CompostingRecipe.DEFAULT_PROCESSING_TIME);
         helper.assertTrue(helper.getBlockState(BIN).getAnalogOutputSignal(level, pos) == 15, "다 삭으면 15");
         helper.setBlock(BIN, Blocks.AIR);
         helper.assertItemEntityPresent(compost(), BIN, 2.0);

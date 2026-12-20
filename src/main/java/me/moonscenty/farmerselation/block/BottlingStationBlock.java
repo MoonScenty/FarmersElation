@@ -8,7 +8,6 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
-import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -115,7 +114,7 @@ public class BottlingStationBlock extends HorizontalDirectionalBlock implements 
         }
         if (station.canPlaceBottle(stack)) {
             if (!level.isClientSide) {
-                station.placeBottle();
+                station.placeBottle(stack);
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.8F, 1.2F);
             }
@@ -123,7 +122,7 @@ public class BottlingStationBlock extends HorizontalDirectionalBlock implements 
         }
         if (station.canAddCork(stack)) {
             if (!level.isClientSide) {
-                stack.consume(station.addCorks(stack.getCount()), player);
+                stack.consume(station.addCorks(stack), player);
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -136,8 +135,7 @@ public class BottlingStationBlock extends HorizontalDirectionalBlock implements 
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (stack.is(ModItems.EMPTY_WINE_BOTTLE.get()) || stack.is(ModItems.CORK.get())
-                || BottlingStationBlockEntity.isAgedWine(stack)) {
+        if (station.isIngredient(stack)) {
             // 넣을 수 없을 때(자리가 찼거나 품종이 다를 때) 병입기 재료를 든 채 누르면 빈손 동작(병 꺼내기,
             // 레버 누르기)으로 넘기지 않고 무엇이 모자란지만 알린다.
             if (!level.isClientSide && !station.hasFinishedBottle()) {
@@ -182,8 +180,8 @@ public class BottlingStationBlock extends HorizontalDirectionalBlock implements 
         if (!station.hasEmptyBottle()) {
             return Component.translatable(NEED_BOTTLE_KEY);
         }
-        if (station.getServings() < BottlingStationBlockEntity.SERVINGS) {
-            return Component.translatable(NEED_WINE_KEY, station.getServings(), BottlingStationBlockEntity.SERVINGS);
+        if (station.getServings() < station.getRequiredServings()) {
+            return Component.translatable(NEED_WINE_KEY, station.getServings(), station.getRequiredServings());
         }
         return Component.translatable(NEED_CORK_KEY);
     }

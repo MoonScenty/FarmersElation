@@ -1,0 +1,15 @@
+{
+  "type": "farmerselation:bottling",
+  "bottle": {
+    "item": "farmerselation:empty_wine_bottle"
+  },
+  "cork": {
+    "item": "farmerselation:cork"
+  },
+  "ingredient": {
+    "item": "farmerselation:aged_wine"
+  },
+  "result": {
+    "id": "farmerselation:bottled_wine"
+  }
+}

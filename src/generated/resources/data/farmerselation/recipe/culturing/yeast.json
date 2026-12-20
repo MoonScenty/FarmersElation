@@ -1,0 +1,18 @@
+{
+  "type": "farmerselation:culturing",
+  "ingredient": {
+    "item": "minecraft:sugar"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:yeast"
+  },
+  "starter": [
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "farmerselation:yeast"
+    }
+  ]
+}

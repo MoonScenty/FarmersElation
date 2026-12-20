@@ -65,7 +65,10 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCategories(new MillingCategory(guiHelper), new KneadingCategory(guiHelper),
                 new BakingCategory(guiHelper), new SteamingCategory(guiHelper), new DryingCategory(guiHelper), new JarFermentingCategory(guiHelper), new GrillingCategory(guiHelper), new SmokehouseCategory(guiHelper), new RotisserieCategory(guiHelper), new AgingCategory(guiHelper), new PreservingCategory(guiHelper), new PastaMakingCategory(guiHelper),
                 new GrindingCategory(guiHelper), new PressingCategory(guiHelper),
-                new FryingCategory(guiHelper), new FermentingCategory(guiHelper));
+                new FryingCategory(guiHelper), new FermentingCategory(guiHelper),
+                new MachineCategory.Churning(guiHelper), new MachineCategory.CheeseMaking(guiHelper), new MachineCategory.Culturing(guiHelper),
+                new MachineCategory.Composting(guiHelper), new MachineCategory.HoneyMaking(guiHelper), new MachineCategory.Chilling(guiHelper),
+                new MachineCategory.Bottling(guiHelper), new MachineCategory.WineAging(guiHelper));
     }
 
     @Override
@@ -86,7 +89,15 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipes(AgingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.AGING.get()));
         registration.addRecipes(PastaMakingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PASTA_MAKING.get()));
         registration.addRecipes(PreservingCategory.TYPE, level.getRecipeManager().getAllRecipesFor(ModRecipes.PRESERVING.get()));
-        // 버터 제조기·치즈 제조대는 레시피 대신 손으로 하는 순서라 설명 쪽지로 보인다.
+        registration.addRecipes(MachineCategory.CHURNING, level.getRecipeManager().getAllRecipesFor(ModRecipes.CHURNING.get()));
+        registration.addRecipes(MachineCategory.CHEESE_MAKING, level.getRecipeManager().getAllRecipesFor(ModRecipes.CHEESE_MAKING.get()));
+        registration.addRecipes(MachineCategory.CULTURING, level.getRecipeManager().getAllRecipesFor(ModRecipes.CULTURING.get()));
+        registration.addRecipes(MachineCategory.COMPOSTING, level.getRecipeManager().getAllRecipesFor(ModRecipes.COMPOSTING.get()));
+        registration.addRecipes(MachineCategory.HONEY_MAKING, level.getRecipeManager().getAllRecipesFor(ModRecipes.HONEY_MAKING.get()));
+        registration.addRecipes(MachineCategory.CHILLING, level.getRecipeManager().getAllRecipesFor(ModRecipes.CHILLING.get()));
+        registration.addRecipes(MachineCategory.BOTTLING, level.getRecipeManager().getAllRecipesFor(ModRecipes.BOTTLING.get()));
+        registration.addRecipes(MachineCategory.WINE_AGING, level.getRecipeManager().getAllRecipesFor(ModRecipes.WINE_AGING.get()));
+        // 퇴비 상자·버터 제조기·치즈 제조대는 손으로 하는 순서도 설명 쪽지로 알려 준다. 시간과 횟수는 위의 레시피 화면에 나온다.
         registration.addItemStackInfo(new ItemStack(ModItems.COMPOST_BIN.get()), Component.translatable(INFO_COMPOST_BIN));
         registration.addItemStackInfo(new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.ORGANIC_COMPOST.get()), Component.translatable(INFO_COMPOST_BIN));
         registration.addItemStackInfo(new ItemStack(ModItems.BUTTER.get()), Component.translatable(INFO_BUTTER));
@@ -117,5 +128,18 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.FOOD_PRESS.get(), PressingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.DEEP_FRYER.get(), FryingCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.FERMENTATION_VAT.get(), FermentingCategory.TYPE);
+        registration.addRecipeCatalyst(ModItems.BUTTER_CHURN.get(), MachineCategory.CHURNING);
+        registration.addRecipeCatalyst(ModItems.CHEESE_STATION.get(), MachineCategory.CHEESE_MAKING);
+        registration.addRecipeCatalyst(ModItems.YEAST_CULTIVATOR.get(), MachineCategory.CULTURING);
+        registration.addRecipeCatalyst(ModItems.COMPOST_BIN.get(), MachineCategory.COMPOSTING);
+        registration.addRecipeCatalyst(ModItems.ENDER_HIVE.get(), MachineCategory.HONEY_MAKING);
+        registration.addRecipeCatalyst(ModItems.WINE_COOLER.get(), MachineCategory.CHILLING);
+        registration.addRecipeCatalyst(ModItems.BOTTLING_STATION.get(), MachineCategory.BOTTLING);
+        registration.addRecipeCatalyst(ModItems.OAK_AGING_BARREL.get(), MachineCategory.WINE_AGING);
+        registration.addRecipeCatalyst(ModItems.BIRCH_AGING_BARREL.get(), MachineCategory.WINE_AGING);
+        registration.addRecipeCatalyst(ModItems.DARK_OAK_AGING_BARREL.get(), MachineCategory.WINE_AGING);
+        registration.addRecipeCatalyst(ModItems.CRIMSON_AGING_BARREL.get(), MachineCategory.WINE_AGING);
+        registration.addRecipeCatalyst(ModItems.WARPED_AGING_BARREL.get(), MachineCategory.WINE_AGING);
+        registration.addRecipeCatalyst(ModItems.CRYSTAL_AGING_BARREL.get(), MachineCategory.WINE_AGING);
     }
 }

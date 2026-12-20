@@ -1,0 +1,13 @@
+{
+  "type": "farmerselation:cheese_making",
+  "coagulant": {
+    "tag": "farmerselation:cheese_coagulants"
+  },
+  "ingredient": {
+    "item": "minecraft:milk_bucket"
+  },
+  "result": {
+    "count": 1,
+    "id": "farmerselation:fresh_cheese_wheel"
+  }
+}

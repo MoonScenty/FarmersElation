@@ -67,12 +67,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add(CONFIG + ".dimensionalCropsNeedGreenhouse", dimensionalCropsNeedGreenhouse);
     }
 
-    /** 설정 화면의 [brewing] 항목. */
-    protected void brewingConfig(String section, String wineAgingSpeed) {
-        add(CONFIG + ".brewing", section);
-        add(CONFIG + ".wineAgingSpeed", wineAgingSpeed);
-    }
-
     /** 설정 화면의 [compatibility] 항목. */
     protected void compatibilityConfig(String section, String optionalMobDrops) {
         add(CONFIG + ".compatibility", section);
@@ -341,7 +335,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
             farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt", "Trampling Turns End Soil to End Stone",
                     "Trampling Turns Nether Farmland to Nylium", "Dimensional Crops Need Their Dimension or a Greenhouse");
-            brewingConfig("Brewing", "Wine Aging Speed");
             compatibilityConfig("Compatibility", "Extra Strider and Hoglin Drops");
 
             add(ModItems.GARLIC.get(), "Garlic");
@@ -999,9 +992,20 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_OMELETTE.get(), "Cheese Omelette");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "Cheese Tteokbokki");
             add("jei." + FarmersElation.MOD_ID + ".aging", "Aging");
-            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "Right-click with anything a composter accepts until the bin is full (about 25 crops). After 5 minutes it rots down into organic compost; right-click with an empty hand to take it out.");
-            add("jei." + FarmersElation.MOD_ID + ".info.butter", "Pour a milk bucket into a Butter Churn, then right-click it with an empty hand 8 times to churn 2 butter.");
-            add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "Pour a milk bucket into a Cheese Making Station and add lemon juice. After 2 minutes the milk curdles; right-click with an empty hand to take the fresh cheese wheel. Age it on an Aging Rack for a day to get an aged cheese wheel, which can be sliced with a knife.");
+            add("jei." + FarmersElation.MOD_ID + ".churning", "Churning");
+            add("jei." + FarmersElation.MOD_ID + ".churning.churns", "%s strokes");
+            add("jei." + FarmersElation.MOD_ID + ".cheese_making", "Cheese Making");
+            add("jei." + FarmersElation.MOD_ID + ".culturing", "Culturing");
+            add("jei." + FarmersElation.MOD_ID + ".composting", "Composting");
+            add("jei." + FarmersElation.MOD_ID + ".honey_making", "Honey Making");
+            add("jei." + FarmersElation.MOD_ID + ".chilling", "Chilling");
+            add("jei." + FarmersElation.MOD_ID + ".chilling.ice", "Ice %s, %s s");
+            add("jei." + FarmersElation.MOD_ID + ".bottling", "Bottling");
+            add("jei." + FarmersElation.MOD_ID + ".wine_aging", "Wine Aging");
+            add("jei." + FarmersElation.MOD_ID + ".wine_aging.days", "%s days in oak");
+            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "Right-click with anything a composter accepts until the bin is full (about 25 crops). Once it has rotted down into organic compost, right-click with an empty hand to take it out.");
+            add("jei." + FarmersElation.MOD_ID + ".info.butter", "Pour a milk bucket into a Butter Churn, then right-click it with an empty hand to churn it into butter.");
+            add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "Pour a milk bucket into a Cheese Making Station and add lemon juice. Once the milk has curdled, right-click with an empty hand to take the fresh cheese wheel. Age it on an Aging Rack to get an aged cheese wheel, which can be sliced with a knife.");
             add(ModBlocks.ROTISSERIE.get(), "Rotisserie");
             add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "Seasoned Whole Chicken");
             add(ModItems.ROTISSERIE_CHICKEN.get(), "Rotisserie Chicken");
@@ -1643,7 +1647,6 @@ abstract class ModLanguageProvider extends LanguageProvider {
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
             farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감", "밟으면 엔드 토양이 엔드 돌로 돌아감",
                     "밟으면 네더 경작지가 나일리움으로 돌아감", "차원 작물은 제 차원이나 온실 유리 아래에서만 자람");
-            brewingConfig("양조", "와인 숙성 속도");
             compatibilityConfig("호환성", "스트라이더·호글린 추가 드롭");
 
             add(ModItems.GARLIC.get(), "마늘");
@@ -2301,9 +2304,20 @@ abstract class ModLanguageProvider extends LanguageProvider {
             add(ModItems.CHEESE_OMELETTE.get(), "치즈 오믈렛");
             add(ModItems.CHEESE_TTEOKBOKKI.get(), "치즈 떡볶이");
             add("jei." + FarmersElation.MOD_ID + ".aging", "숙성");
-            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "퇴비통에 넣을 수 있는 것을 들고 우클릭해 가득 채운다 (작물 25개쯤). 5분 동안 삭으면 유기 퇴비가 되고, 빈손으로 우클릭해 꺼낸다.");
-            add("jei." + FarmersElation.MOD_ID + ".info.butter", "버터 제조기에 우유 양동이를 붓고 빈손으로 8번 우클릭해 저으면 버터 2개가 나온다.");
-            add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "치즈 제조대에 우유 양동이를 붓고 레몬즙을 넣는다. 2분 뒤 우유가 엉기면 빈손으로 우클릭해 생치즈 덩이를 꺼낸다. 숙성 선반에서 하루 숙성하면 칼로 잘라 먹는 숙성 치즈 덩이가 된다.");
+            add("jei." + FarmersElation.MOD_ID + ".churning", "버터 젓기");
+            add("jei." + FarmersElation.MOD_ID + ".churning.churns", "%s번 젓기");
+            add("jei." + FarmersElation.MOD_ID + ".cheese_making", "치즈 만들기");
+            add("jei." + FarmersElation.MOD_ID + ".culturing", "효모 배양");
+            add("jei." + FarmersElation.MOD_ID + ".composting", "퇴비 만들기");
+            add("jei." + FarmersElation.MOD_ID + ".honey_making", "별빛 꿀 만들기");
+            add("jei." + FarmersElation.MOD_ID + ".chilling", "와인 냉각");
+            add("jei." + FarmersElation.MOD_ID + ".chilling.ice", "얼음 %s칸, %s초");
+            add("jei." + FarmersElation.MOD_ID + ".bottling", "병입");
+            add("jei." + FarmersElation.MOD_ID + ".wine_aging", "와인 숙성");
+            add("jei." + FarmersElation.MOD_ID + ".wine_aging.days", "오크통에서 %s일");
+            add("jei." + FarmersElation.MOD_ID + ".info.compost_bin", "퇴비통에 넣을 수 있는 것을 들고 우클릭해 가득 채운다 (작물 25개쯤). 다 삭으면 유기 퇴비가 되고, 빈손으로 우클릭해 꺼낸다.");
+            add("jei." + FarmersElation.MOD_ID + ".info.butter", "버터 제조기에 우유 양동이를 붓고 빈손으로 우클릭해 저으면 버터가 나온다.");
+            add("jei." + FarmersElation.MOD_ID + ".info.fresh_cheese_wheel", "치즈 제조대에 우유 양동이를 붓고 레몬즙을 넣는다. 우유가 엉기면 빈손으로 우클릭해 생치즈 덩이를 꺼낸다. 숙성 선반에서 숙성하면 칼로 잘라 먹는 숙성 치즈 덩이가 된다.");
             add(ModBlocks.ROTISSERIE.get(), "회전식 구이대");
             add(ModItems.SEASONED_WHOLE_CHICKEN.get(), "양념 통닭");
             add(ModItems.ROTISSERIE_CHICKEN.get(), "통닭구이");

@@ -9,6 +9,7 @@ import me.moonscenty.farmerselation.block.entity.WineGlassBlockEntity;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.item.WineGrade;
+import me.moonscenty.farmerselation.recipe.ChillingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
@@ -46,7 +47,7 @@ public final class WineCoolerGameTests {
     /** 다 식기 직전까지 칸마다 진행률을 당긴다. */
     private static void almostChilled(GameTestHelper helper, WineCoolerBlockEntity cooler) {
         CompoundTag tag = cooler.saveWithoutMetadata(helper.getLevel().registryAccess());
-        tag.putIntArray("progress", new int[] {WineCoolerBlockEntity.CHILL_TICKS - 2, WineCoolerBlockEntity.CHILL_TICKS - 2});
+        tag.putIntArray("progress", new int[] {ChillingRecipe.DEFAULT_PROCESSING_TIME - 2, ChillingRecipe.DEFAULT_PROCESSING_TIME - 2});
         cooler.loadWithComponents(tag, helper.getLevel().registryAccess());
     }
 

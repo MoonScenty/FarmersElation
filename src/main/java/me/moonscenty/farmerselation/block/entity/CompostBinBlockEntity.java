@@ -3,7 +3,9 @@ package me.moonscenty.farmerselation.block.entity;
 import javax.annotation.Nullable;
 
 import me.moonscenty.farmerselation.block.CompostBinBlock;
+import me.moonscenty.farmerselation.recipe.CompostingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -19,18 +21,18 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 
 /**
  * 퇴비 상자 속 (설계 문서 9장). 넣은 것의 퇴비 값(바닐라 퇴비통 확률)을 백분율 그대로 더해 {@link #CAPACITY}가 되면 가득 찬다.
- * 가득 차면 {@link #ROTTING_TIME}틱 동안 삭아 유기 퇴비 하나가 된다. 넣은 물건 자체는 남기지 않는다.
+ * 가득 차면 레시피({@link CompostingRecipe})의 시간 동안 삭아 유기 퇴비가 된다. 넣은 물건 자체는 남기지 않는다.
  */
 public class CompostBinBlockEntity extends BlockEntity {
     /** 가득 차는 양. 작물(65%) 25개, 씨앗(30%) 54개쯤. */
     public static final int CAPACITY = 1600;
-    /** 다 삭는 데 걸리는 시간 (5분). */
-    public static final int ROTTING_TIME = 6000;
     public static final int INPUT = 0;
     public static final int OUTPUT = 1;
 
     private int amount;
     private int progress;
+    /** 다 삭은 퇴비. 아직이면 빈 스택. */
+    private ItemStack output = ItemStack.EMPTY;
 
     public CompostBinBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.COMPOST_BIN.get(), pos, state);
@@ -45,11 +47,20 @@ public class CompostBinBlockEntity extends BlockEntity {
         if (state.getValue(CompostBinBlock.CONTENTS) != CompostBinBlock.Contents.FULL) {
             return;
         }
-        bin.progress++;
-        bin.setChanged();
-        if (bin.progress >= ROTTING_TIME) {
+        CompostingRecipe recipe = recipe(level);
+        if (recipe == null) {
+            return;
+        }
+        if (++bin.progress >= recipe.processingTime()) {
+            bin.output = recipe.result().copy();
             bin.changed();
         }
+        bin.setChanged();
+    }
+
+    @Nullable
+    private static CompostingRecipe recipe(@Nullable Level level) {
+        return ModRecipes.first(level, ModRecipes.COMPOSTING.get(), r -> true);
     }
 
     /** 넣을 수 있는 개수 (많아야 count). 가득 찼으면 0. */
@@ -70,31 +81,28 @@ public class CompostBinBlockEntity extends BlockEntity {
 
     /** 삭은 정도 (0~1). 가득 차야 삭기 시작한다. */
     public float getProgressRatio() {
-        return Math.min(1.0F, progress / (float) ROTTING_TIME);
-    }
-
-    private boolean ready() {
-        return amount >= CAPACITY && progress >= ROTTING_TIME;
+        CompostingRecipe recipe = recipe(level);
+        return !output.isEmpty() ? 1.0F : recipe == null ? 0.0F : Math.min(1.0F, progress / (float) recipe.processingTime());
     }
 
     /** 다 삭은 유기 퇴비. 아직이면 빈 것. */
     public ItemStack getOutput() {
-        return ready() ? new ItemStack(ModItems.ORGANIC_COMPOST.get()) : ItemStack.EMPTY;
+        return output;
     }
 
-    /** 다 삭은 퇴비를 꺼내고 상자를 비운다. */
-    public ItemStack takeOut() {
-        ItemStack out = getOutput();
-        if (!out.isEmpty()) {
+    /** 다 삭은 퇴비를 많아야 count개 꺼낸다. 다 꺼내면 상자가 빈다. */
+    public ItemStack takeOut(int count) {
+        ItemStack out = output.split(count);
+        if (!out.isEmpty() && output.isEmpty()) {
             amount = 0;
             progress = 0;
-            changed();
         }
+        changed();
         return out;
     }
 
     private CompostBinBlock.Contents contents() {
-        if (ready()) {
+        if (!output.isEmpty()) {
             return CompostBinBlock.Contents.READY;
         }
         if (amount >= CAPACITY) {
@@ -148,7 +156,7 @@ public class CompostBinBlockEntity extends BlockEntity {
             if (slot != OUTPUT || amount <= 0) {
                 return ItemStack.EMPTY;
             }
-            return simulate ? getOutput() : takeOut();
+            return simulate ? output.copyWithCount(Math.min(amount, output.getCount())) : takeOut(amount);
         }
 
         @Override
@@ -167,6 +175,9 @@ public class CompostBinBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.putInt("amount", amount);
         tag.putInt("progress", progress);
+        if (!output.isEmpty()) {
+            tag.put("output", output.save(registries));
+        }
     }
 
     @Override
@@ -174,5 +185,9 @@ public class CompostBinBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         amount = tag.getInt("amount");
         progress = tag.getInt("progress");
+        output = ItemStack.parseOptional(registries, tag.getCompound("output"));
+        if (output.isEmpty() && getBlockState().getValue(CompostBinBlock.CONTENTS) == CompostBinBlock.Contents.READY) {
+            output = new ItemStack(ModItems.ORGANIC_COMPOST.get()); // 레시피 타입이 되기 전에 다 삭은 상자
+        }
     }
 }

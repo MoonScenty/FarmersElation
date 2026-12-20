@@ -5,11 +5,20 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.farmerselation.FarmersElation;
+import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
 import me.moonscenty.farmerselation.block.entity.DeepFryerBlockEntity;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
+import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.recipe.BakingRecipe;
+import me.moonscenty.farmerselation.recipe.BottlingRecipe;
+import me.moonscenty.farmerselation.recipe.CheeseMakingRecipe;
+import me.moonscenty.farmerselation.recipe.ChillingRecipe;
+import me.moonscenty.farmerselation.recipe.ChurningRecipe;
+import me.moonscenty.farmerselation.recipe.CompostingRecipe;
+import me.moonscenty.farmerselation.recipe.CulturingRecipe;
 import me.moonscenty.farmerselation.recipe.FermentingRecipe;
 import me.moonscenty.farmerselation.recipe.FryingRecipe;
+import me.moonscenty.farmerselation.recipe.HoneyMakingRecipe;
 import me.moonscenty.farmerselation.recipe.KneadingRecipe;
 import me.moonscenty.farmerselation.recipe.GrindingRecipe;
 import me.moonscenty.farmerselation.recipe.PressingRecipe;
@@ -23,6 +32,7 @@ import me.moonscenty.farmerselation.recipe.SmokehouseRecipe;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
 import me.moonscenty.farmerselation.block.PastaMakerBlock;
 import me.moonscenty.farmerselation.recipe.PastaMakingRecipe;
+import me.moonscenty.farmerselation.recipe.WineAgingRecipe;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.core.component.DataComponents;
@@ -718,6 +728,7 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_fresh_cheese_wheel", has(ModItems.FRESH_CHEESE_WHEEL.get()))
                 .save(output);
         // 생치즈 덩이는 숙성 선반에서 하루 지나 숙성 치즈 덩이가 된다.
+        machineRecipes(output);
         output.accept(FarmersElation.id("aging/aged_cheese_wheel"), new AgingRecipe(Ingredient.of(ModItems.FRESH_CHEESE_WHEEL.get()),
                 new ItemStack(ModItems.AGED_CHEESE_WHEEL.get()), AgingRecipe.DEFAULT_PROCESSING_TIME), null);
         // 치즈 샌드위치: 빵에 버터를 바르고 치즈 조각을 끼워, 석쇠에 굽는다.
@@ -2189,6 +2200,31 @@ final class ModRecipeProvider extends RecipeProvider {
     static final TagKey<Item> PUREE_FRUITS = ItemTags.create(FarmersElation.id("puree_fruits"));
 
     /** 중간 식재료 스물셋 (설계 문서 10장)과 그것을 쓰는 요리 여덟. */
+    /** 장비마다 하나뿐인 가공. 시간과 재료를 데이터팩·KubeJS로 바꿀 수 있게 레시피로 둔다 (설계 문서 15.5). */
+    private void machineRecipes(RecipeOutput output) {
+        output.accept(FarmersElation.id("churning/butter"), new ChurningRecipe(Ingredient.of(Items.MILK_BUCKET),
+                new ItemStack(ModItems.BUTTER.get(), 2), ChurningRecipe.DEFAULT_CHURNS), null);
+        output.accept(FarmersElation.id("cheese_making/fresh_cheese_wheel"), new CheeseMakingRecipe(Ingredient.of(Items.MILK_BUCKET),
+                Ingredient.of(CheeseStationBlockEntity.COAGULANTS), new ItemStack(ModItems.FRESH_CHEESE_WHEEL.get()),
+                CheeseMakingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("culturing/yeast"), new CulturingRecipe(Ingredient.of(Items.BROWN_MUSHROOM, ModItems.YEAST.get()),
+                Ingredient.of(Items.SUGAR), new ItemStack(ModItems.YEAST.get()), CulturingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("composting/organic_compost"), new CompostingRecipe(
+                new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.ORGANIC_COMPOST.get()),
+                CompostingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("honey_making/starlight_honey_bottle"), new HoneyMakingRecipe(
+                new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get()), HoneyMakingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("chilling/bottled_wine"), new ChillingRecipe(Ingredient.of(ModItems.BOTTLED_WINE.get()),
+                ChillingRecipe.DEFAULT_ICE, ChillingRecipe.DEFAULT_PROCESSING_TIME), null);
+        output.accept(FarmersElation.id("bottling/bottled_wine"), new BottlingRecipe(Ingredient.of(ModItems.AGED_WINE.get()),
+                BottlingRecipe.DEFAULT_SERVINGS, Ingredient.of(ModItems.EMPTY_WINE_BOTTLE.get()), Ingredient.of(ModItems.CORK.get()),
+                new ItemStack(ModItems.BOTTLED_WINE.get())), null);
+        for (WineGrade grade = WineGrade.YOUNG; grade.next() != null; grade = grade.next()) {
+            output.accept(FarmersElation.id("wine_aging/" + grade.next().getSerializedName()),
+                    new WineAgingRecipe(grade.next(), (int) (grade.next().ticks() - grade.ticks())), null);
+        }
+    }
+
     private void middleIngredients(RecipeOutput output) {
         // 가루: 곡물과 콩, 감자 둘에 가루 둘.
         milling(output, "cornmeal", SizedIngredient.of(ModItems.CORN.get(), 2), ModItems.CORNMEAL.get(), 2);

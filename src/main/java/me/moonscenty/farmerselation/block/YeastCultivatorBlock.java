@@ -113,7 +113,7 @@ public class YeastCultivatorBlock extends BaseEntityBlock {
         }
         if (cultivator.canSeed(stack)) {
             if (!level.isClientSide) {
-                cultivator.seed();
+                cultivator.seed(stack);
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 0.6F, 1.2F);
             }
@@ -121,7 +121,7 @@ public class YeastCultivatorBlock extends BaseEntityBlock {
         }
         if (cultivator.canFeed(stack)) {
             if (!level.isClientSide) {
-                stack.consume(cultivator.feed(stack.getCount()), player);
+                stack.consume(cultivator.feed(stack), player);
                 level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.5F, 1.4F);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

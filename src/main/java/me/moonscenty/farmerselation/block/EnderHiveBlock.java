@@ -1,7 +1,9 @@
 package me.moonscenty.farmerselation.block;
 
 import com.mojang.serialization.MapCodec;
+import me.moonscenty.farmerselation.recipe.HoneyMakingRecipe;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import javax.annotation.Nullable;
 
 /**
- * 엔더 벌통 (설계 문서 7.4 별빛 꿀): 엔드에만 놓는 벌통. 벌 없이 5분마다 꿀 한 병 분량이 차고, 최대 네 병 분량까지 담는다.
+ * 엔더 벌통 (설계 문서 7.4 별빛 꿀): 엔드에만 놓는 벌통. 벌 없이 레시피({@link HoneyMakingRecipe})의 시간(기본 5분)마다 꿀 한 병 분량이 차고, 최대 네 병 분량까지 담는다.
  * GUI 없이 우클릭으로만 다룬다.
  * <ul>
  *   <li>유리병을 들고 우클릭하면 병 하나를 벌통 앞 선반에 건다 (선반은 네 칸). 꿀이 있으면 바로, 없으면 꿀이 찰 때 알아서
@@ -52,8 +54,6 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
     public static final IntegerProperty BOTTLES = IntegerProperty.create("bottles", 0, MAX);
     /** 선반에 걸린 별빛 꿀 병. 꿀 저장량에도 든다. */
     public static final IntegerProperty FILLED = IntegerProperty.create("filled", 0, MAX);
-    /** 꿀 한 병 분량이 차는 시간: 5분. */
-    public static final int PRODUCTION_TICKS = 6000;
 
     public EnderHiveBlock(Properties properties) {
         super(properties);
@@ -89,6 +89,23 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    @Nullable
+    private static HoneyMakingRecipe recipe(Level level) {
+        return ModRecipes.first(level, ModRecipes.HONEY_MAKING.get(), r -> true);
+    }
+
+    /** 꿀 한 병 분량이 차는 틱. 레시피가 없으면 차지 않으므로, 다시 확인할 때까지의 간격이다. */
+    public static int productionTicks(Level level) {
+        HoneyMakingRecipe recipe = recipe(level);
+        return recipe == null ? HoneyMakingRecipe.DEFAULT_PROCESSING_TIME : recipe.processingTime();
+    }
+
+    /** 선반에서 꺼내는 꿀 병 count개. 레시피가 없어졌으면 별빛 꿀. */
+    public static ItemStack honeyBottles(Level level, int count) {
+        HoneyMakingRecipe recipe = recipe(level);
+        return recipe == null ? new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), count) : recipe.result().copyWithCount(count);
+    }
+
     /** 담긴 꿀 (병에 담긴 것 포함). */
     public static int stored(BlockState state) {
         return state.getValue(HONEY) + state.getValue(FILLED);
@@ -116,20 +133,20 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (!oldState.is(this)) {
-            level.scheduleTick(pos, this, PRODUCTION_TICKS);
+            level.scheduleTick(pos, this, productionTicks(level));
         }
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        BlockState next = produce(state);
+        BlockState next = recipe(level) == null ? state : produce(state);
         if (next != state) {
             level.setBlock(pos, next, Block.UPDATE_ALL);
             if (next.getValue(FILLED) > state.getValue(FILLED)) {
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         }
-        level.scheduleTick(pos, this, PRODUCTION_TICKS);
+        level.scheduleTick(pos, this, productionTicks(level));
     }
 
     /** 유리병을 들고 누르면 선반에 하나 건다. 선반이 차 있으면 빈손처럼 꺼낸다. */
@@ -160,7 +177,7 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
         }
         if (!level.isClientSide) {
             if (filled > 0) {
-                ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), filled));
+                ItemHandlerHelper.giveItemToPlayer(player, honeyBottles(level, filled));
                 level.setBlock(pos, state.setValue(FILLED, 0), Block.UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.BEEHIVE_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
             } else {
@@ -178,7 +195,7 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {
             if (state.getValue(FILLED) > 0) {
-                popResource(level, pos, new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), state.getValue(FILLED)));
+                popResource(level, pos, honeyBottles(level, state.getValue(FILLED)));
             }
             if (state.getValue(BOTTLES) > 0) {
                 popResource(level, pos, new ItemStack(Items.GLASS_BOTTLE, state.getValue(BOTTLES)));
@@ -221,7 +238,7 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
                 case BOTTLE_SLOT -> state.getValue(BOTTLES) == 0 ? ItemStack.EMPTY
                         : new ItemStack(Items.GLASS_BOTTLE, state.getValue(BOTTLES));
                 case HONEY_SLOT -> state.getValue(FILLED) == 0 ? ItemStack.EMPTY
-                        : new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), state.getValue(FILLED));
+                        : honeyBottles(level, state.getValue(FILLED));
                 default -> ItemStack.EMPTY;
             };
         }
@@ -260,7 +277,7 @@ public class EnderHiveBlock extends HorizontalDirectionalBlock {
                 level.setBlock(pos, state.setValue(FILLED, state.getValue(FILLED) - n), Block.UPDATE_ALL);
                 level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
             }
-            return new ItemStack(ModItems.STARLIGHT_HONEY_BOTTLE.get(), n);
+            return honeyBottles(level, n);
         }
 
         @Override

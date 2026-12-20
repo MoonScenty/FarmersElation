@@ -1,9 +1,12 @@
 package me.moonscenty.farmerselation.block.entity;
 
+import java.util.Optional;
+
 import javax.annotation.Nullable;
 
+import me.moonscenty.farmerselation.recipe.ChurningRecipe;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
-import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -14,6 +17,9 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,7 +27,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * 버터 제조기: 우유 한 양동이를 붓고 교반봉을 {@link #CHURNS}번 저으면 버터 {@link #BUTTER_PER_MILK}개가 나온다.
+ * 버터 제조기: 우유 한 양동이를 붓고 교반봉을 레시피({@link ChurningRecipe})의 횟수만큼 저으면 버터가 나온다.
  * <ul>
  *   <li>칸 0(우유): 늘 비어 보이는 넣기 전용 칸. 우유 양동이를 넣으면 우유가 차고 빈 양동이는 칸 2로 간다 (호퍼용).</li>
  *   <li>칸 1(버터)·칸 2(빈 양동이): 꺼내기 전용. 버터 칸이 가득 차면 젓지 못한다.</li>
@@ -32,8 +38,6 @@ public class ButterChurnBlockEntity extends BlockEntity {
     public static final int MILK = 0;
     public static final int BUTTER = 1;
     public static final int BUCKETS = 2;
-    public static final int CHURNS = 8;
-    public static final int BUTTER_PER_MILK = 2;
     public static final int MAX_STACK = 16;
     /** 교반봉이 한 번 내려갔다 올라오는 틱 수. */
     public static final int PLUNGE_TICKS = 8;
@@ -46,7 +50,7 @@ public class ButterChurnBlockEntity extends BlockEntity {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == MILK && stack.is(Items.MILK_BUCKET);
+            return slot == MILK && isIngredient(stack);
         }
 
         /** 우유 칸에 넣은 양동이는 담기지 않고 우유로 바뀐다. */
@@ -55,14 +59,17 @@ public class ButterChurnBlockEntity extends BlockEntity {
             if (slot != MILK) {
                 return stack;
             }
-            if (stack.isEmpty() || !stack.is(Items.MILK_BUCKET) || hasMilk()
-                    || !getStackInSlot(BUCKETS).isEmpty() && getStackInSlot(BUCKETS).getCount() >= MAX_STACK) {
+            ItemStack container = stack.getCraftingRemainingItem();
+            ItemStack buckets = getStackInSlot(BUCKETS);
+            if (hasMilk() || !isIngredient(stack) || !container.isEmpty() && !buckets.isEmpty()
+                    && (!ItemStack.isSameItemSameComponents(buckets, container) || buckets.getCount() >= MAX_STACK)) {
                 return stack;
             }
             if (!simulate) {
-                pour();
-                ItemStack buckets = getStackInSlot(BUCKETS);
-                setStackInSlot(BUCKETS, new ItemStack(Items.BUCKET, buckets.getCount() + 1));
+                pour(stack);
+                if (!container.isEmpty()) {
+                    setStackInSlot(BUCKETS, container.copyWithCount(buckets.getCount() + 1));
+                }
             }
             return stack.copyWithCount(stack.getCount() - 1);
         }
@@ -72,7 +79,10 @@ public class ButterChurnBlockEntity extends BlockEntity {
             changed();
         }
     };
-    private boolean milk;
+    private final RecipeManager.CachedCheck<SingleRecipeInput, ChurningRecipe> recipeCheck =
+            RecipeManager.createCheck(ModRecipes.CHURNING.get());
+    /** 통에 부은 것 (우유 양동이). 비었으면 빈 스택. */
+    private ItemStack milk = ItemStack.EMPTY;
     private int churns;
     /** 클라이언트 전용: 마지막으로 저은 게임 시각 (렌더러 애니메이션). */
     private long plungeStart = Long.MIN_VALUE;
@@ -81,8 +91,27 @@ public class ButterChurnBlockEntity extends BlockEntity {
         super(ModBlockEntities.BUTTER_CHURN.get(), pos, state);
     }
 
+    private Optional<ChurningRecipe> recipeFor(ItemStack stack) {
+        return level == null || stack.isEmpty() ? Optional.empty()
+                : recipeCheck.getRecipeFor(new SingleRecipeInput(stack), level).map(RecipeHolder::value);
+    }
+
+    /** 부어서 저을 수 있는 것인지. */
+    public boolean isIngredient(ItemStack stack) {
+        return recipeFor(stack).isPresent();
+    }
+
     public boolean hasMilk() {
+        return !milk.isEmpty();
+    }
+
+    public ItemStack getMilk() {
         return milk;
+    }
+
+    /** 지금 든 것을 다 젓는 횟수. 비었거나 레시피가 없으면 0. */
+    public int getRequiredChurns() {
+        return recipeFor(milk).map(ChurningRecipe::churns).orElse(0);
     }
 
     public int getChurns() {
@@ -90,31 +119,34 @@ public class ButterChurnBlockEntity extends BlockEntity {
     }
 
     /** 우유를 붓는다 (빈 양동이는 부르는 쪽이 돌려준다). 이미 차 있으면 false. */
-    public boolean pour() {
-        if (milk) {
+    public boolean pour(ItemStack stack) {
+        if (hasMilk()) {
             return false;
         }
-        milk = true;
+        milk = stack.copyWithCount(1);
         churns = 0;
         changed();
         return true;
     }
 
     /** 버터 칸에 다 된 버터가 들어갈 자리가 있는지. */
-    public boolean hasRoom() {
-        return inventory.getStackInSlot(BUTTER).getCount() + BUTTER_PER_MILK <= MAX_STACK;
+    private boolean hasRoom(ItemStack result) {
+        ItemStack butter = inventory.getStackInSlot(BUTTER);
+        return butter.isEmpty() || ItemStack.isSameItemSameComponents(butter, result)
+                && butter.getCount() + result.getCount() <= MAX_STACK;
     }
 
     /** 한 번 젓는다. 우유가 없거나 버터 칸이 가득 차면 false. 다 저으면 우유가 버터가 된다. */
     public boolean churn() {
-        if (!milk || !hasRoom()) {
+        ChurningRecipe recipe = recipeFor(milk).orElse(null);
+        if (recipe == null || !hasRoom(recipe.result())) {
             return false;
         }
-        if (++churns >= CHURNS) {
-            milk = false;
+        if (++churns >= recipe.churns()) {
+            milk = ItemStack.EMPTY;
             churns = 0;
             ItemStack butter = inventory.getStackInSlot(BUTTER);
-            inventory.setStackInSlot(BUTTER, new ItemStack(ModItems.BUTTER.get(), butter.getCount() + BUTTER_PER_MILK));
+            inventory.setStackInSlot(BUTTER, recipe.result().copyWithCount(butter.getCount() + recipe.result().getCount()));
         }
         changed();
         return true;
@@ -170,7 +202,9 @@ public class ButterChurnBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("inventory", inventory.serializeNBT(registries));
-        tag.putBoolean("milk", milk);
+        if (hasMilk()) {
+            tag.put("liquid", milk.save(registries));
+        }
         tag.putInt("churns", churns);
     }
 
@@ -178,12 +212,15 @@ public class ButterChurnBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         int oldChurns = churns;
-        boolean oldMilk = milk;
+        boolean oldMilk = hasMilk();
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
-        milk = tag.getBoolean("milk");
+        milk = ItemStack.parseOptional(registries, tag.getCompound("liquid"));
+        if (milk.isEmpty() && tag.getBoolean("milk")) {
+            milk = new ItemStack(Items.MILK_BUCKET); // 레시피 타입이 되기 전에 저장한 제조기
+        }
         churns = tag.getInt("churns");
         // 클라이언트: 저은 횟수가 늘었거나 다 저어 우유가 버터가 됐으면 교반봉을 한 번 내리찍는다.
-        if (level != null && level.isClientSide && (churns > oldChurns || oldMilk && !milk)) {
+        if (level != null && level.isClientSide && (churns > oldChurns || oldMilk && !hasMilk())) {
             plungeStart = level.getGameTime();
         }
     }

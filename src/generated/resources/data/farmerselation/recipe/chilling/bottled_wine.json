@@ -1,0 +1,6 @@
+{
+  "type": "farmerselation:chilling",
+  "ingredient": {
+    "item": "farmerselation:bottled_wine"
+  }
+}

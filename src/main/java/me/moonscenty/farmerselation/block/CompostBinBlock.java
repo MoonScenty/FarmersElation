@@ -132,7 +132,7 @@ public class CompostBinBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            ItemHandlerHelper.giveItemToPlayer(player, bin.takeOut());
+            ItemHandlerHelper.giveItemToPlayer(player, bin.takeOut(64));
             level.playSound(null, pos, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

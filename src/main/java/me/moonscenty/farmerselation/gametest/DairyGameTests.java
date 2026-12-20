@@ -9,6 +9,8 @@ import me.moonscenty.farmerselation.block.entity.ButterChurnBlockEntity;
 import me.moonscenty.farmerselation.block.entity.CheeseStationBlockEntity;
 import me.moonscenty.farmerselation.block.entity.GrillBlockEntity;
 import me.moonscenty.farmerselation.recipe.AgingRecipe;
+import me.moonscenty.farmerselation.recipe.CheeseMakingRecipe;
+import me.moonscenty.farmerselation.recipe.ChurningRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -52,7 +54,7 @@ public final class DairyGameTests {
         helper.assertTrue(player.getMainHandItem().is(Items.BUCKET), "빈 양동이를 돌려받는다");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        for (int i = 0; i < ButterChurnBlockEntity.CHURNS - 1; i++) {
+        for (int i = 0; i < ChurningRecipe.DEFAULT_CHURNS - 1; i++) {
             helper.useBlock(POS, player);
         }
         helper.assertTrue(churn.hasMilk() && churn.getButter().isEmpty(), "아직 젓는 중");
@@ -76,7 +78,7 @@ public final class DairyGameTests {
                 "우유 양동이를 붓는다");
         helper.assertTrue(top.insertItem(ButterChurnBlockEntity.MILK, new ItemStack(Items.MILK_BUCKET), false).getCount() == 1,
                 "이미 차 있으면 받지 않는다");
-        for (int i = 0; i < ButterChurnBlockEntity.CHURNS; i++) {
+        for (int i = 0; i < ChurningRecipe.DEFAULT_CHURNS; i++) {
             churn.churn();
         }
         helper.assertTrue(bottom.extractItem(ButterChurnBlockEntity.BUTTER, 64, false).getCount() == 2, "버터 둘");
@@ -93,12 +95,12 @@ public final class DairyGameTests {
         use(helper, player, new ItemStack(Items.MILK_BUCKET));
         helper.assertBlockProperty(POS, CheeseStationBlock.CONTENTS, CheeseStationBlock.Contents.MILK);
         helper.assertTrue(player.getMainHandItem().is(Items.BUCKET), "빈 양동이를 돌려받는다");
-        tick(helper, station, CheeseStationBlockEntity.CURDLE_TIME);
+        tick(helper, station, CheeseMakingRecipe.DEFAULT_PROCESSING_TIME);
         helper.assertBlockProperty(POS, CheeseStationBlock.CONTENTS, CheeseStationBlock.Contents.MILK);
 
         use(helper, player, new ItemStack(ModItems.LEMON_JUICE.get()));
         helper.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE), "빈 병을 돌려받는다");
-        tick(helper, station, CheeseStationBlockEntity.CURDLE_TIME - 1);
+        tick(helper, station, CheeseMakingRecipe.DEFAULT_PROCESSING_TIME - 1);
         helper.assertBlockProperty(POS, CheeseStationBlock.CONTENTS, CheeseStationBlock.Contents.MILK);
         tick(helper, station, 1);
         helper.assertBlockProperty(POS, CheeseStationBlock.CONTENTS, CheeseStationBlock.Contents.CURD);
@@ -123,7 +125,7 @@ public final class DairyGameTests {
         helper.assertTrue(top.insertItem(in, new ItemStack(Items.MILK_BUCKET), false).isEmpty(), "우유");
         helper.assertTrue(top.insertItem(in, new ItemStack(ModItems.LEMON_JUICE.get(), 2), false).getCount() == 1,
                 "응고제는 하나만");
-        tick(helper, station, CheeseStationBlockEntity.CURDLE_TIME);
+        tick(helper, station, CheeseMakingRecipe.DEFAULT_PROCESSING_TIME);
         helper.assertTrue(bottom.extractItem(CheeseStationBlockEntity.CHEESE, 1, false).is(ModItems.FRESH_CHEESE_WHEEL.get()),
                 "생치즈 덩이");
         helper.assertBlockProperty(POS, CheeseStationBlock.CONTENTS, CheeseStationBlock.Contents.EMPTY);

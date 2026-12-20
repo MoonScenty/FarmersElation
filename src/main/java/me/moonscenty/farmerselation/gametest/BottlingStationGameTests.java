@@ -56,7 +56,7 @@ public final class BottlingStationGameTests {
         helper.useBlock(POS, player);
         helper.useBlock(POS, player);
         helper.useBlock(POS, player);
-        helper.assertTrue(station.getServings() == BottlingStationBlockEntity.SERVINGS, "두 병이면 가득 찬다");
+        helper.assertTrue(station.getServings() == station.getRequiredServings(), "두 병이면 가득 찬다");
         helper.assertTrue(player.getMainHandItem().getCount() == 1, "넘치는 한 병은 남는다");
         helper.assertTrue(player.getInventory().countItem(Items.GLASS_BOTTLE) == 2, "빈 유리병 둘을 돌려받는다");
 
@@ -90,7 +90,7 @@ public final class BottlingStationGameTests {
         helper.setBlock(POS, ModBlocks.BOTTLING_STATION.get());
         BottlingStationBlockEntity station = helper.getBlockEntity(POS);
         helper.assertTrue(!station.canPour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1)), "병이 없으면 못 붓는다");
-        station.placeBottle();
+        station.placeBottle(new ItemStack(ModItems.EMPTY_WINE_BOTTLE.get()));
         helper.assertTrue(!station.canPour(GrapeDrinkItem.of(ModItems.YOUNG_WINE.get(), ModItems.RED_GRAPE.get())),
                 "미숙성 와인은 병입하지 않는다");
         station.pour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.VINTAGE, 1));
@@ -106,10 +106,10 @@ public final class BottlingStationGameTests {
         helper.setBlock(POS, ModBlocks.BOTTLING_STATION.get());
         BottlingStationBlockEntity station = helper.getBlockEntity(POS);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        station.placeBottle();
+        station.placeBottle(new ItemStack(ModItems.EMPTY_WINE_BOTTLE.get()));
         station.pour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1));
         station.pour(agedWine(ModItems.RED_GRAPE.get(), WineGrade.AGED, 1));
-        station.addCorks(BottlingStationBlockEntity.MAX_CORKS);
+        station.addCorks(new ItemStack(ModItems.CORK.get(), BottlingStationBlockEntity.MAX_CORKS));
 
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CORK.get(), 3));
         helper.useBlock(POS, player);
@@ -133,9 +133,9 @@ public final class BottlingStationGameTests {
     public static void breakingReturnsEverything(GameTestHelper helper) {
         helper.setBlock(POS, ModBlocks.BOTTLING_STATION.get());
         BottlingStationBlockEntity station = helper.getBlockEntity(POS);
-        station.placeBottle();
+        station.placeBottle(new ItemStack(ModItems.EMPTY_WINE_BOTTLE.get()));
         station.pour(agedWine(ModItems.PINK_GRAPE.get(), WineGrade.AGED, 1));
-        station.addCorks(5);
+        station.addCorks(new ItemStack(ModItems.CORK.get(), 5));
         helper.assertTrue(station.takeBottle().isEmpty(), "와인이 든 병은 꺼내지 않는다");
 
         helper.getLevel().destroyBlock(helper.absolutePos(POS), true);

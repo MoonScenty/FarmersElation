@@ -24,21 +24,6 @@ public final class ServerConfig {
         BUILDER.pop();
     }
 
-    // [brewing]
-    static {
-        BUILDER.push("brewing");
-    }
-
-    public static final ModConfigSpec.DoubleValue WINE_AGING_SPEED = BUILDER
-            .comment("How fast wine ages in aging barrels. 2.0 = twice as fast, 0.5 = half as fast.",
-                    "Also applies to the time wine already in a barrel has spent there since it was last filled.",
-                    "Bottled wine never ages. Fermenting and cheese aging times are set by each recipe's processing_time instead.")
-            .defineInRange("wineAgingSpeed", 1.0, 0.1, 100.0);
-
-    static {
-        BUILDER.pop();
-    }
-
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private ServerConfig() {
@@ -49,10 +34,5 @@ public final class ServerConfig {
      */
     public static boolean dimensionalCropsNeedGreenhouse() {
         return !SPEC.isLoaded() || DIMENSIONAL_CROPS_NEED_GREENHOUSE.get();
-    }
-
-    /** 숙성통에서 와인이 익는 속도 (%). 설정이 아직 안 읽혔으면 기본값(100). */
-    public static int wineAgingPercent() {
-        return SPEC.isLoaded() ? (int) Math.round(WINE_AGING_SPEED.get() * 100) : 100;
     }
 }

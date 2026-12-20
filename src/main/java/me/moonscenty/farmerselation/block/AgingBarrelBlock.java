@@ -146,7 +146,7 @@ public class AgingBarrelBlock extends HorizontalDirectionalBlock implements Enti
         long days = barrel.getAge() / WineGrade.TICKS_PER_DAY;
         Component line = Component.translatable(STATUS_KEY, barrel.bottleNow(1).getHoverName(), barrel.getBottles(),
                 AgingBarrelBlockEntity.MAX_BOTTLES, barrel.getGrade().displayName(), days);
-        WineGrade next = barrel.getGrade().next();
+        WineGrade next = barrel.nextGrade();
         if (next != null) {
             long left = (barrel.ticksToNextGrade() + WineGrade.TICKS_PER_DAY - 1) / WineGrade.TICKS_PER_DAY;
             line = line.copy().append(" ").append(Component.translatable(NEXT_KEY, next.displayName(), left));

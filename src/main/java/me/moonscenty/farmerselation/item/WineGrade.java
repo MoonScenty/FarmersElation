@@ -2,12 +2,13 @@ package me.moonscenty.farmerselation.item;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.StringRepresentable;
 
 /**
  * 와인 숙성 등급 (설계 문서 5.5). 숙성통에서 보낸 게임 틱 수로 정해진다. 1일 = 24,000틱.
  * 시간은 서버의 단조 증가하는 게임 시간이라 잠이나 /time set으로 앞당겨지지 않는다.
  */
-public enum WineGrade {
+public enum WineGrade implements StringRepresentable {
     YOUNG(0, ChatFormatting.GRAY),
     COMMON(3, ChatFormatting.WHITE),
     AGED(7, ChatFormatting.YELLOW),
@@ -52,6 +53,11 @@ public enum WineGrade {
             }
         }
         return grade;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase(java.util.Locale.ROOT);
     }
 
     public String translationKey() {
