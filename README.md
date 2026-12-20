@@ -45,7 +45,7 @@ NeoForge를 설치하신 뒤 Farmer's Delight와 이 모드의 jar를 `mods` 폴
 | `config/farmerselation-common.toml` | 야생 작물 생성 여부와 빈도, 차원 경작지가 밟혀 되돌아가는지, 스트라이더·호글린 추가 드롭 |
 | `<월드>/serverconfig/farmerselation-server.toml` | 차원 작물에 온실 유리가 필요한지 |
 
-변경 내용은 [CHANGELOG.md](CHANGELOG.md), 자세한 설계는 [Farmers_Elation_Design.md](Farmers_Elation_Design.md)에서 보실 수 있습니다.
+자세한 설계는 [Farmers_Elation_Design.md](Farmers_Elation_Design.md)에서 보실 수 있습니다.
 
 ## 개발
 
