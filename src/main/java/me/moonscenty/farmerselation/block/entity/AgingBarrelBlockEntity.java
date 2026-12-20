@@ -3,6 +3,7 @@ package me.moonscenty.farmerselation.block.entity;
 import javax.annotation.Nullable;
 
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
+import me.moonscenty.farmerselation.config.ServerConfig;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.WineGrade;
 import me.moonscenty.farmerselation.registry.ModBlockEntities;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * 숙성통의 와인과 숙성 상태 (설계 문서 5.5). 숙성 속도는 통의 나무({@link BarrelWood})를 따른다: 게임 시간이 흐른 만큼
- * {@link BarrelWood#aged}틱 익는다 (오크 1배, 자작나무 1.5배, 짙은 참나무 0.75배, 진홍빛은 네더, 뒤틀린은 엔드에서 2배, 수정나무는 1.25배·엔드에서 2.5배). 떠낸 병에는 그 나무가 기록된다.
+ * {@link BarrelWood#aged}틱 익는다 (오크 1배, 자작나무 1.5배, 짙은 참나무 0.75배, 진홍빛은 네더, 뒤틀린은 엔드에서 2배, 수정나무는 1.25배·엔드에서 2.5배). 서버 설정 wineAgingSpeed를 여기에 곱한다. 떠낸 병에는 그 나무가 기록된다.
  * <ul>
  *   <li>한 품종의 와인을 {@link #MAX_BOTTLES}병까지 담는다. 미숙성 와인이든 이미 익힌 와인이든 품종만 같으면 함께 담긴다.</li>
  *   <li>숙성은 지연 계산한다: 채운 순간의 숙성 틱과 그때의 게임 시간만 저장하고, 볼 때마다
@@ -129,17 +130,21 @@ public class AgingBarrelBlockEntity extends BlockEntity {
 
     /** 지금의 누적 숙성 틱. 비어 있으면 0. */
     public long getAge() {
-        return bottles == 0 ? 0 : ageAtFill + getWood().aged(Math.max(0, now() - fillTime), atHome());
+        return bottles == 0 ? 0 : ageAtFill + getWood().aged(Math.max(0, now() - fillTime), atHome()) * ServerConfig.wineAgingPercent() / 100;
     }
 
     public WineGrade getGrade() {
         return WineGrade.of(getAge());
     }
 
-    /** 다음 등급까지 남은 게임 시간 틱 (통의 숙성 속도를 반영). 전설이거나 비어 있으면 0. */
+    /** 다음 등급까지 남은 게임 시간 틱 (통의 숙성 속도와 설정을 반영). 전설이거나 비어 있으면 0. */
     public long ticksToNextGrade() {
         WineGrade next = getGrade().next();
-        return bottles == 0 || next == null ? 0 : getWood().gameTicksFor(next.ticks() - getAge(), atHome());
+        if (bottles == 0 || next == null) {
+            return 0;
+        }
+        int percent = ServerConfig.wineAgingPercent();
+        return getWood().gameTicksFor(((next.ticks() - getAge()) * 100 + percent - 1) / percent, atHome());
     }
 
     public int getBottles() {

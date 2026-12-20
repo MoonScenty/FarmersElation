@@ -67,6 +67,12 @@ abstract class ModLanguageProvider extends LanguageProvider {
         add(CONFIG + ".dimensionalCropsNeedGreenhouse", dimensionalCropsNeedGreenhouse);
     }
 
+    /** 설정 화면의 [brewing] 항목. */
+    protected void brewingConfig(String section, String wineAgingSpeed) {
+        add(CONFIG + ".brewing", section);
+        add(CONFIG + ".wineAgingSpeed", wineAgingSpeed);
+    }
+
     /** 설정 화면의 [compatibility] 항목. */
     protected void compatibilityConfig(String section, String optionalMobDrops) {
         add(CONFIG + ".compatibility", section);
@@ -335,6 +341,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             worldgenConfig("World Generation", "Generate Wild Crops", "Wild Crop Frequency Multiplier");
             farmingConfig("Farming", "Trampling Turns Volcanic Soil to Basalt", "Trampling Turns End Soil to End Stone",
                     "Trampling Turns Nether Farmland to Nylium", "Dimensional Crops Need Their Dimension or a Greenhouse");
+            brewingConfig("Brewing", "Wine Aging Speed");
             compatibilityConfig("Compatibility", "Extra Strider and Hoglin Drops");
 
             add(ModItems.GARLIC.get(), "Garlic");
@@ -1636,6 +1643,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
             worldgenConfig("월드 생성", "야생 작물 생성", "야생 작물 생성 빈도 배율");
             farmingConfig("농사", "밟으면 화산 토양이 현무암으로 돌아감", "밟으면 엔드 토양이 엔드 돌로 돌아감",
                     "밟으면 네더 경작지가 나일리움으로 돌아감", "차원 작물은 제 차원이나 온실 유리 아래에서만 자람");
+            brewingConfig("양조", "와인 숙성 속도");
             compatibilityConfig("호환성", "스트라이더·호글린 추가 드롭");
 
             add(ModItems.GARLIC.get(), "마늘");

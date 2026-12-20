@@ -6,13 +6,18 @@ import me.moonscenty.farmerselation.FarmersElation;
 import me.moonscenty.farmerselation.block.AgingBarrelBlock;
 import me.moonscenty.farmerselation.block.entity.AgingBarrelBlockEntity;
 import me.moonscenty.farmerselation.block.entity.BottlingStationBlockEntity;
+import me.moonscenty.farmerselation.config.ServerConfig;
 import me.moonscenty.farmerselation.item.AgedWineItem;
 import me.moonscenty.farmerselation.item.BarrelWood;
 import me.moonscenty.farmerselation.item.GrapeDrinkItem;
 import me.moonscenty.farmerselation.item.WineGrade;
+import me.moonscenty.farmerselation.recipe.AgingRecipe;
+import me.moonscenty.farmerselation.recipe.FermentingRecipe;
+import me.moonscenty.farmerselation.recipe.JarFermentingRecipe;
 import me.moonscenty.farmerselation.registry.ModBlocks;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import me.moonscenty.farmerselation.registry.ModItems;
+import me.moonscenty.farmerselation.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -62,6 +67,58 @@ public final class AgingBarrelGameTests {
         helper.assertTrue(WineGrade.of(720_000) == WineGrade.VINTAGE, "30일은 빈티지");
         helper.assertTrue(WineGrade.of(1_440_000) == WineGrade.LEGENDARY, "60일은 전설");
         helper.assertTrue(WineGrade.of(Long.MAX_VALUE / 2) == WineGrade.LEGENDARY, "전설 위는 없다");
+        helper.succeed();
+    }
+
+    /** 서버 설정 wineAgingSpeed: 2배면 하루에 이틀, 절반이면 이틀에 하루 익는다. 나무 속도와 곱해지고, 떠낸 병의 숙성은 설정을 바꿔도 그대로다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void wineAgingSpeedIsConfigurable(GameTestHelper helper) {
+        long day = WineGrade.TICKS_PER_DAY;
+        helper.setBlock(POS, ModBlocks.OAK_AGING_BARREL.get());
+        AgingBarrelBlockEntity oak = helper.getBlockEntity(POS);
+        oak.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+        oak.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+        agedFor(helper, oak, 4 * day);
+        double before = ServerConfig.WINE_AGING_SPEED.get();
+        try {
+            ServerConfig.WINE_AGING_SPEED.set(2.0);
+            helper.assertTrue(oak.getAge() == 8 * day && oak.getGrade() == WineGrade.AGED, "2배: 4일에 8일 익는다: " + oak.getAge());
+            helper.assertTrue(oak.ticksToNextGrade() == 7 * day / 2, "고급까지 3.5일: " + oak.ticksToNextGrade());
+            ItemStack bottle = oak.takeBottle();
+            ServerConfig.WINE_AGING_SPEED.set(0.5);
+            helper.assertTrue(oak.getAge() == 2 * day && oak.ticksToNextGrade() == 2 * day, "절반: 4일에 2일 익는다: " + oak.getAge());
+            helper.assertTrue(bottle.get(ModDataComponents.WINE_AGE.get()) == 8 * day, "떠낸 병은 그대로다");
+            helper.setBlock(POS, ModBlocks.BIRCH_AGING_BARREL.get());
+            AgingBarrelBlockEntity birch = helper.getBlockEntity(POS);
+            birch.pour(youngWine(ModItems.RED_GRAPE.get(), 1));
+            agedFor(helper, birch, 4 * day);
+            helper.assertTrue(birch.getAge() == 3 * day, "자작나무 1.5배의 절반: " + birch.getAge());
+        } finally {
+            ServerConfig.WINE_AGING_SPEED.set(before);
+        }
+        helper.succeed();
+    }
+
+    /** 통 발효, 항아리 발효, 치즈 숙성의 시간은 레시피의 processing_time이 정한다. 모드팩이 같은 레시피를 시간만 바꿔 덮어쓸 수 있다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void fermentingTimesComeFromRecipes(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        var ops = helper.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+        int checked = 0;
+        for (var holder : manager.getRecipes()) {
+            var type = holder.value().getType();
+            if (type != ModRecipes.FERMENTING.get() && type != ModRecipes.JAR_FERMENTING.get() && type != ModRecipes.AGING.get()) {
+                continue;
+            }
+            var json = net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(ops, holder.value()).getOrThrow().getAsJsonObject();
+            json.addProperty("processing_time", 1234);
+            var changed = net.minecraft.world.item.crafting.Recipe.CODEC.parse(ops, json).getOrThrow();
+            int time = changed instanceof FermentingRecipe vat ? vat.processingTime()
+                    : changed instanceof JarFermentingRecipe jar ? jar.processingTime() : ((AgingRecipe) changed).processingTime();
+            helper.assertTrue(time == 1234, "시간이 레시피를 따른다: " + holder.id());
+            checked++;
+        }
+        helper.assertTrue(checked >= 24, "발효·숙성 레시피 수: " + checked);
         helper.succeed();
     }
 
