@@ -20,6 +20,7 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -94,6 +95,29 @@ public final class ChefGameTests {
         helper.assertTrue(sells(offers(helper, trades.get(3)), ModItems.CHEESE_PIZZA.get()), "숙련: 치즈 피자");
         helper.assertTrue(sells(offers(helper, trades.get(5)), ModItems.CHEESE_PLATTER_BLOCK.get()), "장인: 치즈 플래터");
         helper.assertTrue(sells(offers(helper, trades.get(5)), ModItems.ROAST_PIG_BLOCK.get()), "장인: 통돼지구이");
+        helper.succeed();
+    }
+
+    /** 중간 식재료(옥수수가루, 모차렐라, 바비큐 소스)를 사고, 그것으로 만드는 새 요리 여덟을 단계에 맞춰 판다. */
+    @GameTest(template = "empty_5x4x5")
+    public static void chefTradesMiddleIngredientsAndTheirDishes(GameTestHelper helper) {
+        var trades = VillagerTrades.TRADES.get(ModVillagers.CHEF.get());
+        List<ItemStack> buys = List.of(new ItemStack(ModItems.CORNMEAL.get(), 12), new ItemStack(ModItems.MOZZARELLA.get(), 6),
+                new ItemStack(ModItems.BARBECUE_SAUCE.get(), 4));
+        List<List<Item>> dishes = List.of(List.of(ModItems.BARLEY_CAKE.get()),
+                List.of(ModItems.INJEOLMI.get(), ModItems.YUBUCHOBAP.get(), ModItems.FRUIT_YOGURT.get()),
+                List.of(ModItems.KONGGUKSU.get(), ModItems.YANGNYEOM_CHICKEN.get(), ModItems.CHEESEBURGER.get()), List.of(ModItems.BARBECUE_RIBS.get()));
+        for (int level = 1; level <= dishes.size(); level++) {
+            List<MerchantOffer> offers = offers(helper, trades.get(level));
+            for (Item dish : dishes.get(level - 1)) {
+                helper.assertTrue(sells(offers, dish), level + "단계에서 판다: " + dish);
+            }
+            if (level <= buys.size()) {
+                ItemStack buy = buys.get(level - 1);
+                helper.assertTrue(offers.stream().anyMatch(o -> ItemStack.matches(o.getCostA(), buy) && o.getResult().is(Items.EMERALD)),
+                        level + "단계에서 산다: " + buy);
+            }
+        }
         helper.succeed();
     }
 

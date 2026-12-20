@@ -141,9 +141,10 @@ public final class ModVillagerTrades {
     /** 요리사 (설계 문서 12.8): 밀가루·달걀·버터 같은 재료를 사들이고, 간식에서 시작해 단계가 오를수록 큰 요리와 연회 요리를 판다. */
     public static final List<Buy> CHEF_BUYS = List.of(
             new Buy(1, ModItems.WHEAT_FLOUR, 12), new Buy(1, () -> net.minecraft.world.item.Items.EGG, 16),
-            new Buy(1, ModItems.ROASTED_BARLEY, 16),
-            new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 24),
-            new Buy(3, ModItems.KIMCHI, 4), new Buy(4, ModItems.AGED_CHEESE_WHEEL, 1));
+            new Buy(1, ModItems.ROASTED_BARLEY, 16), new Buy(1, ModItems.CORNMEAL, 12),
+            new Buy(2, ModItems.BUTTER, 6), new Buy(2, ModItems.CHILI_POWDER, 24), new Buy(2, ModItems.MOZZARELLA, 6),
+            new Buy(3, ModItems.KIMCHI, 4), new Buy(3, ModItems.BARBECUE_SAUCE, 4),
+            new Buy(4, ModItems.AGED_CHEESE_WHEEL, 1));
 
     public static final List<Sell> CHEF_SELLS = List.of(
             new Sell(1, ModItems.STEAMED_BUN, null, 1, 3), new Sell(1, ModItems.POPCORN, null, 1, 4),
@@ -186,6 +187,9 @@ public final class ModVillagerTrades {
             new Sell(1, ModItems.HOTTEOK, null, 1, 2), new Sell(2, ModItems.CINNAMON_ROLL, null, 1, 2), new Sell(2, ModItems.FRENCH_TOAST, null, 1, 2),
             new Sell(2, ModItems.VANILLA_ICE_CREAM, null, 1, 1), new Sell(2, ModItems.VANILLA_MILKSHAKE, null, 1, 1), new Sell(3, ModItems.SUJEONGGWA, null, 1, 1),
             new Sell(2, ModItems.GREEN_PLUM_SYRUP, null, 1, 1),
+            new Sell(1, ModItems.BARLEY_CAKE, null, 1, 2), new Sell(2, ModItems.INJEOLMI, null, 1, 2), new Sell(2, ModItems.YUBUCHOBAP, null, 1, 2),
+            new Sell(2, ModItems.FRUIT_YOGURT, null, 1, 1), new Sell(3, ModItems.KONGGUKSU, null, 2, 1), new Sell(3, ModItems.YANGNYEOM_CHICKEN, null, 3, 1),
+            new Sell(3, ModItems.CHEESEBURGER, null, 3, 1), new Sell(4, ModItems.BARBECUE_RIBS, null, 3, 1),
             new Sell(3, ModItems.DONER_KEBAB, null, 2, 1), new Sell(4, ModItems.ROTISSERIE_CHICKEN, null, 4, 1),
             new Sell(2, ModItems.DONUT, null, 1, 2), new Sell(2, ModItems.FRENCH_FRIES, null, 1, 2),
             new Sell(2, ModItems.ONIGIRI, null, 1, 3), new Sell(2, ModItems.BARLEY_RICE, null, 1, 1),
