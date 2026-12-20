@@ -1,0 +1,15 @@
+name: 제안 / Suggestion
+description: 밸런스 조정이나 추가했으면 하는 것 / Balance changes and ideas
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떤 점을 바꾸거나 추가하면 좋을까요? / What would you like to change or add?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 이유 / Why?
+      description: 플레이하면서 불편하셨던 점을 적어 주시면 도움이 됩니다. / Tell us what felt off while playing.
