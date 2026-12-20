@@ -47,7 +47,7 @@ NeoForge를 설치하신 뒤 Farmer's Delight와 이 모드의 jar를 `mods` 폴
 
 발효, 와인 숙성, 치즈 만들기, 건조 같은 가공 시간은 모두 레시피의 `processing_time`(화덕은 `cookingtime`)으로 정해져 있어, 데이터팩이나 KubeJS로 바꾸실 수 있습니다.
 
-자세한 설계는 [Farmers_Elation_Design.md](Farmers_Elation_Design.md)에서 보실 수 있습니다.
+바뀐 점은 [CHANGELOG.md](CHANGELOG.md)에, 자세한 설계는 [Farmers_Elation_Design.md](Farmers_Elation_Design.md)에 있습니다.
 
 ## 개발
 
