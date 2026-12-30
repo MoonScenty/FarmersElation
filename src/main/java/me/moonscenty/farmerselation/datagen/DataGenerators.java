@@ -33,6 +33,7 @@ public final class DataGenerators {
         generator.addProvider(event.includeClient(), new ModItemModelProvider(output, fileHelper));
         generator.addProvider(event.includeClient(), new ModLanguageProvider.English(output));
         generator.addProvider(event.includeClient(), new ModLanguageProvider.Korean(output));
+        generator.addProvider(event.includeClient(), new GuideLootProvider(output, lookup));
 
         // 서버 데이터
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),

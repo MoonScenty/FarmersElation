@@ -254,6 +254,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
         @Override
         protected void addTranslations() {
+            GuideLang.add(this, false);
             general("Farmer's Elation", "Farmer's Elation Configs");
             add(VINTNER, "Vintner");
             add(CHEF, "Chef");
@@ -1566,6 +1567,7 @@ abstract class ModLanguageProvider extends LanguageProvider {
 
         @Override
         protected void addTranslations() {
+            GuideLang.add(this, true);
             general("파머스 일레이션", "파머스 일레이션 설정");
             add(VINTNER, "와인 양조사");
             add(CHEF, "요리사");

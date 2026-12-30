@@ -282,6 +282,12 @@ final class ModRecipeProvider extends RecipeProvider {
                 .unlockedByAnyIngredient(ModItems.INFERNAL_PUMPKIN_SLICE.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output, FarmersElation.id("cooking/infernal_pumpkin_soup"));
+        // 요리책: 책 한 권과 씨앗 하나. 처음 얻는 씨앗으로 바로 만든다.
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.COOKBOOK.get())
+                .requires(net.minecraft.world.item.Items.BOOK)
+                .requires(net.neoforged.neoforge.common.Tags.Items.SEEDS)
+                .unlockedBy("has_book", has(net.minecraft.world.item.Items.BOOK))
+                .save(output);
         // 줄기 작물 씨앗: 바닐라처럼 지옥호박 하나에 씨앗 넷, 용암멜론 조각 하나에 씨앗 하나. 용암멜론 조각 아홉이면 용암멜론.
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.INFERNAL_PUMPKIN_SEEDS.get(), 4)
                 .requires(ModItems.INFERNAL_PUMPKIN.get())

@@ -142,4 +142,20 @@ public class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.WARPED_AGING_BARREL.get(), MachineCategory.WINE_AGING);
         registration.addRecipeCatalyst(ModItems.CRYSTAL_AGING_BARREL.get(), MachineCategory.WINE_AGING);
     }
+
+    /** 요리책을 펴는 키가 JEI의 아이템 목록과 즐겨찾기 위에서도 듣게 한다. */
+    @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+        me.moonscenty.farmerselation.client.GuideKeys.setElsewhere(() -> {
+            ItemStack listed = runtime.getIngredientListOverlay().getIngredientUnderMouse(mezz.jei.api.constants.VanillaTypes.ITEM_STACK);
+            ItemStack kept = listed != null ? listed
+                    : runtime.getBookmarkOverlay().getIngredientUnderMouse(mezz.jei.api.constants.VanillaTypes.ITEM_STACK);
+            return kept == null ? ItemStack.EMPTY : kept;
+        });
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        me.moonscenty.farmerselation.client.GuideKeys.setElsewhere(() -> ItemStack.EMPTY);
+    }
 }

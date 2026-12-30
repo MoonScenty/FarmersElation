@@ -39,6 +39,7 @@ final class ModItemModelProvider extends ItemModelProvider {
             String name = BuiltInRegistries.ITEM.getKey(hanging).getPath();
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
         }
+        basicItem(ModItems.COOKBOOK.get());
         basicItem(ModItems.WHEAT_FLOUR.get());
         basicItem(ModItems.RAISINS.get());
         basicItem(ModItems.JERKY.get());

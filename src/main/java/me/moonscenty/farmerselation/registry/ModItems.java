@@ -43,6 +43,10 @@ import vectorwing.farmersdelight.common.item.DrinkableItem;
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FarmersElation.MOD_ID);
 
+    /** MoonScenty의 요리책: 작물·나무·재료를 얻는 곳과 만드는 법을 모은 안내서. 크리에이티브 탭의 맨 앞에 둔다. */
+    public static final DeferredItem<me.moonscenty.farmerselation.guide.GuideBookItem> COOKBOOK = ITEMS.register("cookbook",
+            () -> new me.moonscenty.farmerselation.guide.GuideBookItem(new Item.Properties().stacksTo(1)));
+
     // 작물별로 수확물 → 씨앗 → 야생 작물 순서. 크리에이티브 탭도 이 순서로 보인다.
     // 블록은 람다 안에서만 읽는다 (ModBlocks와 서로 참조하므로 클래스 초기화 순서 문제 방지).
     public static final DeferredItem<Item> GARLIC = ITEMS.registerSimpleItem("garlic");
