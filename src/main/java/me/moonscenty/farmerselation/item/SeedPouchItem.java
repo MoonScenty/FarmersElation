@@ -1,7 +1,6 @@
 package me.moonscenty.farmerselation.item;
 
 import me.moonscenty.farmerselation.FarmersElation;
-import me.moonscenty.farmerselation.block.TallCropBlock;
 import me.moonscenty.farmerselation.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,7 +47,7 @@ public class SeedPouchItem extends PouchItem {
             return false;
         }
         Block block = item.getBlock();
-        return block instanceof CropBlock || block instanceof TallCropBlock || block instanceof StemBlock
+        return block instanceof CropBlock || block instanceof StemBlock
                 || block instanceof NetherWartBlock || block.defaultBlockState().is(BlockTags.CROPS);
     }
 

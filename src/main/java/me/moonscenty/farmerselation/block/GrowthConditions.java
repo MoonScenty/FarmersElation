@@ -48,10 +48,7 @@ public final class GrowthConditions {
 
     /** 다 자란 4단계·2칸 작물은 더 볼 조건이 없다. */
     private static boolean fullyGrown(BlockState state) {
-        if (state.getBlock() instanceof CropBlock crop) {
-            return crop.isMaxAge(state);
-        }
-        return state.getBlock() instanceof TallCropBlock && TallCropBlock.isMaxAge(state);
+        return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
     }
 
     /** 안내 줄: 남은 땅의 기운과 모자란 조건들. 차원 작물이 아니면 빈 목록. */

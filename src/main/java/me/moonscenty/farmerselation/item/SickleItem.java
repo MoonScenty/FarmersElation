@@ -186,13 +186,10 @@ public class SickleItem extends TieredItem {
     /** 낫이 다루는 작물이면 그 밑동 자리 (2칸 작물은 아랫칸), 아니면 null. */
     @Nullable
     public static BlockPos cropBase(BlockGetter level, BlockPos pos, BlockState state) {
-        if (state.getBlock() instanceof CropBlock || state.getBlock() instanceof NetherWartBlock) {
-            return pos;
-        }
         if (state.getBlock() instanceof TallCropBlock) {
             return state.getValue(TallCropBlock.HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
         }
-        return null;
+        return state.getBlock() instanceof CropBlock || state.getBlock() instanceof NetherWartBlock ? pos : null;
     }
 
     public static boolean isMature(BlockState state) {
@@ -201,9 +198,6 @@ public class SickleItem extends TieredItem {
         }
         if (state.getBlock() instanceof NetherWartBlock) {
             return state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
-        }
-        if (state.getBlock() instanceof TallCropBlock) {
-            return state.getValue(TallCropBlock.AGE) >= TallCropBlock.MAX_AGE;
         }
         return false;
     }
@@ -222,9 +216,6 @@ public class SickleItem extends TieredItem {
             }
             return crop.getStateForAge(0);
         }
-        if (state.getBlock() instanceof NetherWartBlock) {
-            return state.setValue(NetherWartBlock.AGE, 0);
-        }
-        return state.setValue(TallCropBlock.AGE, 0);
+        return state.setValue(NetherWartBlock.AGE, 0);
     }
 }
