@@ -6,9 +6,9 @@
 
 - **요리책:** 책과 씨앗으로 만드는 MoonScenty의 요리책을 추가했습니다. 이 모드의 모든 아이템이 실려 있고, 작물과 나무가 야생으로 나는 바이옴, 파는 주민, 들어 있는 구조물 상자, 만드는 법과 쓰임새를 보여 줍니다. 놓인 장비나 심은 작물에 책을 대고 쓰거나, 보관함과 JEI에서 아이템을 가리키고 B 키를 꾹 누르면 그 쪽이 펴집니다.
 
-- **Cookbook:** added MoonScenty's Cookbook, crafted from a book and any seeds. It covers every item of the mod: the biomes where crops and trees grow wild, the villagers who sell them, the structure chests that hold them, recipes and uses. Use it on a placed station or crop, or hold B over an item in an inventory or in JEI, to open its page.
-
 Adds the cookbook. Worlds from 1.0.0 keep working as they are.
+
+- **Cookbook:** added MoonScenty's Cookbook, crafted from a book and any seeds. It covers every item of the mod: the biomes where crops and trees grow wild, the villagers who sell them, the structure chests that hold them, recipes and uses. Use it on a placed station or crop, or hold B over an item in an inventory or in JEI, to open its page.
 
 ## 1.0.0
 
