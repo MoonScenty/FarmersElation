@@ -12,6 +12,7 @@ A [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-deligh
 - **Brewing:** beer, fruit wine, rice wine and grape wine. A wine's effects depend on its grape, its barrel wood and how long it has aged.
 - **Farm tools:** sickles, sprinklers, irrigation channels, fertilizer spreaders, greenhouse glass, scarecrows, large pots, and seed and fertilizer pouches.
 - **Exploration:** 11 structures, explorer maps, chef and vintner villagers, and advancements.
+- **Cookbook:** MoonScenty's Cookbook lists every item of the mod: where it grows wild, which villagers sell it, which structure chests hold it, how to make it and what it is used for.
 
 Machines have no menu screens. Right-click with ingredients to put them in and with an empty hand to take the result out; what is inside is shown on the machine itself. Most machines also work with hoppers.
 
@@ -19,7 +20,7 @@ Machines have no menu screens. Right-click with ingredients to put them in and w
 
 1. Dig up wild crops in different biomes for seeds. Putting a harvested crop in a crafting grid also gives seeds.
 2. Plant, harvest, and craft your first machines, such as the mortar or the millstone.
-3. Look up ingredients in JEI, or follow the advancements.
+3. Craft MoonScenty's Cookbook from a book and any seeds. Hold B over an item in your inventory or in JEI to open its page.
 4. Nether and End crops only grow in their home dimension or under greenhouse glass.
 
 ## Requirements
