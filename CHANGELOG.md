@@ -1,8 +1,12 @@
 # 변경 기록 / Changelog
 
-## 1.0.2 (미출시)
+## 1.0.2
+
+우클릭 수확 모드와의 호환을 고쳤습니다. 이전 버전의 세계를 그대로 이어서 쓰실 수 있습니다.
 
 - **우클릭 수확 모드:** 옥수수, 키위, 홉, 불꽃옥수수처럼 2칸으로 자라는 작물을 Right Click Harvest, Harvest with Ease, Quark 같은 모드가 알아보도록 고쳤습니다. 주민도 이 작물을 거두고, 벌도 자라게 합니다.
+
+Fixes compatibility with right-click harvest mods. Worlds from earlier versions keep working as they are.
 
 - **Right-click harvest mods:** two-block crops (corn, kiwi, hops and blaze corn) are now recognised by mods such as Right Click Harvest, Harvest with Ease and Quark. Villagers can harvest them and bees can grow them too.
 
